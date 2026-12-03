@@ -8,6 +8,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply wizary-db --local",
+    "seed:build": "node seed/build.mjs",
     "db:seed:local": "wrangler d1 execute wizary-db --local --file seed/seed.sql",
     "deploy": "wrangler d1 migrations apply wizary-db --remote && wrangler deploy"
   },

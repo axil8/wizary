@@ -54,7 +54,7 @@ body { background: var(--bg-page); color: var(--text-primary); font-family: var(
 .btn-primary:hover:not([disabled]) { background: var(--accent-hover); }
 .btn-secondary { background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-primary); }
 .btn-ghost { background: transparent; color: var(--accent); padding-inline: var(--space-3); }
-.btn-block { inline-size: 100%; }
+.btn-block { display: flex; inline-size: 100%; }
 .icon-btn { display: inline-grid; place-items: center; inline-size: var(--touch-min); block-size: var(--touch-min); border-radius: var(--radius-full); background: transparent; border: 0; color: var(--icon-primary); cursor: pointer; }
 .icon-btn:hover { background: var(--bg-tertiary); }
 [dir='rtl'] .icon-directional { transform: scaleX(-1); }

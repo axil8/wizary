@@ -88,6 +88,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/questions?topic&chapter&year&round&difficulty` | anyone | visible questions |
 | GET | `/api/questions/:id` | anyone | question + hint + stepwise solution |
 
+### Bank content (M1)
+
+- `apps/api/seed/content.mjs` is the source; `npm run seed:build -w apps/api` writes `seed/seed.sql`.
+- 22 SAMPLE questions over 7 chapters / 13 topics, each with a hint and 2–5 steps whose marks add up to the question's marks (tested). All `draft-sample`, `source_kind = sample`, no paper, no year.
+- Web: `/bank` (chapter chips, topic groups, four list states) and `/q/:id` (statement, hint and solution disclosures, marks per step, sticky "صحّح حلّي"). Maths via `MathText` → KaTeX inside `<span dir="ltr">`.
+
 ## 7. AI design
 
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).

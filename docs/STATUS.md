@@ -12,3 +12,17 @@
 
 **Open questions for Zaid:**
 - axil8/sarh could not be attached tonight (permission refused), so the skeleton follows `docs/stack.md`; compare with sarh when you can.
+
+## M1 — bank model, sample seed, question screen (2026-12-03)
+
+**Done:** 22 sample grade-9 questions (13 topics, 7 chapters) with hints and mark-allocated steps, stored as `draft-sample` and labelled «نموذج تجريبي» everywhere; bank API with chapter/topic/year/round/difficulty filters; Bank and Question screens; KaTeX inside RTL; moodboards `docs/design/moodboards/{bank,question}.md`.
+
+**How verified:** API tests (counts, labels, steps sum to marks, filters, drafts never served, `SHOW_SAMPLES=0` hides samples, DB refuses an approved sample). Screens checked by Playwright screenshots at 390 and 1280 (mixed Arabic + LaTeX reads correctly; back arrow points right).
+
+**Not tested:** a real cheap Android device (PRD "done means" for M1); dark mode screens; very long questions with figures (no figures yet).
+
+**Decisions:** samples are visible only while `SHOW_SAMPLES=1`, which reconciles the PRD rule "unverified items are hidden" with tonight's brief (show samples, labelled). Chapter list is my best reading of the grade-9 book.
+
+**Open questions for Zaid:**
+- Please have a teacher check the chapter/topic names and all 22 sample solutions and mark splits.
+- Should sample questions stay visible at launch (labelled), or disappear the day the first verified paper lands?
