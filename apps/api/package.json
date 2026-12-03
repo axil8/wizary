@@ -1,0 +1,27 @@
+{
+  "name": "@wizary/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply wizary-db --local",
+    "db:seed:local": "wrangler d1 execute wizary-db --local --file seed/seed.sql",
+    "deploy": "wrangler d1 migrations apply wizary-db --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0",
+    "@hono/valibot-validator": "0.6.2",
+    "@wizary/shared": "*",
+    "hono": "4.13.19",
+    "valibot": "1.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261202.1",
+    "@types/node": "22.20.7",
+    "vitest": "4.1.12",
+    "wrangler": "4.163.0"
+  }
+}

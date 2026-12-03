@@ -1,0 +1,45 @@
+/* studio theme: wizary — imported AFTER tokens.css. Only the deltas.
+   Idea: warm exam paper + one ink-indigo accent. Green/red stay status-only (marks earned/lost),
+   which is why the accent is not green. */
+
+:root {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  /* warm paper neutrals */
+  --n-0: #FFFFFF; --n-25: #FCFBF9; --n-50: #F7F5F1; --n-100: #F0ECE5; --n-200: #E3DDD3; --n-300: #CFC6B9;
+  --n-400: #A3998A; --n-500: #776D5F; --n-600: #5A5146; --n-700: #433C34; --n-800: #2C2722; --n-900: #1B1815; --n-950: #110F0D;
+
+  /* ink indigo: the one accent */
+  --a-50: #EEF0FB; --a-100: #DDE1F7; --a-300: #9AA3E8; --a-500: #4652C8; --a-600: #3A44AE; --a-700: #2F378F; --a-900: #1D2257;
+  --accent: var(--a-500);
+  --accent-hover: var(--a-600);
+  --accent-pressed: var(--a-700);
+  --accent-tint: var(--a-50);
+  --accent-tint-strong: var(--a-100);
+  --on-accent: #FFFFFF;
+
+  /* paper page sits on secondary; sheets/cards on primary */
+  --bg-page: var(--n-50);
+}
+
+:root[data-theme='dark'] {
+  --accent: var(--a-300);
+  --accent-hover: #B3BAEE;
+  --accent-pressed: var(--a-500);
+  --accent-tint: rgba(70, 82, 200, .18);
+  --accent-tint-strong: rgba(70, 82, 200, .30);
+  --on-accent: var(--n-950);
+  --bg-page: var(--n-950);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: var(--a-300);
+    --accent-hover: #B3BAEE;
+    --accent-pressed: var(--a-500);
+    --accent-tint: rgba(70, 82, 200, .18);
+    --accent-tint-strong: rgba(70, 82, 200, .30);
+    --on-accent: var(--n-950);
+    --bg-page: var(--n-950);
+  }
+}

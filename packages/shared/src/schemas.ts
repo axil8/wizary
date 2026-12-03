@@ -1,0 +1,40 @@
+import * as v from 'valibot';
+
+export const RedeemPinSchema = v.object({
+  pin: v.pipe(v.string(), v.minLength(10), v.maxLength(20)),
+  turnstileToken: v.optional(v.string()),
+});
+
+export const UploadRequestSchema = v.object({
+  contentType: v.picklist(['image/jpeg', 'image/webp', 'image/png']),
+  bytes: v.pipe(v.number(), v.integer(), v.minValue(1)),
+});
+
+export const MarkRequestSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  imageKey: v.pipe(v.string(), v.regex(/^img\/[0-9a-f]{64}$/)),
+});
+
+export const SelfCheckSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  /** Marks the student gives themself after reading the solution. */
+  score: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
+  source: v.picklist(['self', 'mock']),
+});
+
+export const TutorSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  message: v.pipe(v.string(), v.minLength(1), v.maxLength(500)),
+});
+
+export const ReportSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  note: v.pipe(v.string(), v.maxLength(500)),
+});
+
+export const MockSubmitSchema = v.object({
+  answers: v.pipe(
+    v.array(v.object({ questionId: v.string(), score: v.pipe(v.number(), v.integer(), v.minValue(0)) })),
+    v.maxLength(40),
+  ),
+});

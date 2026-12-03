@@ -1,0 +1,67 @@
+import { Hono } from 'hono';
+import { secureHeaders } from 'hono/secure-headers';
+import type { Env } from './env';
+import { HttpError, errorResponse } from './lib/http';
+import type { TurnstileVerifier } from './lib/turnstile';
+import { verifyTurnstile } from './lib/turnstile';
+import type { AiClient } from './ai/client';
+import { pickAiClient } from './ai/pick';
+import { bank } from './routes/bank';
+
+export interface AppDeps {
+  /** Clock, injectable for tests. */
+  now?: () => number;
+  /** AI client factory, injectable for tests. Defaults to mock unless ANTHROPIC_API_KEY is set. */
+  ai?: (env: Env) => AiClient;
+  turnstile?: TurnstileVerifier;
+}
+
+export type AppEnv = {
+  Bindings: Env;
+  Variables: { now: number; ai: () => AiClient; turnstile: TurnstileVerifier };
+};
+
+export function createApp(deps: AppDeps = {}) {
+  const app = new Hono<AppEnv>();
+
+  app.use(
+    '/api/*',
+    secureHeaders({
+      referrerPolicy: 'no-referrer',
+      xFrameOptions: 'DENY',
+      permissionsPolicy: { camera: ['self'] },
+    }),
+  );
+
+  app.use('/api/*', async (c, next) => {
+    c.set('now', deps.now ? deps.now() : Date.now());
+    let client: AiClient | undefined;
+    c.set('ai', () => (client ??= (deps.ai ?? pickAiClient)(c.env)));
+    c.set('turnstile', deps.turnstile ?? verifyTurnstile);
+    c.header('Cache-Control', 'no-store');
+    // CSRF: browsers always send Origin on cross-site writes; refuse any that is not ours.
+    // Server-to-server calls (the wayl webhook) send no Origin and are checked by signature instead.
+    if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
+      const origin = c.req.header('origin');
+      if (origin && origin !== new URL(c.req.url).origin) {
+        return c.json({ error: 'cross-origin request refused', code: 'bad_origin' }, 403);
+      }
+    }
+    await next();
+  });
+
+  app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
+
+  app.route('/api', bank);
+
+  app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
+  app.onError((err, c) => {
+    if (err instanceof HttpError) return errorResponse(c, err);
+    console.error('unhandled', err);
+    return c.json({ error: 'internal error', code: 'internal' }, 500);
+  });
+
+  return app;
+}
+
+export type App = ReturnType<typeof createApp>;

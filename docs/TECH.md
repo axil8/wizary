@@ -1,0 +1,119 @@
+# Wizary — technical map
+
+> The true map of the system. Updated in the same commit as every change it describes.
+> Template: the house skeleton described in `docs/stack.md` (axil8/sarh could not be attached tonight; see Decisions log).
+
+## 1. System
+
+```
+ Student phone (PWA-style SPA, RTL)              Teacher / Zaid
+        │  same origin, HttpOnly cookies              │
+        ▼                                             ▼
+ ┌───────────────────────── Cloudflare Worker "wizary" ─────────────────────────┐
+ │ Static assets: apps/web/dist (free, unlimited)                               │
+ │ /api/* → Hono app (apps/api/src)                                             │
+ │   bank · access (PIN, devices, free tier) · marking · practice · map         │
+ │   teacher · webhooks/wayl · admin                                            │
+ └──────┬──────────────────┬──────────────────────┬─────────────────────────────┘
+        │                  │                      │
+   D1 wizary-db       R2 wizary-uploads      Claude API (only if ANTHROPIC_API_KEY;
+   (bank, PINs,       (marking photos,       otherwise a deterministic mock)
+    attempts, limits)  deleted after marking)
+```
+
+## 2. Stack and why
+
+| Layer | Choice (pinned) | Why |
+|---|---|---|
+| Runtime | Cloudflare Workers, free tier | $0, global, same origin for SPA + API (`docs/stack.md` §0) |
+| API | Hono 4.13.19 + Valibot 1.5.0 | Small bundle (71 KiB measured), route validation, secure headers |
+| DB | D1 (SQLite), raw SQL migrations | No ORM; the SQL for limits and money stays visible |
+| Files | R2 (private bucket) | Zero egress; photos never public |
+| AI | `@anthropic-ai/sdk` 1.10.0 behind `AiClient` | Mock in dev/tests; real only with a key |
+| Web | Vite 8.3.8, React 19.3.1, Tailwind 4.3.5, `@vitejs/plugin-react` 6.3.0 | House stack; Tailwind for layout only, tokens for everything visual |
+| Maths | KaTeX 0.19.1 | Fast, server-free; LTR isolate inside RTL |
+| Font | IBM Plex Sans Arabic (self-hosted, `@fontsource`) | No third-party font request (CSP `self`) |
+| Tests | Vitest 4.1.12; API tests on real local D1/R2 via `wrangler` 4.163.0 `getPlatformProxy` | Same SQL engine as production |
+| CI | GitHub Actions | typecheck, test, build; deploy job skips until Cloudflare secrets exist |
+
+## 3. Repo layout
+
+```
+apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, src/ai/*
+  migrations/        D1 SQL migrations (wrangler d1 migrations)
+  seed/seed.sql      sample bank content (draft-sample)
+  test/              Vitest on real local D1/R2 (harness.ts)
+apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
+packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
+scripts/             check-digits.mjs (build fails on Arabic-Indic digits)
+docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
+DESIGN.md            design contract (studio system, wizary theme, RTL)
+```
+
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql`)
+
+Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
+
+| Table | Purpose | Key rules |
+|---|---|---|
+| `topic` | chapter + topic tree | |
+| `paper` | a real past paper | `UNIQUE(subject, grade, year, round)`; `source_url NOT NULL` |
+| `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved` |
+| `solution_step` | worked steps with marks | PK `(question_id, ord)` |
+| `review` | teacher decisions + student "report a mistake" | |
+| `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
+| `pin` | access code | only `HMAC-SHA256(PIN_PEPPER, code)` stored; `status locked → active`; season expiry; marking counter + cap |
+| `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
+| `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
+| `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
+| `attempt` | every self-check, photo marking, mock answer | owner = `p:<pin id>` or `d:<anon hash>` |
+| `review_card` | mistakes notebook / spaced review | Leitner boxes 1–5 |
+| `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
+| `ai_usage` | tokens and micro-USD per call | spend tracking |
+| `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
+
+## 5. Integrity rules
+
+- Visible to students: `approved`, plus `draft-sample` only while `SHOW_SAMPLES=1` (labelled). `draft` and `rejected` are never served.
+- The database refuses an approved sample and a past-paper question without a paper.
+- Writes from browsers must come from our own Origin (CSRF); cookies are HttpOnly, SameSite=Lax, Secure on https.
+- English digits only: `scripts/check-digits.mjs` scans the build, migrations, seed and sources.
+
+## 6. API
+
+| Method | Path | Who | What |
+|---|---|---|---|
+| GET | `/api/health` | anyone | liveness |
+| GET | `/api/topics` | anyone | topics with visible question counts |
+| GET | `/api/questions?topic&chapter&year&round&difficulty` | anyone | visible questions |
+| GET | `/api/questions/:id` | anyone | question + hint + stepwise solution |
+
+## 7. AI design
+
+- `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
+- Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
+- Output is JSON constrained by `output_config.format` (json_schema) and validated again with Valibot; the server clamps every step to its maximum and recomputes the total. The model never decides the total.
+- Prompts (`apps/api/src/ai/prompts.ts`) are byte-stable; the system prompt and the per-question reference carry `cache_control`.
+
+## 8. Free-tier limits that matter
+
+| Resource | Free allowance | Our use |
+|---|---|---|
+| Worker requests | 100k/day | static assets are free; ~20 API calls per active student per day → ~5k students/day |
+| D1 | 5M rows read, 100k written/day | bank reads are small; counters are single-row upserts |
+| R2 | 10 GB-month, 1M class A ops/month | photos are ≤ 1.5 MB and deleted after marking |
+
+## 9. Run, test, deploy
+
+- Dev: `npm run build -w apps/web` once (the Worker serves `apps/web/dist`), then `npm run dev` (wrangler on :8787, Vite on :5173 with `/api` proxied).
+- Test: `npm test` (each API test file boots its own in-memory D1/R2).
+- Deploy (Zaid, once): create the Cloudflare account for Wizary, `wrangler d1 create wizary-db --location eeur`, paste the id into `apps/api/wrangler.jsonc`, `wrangler r2 bucket create wizary-uploads`, set secrets, add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` to the repo. CI then deploys `main`.
+
+## 10. Decisions log
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-03 | Skeleton rebuilt from `docs/stack.md`, not copied from axil8/sarh | Attaching axil8/sarh was refused by the session's permission check; versions and structure follow the stack study instead |
+| 2026-12-03 | Tests use `getPlatformProxy` + `app.request`, not `@cloudflare/vitest-pool-workers` | As briefed; one Node process, real local D1/R2 |
+| 2026-12-03 | Vite dev server proxies `/api` to `wrangler dev` instead of `@cloudflare/vite-plugin` | Fewer moving parts tonight; production is one origin either way |
+| 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |

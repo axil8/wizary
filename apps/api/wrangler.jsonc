@@ -1,0 +1,38 @@
+{
+  // Wizary API Worker. It also serves the built web app as static assets (same origin).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "wizary",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wizary-db",
+      // Placeholder until Zaid creates the D1 database on the Wizary Cloudflare account
+      // (`wrangler d1 create wizary-db --location eeur`) and pastes its id here.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    // Private bucket for marking photos. Photos are deleted right after marking.
+    { "binding": "UPLOADS", "bucket_name": "wizary-uploads" }
+  ],
+  "vars": {
+    // "1" shows draft-sample bank items (labelled as samples). Set "0" once verified content ships.
+    "SHOW_SAMPLES": "1",
+    // "auto": real Claude only when ANTHROPIC_API_KEY is set, otherwise the deterministic mock.
+    // "mock": always the mock.
+    "AI_MODE": "auto"
+  },
+  "observability": { "enabled": true }
+  // Secrets (wrangler secret put): PIN_PEPPER, URL_SIGNING_KEY, ADMIN_TOKEN,
+  // ANTHROPIC_API_KEY, TURNSTILE_SECRET, WAYL_WEBHOOK_SECRET.
+}
