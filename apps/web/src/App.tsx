@@ -3,6 +3,8 @@ import { TabBar } from './components/ui';
 import { Bank } from './screens/Bank';
 import { QuestionScreen } from './screens/Question';
 import { Welcome } from './screens/Welcome';
+import { Pin } from './screens/Pin';
+import { Settings } from './screens/Settings';
 
 export function App() {
   const { path, search } = useLocation();
@@ -10,8 +12,10 @@ export function App() {
   let m: Record<string, string> | null;
   if ((m = match('/q/:id', path))) screen = <QuestionScreen id={m.id!} />;
   else if (path.startsWith('/bank')) screen = <Bank search={search} />;
+  else if (path === '/pin') screen = <Pin />;
+  else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = path !== '/' && path !== '/start';
+  const showTabs = path !== '/' && path !== '/start' && path !== '/pin';
   return (
     <main className="screen">
       {screen}

@@ -37,6 +37,8 @@ body { background: var(--bg-page); color: var(--text-primary); font-family: var(
 
 /* ---------- layout ---------- */
 .screen { min-block-size: 100dvh; padding-block-end: calc(72px + env(safe-area-inset-bottom)); }
+html, body { overflow-x: clip; }
+.screen-inner > * { min-inline-size: 0; }
 .screen-inner { max-inline-size: 640px; margin-inline: auto; padding-inline: var(--gutter); padding-block: var(--space-4); }
 .appbar { position: sticky; inset-block-start: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-2); min-block-size: 56px; padding-inline: var(--space-2); background: color-mix(in srgb, var(--bg-page) 88%, transparent); backdrop-filter: blur(16px); border-block-end: var(--stroke) solid var(--border-secondary); }
 .appbar h1 { font-size: var(--text-18); font-weight: var(--weight-semibold); flex: 1; margin: 0; }
@@ -70,7 +72,7 @@ body { background: var(--bg-page); color: var(--text-primary); font-family: var(
 .badge-bad { background: var(--error-tint); color: var(--error); }
 
 .field { display: grid; gap: var(--space-1_5); }
-.input { min-block-size: var(--control-lg); border-radius: var(--radius-md); border: var(--stroke) solid var(--border-strong); background: var(--bg-primary); color: var(--text-primary); padding-inline: var(--space-3); font: inherit; font-size: var(--text-18); }
+.input { inline-size: 100%; min-inline-size: 0; min-block-size: var(--control-lg); border-radius: var(--radius-md); border: var(--stroke) solid var(--border-strong); background: var(--bg-primary); color: var(--text-primary); padding-inline: var(--space-3); font: inherit; font-size: var(--text-18); }
 .input[aria-invalid='true'] { border-color: var(--error); }
 .field-error { color: var(--error); font-size: var(--text-13); }
 

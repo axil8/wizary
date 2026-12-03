@@ -87,12 +87,27 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/topics` | anyone | topics with visible question counts |
 | GET | `/api/questions?topic&chapter&year&round&difficulty` | anyone | visible questions |
 | GET | `/api/questions/:id` | anyone | question + hint + stepwise solution |
+| POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
+| GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used |
+| POST | `/api/device/release` | PIN device | frees this device's slot, clears the cookie |
+| POST | `/api/data/delete` | anyone | deletes this caller's attempts and review cards |
+| POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
 
 - `apps/api/seed/content.mjs` is the source; `npm run seed:build -w apps/api` writes `seed/seed.sql`.
 - 22 SAMPLE questions over 7 chapters / 13 topics, each with a hint and 2–5 steps whose marks add up to the question's marks (tested). All `draft-sample`, `source_kind = sample`, no paper, no year.
 - Web: `/bank` (chapter chips, topic groups, four list states) and `/q/:id` (statement, hint and solution disclosures, marks per step, sticky "صحّح حلّي"). Maths via `MathText` → KaTeX inside `<span dir="ltr">`.
+
+### Access (M2)
+
+- **PIN**: 10 Crockford base32 characters (~50 bits) from `crypto.getRandomValues`; `& 31` has no modulo bias. Input is normalised (case, spaces, dashes, O→0, I/L→1). Stored as `HMAC-SHA256(PIN_PEPPER, "pin:" + code)`.
+- **Brute force**: 5 failed redeems (bad shape or unknown PIN) per IP hash per 10 minutes, then 429 with `Retry-After`, checked *before* the lookup. Turnstile is verified when `TURNSTILE_SECRET` is set (the web app needs `VITE_TURNSTILE_SITE_KEY` at the same time).
+- **Device cap**: the device insert is one conditional statement (`INSERT … SELECT … WHERE (SELECT COUNT(*) …) < 2`); a 6-way simultaneous race yields exactly 2 devices (tested). Re-redeeming on a bound device is idempotent. A device frees its own slot from Settings.
+- **Callers**: `wz_dev` cookie → PIN device; otherwise an anonymous `wz_anon` cookie. Both random 32-byte tokens, stored as SHA-256. Owner keys are `p:<pin id>` or `d:<anon hash>`.
+- **Free tier**: 3 markings per anonymous device per UTC day, and 10 per IP hash per day (cookie clearing). PIN: 20 per day, 400 per season. Counters are incremented first and checked after (atomic upserts), with refunds, so parallel requests cannot slip past a limit (tested).
+- **Global cap**: `ai:global` counter, 3,000 AI calls per UTC day.
+- **CSRF in dev**: the Vite dev server's origin is allowed only through `DEV_ORIGINS` in `apps/api/.dev.vars` (never set in production).
 
 ## 7. AI design
 
@@ -122,4 +137,6 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-03 | Skeleton rebuilt from `docs/stack.md`, not copied from axil8/sarh | Attaching axil8/sarh was refused by the session's permission check; versions and structure follow the stack study instead |
 | 2026-12-03 | Tests use `getPlatformProxy` + `app.request`, not `@cloudflare/vitest-pool-workers` | As briefed; one Node process, real local D1/R2 |
 | 2026-12-03 | Vite dev server proxies `/api` to `wrangler dev` instead of `@cloudflare/vite-plugin` | Fewer moving parts tonight; production is one origin either way |
+| 2026-12-03 | One PIN field with an `XXXXX-XXXXX` mask, not 10 boxes | Paste and Arabic keyboards work; see `docs/design/moodboards/pin-entry.md` |
+| 2026-12-03 | A lost phone frees its slot only from that phone | No accounts means no other proof of ownership; open question for Zaid |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |

@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // In dev the API Worker runs under `wrangler dev` on 8787; in production both share one origin.
+    // In dev the Worker allows this origin through DEV_ORIGINS in apps/api/.dev.vars.
     proxy: { '/api': 'http://localhost:8787' },
   },
   build: { target: 'es2022', sourcemap: false },

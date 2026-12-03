@@ -62,7 +62,7 @@ Runs on **studio**, theme `wizary`. Inherits components, states, spacing logic, 
 - Bottom tab bar (4 tabs: الرئيسية · البنك · الخريطة · أخطائي) on phones; becomes a top bar ≥ 1024px with a 1120px content column.
 - Primary action is a sticky full-width button at the bottom on Question and Mark screens, padded for the home indicator.
 - Lists have four states: skeleton (same row shape and count), empty (says why and what to do), error (says what failed and offers retry), populated.
-- Sheets over modals; a centre dialog only to confirm freeing a device.
+- Sheets over modals, confirmations included (free this device, delete my data).
 
 ## Surfaces & components in use
 Welcome · PIN entry (segmented 10-char input, `XXXXX-XXXXX`) · Home (chapter progress, today's 5) · Bank (chapter chips, question rows) · Question (statement, hint, stepwise solution with marks, sticky "صحّح حلّي") · Mark (camera/gallery picker, upload progress, result tally + step rows) · Exam map (topic rows with year strip) · Mistakes notebook (due-for-review list) · Mock exam (timer, self-marking) · Settings · Teacher pack page · Landing.

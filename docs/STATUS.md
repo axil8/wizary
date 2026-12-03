@@ -26,3 +26,17 @@
 **Open questions for Zaid:**
 - Please have a teacher check the chapter/topic names and all 22 sample solutions and mark splits.
 - Should sample questions stay visible at launch (labelled), or disappear the day the first verified paper lands?
+
+## M2 — PIN access, devices, free tier, rate limits (2026-12-03)
+
+**Done:** PIN packs (admin endpoint), hashed PINs, redeem with brute-force lockout and optional Turnstile, ≤ 2 devices per PIN (race-safe), device release, session endpoint, free-tier and per-PIN marking allowances with refunds, global daily AI cap, delete-my-data. Screens: PIN entry, Settings. Moodboard `docs/design/moodboards/pin-entry.md`.
+
+**How verified:** 13 abuse tests on real local D1 (hashes only, HttpOnly cookie, look-alike input, 2-device cap, 6-way race, 5-fail lockout + other IP unaffected, locked/revoked/expired/malformed, Turnstile on/off, free 3/device + 10/IP + next-day reset, parallel reservations, season cap + refund, admin auth). Redeem → Settings flow driven in Playwright at 390 and 1280; no horizontal scroll.
+
+**Not tested:** real Turnstile widget (no site key); behaviour behind Cloudflare's real `cf-connecting-ip`.
+
+**Decisions:** IP limits use an HMAC of the IP, never the IP. Free tier allowance counts photo markings only; the bank is free to read.
+
+**Open questions for Zaid:**
+- A student who loses a phone cannot free that slot without it. Should teachers get a "reset devices" button for their own pack's PINs?
+- Are 20 markings/day and 400/season per PIN the right caps for the price?

@@ -7,6 +7,8 @@ import { verifyTurnstile } from './lib/turnstile';
 import type { AiClient } from './ai/client';
 import { pickAiClient } from './ai/pick';
 import { bank } from './routes/bank';
+import { access } from './routes/access';
+import { admin } from './routes/admin';
 
 export interface AppDeps {
   /** Clock, injectable for tests. */
@@ -43,7 +45,8 @@ export function createApp(deps: AppDeps = {}) {
     // Server-to-server calls (the wayl webhook) send no Origin and are checked by signature instead.
     if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
       const origin = c.req.header('origin');
-      if (origin && origin !== new URL(c.req.url).origin) {
+      const allowed = [new URL(c.req.url).origin, ...(c.env.DEV_ORIGINS?.split(',').map((s) => s.trim()) ?? [])];
+      if (origin && !allowed.includes(origin)) {
         return c.json({ error: 'cross-origin request refused', code: 'bad_origin' }, 403);
       }
     }
@@ -53,6 +56,8 @@ export function createApp(deps: AppDeps = {}) {
   app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
 
   app.route('/api', bank);
+  app.route('/api', access);
+  app.route('/api/admin', admin);
 
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
   app.onError((err, c) => {

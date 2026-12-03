@@ -22,4 +22,6 @@ export const LIMITS = {
   maxImageEdgePx: 1568,
   /** Signed upload / image URL lifetime. */
   signedUrlTtlSec: 300,
+  /** Season pass ends after the round-2 exams (UTC). */
+  seasonEndsAt: Date.UTC(2027, 7, 31),
 } as const;

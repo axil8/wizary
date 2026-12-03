@@ -6,6 +6,8 @@ export interface Env {
   AI_MODE?: string;
   /** Public origin Claude can fetch images from (production only). Without it images go inline. */
   PUBLIC_ORIGIN?: string;
+  /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */
+  DEV_ORIGINS?: string;
   PIN_PEPPER?: string;
   URL_SIGNING_KEY?: string;
   ADMIN_TOKEN?: string;
