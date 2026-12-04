@@ -8,7 +8,7 @@
 - Prototypes (phone-sized, RTL, clickable; the screen list is on the side on desktop): [A, Daily coach](https://wizary.zaid-hasan.workers.dev/concepts/a/) · [B, Exam simulator](https://wizary.zaid-hasan.workers.dev/concepts/b/) · [C, Teacher-powered](https://wizary.zaid-hasan.workers.dev/concepts/c/)
 - **Product truth:** `docs/product/STRATEGY.md` (vision, problem, personas, positioning, principles, A-to-Z journey, v1 vs later, pricing in IQD, cost, metrics, risks, the conflicts between the reports and how each was resolved). Concept write-ups: `docs/product/concepts.md`. Moodboards: `docs/design/moodboards/concept-{a,b,c}.md`.
 
-**Recommendation:** build **A, the Daily coach**, as the product (a plan to exam day, today's 5 on paper, photo marking step by step, the mistakes notebook, readiness from marked work, a weekly parent card). Make **B's full paper** its spring phase (a Friday paper from March, two a week in April and May). Give teachers **C's "class pulse"** free with every pack (aggregate numbers only). Build full C only if ≥ 3 teachers prepay by 2027-01-31.
+**Recommendation:** build **A, the Daily coach**, as the product (a plan to exam day, today's 5 on paper, photo marking step by step, the mistakes notebook, readiness from marked work, a weekly parent card). Make **B's full paper** its spring phase (a Friday paper from March, two a week in April and May). Give teachers **C's "class pulse"** free with every pack (aggregate numbers only), and launch through **one YouTube/Telegram maths teacher** who sells their own packs to their audience. Build full C only if ≥ 3 teachers prepay by 2027-01-31.
 
 **What the competitor census changed (`docs/product/discovery/census.md`, pulled today):**
 - Photo marking of handwriting is **not unique** any more: علمني, أستبق and يلا ندرس all claim it, across all subjects. Our edge is now: grade-9 maths only, **each step's mark set by a maths teacher**, teacher wholesale (nobody else does it), no accounts.
@@ -17,7 +17,7 @@
 
 **Your decisions, in order** (detail in STRATEGY §14):
 1. Direction: A + B's spring paper + C's class pulse (recommended), or another concept.
-2. The name, given "Wizari - وزاري".
+2. The name, given "Wizari - وزاري". Proposed: **خطوة** («مصحّح رياضيات الثالث المتوسط»); alternatives سُلَّم, مصحّحي, الدرجة الكاملة, ورقتي (availability not checked).
 3. Stop new product code until the three gates report (marking accuracy ≥ 90% on 50 items, ≥ 3 prepaid teachers, the backtest), except the diagnostic and the parent card?
 4. The verifying teacher, the first 6 papers, and the real paper format (duration, total, questions).
 5. Prices: 25,000 IQD direct, 20,000 via teacher, wholesale 10,000 / 9,000 / 8,000 (as built), 15,000 "last 90 days", round 2 free for holders.

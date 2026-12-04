@@ -45,7 +45,7 @@ The student uses it, the parent pays, the teacher sells. Full personas with sour
 | **أستبق** (grades 9–12) | 19k+ ministerial questions "with model answers from the examination centre"; photo-to-quiz; handwritten answers compared with the model answer | Pro $9.99 / $39.99 a year (USD only) | Whole answer vs model answer | "They compare your answer with the model answer. **We mark each step out of its own marks**, and tell you which step the marker would have refused." |
 | **يلا ندرس** (grade 6 to 12) | Full ministerial papers, AI marking per branch with the reason a mark was lost, appeal, teacher tools | Ads; no price shown | Per branch, generic | The closest feature set, but tiny (673 MAU). "Grade-9 maths only, verified per step, sold by your own teacher." |
 | **Wizari - وزاري** (free, grades 6–12) | Same name as ours; textbook Q&A, bank, timed mock out of 100 | Free | None | Not a positioning problem, a **naming** one (decision 2). |
-| **Abwaab** (licensed by MoE) | Video lessons, bank, "Morshed" plan + WhatsApp check-ins | IQ G9 $20.99 ≈ 31k IQD; access ends with the year | Against model answers, closed types | "Keep your lessons. Wizary is where you **practise on paper and get marked**, and your pass doesn't expire if you have to sit round 2." |
+| **Abwaab** (licensed by MoE; 19.2M installs, 226K MAU) | Video lessons, bank, "Morshed" plan + WhatsApp check-ins | IQ G9 $20.99 ≈ 31k IQD; access ends with the year | Against model answers, closed types | "Keep your lessons. Wizary is where you **practise on paper and get marked**, your pass doesn't expire if you have to sit round 2, and **there is no account to hack**" (Abwaab's reviews are dominated by account hijacks, census §4.2). |
 | **زبيب** (grade 12) | Bank, self-marking, readiness level, plan | $4.99–19.99 | The student marks themself | "Readiness from **marked** work, not from taps." |
 | **ManarWay** | AI tutor on the Iraqi curriculum; "practice correction" | Unpublished | Unknown (must be tested by hand) | "We don't explain the book. We mark your paper." |
 | **مرماز** | Live teacher classes, quizzes | Outside the store | n/a | "Not another class. The marker after the class." |
@@ -66,7 +66,7 @@ The student uses it, the parent pays, the teacher sells. Full personas with sour
 6. **Motivate with marks recovered, not points.** No streaks that reset, no XP, no confetti, no mascots (DESIGN.md). The motivating numbers are weeks left, marks recovered, readiness and your own last papers.
 7. **Never against other students.** No leaderboards between children, in any concept, for anyone. Ranking is only against your past self.
 8. **Access never shrinks on failure.** One pass covers round 1, round 2 and the special round.
-9. **Collect nothing.** No names, phones, emails, schools or faces. PIN plus device. Photos deleted after marking.
+9. **Collect nothing.** No names, phones, emails, schools or faces. PIN plus device. Photos deleted after marking. This is also a selling point: no account means nothing to hijack, the top complaint in Abwaab's reviews.
 10. **History, never prediction.** Never «مرشحات», «توقعات», "predicted questions" or "leaks". The exam map is dated history only.
 11. **Quiet during the exam.** The internet is cut during exam hours; our job ends the evening before each paper.
 12. **Cheap phone, patchy data.** Fast on a mid-range Android, photos resized on the phone, the next day cached.
@@ -208,7 +208,7 @@ Three genuinely different answers to "how does Wizary deliver the vision?" Full 
 
 - **A is the spine** because the vision is a loop ("fix it until it sticks"), the loop needs daily contact, and most of A is already built.
 - **B becomes a phase, not a product:** from March the plan schedules a Friday paper; in April–May, two a week. A weak student (Ali) never meets a 2-hour paper in week one.
-- **C becomes the hook, not the product, and the census makes it non-negotiable:** the incumbents are free YouTube teachers with 1–5M reach, every app rival sells direct to students, and nobody sells teacher wholesale. Every pack comes with a free "class pulse" (activated PINs, marked answers this week, the class's top 3 lost steps; no individual data beyond PIN numbers). Full assigning and a class gradebook wait until ≥ 3 teachers have prepaid (the money gate tells us if C is worth building).
+- **C becomes the hook, not the product, and the census makes it non-negotiable:** the incumbents are free YouTube teachers with 1–5M reach, every app rival sells direct to students, and nobody sells teacher wholesale. **Launch through one creator partner:** a grade-9 maths teacher with a YouTube or Telegram audience (the census lists عباس علي الدراجي at 1.31M subscribers with 1.7M–2.8M views per review, علي صادق at 5.21M and 339K on Telegram, and mid-tier channels at 90K–700K). Their channel sells their own PIN packs; their students get "the teacher's weekly set" inside A; they keep the wholesale margin. One partner with reach beats 15 cold pitches. Every pack comes with a free "class pulse" (activated PINs, marked answers this week, the class's top 3 lost steps; no individual data beyond PIN numbers). Full assigning and a class gradebook wait until ≥ 3 teachers have prepaid (the money gate tells us if C is worth building).
 
 ## 13. Conflicts between the reports, resolved
 
@@ -234,7 +234,13 @@ Three genuinely different answers to "how does Wizary deliver the vision?" Full 
 In order of what blocks the most.
 
 1. **Pick the direction.** Recommended: A as the product, B as its spring phase, C's class pulse as the hook (§12). Alternatives are in `/concepts/`.
-2. **The name, now.** A free app called "Wizari - وزاري" holds both store listings and wizari.org (census §2.5). Keep «وزاري» with a distinct subtitle, or pick a name that says marker (e.g. built on مصحّح). This also settles the old "could be read as official" worry.
+2. **The name, now.** A free app called "Wizari - وزاري" holds both store listings and wizari.org (census §2.5), and «وزاري» could also be read as official. Candidates (store names, domains and trademarks **not checked**; check before choosing):
+   - **خطوة** (Khatwa, "step"): says per-step marking; short; easy to say on YouTube.
+   - **سُلَّم** (Sullam, from سلّم التصحيح, "the marking scheme"): what teachers call the mark split.
+   - **مصحّحي** (Musahhihi, "my marker"): says exactly what it does; personal.
+   - **الدرجة الكاملة** (Full Mark): the goal in the student's words.
+   - **ورقتي** (Waraqti, "my paper"): paper-first; pairs with the photo.
+   Recommendation: **خطوة**, with the subtitle «مصحّح رياضيات الثالث المتوسط».
 3. **Stop new product code until the three gates report?** Recommended yes, except the diagnostic and the parent card, which are also the test instruments.
 4. **The verifying teacher**, the price per paper, and the first 6 papers (years and rounds). Also the real paper format: duration, total marks, question count, choices. This blocks the mock and readiness.
 5. **Prices:** 25k direct, 20k via teacher, 10k/9k/8k wholesale, 15k "last 90 days", 10k round 2 for new buyers. Test with 2 teachers and 5 parents before publishing.

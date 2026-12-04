@@ -105,6 +105,14 @@ Cost figures use the routed price from STRATEGY §9: ≈ $0.004 per marking, cei
 
 ---
 
+### C+, the creator variant (distribution, not a fourth product)
+
+The census shows the real incumbents are free YouTube and Telegram teachers with 0.1M–5M reach, and that no rival sells through them. C+ is C with one big teacher instead of many small ones:
+- The partner's channel sells **their own PIN packs** (co-branded: "the weekly set from Ustadh X"), at their price, keeping the margin over wholesale.
+- Their students get the partner's weekly set inside A's daily loop, and A's marking on it.
+- The partner gets the class pulse at channel scale (aggregates only, k ≥ 5) and a "we marked N papers for your audience this week" post to share.
+- Risk: one partner is a single point of failure, and a star teacher may want exclusivity or a revenue share. Mitigation: a season contract, non-exclusive, and the mid-tier channels (90K–700K) as the second wave.
+
 ## Side by side
 
 | | A. Daily coach | B. Exam simulator | C. Teacher-powered |
