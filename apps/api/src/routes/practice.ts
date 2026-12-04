@@ -1,0 +1,108 @@
+import { Hono } from 'hono';
+import { vValidator } from '@hono/valibot-validator';
+import { MockSubmitSchema, SelfCheckSchema } from '@wizary/shared';
+import type { AppEnv } from '../app';
+import { getCaller } from '../lib/caller';
+import { fail } from '../lib/http';
+import { QUESTION_SELECT, toSummary, visibleWhere, type QuestionRow } from '../lib/bank';
+import { recordAttempt } from '../lib/practice';
+
+export const practice = new Hono<AppEnv>();
+const bad = (r: { success: boolean }) => {
+  if (!r.success) fail(400, 'bad_request');
+};
+
+/** Self-marking after reading the solution (no AI, no quota). */
+practice.post('/attempts', vValidator('json', SelfCheckSchema, bad), async (c) => {
+  const { questionId, score, source } = c.req.valid('json');
+  const caller = await getCaller(c);
+  const q = await c.env.DB.prepare(`SELECT q.marks FROM question q WHERE q.id = ?1 AND ${visibleWhere(c.env)}`).bind(questionId).first<{ marks: number }>();
+  if (!q) fail(404, 'question_not_found');
+  if (score > q.marks) fail(400, 'bad_request');
+  await recordAttempt(c.env, { owner: caller.owner, questionId, source, score, max: q.marks, now: c.get('now') });
+  return c.json({ ok: true });
+});
+
+/** Home: progress per chapter, today's 5, and where to continue. */
+practice.get('/progress', async (c) => {
+  const now = c.get('now');
+  const caller = await getCaller(c);
+  const vis = visibleWhere(c.env);
+  const [chapters, due, latest, last] = await Promise.all([
+    c.env.DB.prepare(
+      `SELECT t.chapter_no AS no, t.chapter_name AS name, COUNT(DISTINCT q.id) AS total,
+              COUNT(DISTINCT a.question_id) AS done,
+              COALESCE(SUM(CASE WHEN a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id) THEN a.score END), 0) AS score,
+              COALESCE(SUM(CASE WHEN a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id) THEN a.max END), 0) AS max
+         FROM topic t JOIN question q ON q.topic_id = t.id AND ${vis}
+         LEFT JOIN attempt a ON a.question_id = q.id AND a.owner = ?1
+        GROUP BY t.chapter_no, t.chapter_name ORDER BY t.chapter_no`,
+    ).bind(caller.owner).all<{ no: number; name: string; total: number; done: number; score: number; max: number }>(),
+    c.env.DB.prepare(
+      `${QUESTION_SELECT} JOIN review_card r ON r.question_id = q.id AND r.owner = ?1
+        WHERE r.due_at <= ?2 AND ${vis} ORDER BY r.due_at LIMIT 5`,
+    ).bind(caller.owner, now).all<QuestionRow>(),
+    // Unattempted questions, weakest topics first (topics with lost marks), then easiest first.
+    c.env.DB.prepare(
+      `${QUESTION_SELECT}
+        LEFT JOIN (SELECT q2.topic_id AS tid, 1.0 * SUM(a.score) / SUM(a.max) AS acc
+                     FROM attempt a JOIN question q2 ON q2.id = a.question_id WHERE a.owner = ?1 GROUP BY q2.topic_id) w ON w.tid = q.topic_id
+        WHERE ${vis} AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.owner = ?1 AND a.question_id = q.id)
+        ORDER BY COALESCE(w.acc, 2) ASC, q.difficulty ASC, q.id LIMIT 5`,
+    ).bind(caller.owner).all<QuestionRow>(),
+    c.env.DB.prepare('SELECT question_id FROM attempt WHERE owner = ?1 ORDER BY id DESC LIMIT 1').bind(caller.owner).first<{ question_id: string }>(),
+  ]);
+  const seen = new Set<string>();
+  const today = [...due.results.map((r) => ({ ...toSummary(r), reason: 'review' as const })), ...latest.results.map((r) => ({ ...toSummary(r), reason: 'new' as const }))]
+    .filter((q) => (seen.has(q.id) ? false : (seen.add(q.id), true)))
+    .slice(0, 5);
+  return c.json({ chapters: chapters.results, today, lastQuestionId: last?.question_id ?? null });
+});
+
+/** The mistakes notebook: every question with lost marks still in review. */
+practice.get('/mistakes', async (c) => {
+  const now = c.get('now');
+  const caller = await getCaller(c);
+  const { results } = await c.env.DB.prepare(
+    `SELECT q.id, q.topic_id, q.text_md, q.hint_md, q.marks, q.difficulty, q.status, q.source_kind, q.source_note,
+            p.year, p.round, p.source_url, r.box, r.due_at, r.lapses,
+            (SELECT score FROM attempt a WHERE a.owner = r.owner AND a.question_id = q.id ORDER BY a.id DESC LIMIT 1) AS last_score
+       FROM review_card r JOIN question q ON q.id = r.question_id LEFT JOIN paper p ON p.id = q.paper_id
+      WHERE r.owner = ?1 AND ${visibleWhere(c.env)} ORDER BY r.due_at, q.id`,
+  ).bind(caller.owner).all<QuestionRow & { box: number; due_at: number; lapses: number; last_score: number | null }>();
+  return c.json({
+    items: results.map((r) => ({ question: toSummary(r), box: r.box, dueAt: r.due_at, due: r.due_at <= now, lapses: r.lapses, lastScore: r.last_score })),
+  });
+});
+
+/** A mock paper: one question per chapter, rotating daily so a retake is a different paper. */
+practice.get('/mock', async (c) => {
+  const now = c.get('now');
+  const seed = Math.floor(now / 86_400_000);
+  const { results } = await c.env.DB.prepare(`${QUESTION_SELECT} JOIN topic t ON t.id = q.topic_id WHERE ${visibleWhere(c.env)} ORDER BY t.chapter_no, q.id`).all<
+    QuestionRow & { chapter_no?: number }
+  >();
+  const byChapter = new Map<string, QuestionRow[]>();
+  for (const r of results) {
+    const ch = r.topic_id.split('-')[0]!;
+    byChapter.set(ch, [...(byChapter.get(ch) ?? []), r]);
+  }
+  const picked = [...byChapter.values()].map((list) => list[seed % list.length]!).map(toSummary);
+  const marks = picked.reduce((a, q) => a + q.marks, 0);
+  return c.json({ questions: picked, marks, minutes: Math.max(20, Math.round(marks * 3)) });
+});
+
+practice.post('/mock/submit', vValidator('json', MockSubmitSchema, bad), async (c) => {
+  const now = c.get('now');
+  const caller = await getCaller(c);
+  const { answers } = c.req.valid('json');
+  let score = 0;
+  let max = 0;
+  for (const a of answers) {
+    const q = await c.env.DB.prepare(`SELECT q.marks FROM question q WHERE q.id = ?1 AND ${visibleWhere(c.env)}`).bind(a.questionId).first<{ marks: number }>();
+    if (!q) continue;
+    score += await recordAttempt(c.env, { owner: caller.owner, questionId: a.questionId, source: 'mock', score: a.score, max: q.marks, now });
+    max += q.marks;
+  }
+  return c.json({ score, max });
+});

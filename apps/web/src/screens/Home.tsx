@@ -1,0 +1,102 @@
+import type { QuestionSummary } from '@wizary/shared';
+import { useApi } from '../lib/api';
+import { Link } from '../lib/router';
+import { useSession } from '../lib/session';
+import { MathText } from '../components/Math';
+import { Icon } from '../components/Icon';
+import { AppBar, EmptyState, ErrorState, Footer, Markings, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
+
+interface Progress {
+  chapters: { no: number; name: string; total: number; done: number; score: number; max: number }[];
+  today: (QuestionSummary & { reason: 'review' | 'new' })[];
+  lastQuestionId: string | null;
+}
+
+const firstLine = (md: string) => (md.length > 90 ? md.slice(0, md.lastIndexOf(' ', 90)) + '…' : md);
+
+export function Home() {
+  const p = useApi<Progress>('/api/progress');
+  const s = useSession();
+  return (
+    <>
+      <AppBar
+        title="وزاري"
+        end={
+          <Link to="/settings" className="icon-btn" aria-label="الإعدادات">
+            <Icon name="settings" />
+          </Link>
+        }
+      />
+      <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-5)' }}>
+        {s && (
+          <p className="type-label" style={{ margin: 0 }}>
+            {s.session.kind === 'pin' ? 'مشترك' : 'تجربة مجانية'} · باقي لك <Markings n={s.session.markingsLeftToday} /> بالصورة اليوم
+            {s.session.kind === 'free' && (<> · <Link to="/pin" style={{ color: 'var(--accent)' }}>أدخل الرمز</Link></>)}
+          </p>
+        )}
+
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
+          <h2 className="type-title" style={{ margin: 0 }}>تمرين اليوم</h2>
+          {p.state === 'loading' && <SkeletonRows rows={5} />}
+          {p.state === 'error' && <ErrorState error={p.error} onRetry={p.reload} />}
+          {p.state === 'ready' && p.data.today.length === 0 && (
+            <EmptyState icon="check" title="خلّصت كل الأسئلة المتوفرة" body="ارجع لأخطائك أو جرّب امتحاناً تجريبياً." />
+          )}
+          {p.state === 'ready' && p.data.today.length > 0 && (
+            <ol className="card divided" style={{ listStyle: 'none', margin: 0, padding: 0, overflow: 'hidden' }}>
+              {p.data.today.map((q, i) => (
+                <li key={q.id}>
+                  <Link to={`/q/${q.id}`} className="list-row" style={{ alignItems: 'center' }}>
+                    <span className="num" style={{ flex: 'none', inlineSize: 28, blockSize: 28, borderRadius: 'var(--radius-full)', background: q.reason === 'review' ? 'var(--warning-tint)' : 'var(--accent-tint)', color: q.reason === 'review' ? 'var(--warning)' : 'var(--accent)', display: 'grid', placeItems: 'center', fontSize: 'var(--text-13)', fontWeight: 600 }}>
+                      {i + 1}
+                    </span>
+                    <div style={{ flex: 1, minInlineSize: 0, display: 'grid', gap: 2 }}>
+                      <MathText src={firstLine(q.textMd)} className="type-body" />
+                      <span className="type-meta" style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center', flexWrap: 'wrap' }}>
+                        {q.reason === 'review' ? 'مراجعة لخطأ سابق' : 'سؤال جديد'} · <Marks n={q.marks} /> {q.sourceKind === 'sample' && <SampleBadge />}
+                      </span>
+                    </div>
+                    <span style={{ color: 'var(--icon-secondary)' }}><Icon name="chevron" size={18} /></span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
+          <h2 className="type-section" style={{ margin: 0 }}>تقدّمك بالفصول</h2>
+          {p.state === 'loading' && <SkeletonRows rows={3} />}
+          {p.state === 'ready' && (
+            <div className="card divided" style={{ padding: 0, overflow: 'hidden' }}>
+              {p.data.chapters.map((c) => (
+                <Link key={c.no} to={`/bank?chapter=${c.no}`} className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 'var(--space-2)' }}>
+                  <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'baseline' }}>
+                    <span className="type-body" style={{ flex: 1 }}>{c.name}</span>
+                    <span className="type-meta num">{c.done} / {c.total}</span>
+                  </div>
+                  <div className="progress"><i style={{ inlineSize: `${c.total ? (c.done / c.total) * 100 : 0}%` }} /></div>
+                  <span className="type-meta">
+                    {c.max ? (<>درجاتك فيه <Num>{c.score} / {c.max}</Num></>) : 'ما حلّيت شيئاً منه بعد'}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+          <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
+            <span style={{ color: 'var(--accent)' }}><Icon name="clock" size={24} /></span>
+            <div style={{ flex: 1 }}>
+              <h2 className="type-section" style={{ margin: 0 }}>امتحان تجريبي</h2>
+              <p className="type-meta" style={{ margin: 0 }}>سؤال من كل فصل، بوقت محدد، وتصحّح نفسك في النهاية.</p>
+            </div>
+          </div>
+          <Link to="/mock" className="btn btn-secondary btn-block">ابدأ</Link>
+        </section>
+        <Footer />
+      </div>
+    </>
+  );
+}

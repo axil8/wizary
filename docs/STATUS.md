@@ -66,3 +66,16 @@
 
 **Open questions for Zaid:**
 - The backtest needs ≥ 3 years of verified papers to say anything. Which years can the teacher verify first?
+
+## M6 — mistakes notebook, spaced review, mock exam, home (2026-12-04)
+
+**Done:** self-check on every question (score picker after the solution), Leitner spaced review (1/3/7/14/30 days), Mistakes screen (due now / all), Home (today's 5 with reviews first, chapter progress, mock card), Mock exam (intro → timer → self-marking with solutions → total, mistakes saved). Moodboard `docs/design/moodboards/home-mistakes-mock.md`.
+
+**How verified:** 6 tests (self-check bounds, full Leitner walk out of the notebook, relapse to box 1, per-device isolation, today's 5 ordering + chapter totals, mock paper one-per-chapter with clamped submit). Self-check → Home → Mistakes → Mock driven in Playwright at 390 and 1280, no page errors, no horizontal scroll.
+
+**Not tested:** a mock left open past its timer in a backgrounded tab (timer uses wall-clock end time, so it should catch up); mock with photo marking per question (not built: the mock is self-marked to save AI budget).
+
+**Decisions:** mock exams are self-marked (no AI cost); mock minutes = 3 × marks, a guess until we know the real paper's time per mark.
+
+**Open questions for Zaid:**
+- What is the real duration and mark total of the grade-9 maths ministerial paper, so the mock can mirror it?

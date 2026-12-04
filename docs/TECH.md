@@ -99,6 +99,11 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | GET | `/api/map` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
+| POST | `/api/attempts` | anyone | self-check `{questionId, score, source}` (score ≤ marks) |
+| GET | `/api/progress` | anyone | chapter progress, today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
+| GET | `/api/mistakes` | anyone | notebook: cards with box, due date, last score |
+| GET | `/api/mock` | anyone | one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
+| POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
@@ -124,6 +129,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - Backtest (`apps/api/src/lib/map.ts`): for each year with ≥ 2 earlier years, rank topics by marks over earlier years, take the top 10, report the share of that year's marks they cover; gate 60% (PRD §9). Near-repeat share (PRD's 15% gate) is **not measured yet** (needs question-level similarity) and the API returns `nearRepeats: null`.
 - Year strips run right-to-left (oldest on the right), per the RTL rules; a labelled legend sits in the header card.
 - `stack.md` suggested building the map as a static JSON at deploy time; tonight it is a live query (a handful of grouped rows). Move it to a build step if D1 reads ever matter.
+
+### Practice (M6)
+
+- Every attempt (self, photo, mock) goes through `recordAttempt` (`apps/api/src/lib/practice.ts`), which clamps the score and updates the notebook in the same D1 batch.
+- Spaced review is a Leitner system: lost marks → box 1, due in 1 day (lapses + 1); full marks → next box, due in 3 / 7 / 14 / 30 days; full marks in box 5 → leaves the notebook. Tested step by step.
+- Notebooks belong to the owner key (`p:` PIN or `d:` anonymous device); two devices on one PIN share one notebook.
 
 ## 7. AI design
 

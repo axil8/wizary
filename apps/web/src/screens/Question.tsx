@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react';
+import { api } from '../lib/api';
+import { ScorePicker } from './Mock';
 import type { QuestionDetail } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
@@ -51,6 +53,23 @@ export function Steps({ q }: { q: QuestionDetail }) {
         <span className="type-section"><Marks n={q.marks} /></span>
       </li>
     </ol>
+  );
+}
+
+function SelfCheck({ q }: { q: QuestionDetail }) {
+  const [v, setV] = useState<number | undefined>();
+  const [saved, setSaved] = useState(false);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-2)', borderBlockStart: 'var(--stroke) solid var(--border-secondary)', paddingBlockStart: 'var(--space-3)' }}>
+      <span className="type-label">{S.selfCheckTitle}</span>
+      <ScorePicker max={q.marks} value={v} onChange={async (n) => {
+        setV(n);
+        setSaved(false);
+        await api('/api/attempts', { body: { questionId: q.id, score: n, source: 'self' } }).catch(() => undefined);
+        setSaved(true);
+      }} />
+      {saved && <span className="type-meta" role="status">{S.selfCheckSaved}{v !== undefined && v < q.marks ? ' أضفناه إلى «أخطائي» للمراجعة.' : ''}</span>}
+    </div>
   );
 }
 
@@ -112,6 +131,7 @@ function QuestionBody({ q }: { q: QuestionDetail }) {
 
         <Disclosure title={S.solution} icon="check">
           <Steps q={q} />
+          <SelfCheck q={q} />
         </Disclosure>
       </div>
       <div className="sticky-cta">

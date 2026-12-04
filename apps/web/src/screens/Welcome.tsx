@@ -13,7 +13,7 @@ export function Welcome() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
         <Link to="/pin" className="btn btn-primary btn-block"><Icon name="key" /> {S.enterPin}</Link>
-        <Link to="/bank" className="btn btn-secondary btn-block">{S.tryFree}</Link>
+        <Link to="/home" className="btn btn-secondary btn-block">{S.tryFree}</Link>
       </div>
       <Footer />
     </div>

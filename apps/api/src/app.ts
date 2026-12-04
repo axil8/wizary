@@ -11,6 +11,7 @@ import { access } from './routes/access';
 import { admin } from './routes/admin';
 import { marking } from './routes/marking';
 import { map } from './routes/map';
+import { practice } from './routes/practice';
 
 export interface AppDeps {
   /** Clock, injectable for tests. */
@@ -61,6 +62,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', access);
   app.route('/api', marking);
   app.route('/api', map);
+  app.route('/api', practice);
   app.route('/api/admin', admin);
 
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
