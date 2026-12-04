@@ -8,6 +8,8 @@ export interface Env {
   PUBLIC_ORIGIN?: string;
   /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */
   DEV_ORIGINS?: string;
+  /** Local dev and tests only: allow the public dev fallback for PIN_PEPPER / URL_SIGNING_KEY. Never set in production. */
+  ALLOW_DEV_SECRETS?: string;
   PIN_PEPPER?: string;
   URL_SIGNING_KEY?: string;
   ADMIN_TOKEN?: string;
@@ -16,9 +18,15 @@ export interface Env {
   WAYL_WEBHOOK_SECRET?: string;
 }
 
-/** Dev fallbacks so `npm run dev` works without secrets. Production must set real ones (checked in `requireSecret`). */
+/** Dev fallback so `npm run dev` and tests work without secrets. Only used when ALLOW_DEV_SECRETS=1 (.dev.vars, tests). */
 const DEV_FALLBACK = 'wizary-dev-only-not-a-secret';
 
+export class MissingSecret extends Error {}
+
 export function secret(env: Env, name: 'PIN_PEPPER' | 'URL_SIGNING_KEY'): string {
-  return env[name] ?? DEV_FALLBACK;
+  const v = env[name];
+  if (v && v.length >= 16) return v;
+  if (env.ALLOW_DEV_SECRETS === '1') return DEV_FALLBACK;
+  // A deployed Worker without real secrets must fail closed, never hash PINs with a public value.
+  throw new MissingSecret(name);
 }

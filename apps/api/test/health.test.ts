@@ -24,6 +24,15 @@ describe('skeleton', () => {
     expect(r.json.code).toBe('bad_origin');
   });
 
+  it('fails closed without real secrets outside dev', async () => {
+    const prod = makeClient({ ...env, ALLOW_DEV_SECRETS: undefined, PIN_PEPPER: undefined });
+    const r = await prod.call('POST', '/api/pin/redeem', { pin: 'ABCDE-12345' });
+    expect(r.status).toBe(503);
+    expect(r.json.code).toBe('not_configured');
+    const ok = makeClient({ ...env, ALLOW_DEV_SECRETS: undefined, PIN_PEPPER: 'a-real-secret-of-32-characters!!', URL_SIGNING_KEY: 'another-real-secret-32-characters' });
+    expect((await ok.call('POST', '/api/pin/redeem', { pin: 'ABCDE-12345' })).status).toBe(404);
+  });
+
   it('has the schema applied on a real local D1', async () => {
     const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='question'").first<{ n: number }>();
     expect(row?.n).toBe(1);

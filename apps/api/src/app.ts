@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
 import type { Env } from './env';
+import { MissingSecret } from './env';
 import { HttpError, errorResponse } from './lib/http';
 import type { TurnstileVerifier } from './lib/turnstile';
 import { verifyTurnstile } from './lib/turnstile';
@@ -74,6 +75,10 @@ export function createApp(deps: AppDeps = {}) {
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
   app.onError((err, c) => {
     if (err instanceof HttpError) return errorResponse(c, err);
+    if (err instanceof MissingSecret) {
+      console.error('missing secret', err.message);
+      return c.json({ error: 'service not configured', code: 'not_configured' }, 503);
+    }
     console.error('unhandled', err);
     return c.json({ error: 'internal error', code: 'internal' }, 500);
   });

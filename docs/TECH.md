@@ -179,6 +179,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 - Dev: `npm run build -w apps/web` once (the Worker serves `apps/web/dist`), then `npm run dev` (wrangler on :8787, Vite on :5173 with `/api` proxied).
 - Test: `npm test` (each API test file boots its own in-memory D1/R2).
+- Secrets fail closed: without `PIN_PEPPER` and `URL_SIGNING_KEY` (≥ 16 chars) every route that needs them answers 503 `not_configured`. The public dev fallback is used only when `ALLOW_DEV_SECRETS=1` (`.dev.vars`, tests).
+- CI deploy runs only when `CLOUDFLARE_API_TOKEN` is set **and** `wrangler.jsonc` has a real D1 id. (The token is already set on the repo; the first deploy attempts stopped at the placeholder id and created nothing.)
 - Deploy (Zaid, once): create the Cloudflare account for Wizary, `wrangler d1 create wizary-db --location eeur`, paste the id into `apps/api/wrangler.jsonc`, `wrangler r2 bucket create wizary-uploads`, set secrets, add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` to the repo. CI then deploys `main`.
 
 ## 10. Decisions log
@@ -193,6 +195,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-03 | Photo goes through the Worker into R2, not an R2 presigned PUT | Presigned PUTs need R2 S3 API keys (a credential); the Worker path needs none and is ≤ 1.5 MB per photo |
 | 2026-12-03 | Structured output via `output_config.format` + Valibot, server recomputes totals | Sonnet 5.5 rejects forced `tool_choice`; never trust a model-computed total |
 | 2026-12-03 | Photos deleted right after marking (PRD), not kept 30 days (stack study) | Minors' data: keep only the hash |
+| 2026-12-04 | Worker fails closed without real secrets; CI skips deploy on the placeholder D1 id | The repo already holds a Cloudflare token; a deploy must never hash PINs with a public value |
 | 2026-12-04 | Encrypted copy of each PIN for the teacher page | Teachers must re-open their codes after an async payment; lookups still use the hash only |
 | 2026-12-04 | wayl link creation left as an interface | No key and no access to newstep's client tonight; guessing a payment API is worse than a clear gap |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |

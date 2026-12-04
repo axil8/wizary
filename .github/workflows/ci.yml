@@ -28,7 +28,8 @@ jobs:
 
   deploy:
     # Skipped until the Cloudflare secrets exist on the repo (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID)
-    # and wrangler.jsonc has the real D1 database_id.
+    # AND wrangler.jsonc has the real D1 database_id. The Worker also needs PIN_PEPPER and
+    # URL_SIGNING_KEY set with `wrangler secret put`, or it answers 503 (fails closed).
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -36,17 +37,19 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Check for Cloudflare secret
+      - uses: actions/checkout@v4
+      - name: Check for Cloudflare secret and a real D1 id
         id: gate
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "No CLOUDFLARE_API_TOKEN secret: skipping deploy."
             echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ ! -f apps/api/wrangler.jsonc ] || grep -q '00000000-0000-0000-0000-000000000000' apps/api/wrangler.jsonc; then
+            echo "wrangler.jsonc still has the placeholder D1 database_id: skipping deploy."
+            echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.go == 'true'
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.go == 'true'
         with:

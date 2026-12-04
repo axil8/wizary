@@ -32,7 +32,7 @@ export async function bootEnv(opts: { seed?: boolean } = {}) {
   const dir = join(root, 'migrations');
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) await applySqlFile(env.DB, join(dir, f));
   if (opts.seed) await applySqlFile(env.DB, join(root, 'seed', 'seed.sql'));
-  return { env: { ...env, SHOW_SAMPLES: '1', AI_MODE: 'mock' } as Env, dispose: () => proxy.dispose() };
+  return { env: { ...env, SHOW_SAMPLES: '1', AI_MODE: 'mock', ALLOW_DEV_SECRETS: '1' } as Env, dispose: () => proxy.dispose() };
 }
 
 /** A tiny client that keeps cookies like a browser would. */

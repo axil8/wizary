@@ -1,5 +1,19 @@
 # Status
 
+## Morning summary (2026-12-04)
+
+Built tonight, all on `main`, each milestone green on `npm run typecheck && npm test && npm run build` (70 tests: 62 API on a real local D1/R2, 5 shared, 3 web):
+
+- **M0** skeleton · **M1** 22 SAMPLE questions + bank + question screen (KaTeX in RTL) · **M2** PINs, 2-device cap, free tier, rate limits · **M3** photo marking pipeline (mock AI tonight; Claude wired, off without a key) · **M4** exam map as dated history + backtest · **M5** ingest + teacher review queue · **M6** mistakes notebook, spaced review, home, mock exam · **M7** teacher packs, wayl webhook, landing page.
+- Try it: `npm install`, `cp apps/api/.dev.vars.example apps/api/.dev.vars`, `npm run build -w apps/web`, `npm run db:migrate:local && npm run db:seed:local -w apps/api`, `npm run dev`, open http://localhost:5173. Make a dev PIN pack with `POST /api/admin/packs` (README).
+
+**Needs you first:**
+1. A Cloudflare token is already on the repo, so CI tried to deploy and stopped at the placeholder D1 id (nothing created). To go live: create `wizary-db` and the `wizary-uploads` R2 bucket on the Wizary account, paste the D1 id into `apps/api/wrangler.jsonc`, and `wrangler secret put` PIN_PEPPER, URL_SIGNING_KEY, ADMIN_TOKEN (and later ANTHROPIC_API_KEY, WAYL_WEBHOOK_SECRET, TURNSTILE_SECRET). Without the first two the Worker answers 503 by design.
+2. axil8/sarh could not be attached (permission refused), so the skeleton follows `docs/stack.md`; please compare.
+3. A teacher to check the 22 sample solutions and the chapter names; verified past papers with public sources to replace them.
+4. Prices, AI cost ceiling and wayl client: see the open questions under each milestone below.
+
+
 ## M0 — skeleton (2026-12-03)
 
 **Done:** npm workspaces (`apps/api`, `apps/web`, `packages/shared`), Hono Worker with secure headers + Origin check, D1 schema, R2 binding, Vite/React/Tailwind RTL shell with studio tokens + wizary theme, KaTeX helper, digit check, CI, AGENTS.md/CLAUDE.md, DESIGN.md, TECH.md.
