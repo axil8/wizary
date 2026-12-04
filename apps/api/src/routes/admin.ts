@@ -7,6 +7,7 @@ import type { AppEnv } from '../app';
 import { fail } from '../lib/http';
 import { timingSafeEqual } from '../lib/crypto';
 import { createPack } from '../lib/access';
+import { review } from './review';
 
 export const admin = new Hono<AppEnv>();
 
@@ -30,3 +31,5 @@ admin.post('/packs', vValidator('json', PackSchema, (r) => { if (!r.success) fai
   const out = await createPack(c.env, { ...body, now: c.get('now') });
   return c.json({ packId: out.packId, teacherLink: `/teacher/${out.viewToken}`, pins: out.pins.map(formatPin) });
 });
+
+admin.route('/', review);

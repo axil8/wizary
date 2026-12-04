@@ -92,3 +92,14 @@
 - Please confirm pack prices (now 250k / 450k / 800k IQD for 25 / 50 / 100).
 - Can you share newstep's `src/lib/wayl.ts` (or wayl's API docs) so link creation can be ported, and confirm the webhook payload fields?
 - One webhook secret for all links tonight; switch to a secret per link as the stack study suggests?
+
+## M5 — ingest + review tooling (2026-12-04)
+
+**Done:** admin endpoints to add a paper (https source required) and ingest past-paper questions as drafts; review queue (drafts + student reports); approve / edit / reject with text and step edits, history, cache invalidation; internal `/review` page. Moodboard `docs/design/moodboards/review-queue.md`.
+
+**How verified:** 4 tests (token required; ingest → hidden → edit marks → approve → visible with year/round/source and on the map; samples cannot be approved; reports enter and leave the queue). `/review` driven in Playwright at 390 and 1280 with a temporary local fixture (deleted).
+
+**Not tested:** the "50 items/hour" target with a real teacher; the vision ingest step (no key, no papers).
+
+**Open questions for Zaid:**
+- Who is the reviewing teacher, and should each reviewer get their own token instead of the shared ADMIN_TOKEN?

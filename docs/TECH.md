@@ -107,6 +107,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
 | POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
+| POST | `/api/admin/papers` | admin | `{year, round, sourceUrl (https), sourceNote?, examDate?}` → paper row |
+| POST | `/api/admin/questions` | admin | ingest one past-paper question as `draft` (marks = sum of steps) |
+| GET | `/api/admin/review/queue` | admin | drafts + questions with unhandled student reports |
+| GET/POST | `/api/admin/review/:id` | admin | read / decide `approve` (past-paper only), `edit`, `reject`; can replace text and steps; clears that question's marking cache |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
@@ -146,6 +150,11 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Not done:** creating wayl links. `WaylClient` is an interface; the default throws `PaymentsNotConfigured`, and checkout then returns `payUrl: null`. Port the real call from newstep's `src/lib/wayl.ts` (not available tonight) instead of guessing wayl's API. The payload field names (`referenceId`, `status`, `total`) are assumptions to check against wayl's docs. Tonight there is one shared webhook secret; the stack study recommends a secret per link.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
+
+### Review tooling (M5)
+
+- `/review` (internal web page, token in `sessionStorage` only) lists the queue, opens an editor with live KaTeX preview next to the source of the statement and each step, marks per step with the running total, notes, and approve / save / reject; after a decision the next item opens.
+- The ingest endpoint is where the PRD's Claude-vision step will post its JSON (not built tonight: it needs a key and real papers). Every decision is a `review` row; editing a mark scheme clears cached markings for that question.
 
 ## 7. AI design
 
