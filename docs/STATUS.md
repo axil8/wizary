@@ -79,3 +79,16 @@
 
 **Open questions for Zaid:**
 - What is the real duration and mark total of the grade-9 maths ministerial paper, so the mock can mirror it?
+
+## M7 — teacher packs, wayl webhook, landing page (2026-12-04)
+
+**Done:** teacher checkout (pending pack, locked PINs, private link), teacher pack page (PINs revealed after payment, copy one/all, activated count, no student names), wayl webhook with signature verification + idempotency + our-price check, landing page with a labelled example result, `/teachers` buy page. Migration `0002_pack_checkout.sql`. Moodboard `docs/design/moodboards/landing-teacher.md`.
+
+**How verified:** 8 tests with a fake webhook secret (pending pack hidden PINs + pay link at our price; works with wayl unconfigured; wrong/missing/other-secret signatures refused with nothing stored; signed Complete pays, activates, reveals, and a student can redeem; replay idempotent; amount mismatch, unknown reference and non-final status ignored; 503 without secret; checkout rate limit). Landing, teachers and teacher-pack pages screenshotted at 390 and 1280.
+
+**Not tested:** a real wayl payment; real wayl payload field names; the buy → pay → return round trip in a browser (no pay link without a key).
+
+**Open questions for Zaid:**
+- Please confirm pack prices (now 250k / 450k / 800k IQD for 25 / 50 / 100).
+- Can you share newstep's `src/lib/wayl.ts` (or wayl's API docs) so link creation can be ported, and confirm the webhook payload fields?
+- One webhook secret for all links tonight; switch to a secret per link as the stack study suggests?

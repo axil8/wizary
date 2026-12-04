@@ -2,7 +2,7 @@
 import { LIMITS, generatePin, isValidPinShape, normalizePin } from '@wizary/shared';
 import type { Env } from '../env';
 import { secret } from '../env';
-import { hmacHex, randomBytes, randomToken, sha256Hex } from './crypto';
+import { encryptText, hmacHex, randomBytes, randomToken, sha256Hex } from './crypto';
 import { bump, peek, windowStart } from './ratelimit';
 import { dayStart } from './http';
 import type { Caller } from './caller';
@@ -70,8 +70,11 @@ export async function createPack(
     pins.push(code);
     stmts.push(
       env.DB.prepare(
-        `INSERT INTO pin (id, code_hash, pack_id, status, created_at, expires_at, markings_cap) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`,
-      ).bind(`pn_${randomToken(9)}`, await pinHash(env, code), packId, opts.paid ? 'active' : 'locked', opts.now, LIMITS.seasonEndsAt, LIMITS.pinMarkingsPerSeason),
+        `INSERT INTO pin (id, code_hash, code_enc, pack_id, status, created_at, expires_at, markings_cap) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`,
+      ).bind(
+        `pn_${randomToken(9)}`, await pinHash(env, code), await encryptText(secret(env, 'PIN_PEPPER'), 'pin-copy', code),
+        packId, opts.paid ? 'active' : 'locked', opts.now, LIMITS.seasonEndsAt, LIMITS.pinMarkingsPerSeason,
+      ),
     );
   }
   await env.DB.batch(stmts); // one transaction: a pack never exists without all its PINs

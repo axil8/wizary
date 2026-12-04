@@ -62,7 +62,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `solution_step` | worked steps with marks | PK `(question_id, ord)` |
 | `review` | teacher decisions + student "report a mistake" | |
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
-| `pin` | access code | only `HMAC-SHA256(PIN_PEPPER, code)` stored; `status locked → active`; season expiry; marking counter + cap |
+| `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
 | `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
@@ -104,6 +104,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/mistakes` | anyone | notebook: cards with box, due date, last score |
 | GET | `/api/mock` | anyone | one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
+| POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
+| GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
+| POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
@@ -135,6 +138,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - Every attempt (self, photo, mock) goes through `recordAttempt` (`apps/api/src/lib/practice.ts`), which clamps the score and updates the notebook in the same D1 batch.
 - Spaced review is a Leitner system: lost marks → box 1, due in 1 day (lapses + 1); full marks → next box, due in 3 / 7 / 14 / 30 days; full marks in box 5 → leaves the notebook. Tested step by step.
 - Notebooks belong to the owner key (`p:` PIN or `d:` anonymous device); two devices on one PIN share one notebook.
+
+### Teacher packs and payments (M7)
+
+- Checkout creates the pack and its 25/50/100 PINs as `locked` in one D1 batch, with a random wayl `referenceId` and a private teacher link (only its SHA-256 stored). Prices: `PACK_PRICES_IQD` in `packages/shared/src/limits.ts` (placeholders: 10k / 9k / 8k IQD per PIN).
+- Webhook order: refuse if `WAYL_WEBHOOK_SECRET` is unset → verify `x-wayl-signature-256` (hex HMAC-SHA256 of the raw body, optional `sha256=` prefix, constant-time) → parse → insert `webhook_event` (`UNIQUE(provider, reference_id, event)`, replays answer `duplicate`) → find pack by reference → act only on a final status (`complete|completed|paid|success`) → if the payload reports an amount it must equal our stored price → `pack.status = paid`, PINs `locked → active`.
+- **Not done:** creating wayl links. `WaylClient` is an interface; the default throws `PaymentsNotConfigured`, and checkout then returns `payUrl: null`. Port the real call from newstep's `src/lib/wayl.ts` (not available tonight) instead of guessing wayl's API. The payload field names (`referenceId`, `status`, `total`) are assumptions to check against wayl's docs. Tonight there is one shared webhook secret; the stack study recommends a secret per link.
+- No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
+- Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
 
 ## 7. AI design
 
@@ -173,4 +184,6 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-03 | Photo goes through the Worker into R2, not an R2 presigned PUT | Presigned PUTs need R2 S3 API keys (a credential); the Worker path needs none and is ≤ 1.5 MB per photo |
 | 2026-12-03 | Structured output via `output_config.format` + Valibot, server recomputes totals | Sonnet 5.5 rejects forced `tool_choice`; never trust a model-computed total |
 | 2026-12-03 | Photos deleted right after marking (PRD), not kept 30 days (stack study) | Minors' data: keep only the hash |
+| 2026-12-04 | Encrypted copy of each PIN for the teacher page | Teachers must re-open their codes after an async payment; lookups still use the hash only |
+| 2026-12-04 | wayl link creation left as an interface | No key and no access to newstep's client tonight; guessing a payment API is worse than a clear gap |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |

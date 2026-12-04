@@ -71,3 +71,32 @@ export async function verifyToken<T extends { exp: number }>(secret: string, tok
     return null;
   }
 }
+
+/** AES-GCM key derived from a secret with HKDF (info names the purpose, so one secret can serve several keys). */
+async function aesKey(secretValue: string, info: string): Promise<CryptoKey> {
+  const base = await crypto.subtle.importKey('raw', enc.encode(secretValue), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: enc.encode('wizary'), info: enc.encode(info) },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+}
+
+export async function encryptText(secretValue: string, info: string, plain: string): Promise<string> {
+  const iv = randomBytes(12);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(secretValue, info), enc.encode(plain)));
+  return `${base64url(iv)}.${base64url(ct)}`;
+}
+
+export async function decryptText(secretValue: string, info: string, box: string): Promise<string | null> {
+  const [iv, ct] = box.split('.');
+  if (!iv || !ct) return null;
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64urlDecode(iv) }, await aesKey(secretValue, info), base64urlDecode(ct));
+    return new TextDecoder().decode(pt);
+  } catch {
+    return null;
+  }
+}

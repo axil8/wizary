@@ -25,3 +25,6 @@ export const LIMITS = {
   /** Season pass ends after the round-2 exams (UTC). */
   seasonEndsAt: Date.UTC(2027, 7, 31),
 } as const;
+
+/** Wholesale pack prices in IQD (PRD §8: ~7–10k per PIN). PLACEHOLDERS until Zaid sets them. */
+export const PACK_PRICES_IQD: Record<25 | 50 | 100, number> = { 25: 250_000, 50: 450_000, 100: 800_000 };

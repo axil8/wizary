@@ -12,6 +12,8 @@ import { admin } from './routes/admin';
 import { marking } from './routes/marking';
 import { map } from './routes/map';
 import { practice } from './routes/practice';
+import { teacher } from './routes/teacher';
+import { noWayl, type WaylClient } from './lib/wayl';
 
 export interface AppDeps {
   /** Clock, injectable for tests. */
@@ -19,11 +21,13 @@ export interface AppDeps {
   /** AI client factory, injectable for tests. Defaults to mock unless ANTHROPIC_API_KEY is set. */
   ai?: (env: Env) => AiClient;
   turnstile?: TurnstileVerifier;
+  /** wayl client factory, injectable for tests. Defaults to "not configured". */
+  wayl?: (env: Env) => WaylClient;
 }
 
 export type AppEnv = {
   Bindings: Env;
-  Variables: { now: number; ai: () => AiClient; turnstile: TurnstileVerifier };
+  Variables: { now: number; ai: () => AiClient; turnstile: TurnstileVerifier; wayl: (env: Env) => WaylClient };
 };
 
 export function createApp(deps: AppDeps = {}) {
@@ -43,6 +47,7 @@ export function createApp(deps: AppDeps = {}) {
     let client: AiClient | undefined;
     c.set('ai', () => (client ??= (deps.ai ?? pickAiClient)(c.env)));
     c.set('turnstile', deps.turnstile ?? verifyTurnstile);
+    c.set('wayl', deps.wayl ?? (() => noWayl));
     c.header('Cache-Control', 'no-store');
     // CSRF: browsers always send Origin on cross-site writes; refuse any that is not ours.
     // Server-to-server calls (the wayl webhook) send no Origin and are checked by signature instead.
@@ -63,6 +68,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', marking);
   app.route('/api', map);
   app.route('/api', practice);
+  app.route('/api', teacher);
   app.route('/api/admin', admin);
 
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
