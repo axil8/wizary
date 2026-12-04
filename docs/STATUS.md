@@ -55,3 +55,14 @@
 - Cost estimate is ≈ $0.011 per marking, ≈ $0.70 per typical student per season — above the PRD's $0.15–0.30. Keep Sonnet for marking, or test Haiku 5.5 first once a key exists?
 - Is a 3,000-calls/day global cap (≈ $33/day worst case) the right ceiling?
 - Should the result screen add a crop step before upload (PRD lists crop)?
+
+## M4 — exam map + backtest (2026-12-04)
+
+**Done:** `/api/map` and `/api/map/backtest`; Map screen («تاريخ الأسئلة») with per-topic year strip, share of marks, bank count and own score; Backtest screen; banned-wording build check. Moodboard `docs/design/moodboards/exam-map.md`.
+
+**How verified:** 5 tests (empty history with samples only; only approved past-paper questions count, drafts ignored; same bank → same map; backtest ranks on earlier years only, exact coverage maths). Screens checked at 390/1280 in the empty state and with temporary local fixture papers (removed afterwards, never committed).
+
+**Not tested:** real past papers (none in the bank: nothing has a verifiable public source tonight); near-repeat measurement (not built).
+
+**Open questions for Zaid:**
+- The backtest needs ≥ 3 years of verified papers to say anything. Which years can the teacher verify first?

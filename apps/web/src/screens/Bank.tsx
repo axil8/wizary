@@ -17,8 +17,9 @@ function firstLine(md: string) {
 export function Bank({ search }: { search: string }) {
   const params = new URLSearchParams(search);
   const chapter = params.get('chapter');
+  const topic = params.get('topic');
   const topics = useApi<{ topics: TopicWithCount[] }>('/api/topics');
-  const qs = useApi<{ questions: QuestionSummary[] }>(`/api/questions${chapter ? `?chapter=${chapter}` : ''}`);
+  const qs = useApi<{ questions: QuestionSummary[] }>(`/api/questions${topic ? `?topic=${encodeURIComponent(topic)}` : chapter ? `?chapter=${chapter}` : ''}`);
 
   const chapters = useMemo(() => {
     const m = new Map<number, string>();
@@ -40,7 +41,7 @@ export function Bank({ search }: { search: string }) {
       <AppBar title={S.bankTitle} />
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
         <div className="chips" role="toolbar" aria-label="الفصول">
-          <button className="chip" aria-pressed={!chapter} onClick={() => setChapter(null)}>{S.all}</button>
+          <button className="chip" aria-pressed={!chapter && !topic} onClick={() => setChapter(null)}>{S.all}</button>
           {chapters.map(([no, name]) => (
             <button key={no} className="chip" aria-pressed={chapter === String(no)} onClick={() => setChapter(no)} title={name}>
               {S.chapterPrefix}<Num>{no}</Num>

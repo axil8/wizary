@@ -29,6 +29,14 @@ export function Markings({ n }: { n: number }) {
   return <Count n={n} one="تصحيح واحد" two="تصحيحان" few="تصحيحات" many="تصحيحاً" />;
 }
 
+export function Papers({ n }: { n: number }) {
+  return <Count n={n} one="ورقة واحدة" two="ورقتين" few="أوراق" many="ورقة" />;
+}
+
+export function Years({ n }: { n: number }) {
+  return <Count n={n} one="سنة واحدة" two="سنتين" few="سنوات" many="سنة" />;
+}
+
 export function Questions({ n }: { n: number }) {
   return <Count n={n} one="سؤال واحد" two="سؤالان" few="أسئلة" many="سؤالاً" />;
 }

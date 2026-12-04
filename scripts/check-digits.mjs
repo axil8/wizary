@@ -22,6 +22,20 @@ function walk(dir) {
   }
 }
 roots.forEach(walk);
+// Banned framing (AGENTS.md): the product never presents anything as predicted or leaked.
+const BANNED = /(مرشحات|مرشحة|توقعات|تسريبات|تسريب|predicted questions|leaked)/i;
+for (const dir of ['apps/web/src', 'apps/api/seed', 'apps/api/src']) {
+  (function scan(d) {
+    let entries;
+    try { entries = readdirSync(d); } catch { return; }
+    for (const name of entries) {
+      const p = join(d, name);
+      if (statSync(p).isDirectory()) { scan(p); continue; }
+      if (!/\.(ts|tsx|mjs|sql)$/.test(name)) continue;
+      readFileSync(p, 'utf8').split('\n').forEach((line, i) => { if (BANNED.test(line)) hits.push(`${p}:${i + 1} (banned wording)`); });
+    }
+  })(dir);
+}
 if (hits.length) {
   console.error('Arabic-Indic/Persian digits found (English digits only):\n' + hits.join('\n'));
   process.exit(1);

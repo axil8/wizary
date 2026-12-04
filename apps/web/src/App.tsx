@@ -6,6 +6,7 @@ import { Welcome } from './screens/Welcome';
 import { Pin } from './screens/Pin';
 import { Settings } from './screens/Settings';
 import { MarkScreen } from './screens/Mark';
+import { BacktestScreen, MapScreen } from './screens/Map';
 
 export function App() {
   const { path, search } = useLocation();
@@ -14,6 +15,8 @@ export function App() {
   if ((m = match('/q/:id/mark', path))) screen = <MarkScreen id={m.id!} />;
   else if ((m = match('/q/:id', path))) screen = <QuestionScreen id={m.id!} />;
   else if (path.startsWith('/bank')) screen = <Bank search={search} />;
+  else if (path === '/map') screen = <MapScreen />;
+  else if (path === '/map/backtest') screen = <BacktestScreen />;
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;

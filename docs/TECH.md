@@ -97,6 +97,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/img/:token` | Claude (signed, 2 min) | serves a photo by URL when `PUBLIC_ORIGIN` is set |
 | POST | `/api/tutor` | PIN device | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
+| GET | `/api/map` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
+| GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
@@ -114,6 +116,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Free tier**: 3 markings per anonymous device per UTC day, and 10 per IP hash per day (cookie clearing). PIN: 20 per day, 400 per season. Counters are incremented first and checked after (atomic upserts), with refunds, so parallel requests cannot slip past a limit (tested).
 - **Global cap**: `ai:global` counter, 3,000 AI calls per UTC day.
 - **CSRF in dev**: the Vite dev server's origin is allowed only through `DEV_ORIGINS` in `apps/api/.dev.vars` (never set in production).
+
+### Exam map (M4)
+
+- Computed on request from `approved` + `past-paper` questions joined to `paper` (year, round, source). Drafts and samples never count, so the map is reproducible from the bank (tested twice-equal). With no verified papers the history is empty and the screen says so; topics still show bank counts and the student's own score (latest attempt per question).
+- Labelled «تاريخ الأسئلة», states the papers and years it covers, and says it is history only. A build check (`scripts/check-digits.mjs`) fails on banned wording (مرشحات, توقعات, تسريب, predicted questions, leaked) in sources and seed.
+- Backtest (`apps/api/src/lib/map.ts`): for each year with ≥ 2 earlier years, rank topics by marks over earlier years, take the top 10, report the share of that year's marks they cover; gate 60% (PRD §9). Near-repeat share (PRD's 15% gate) is **not measured yet** (needs question-level similarity) and the API returns `nearRepeats: null`.
+- Year strips run right-to-left (oldest on the right), per the RTL rules; a labelled legend sits in the header card.
+- `stack.md` suggested building the map as a static JSON at deploy time; tonight it is a live query (a handful of grouped rows). Move it to a build step if D1 reads ever matter.
 
 ## 7. AI design
 
