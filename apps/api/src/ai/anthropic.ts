@@ -50,8 +50,8 @@ export class AnthropicAiClient implements AiClient {
   readonly engine = MODELS.marking;
   private client: Anthropic;
 
-  constructor(apiKey: string) {
-    this.client = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000 });
+  constructor(apiKey: string, opts: { fetch?: typeof fetch } = {}) {
+    this.client = new Anthropic({ apiKey, maxRetries: 2, timeout: 60_000, ...(opts.fetch ? { fetch: opts.fetch } : {}) });
   }
 
   async mark(input: MarkInput) {

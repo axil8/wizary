@@ -19,7 +19,7 @@ export class MockAiClient implements AiClient {
         order: s.order,
         awarded: lost ? 0 : s.marks,
         reason: lost ? 'هذه الخطوة غير موجودة أو فيها خطأ في الحساب.' : 'الخطوة صحيحة.',
-        fix: lost ? `الخطوة الصحيحة: ${s.textMd}` : null,
+        fix: lost ? s.textMd : null,
       };
     });
     const lostAny = steps.some((s) => s.awarded === 0);

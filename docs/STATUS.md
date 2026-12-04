@@ -40,3 +40,18 @@
 **Open questions for Zaid:**
 - A student who loses a phone cannot free that slot without it. Should teachers get a "reset devices" button for their own pack's PINs?
 - Are 20 markings/day and 400/season per PIN the right caps for the price?
+
+## M3 — photo marking (2026-12-04)
+
+**Done:** upload → private R2 → cache by image hash → per-PIN / free / global budgets with refunds → `AiClient` (deterministic mock now; real Claude client wired: Sonnet 5.5 for marking, Haiku 5.5 for the tutor, only active with `ANTHROPIC_API_KEY`) → server-side clamping → attempt + mistakes notebook → photo deleted. Tutor ("ليش؟") for PIN holders, "report a mistake". Mark screen (tips, camera/gallery, staged waiting copy, tally result with per-step ✓/✗ + words + corrected step), tutor sheet. Moodboard `docs/design/moodboards/marking.md`.
+
+**How verified:** 11 marking tests (score = clamped sum, photo deleted + hash kept, cache = 1 AI call and no quota, free limit before upload, refunds on AI failure and global cap, clamp against over-awarding, wrong type/oversize/forged/expired tokens/other people's photos refused, notebook entry, tutor PIN-only + off-topic + daily cap, report). 4 contract tests for the Claude client against a fake fetch (model ids, json_schema output, cache_control, base64 vs URL image, cost maths, malformed output rejected, only picked with a key). Full camera flow driven in Playwright with a generated JPEG at 390 and 1280.
+
+**Not tested:** real Claude marking on real handwriting (no key tonight, as instructed) — the PRD's 90%-agreement gate is untouched; a real phone camera; HEIC photos from iPhones (browser decodes them on iOS Safari, unverified elsewhere); cropping (not built).
+
+**Decisions:** see TECH §10 (Worker upload path, structured outputs, delete photos immediately).
+
+**Open questions for Zaid:**
+- Cost estimate is ≈ $0.011 per marking, ≈ $0.70 per typical student per season — above the PRD's $0.15–0.30. Keep Sonnet for marking, or test Haiku 5.5 first once a key exists?
+- Is a 3,000-calls/day global cap (≈ $33/day worst case) the right ceiling?
+- Should the result screen add a crop step before upload (PRD lists crop)?

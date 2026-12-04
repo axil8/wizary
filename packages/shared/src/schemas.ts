@@ -25,6 +25,11 @@ export const SelfCheckSchema = v.object({
 export const TutorSchema = v.object({
   questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
   message: v.pipe(v.string(), v.minLength(1), v.maxLength(500)),
+  /** Earlier turns of this chat, kept by the client (the server stores none). */
+  history: v.optional(
+    v.pipe(v.array(v.object({ role: v.picklist(['user', 'assistant']), text: v.pipe(v.string(), v.maxLength(1200)) })), v.maxLength(6)),
+    [],
+  ),
 });
 
 export const ReportSchema = v.object({

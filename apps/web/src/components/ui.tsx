@@ -25,6 +25,10 @@ export function Marks({ n }: { n: number }) {
   return <Count n={n} one="درجة واحدة" two="درجتان" few="درجات" many="درجة" />;
 }
 
+export function Markings({ n }: { n: number }) {
+  return <Count n={n} one="تصحيح واحد" two="تصحيحان" few="تصحيحات" many="تصحيحاً" />;
+}
+
 export function Questions({ n }: { n: number }) {
   return <Count n={n} one="سؤال واحد" two="سؤالان" few="أسئلة" many="سؤالاً" />;
 }

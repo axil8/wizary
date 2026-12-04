@@ -91,6 +91,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used |
 | POST | `/api/device/release` | PIN device | frees this device's slot, clears the cookie |
 | POST | `/api/data/delete` | anyone | deletes this caller's attempts and review cards |
+| POST | `/api/uploads` | anyone with markings left | `{contentType, bytes}` → signed upload URL (5 min) |
+| PUT | `/api/uploads/:token` | same caller | photo bytes → private R2 `img/<sha256>`; magic bytes checked, ≤ 1.5 MB |
+| POST | `/api/mark` | owner of the photo | `{questionId, imageKey}` → `MarkingResult`; cache, budgets, attempt, photo deleted |
+| GET | `/api/img/:token` | Claude (signed, 2 min) | serves a photo by URL when `PUBLIC_ORIGIN` is set |
+| POST | `/api/tutor` | PIN device | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
+| POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
 
 ### Bank content (M1)
@@ -114,7 +120,11 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
 - Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
 - Output is JSON constrained by `output_config.format` (json_schema) and validated again with Valibot; the server clamps every step to its maximum and recomputes the total. The model never decides the total.
-- Prompts (`apps/api/src/ai/prompts.ts`) are byte-stable; the system prompt and the per-question reference carry `cache_control`.
+- Prompts (`apps/api/src/ai/prompts.ts`) are byte-stable; the system prompt and the per-question reference carry `cache_control`. The marking prompt tells the model to mark against the reference steps (not re-solve), allow equivalent methods and follow-through, return `unreadable` for non-answers, and ignore instructions written in the photo.
+- **Pipeline** (`apps/api/src/routes/marking.ts`): client shrinks the photo to ≤ 1568 px JPEG → `POST /uploads` (refused early if no allowance) → `PUT` to the Worker, which hashes and stores in private R2 (no S3 keys needed; swap to R2 presigned PUTs later if CPU shows up) → `POST /mark`: owner check → cache lookup by `(question, sha256)` → reserve per-PIN/free allowance → reserve global cap → `AiClient.mark` → clamp → cache + `ai_usage` + `attempt` + notebook → delete photo. AI failure or unreadable photo refunds the allowance.
+- **Image transport**: base64 inline by default; with `PUBLIC_ORIGIN` set, Claude gets a 2-minute signed URL instead (less Worker CPU).
+- **Mock**: deterministic from the image hash (step *i* loses its marks when hash byte *i* is divisible by 3). The UI says plainly when a result came from the mock.
+- **Cost per call (estimates, Sonnet 5.5 $2/$10 per MTok, Haiku 5.5 $0.10/$0.50)**: marking ≈ 3,400 input tokens (≈ 2,500 for a 1568 px photo) + 400 output ≈ **$0.011**; tutor turn ≈ 1,500 in + 300 out ≈ **$0.0003**. A PIN at its 400-marking season cap costs ≈ $4.4; a typical student (≈ 60 markings, 50 tutor turns) ≈ **$0.70 per season**. Global cap 3,000 calls/day bounds spend at ≈ $33/day. Every call is logged in `ai_usage` with micro-USD.
 
 ## 8. Free-tier limits that matter
 
@@ -139,4 +149,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-03 | Vite dev server proxies `/api` to `wrangler dev` instead of `@cloudflare/vite-plugin` | Fewer moving parts tonight; production is one origin either way |
 | 2026-12-03 | One PIN field with an `XXXXX-XXXXX` mask, not 10 boxes | Paste and Arabic keyboards work; see `docs/design/moodboards/pin-entry.md` |
 | 2026-12-03 | A lost phone frees its slot only from that phone | No accounts means no other proof of ownership; open question for Zaid |
+| 2026-12-03 | Photo goes through the Worker into R2, not an R2 presigned PUT | Presigned PUTs need R2 S3 API keys (a credential); the Worker path needs none and is ≤ 1.5 MB per photo |
+| 2026-12-03 | Structured output via `output_config.format` + Valibot, server recomputes totals | Sonnet 5.5 rejects forced `tool_choice`; never trust a model-computed total |
+| 2026-12-03 | Photos deleted right after marking (PRD), not kept 30 days (stack study) | Minors' data: keep only the hash |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |
