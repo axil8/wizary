@@ -17,7 +17,7 @@
       "database_name": "wizary-db",
       // Placeholder until Zaid creates the D1 database on the Wizary Cloudflare account
       // (`wrangler d1 create wizary-db --location eeur`) and pastes its id here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "567ece1e-ff40-4d7d-93ba-2fdb664e3b05",
       "migrations_dir": "migrations"
     }
   ],
