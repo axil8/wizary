@@ -7,12 +7,20 @@ Built tonight, all on `main`, each milestone green on `npm run typecheck && npm 
 - **M0** skeleton · **M1** 22 SAMPLE questions + bank + question screen (KaTeX in RTL) · **M2** PINs, 2-device cap, free tier, rate limits · **M3** photo marking pipeline (mock AI tonight; Claude wired, off without a key) · **M4** exam map as dated history + backtest · **M5** ingest + teacher review queue · **M6** mistakes notebook, spaced review, home, mock exam · **M7** teacher packs, wayl webhook, landing page.
 - Try it: `npm install`, `cp apps/api/.dev.vars.example apps/api/.dev.vars`, `npm run build -w apps/web`, `npm run db:migrate:local && npm run db:seed:local -w apps/api`, `npm run dev`, open http://localhost:5173. Make a dev PIN pack with `POST /api/admin/packs` (README).
 
-**Needs you first:**
-1. **Deploy is your call.** An overnight check-in asked me to make CI find-or-create the D1 database (as axil8/sarh's ci.yml does); this session's permission check refused CI creating Cloudflare resources, so I left it. A Cloudflare token is already on the repo, so CI tried to deploy and stopped at the placeholder D1 id (nothing created). To go live: create `wizary-db` and the `wizary-uploads` R2 bucket on the Wizary account, paste the D1 id into `apps/api/wrangler.jsonc`, and `wrangler secret put` PIN_PEPPER, URL_SIGNING_KEY, ADMIN_TOKEN (and later ANTHROPIC_API_KEY, WAYL_WEBHOOK_SECRET, TURNSTILE_SECRET). Without the first two the Worker answers 503 by design.
-2. axil8/sarh could not be attached (permission refused), so the skeleton follows `docs/stack.md`; please compare.
-3. A teacher to check the 22 sample solutions and the chapter names; verified past papers with public sources to replace them.
-4. Prices, AI cost ceiling and wayl client: see the open questions under each milestone below.
+**For Zaid, in order (to go live):**
+1. **Enable R2** on the Wizary Cloudflare account (it may ask for billing details; the free tier covers this app) and create the bucket: `npx wrangler r2 bucket create wizary-uploads`.
+2. **D1**: `npx wrangler d1 create wizary-db --location eeur`, then paste the printed `database_id` into `apps/api/wrangler.jsonc` (replacing `00000000-…`). CI then applies migrations and deploys on the next push to `main`. (Alternatively allow CI to find-or-create the database the way axil8/sarh does; this session was not permitted to add that.) Expected URL: https://wizary.zaid-hasan.workers.dev
+3. **Secrets** (run in `apps/api`; the Worker answers 503 on PIN/marking routes until 1 and 2 of these exist):
+   - `PIN_PEPPER`: generate with `openssl rand -base64 32`, then `npx wrangler secret put PIN_PEPPER`. Never change it after PINs are sold (old PINs would stop working).
+   - `URL_SIGNING_KEY`: `openssl rand -base64 32`, then `npx wrangler secret put URL_SIGNING_KEY`.
+   - `ADMIN_TOKEN` (packs and `/review`): `openssl rand -base64 24`, then `npx wrangler secret put ADMIN_TOKEN`.
+4. **Anthropic**: create an API key with a monthly spending cap in the Claude Console, then `npx wrangler secret put ANTHROPIC_API_KEY`. The app's own ceiling is 3,000 AI calls/day (≈ $33/day worst case, `packages/shared/src/limits.ts`); set the Console cap at or below what you are willing to spend.
+5. Later: `WAYL_WEBHOOK_SECRET` (from wayl), `TURNSTILE_SECRET` + build-time `VITE_TURNSTILE_SITE_KEY` (Cloudflare Turnstile widget), and `PUBLIC_ORIGIN` (the live URL, so Claude fetches photos by signed URL instead of inline).
 
+**Other decisions waiting for you:**
+- axil8/sarh could not be attached (permission refused), so the skeleton follows `docs/stack.md`; please compare.
+- A teacher to check the 22 sample solutions and the chapter names; verified past papers with public sources to replace them.
+- Prices, AI cost per student, the wayl client: see the open questions under each milestone below.
 
 ## M0 — skeleton (2026-12-03)
 
