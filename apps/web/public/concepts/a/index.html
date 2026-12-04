@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>وزاري · فكرة أ: المدرّب اليومي</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  .hero-paper { margin: 8px auto 0; width: 280px; height: 196px; position: relative; }
+  .hero-paper .paper { position: absolute; inset: 0; }
+  .hero-paper .paper.back { transform: rotate(4deg) translate(-14px, 10px); opacity: .7; }
+  .countdown { display: flex; align-items: center; gap: 10px; }
+  .countdown .big { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .today-row .n { width: 32px; height: 32px; border-radius: 10px; background: var(--bg-sunken); display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; }
+  .today-row.done .n { background: var(--success-tint); color: var(--success); }
+  .today-row.review .n { background: var(--error-tint); color: var(--error); }
+  .today-row .q { font-size: 14px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .path { position: relative; padding-inline-start: 28px; }
+  .path::before { content: ''; position: absolute; inset-block: 10px; inset-inline-start: 9px; width: 2px; background: var(--border); }
+  .wk { position: relative; padding-block: 10px; }
+  .wk::before { content: ''; position: absolute; inset-inline-start: -24px; inset-block-start: 15px; width: 12px; height: 12px; border-radius: 999px; background: var(--bg-page); border: 2px solid var(--border-strong); }
+  .wk.past::before { background: var(--accent); border-color: var(--accent); }
+  .wk.now::before { background: var(--bg-primary); border: 3px solid var(--accent); width: 14px; height: 14px; inset-inline-start: -25px; box-shadow: 0 0 0 5px var(--accent-tint); }
+  .wk.exam::before { background: var(--text-primary); border-color: var(--text-primary); border-radius: 3px; }
+  .wk .card { padding: 12px 14px; }
+  .wk.now .card { box-shadow: 0 0 0 2px var(--accent), var(--shadow-2); }
+  .chap { display: grid; grid-template-columns: 1fr 44px; gap: 6px 12px; align-items: center; padding-block: 10px; }
+  .chap + .chap { border-block-start: 1px solid var(--n-100); }
+  .chap .v { font-weight: 700; font-size: 14px; text-align: end; }
+  .chap .bar { grid-column: 1 / 3; }
+  .chap.weak .bar > i { background: var(--warning); }
+  .opt { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg-primary); width: 100%; }
+  .opt + .opt { margin-block-start: 10px; }
+  .opt.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+  .pc { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-2); background: var(--bg-primary); }
+  .pc-head { background: var(--a-900); color: #fff; padding: 20px; position: relative; overflow: hidden; }
+  .pc-head::after { content: ''; position: absolute; inset-inline-end: -40px; inset-block-start: -40px; width: 160px; height: 160px; border-radius: 999px; background: radial-gradient(circle, rgba(154,163,232,.35), transparent 70%); }
+  .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--n-100); }
+  .pc-grid > div { background: var(--bg-primary); padding: 14px 16px; }
+  .pc-grid .v { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .recover { display: flex; align-items: center; gap: 14px; }
+  .recover .up { width: 44px; height: 44px; border-radius: 14px; background: var(--success-tint); color: var(--success); display: grid; place-items: center; flex: none; }
+  .recover .up svg { width: 22px; height: 22px; }
+  .mist .lost { font-size: 13px; color: #A12C2C; }
+  .plan-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .plan-sum > div { background: var(--bg-primary); border-radius: 14px; padding: 12px 6px; box-shadow: var(--shadow-1); }
+  .plan-sum .v { font-size: 22px; font-weight: 700; }
+  .price { display: flex; justify-content: space-between; align-items: center; }
+  .price .v { font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <a class="back" href="../">→ كل الأفكار</a>
+    <span class="badge accent">الفكرة أ · المُوصى بها</span>
+    <h1 style="margin-block-start:10px">المدرّب اليومي</h1>
+    <p class="thesis">تدريب يومي صغير، مصحّح كما يصحّح المصحّح الوزاري، ضمن خطة تنتهي يوم الامتحان. كل خطوة خسرتها تعود إليك حتى تثبت.</p>
+    <nav aria-label="الشاشات"></nav>
+    <p class="note">نموذج للعرض فقط: لا يُرسل شيء ولا يُحفظ شيء. الأسئلة نماذج تجريبية لم يراجعها مدرّس بعد.</p>
+  </aside>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+
+    <!-- 1. Welcome -->
+    <section class="screen has-cta" id="welcome" data-title="البداية">
+      <div class="scroll" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+        <div class="hero-paper fade-up">
+          <div class="paper back"><div class="hw"><div>x² − 9 = 0</div><div>(x − 3)(x + 3) = 0</div></div></div>
+          <div class="paper">
+            <div class="hw"><div>3x − 7 &lt; 5x + 1</div><div>−2x &lt; 8 <b class="ok">✓</b></div><div><u>x &lt; −4</u> <b class="bad">✗</b></div><div>{x : x &lt; −4}</div></div>
+            <div class="score-circle">2/4</div>
+          </div>
+        </div>
+        <p class="eyebrow fade-up d1" style="margin-block-start:36px">رياضيات الثالث المتوسط</p>
+        <h1 class="display fade-up d2" style="margin-block:8px 10px">حلّ على الورق، صوّر،<br>واعرف أين تخسر الدرجة.</h1>
+        <p class="muted fade-up d3">نصحّح خطواتك كما يصحّحها المصحّح الوزاري، خطوة بخطوة ومن الدرجة الكاملة.</p>
+      </div>
+      <div class="cta">
+        <button class="btn primary" data-go="diag">أين أنا الآن؟ اختبار قصير مجاني</button>
+        <button class="btn ghost" data-sheet="pin-sheet">عندي رمز من أستاذي</button>
+        <p class="disclaimer" style="margin:0">غير رسمي · لا علاقة له بوزارة التربية · لا نطلب اسماً ولا رقماً</p>
+      </div>
+    </section>
+
+    <!-- 2. Diagnostic question -->
+    <section class="screen has-cta" id="diag" data-title="الاختبار القصير">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">أين أنت الآن؟</div><div class="spacer40"></div></div>
+        <div style="display:flex;gap:4px;margin-block-end:20px">
+          <i style="flex:1;height:4px;border-radius:4px;background:var(--accent)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--accent)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--accent)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--n-200)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--n-200)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--n-200)"></i><i style="flex:1;height:4px;border-radius:4px;background:var(--n-200)"></i>
+        </div>
+        <p class="eyebrow">السؤال <span class="num">3</span> من <span class="num">7</span> · الفصل الأول: المتباينات</p>
+        <div class="card fade-up" style="margin-block-start:12px;padding:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:12px"><span class="badge sample">نموذج تجريبي</span><span class="badge"><span class="num">4</span>&nbsp;درجات</span></div>
+          <p class="h2" style="font-weight:600;line-height:1.7">حلّ المتباينة الآتية في مجموعة الأعداد الحقيقية:</p>
+          <p style="text-align:center;font-size:26px;margin-block:18px 6px"><span class="m"><i>3x</i> − 7 &lt; <i>5x</i> + 1</span></p>
+        </div>
+        <div class="card tint fade-up d1" style="margin-block-start:12px;display:flex;gap:12px;align-items:flex-start">
+          <svg style="width:22px;height:22px;color:var(--accent);flex:none;margin-block-start:2px"><use href="../assets/icons.svg#i-paper"/></svg>
+          <p class="small">حلّها على ورقة كما تحلّ في الامتحان، واكتب كل خطوة. نصحّح <b>خطواتك</b> لا الجواب فقط.</p>
+        </div>
+        <p class="small faint fade-up d2" style="margin-block-start:16px">الأسئلة الستة الباقية تحلّها وتقيّمها بنفسك. هذا السؤال نصحّحه لك مجاناً.</p>
+      </div>
+      <div class="cta">
+        <button class="btn primary" data-go="camera"><svg><use href="../assets/icons.svg#i-camera"/></svg>صوّر حلّك</button>
+      </div>
+    </section>
+
+    <!-- 3. Camera with capture guide -->
+    <section class="screen camera dark" id="camera" data-title="التصوير">
+      <div class="viewfinder"></div>
+      <div class="top"><button class="glassbtn" data-back aria-label="إغلاق"><svg><use href="../assets/icons.svg#i-close"/></svg></button><span class="small" style="font-weight:600">حلّ السؤال <span class="num">3</span></span><button class="glassbtn" aria-label="الفلاش"><svg><use href="../assets/icons.svg#i-flash"/></svg></button></div>
+      <div class="tipchips"><span><svg><use href="../assets/icons.svg#i-check"/></svg>ضوء جيد</span><span><svg><use href="../assets/icons.svg#i-check"/></svg>الورقة كاملة</span><span><svg><use href="../assets/icons.svg#i-check"/></svg>بلا ظل</span></div>
+      <div class="frame"><div class="paper"><div class="hw"><div>3x − 7 &lt; 5x + 1</div><div>3x − 5x &lt; 1 + 7</div><div>−2x &lt; 8</div><div>x &lt; −4</div><div>{x : x &lt; −4}</div></div></div></div>
+      <p class="hint">ضع الحل داخل الإطار. حلّ سؤالاً واحداً في كل صورة.</p>
+      <div class="shutter-row"><button class="glassbtn" aria-label="من المعرض"><svg><use href="../assets/icons.svg#i-image"/></svg></button><button class="shutter" data-go="marking" aria-label="التقط"></button><span style="width:44px"></span></div>
+    </section>
+
+    <!-- 4. Marking in progress -->
+    <section class="screen" id="marking" data-auto="result" data-title="جارٍ التصحيح">
+      <div class="scroll marking" style="display:grid;place-items:center">
+        <div>
+          <div class="scan" style="margin-inline:auto"><div class="paper"><div class="hw"><div>3x − 7 &lt; 5x + 1</div><div>3x − 5x &lt; 1 + 7</div><div>−2x &lt; 8</div><div>x &lt; −4</div></div></div><div class="beam"></div></div>
+          <h2 class="h2" style="margin-block-start:36px">نقرأ خطواتك</h2>
+          <div class="stages" style="margin-inline:auto">
+            <div><span class="dot"></span>قراءة خط يدك</div>
+            <div><span class="dot"></span>مقارنة كل خطوة بالحل المعتمد</div>
+            <div><span class="dot"></span>توزيع الدرجات كما في الوزاري</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Result -->
+    <section class="screen has-cta" id="result" data-title="النتيجة">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-go="welcome" aria-label="إغلاق"><svg><use href="../assets/icons.svg#i-close"/></svg></button><div class="title">نتيجة التصحيح</div><div class="spacer40"></div></div>
+        <div class="card fade-up" style="text-align:center;padding:24px 16px">
+          <p class="eyebrow">حصلت على</p>
+          <div class="tally" style="margin-block:6px 8px"><b>2</b><span>/ 4</span></div>
+          <p class="h3">خسرت درجتين في خطوة واحدة.</p>
+          <p class="small muted" style="margin-block-start:4px">لو قلبت إشارة التباين لأخذت الدرجة كاملة.</p>
+        </div>
+        <div class="section-title"><span class="h3">خطوة بخطوة</span><span class="badge sample">نموذج تجريبي</span></div>
+        <div class="card" style="padding-block:4px">
+          <div class="step ok fade-up d1"><span class="ico"><svg><use href="../assets/icons.svg#i-check"/></svg></span>
+            <div class="work" style="grid-row:1;grid-column:2"><span class="m"><i>3x</i> − <i>5x</i> &lt; 1 + 7</span><p class="small muted">جمعت الحدود في طرفين. صحيح.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">1</span> من <span class="num">1</span></span></div>
+          <div class="step ok fade-up d2"><span class="ico"><svg><use href="../assets/icons.svg#i-check"/></svg></span>
+            <div class="work" style="grid-row:1;grid-column:2"><span class="m">−2<i>x</i> &lt; 8</span><p class="small muted">التبسيط صحيح.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">1</span> من <span class="num">1</span></span></div>
+          <div class="step bad fade-up d3"><span class="ico"><svg><use href="../assets/icons.svg#i-x"/></svg></span>
+            <div class="work" style="grid-row:1;grid-column:2"><span class="m"><i>x</i> &lt; −4</span><p class="small muted">قسمت على عدد سالب ولم تقلب إشارة التباين.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">0</span> من <span class="num">1</span></span>
+            <div class="fix"><span class="lbl">الخطوة الصحيحة</span>نقسم على <span class="m">−2</span> ونقلب الإشارة: <span class="m"><i>x</i> &gt; −4</span></div></div>
+          <div class="step bad fade-up d4"><span class="ico"><svg><use href="../assets/icons.svg#i-x"/></svg></span>
+            <div class="work" style="grid-row:1;grid-column:2"><span class="m">{<i>x</i> : <i>x</i> &lt; −4}</span><p class="small muted">مجموعة الحل مبنية على الخطوة السابقة.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">0</span> من <span class="num">1</span></span>
+            <div class="fix"><span class="lbl">الخطوة الصحيحة</span><span class="m">{<i>x</i> : <i>x</i> &gt; −4}</span></div></div>
+        </div>
+        <div class="card flat" style="margin-block-start:12px;display:flex;gap:12px;align-items:center">
+          <svg style="width:22px;height:22px;color:var(--accent);flex:none"><use href="../assets/icons.svg#i-notebook"/></svg>
+          <p class="small grow" style="flex:1">أضفنا هذه الخطوة إلى <b>أخطائي</b>. ستعود إليك بعد <span class="num">3</span> أيام بسؤال يشبهها.</p>
+        </div>
+        <div style="display:flex;gap:8px;margin-block-start:12px">
+          <button class="btn secondary sm" style="flex:1" data-sheet="why-sheet">ليش خسرت الدرجة؟</button>
+          <button class="btn secondary sm" style="flex:1">التصحيح غير دقيق؟</button>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary" data-go="plan">اعرض خطتي حتى الوزاري</button></div>
+    </section>
+
+    <!-- 6. Plan -->
+    <section class="screen has-cta" id="plan" data-title="الخطة حتى الامتحان">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">خطتك</div><div class="spacer40"></div></div>
+        <p class="eyebrow">من نتيجة الاختبار القصير</p>
+        <h1 class="display" style="margin-block:4px 16px"><span class="num">23</span> أسبوعاً حتى الوزاري</h1>
+        <div class="plan-sum fade-up">
+          <div><div class="v num">7</div><div class="tiny muted">فصول</div></div>
+          <div><div class="v num">5</div><div class="tiny muted">أسئلة يومياً</div></div>
+          <div><div class="v num">25</div><div class="tiny muted">دقيقة يومياً</div></div>
+        </div>
+        <div class="section-title"><span class="h3">كم دقيقة تقدر يومياً؟</span></div>
+        <button class="opt" data-toggle="mins"><span class="semi">خفيف</span><span class="muted"><span class="num">15</span> دقيقة · <span class="num">3</span> أسئلة</span></button>
+        <button class="opt on" data-toggle="mins"><span class="semi">منتظم</span><span class="muted"><span class="num">25</span> دقيقة · <span class="num">5</span> أسئلة</span></button>
+        <button class="opt" data-toggle="mins"><span class="semi">مكثّف</span><span class="muted"><span class="num">40</span> دقيقة · <span class="num">8</span> أسئلة</span></button>
+        <div class="section-title"><span class="h3">الطريق</span><span class="small faint">موعد الامتحان تقريبي حتى تعلنه الوزارة</span></div>
+        <div class="path">
+          <div class="wk now"><div class="card"><div style="display:flex;justify-content:space-between"><span class="semi">هذا الأسبوع</span><span class="badge accent">الآن</span></div><p class="small muted">المتباينات والتحليل · أضعف فصلين عندك</p></div></div>
+          <div class="wk"><div class="card flat"><span class="semi">الأسابيع <span class="num">2</span>–<span class="num">8</span></span><p class="small muted">المعادلات، الهندسة الإحداثية، المقادير النسبية</p></div></div>
+          <div class="wk"><div class="card flat"><span class="semi">الأسابيع <span class="num">9</span>–<span class="num">14</span></span><p class="small muted">الهندسة والقياس، المثلثات، الإحصاء</p></div></div>
+          <div class="wk"><div class="card flat"><span class="semi">من آذار: ورقة كل جمعة</span><p class="small muted">ورقة وزارية كاملة بالوقت، مصحّحة</p></div></div>
+          <div class="wk"><div class="card flat"><span class="semi">أسبوعا الامتحان</span><p class="small muted">وضع الهدوء: لا جديد، أخطاؤك فقط</p></div></div>
+          <div class="wk exam"><div style="padding-block:4px"><span class="bold">الوزاري · <span class="num">2027-05-20</span></span><span class="small faint"> (تقريبي)</span></div></div>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary" data-go="today">ابدأ اليوم</button></div>
+    </section>
+
+    <!-- 7. Today (home) -->
+    <section class="screen has-tabs" id="today" data-title="اليوم (الرئيسية)">
+      <div class="scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:16px">
+          <div><p class="eyebrow">الجمعة · <span class="num">2026-12-04</span></p><h1 class="h2">مساء الخير</h1></div>
+          <button class="iconbtn" data-go="parent" aria-label="أرسل لأهلي"><svg><use href="../assets/icons.svg#i-send"/></svg></button>
+        </div>
+        <div class="card ink fade-up" style="padding:20px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <p class="small muted">حتى الوزاري</p>
+              <div class="countdown" style="margin-block:4px 2px"><span class="big num">167</span><span>يوماً</span></div>
+              <p class="tiny muted"><span class="num">23</span> أسبوعاً · <span class="num">2027-05-20</span> تقريبي</p>
+            </div>
+            <div class="ringwrap">
+              <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle class="ring-arc" cx="48" cy="48" r="40" fill="none" stroke="#9AA3E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="105.5" style="--full:251.3"/></svg>
+              <div class="center"><div class="num" style="font-size:24px;font-weight:700;line-height:1">58</div><div class="tiny muted num">/ 100</div></div>
+            </div>
+          </div>
+          <div class="divider" style="background:rgba(255,255,255,.12);margin-block:14px"></div>
+          <p class="small">جاهزيتك من أوراقك المصحّحة. <span class="muted">ارتفعت <span class="num">+6</span> هذا الأسبوع.</span></p>
+        </div>
+
+        <div class="section-title"><span class="h3">تدريب اليوم</span><span class="small muted"><span class="num">2</span> من <span class="num">5</span></span></div>
+        <div class="list fade-up d1">
+          <div class="row today-row done"><span class="n"><svg style="width:16px;height:16px"><use href="../assets/icons.svg#i-check"/></svg></span><div class="grow"><div class="semi">مراجعة: قلب إشارة التباين</div><div class="q"><span class="m">−3<i>x</i> ≥ 12</span> · <span class="num">3 / 3</span></div></div></div>
+          <div class="row today-row done"><span class="n"><svg style="width:16px;height:16px"><use href="../assets/icons.svg#i-check"/></svg></span><div class="grow"><div class="semi">التحليل</div><div class="q">حلّل: <span class="m">2<i>x</i>² − 18</span> · <span class="num">4 / 4</span></div></div></div>
+          <button class="row today-row review" data-go="diag"><span class="n num">3</span><div class="grow"><div class="semi">معادلة من الدرجة الثانية</div><div class="q">حلّ بالتحليل: <span class="m"><i>x</i>² − 5<i>x</i> + 6 = 0</span></div></div><svg class="chev"><use href="../assets/icons.svg#i-chev"/></svg></button>
+          <button class="row today-row"><span class="n num">4</span><div class="grow"><div class="semi">المسافة بين نقطتين</div><div class="q">جد المسافة بين <span class="m">(1, 2)</span> و <span class="m">(4, 6)</span></div></div><svg class="chev"><use href="../assets/icons.svg#i-chev"/></svg></button>
+          <button class="row today-row"><span class="n num">5</span><div class="grow"><div class="semi">الاحتمال</div><div class="q">رُمي حجر نرد مرة واحدة: ما احتمال عدد أولي؟</div></div><svg class="chev"><use href="../assets/icons.svg#i-chev"/></svg></button>
+        </div>
+
+        <div class="section-title"><span class="h3">هذا الأسبوع</span></div>
+        <div class="card fade-up d2">
+          <div class="weekdots"><span><i class="done"></i>سبت</span><span><i class="done"></i>أحد</span><span><i class="done"></i>اثنين</span><span><i></i>ثلاثاء</span><span><i class="done"></i>أربعاء</span><span><i class="done"></i>خميس</span><span><i class="today"></i>جمعة</span></div>
+          <div class="divider"></div>
+          <div class="recover"><span class="up"><svg><use href="../assets/icons.svg#i-arrow-up"/></svg></span><div><div class="semi">استرجعت <span class="num">9</span> درجات</div><p class="small muted">خطوات كنت تخسرها وصرت تأخذها كاملة.</p></div></div>
+        </div>
+        <p class="disclaimer">غير رسمي · لا علاقة له بوزارة التربية</p>
+      </div>
+      <nav class="tabbar"><button aria-current="page" data-go="today"><svg><use href="../assets/icons.svg#i-home"/></svg>اليوم</button><button data-go="plan"><svg><use href="../assets/icons.svg#i-path"/></svg>خطتي</button><button data-go="mistakes"><svg><use href="../assets/icons.svg#i-notebook"/></svg>أخطائي</button><button data-go="progress"><svg><use href="../assets/icons.svg#i-chart"/></svg>تقدّمي</button></nav>
+    </section>
+
+    <!-- 8. Mistakes -->
+    <section class="screen has-tabs" id="mistakes" data-title="أخطائي">
+      <div class="scroll">
+        <h1 class="display" style="margin-block:8px 4px">أخطائي</h1>
+        <p class="muted">كل خطوة خسرتها تعود بعد <span class="num">3</span> ثم <span class="num">7</span> ثم <span class="num">14</span> يوماً، حتى تأخذها كاملة مرتين.</p>
+        <div class="chips" style="margin-block:16px 12px"><button class="chip on" data-toggle="mf">مستحقة اليوم · <span class="num">3</span></button><button class="chip" data-toggle="mf">كلها · <span class="num">14</span></button><button class="chip" data-toggle="mf">ثبتت · <span class="num">6</span></button></div>
+        <div class="list mist">
+          <button class="row"><div class="grow"><div class="semi">قلب إشارة التباين عند القسمة على سالب</div><div class="lost">خسرت <span class="num">2</span> من <span class="num">4</span> · المتباينات</div></div><span class="badge bad">اليوم</span></button>
+          <button class="row"><div class="grow"><div class="semi">إشارة الحد الأوسط في التحليل</div><div class="lost">خسرت <span class="num">1</span> من <span class="num">4</span> · التحليل</div></div><span class="badge bad">اليوم</span></button>
+          <button class="row"><div class="grow"><div class="semi">نسيت كتابة مجموعة الحل</div><div class="lost">خسرت <span class="num">1</span> من <span class="num">5</span> · معادلات الدرجة الثانية</div></div><span class="badge bad">اليوم</span></button>
+          <button class="row"><div class="grow"><div class="semi">ميل المستقيم: قسمة الفرق بالترتيب الخطأ</div><div class="lost">خسرت <span class="num">2</span> من <span class="num">3</span> · الهندسة الإحداثية</div></div><span class="badge">بعد <span class="num">2</span> يوم</span></button>
+          <button class="row"><div class="grow"><div class="semi">تبسيط الجذر: لم تُخرج المربع الكامل</div><div class="lost">خسرت <span class="num">1</span> من <span class="num">4</span> · الجذور</div></div><span class="badge">بعد <span class="num">5</span> أيام</span></button>
+        </div>
+      </div>
+      <nav class="tabbar"><button data-go="today"><svg><use href="../assets/icons.svg#i-home"/></svg>اليوم</button><button data-go="plan"><svg><use href="../assets/icons.svg#i-path"/></svg>خطتي</button><button aria-current="page" data-go="mistakes"><svg><use href="../assets/icons.svg#i-notebook"/></svg>أخطائي</button><button data-go="progress"><svg><use href="../assets/icons.svg#i-chart"/></svg>تقدّمي</button></nav>
+    </section>
+
+    <!-- 9. Progress / readiness -->
+    <section class="screen has-tabs" id="progress" data-title="الجاهزية حسب الفصل">
+      <div class="scroll">
+        <h1 class="display" style="margin-block:8px 4px">جاهزيتك</h1>
+        <p class="muted">محسوبة من إجاباتك المصحّحة فقط، مرجّحة بدرجات كل فصل. لا تتنبأ بالأسئلة.</p>
+        <div class="card" style="margin-block-start:16px">
+          <div class="chap"><span class="semi">العلاقات والمتباينات</span><span class="v num">71</span><div class="bar thin"><i style="width:71%"></i></div></div>
+          <div class="chap weak"><span class="semi">المقادير الجبرية</span><span class="v num">44</span><div class="bar thin"><i style="width:44%"></i></div></div>
+          <div class="chap"><span class="semi">المعادلات</span><span class="v num">68</span><div class="bar thin"><i style="width:68%"></i></div></div>
+          <div class="chap weak"><span class="semi">الهندسة الإحداثية</span><span class="v num">39</span><div class="bar thin"><i style="width:39%"></i></div></div>
+          <div class="chap"><span class="semi">الهندسة والقياس</span><span class="v num">57</span><div class="bar thin"><i style="width:57%"></i></div></div>
+          <div class="chap"><span class="semi">حساب المثلثات</span><span class="v num">62</span><div class="bar thin"><i style="width:62%"></i></div></div>
+          <div class="chap"><span class="semi">الإحصاء والاحتمالات</span><span class="v num">66</span><div class="bar thin"><i style="width:66%"></i></div></div>
+        </div>
+        <p class="small faint" style="margin-block-start:10px">الفصول المعلّمة بالبرتقالي تأخذ حصة أكبر من تدريبك هذا الأسبوع.</p>
+      </div>
+      <nav class="tabbar"><button data-go="today"><svg><use href="../assets/icons.svg#i-home"/></svg>اليوم</button><button data-go="plan"><svg><use href="../assets/icons.svg#i-path"/></svg>خطتي</button><button data-go="mistakes"><svg><use href="../assets/icons.svg#i-notebook"/></svg>أخطائي</button><button aria-current="page" data-go="progress"><svg><use href="../assets/icons.svg#i-chart"/></svg>تقدّمي</button></nav>
+    </section>
+
+    <!-- 10. Parent card -->
+    <section class="screen has-cta" id="parent" data-title="بطاقة الأهل الأسبوعية">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">أرسل لأهلي</div><div class="spacer40"></div></div>
+        <p class="small muted" style="margin-block-end:14px;text-align:center">هذا ما سيراه أهلك. لا اسم ولا رقم. الرابط ينتهي بعد <span class="num">14</span> يوماً.</p>
+        <div class="pc fade-up">
+          <div class="pc-head">
+            <p class="small" style="opacity:.75">وزاري · تقرير الأسبوع</p>
+            <p class="h2" style="margin-block:6px 2px">أسبوع جيد من التدريب</p>
+            <p class="small" style="opacity:.75"><span class="num">2026-11-28</span> – <span class="num">2026-12-04</span></p>
+          </div>
+          <div class="pc-grid">
+            <div><div class="v"><span class="tally sm"><b>5</b><span>/ 7</span></span></div><div class="tiny muted">أيام تدريب</div></div>
+            <div><div class="v num">23</div><div class="tiny muted">إجابة مصحّحة</div></div>
+            <div><div class="v" style="color:var(--success)"><span class="num">+9</span></div><div class="tiny muted">درجات استرجعها</div></div>
+            <div><div class="v"><span class="tally sm"><b>58</b><span>/ 100</span></span></div><div class="tiny muted">الجاهزية (<span class="num">+6</span>)</div></div>
+          </div>
+          <div style="padding:16px">
+            <p class="small"><b>تحسّن في:</b> المعادلات</p>
+            <p class="small" style="margin-block-start:4px"><b>يحتاج تدريباً:</b> الهندسة الإحداثية</p>
+            <p class="tiny faint" style="margin-block-start:12px">الأرقام من حلول على الورق صُحّحت خطوة بخطوة. غير رسمي، لا علاقة له بوزارة التربية.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary" data-sheet="pay-sheet"><svg><use href="../assets/icons.svg#i-send"/></svg>أرسل عبر واتساب</button></div>
+    </section>
+
+    <div class="scrim"></div>
+
+    <div class="sheet" id="why-sheet" role="dialog" aria-label="ليش خسرت الدرجة">
+      <p class="h2" style="margin-block-end:8px">ليش خسرت الدرجة؟</p>
+      <p class="muted">عندما تضرب أو تقسم طرفي المتباينة على عدد <b>سالب</b>، يتغيّر اتجاهها. جرّبها بالأعداد:</p>
+      <div class="card tint" style="margin-block:14px;text-align:center"><span class="m">2 &lt; 6</span> &nbsp;←&nbsp; نقسم على <span class="m">−2</span> &nbsp;←&nbsp; <span class="m">−1 &gt; −3</span></div>
+      <p class="muted">لذلك <span class="m">−2<i>x</i> &lt; 8</span> تصبح <span class="m"><i>x</i> &gt; −4</span>. المصحّح يعطي هذه الخطوة درجة كاملة فقط إذا قلبت الإشارة.</p>
+      <button class="btn secondary" style="margin-block-start:18px" data-close>فهمت</button>
+    </div>
+
+    <div class="sheet" id="pin-sheet" role="dialog" aria-label="أدخل الرمز">
+      <p class="h2">أدخل رمزك</p>
+      <p class="muted small" style="margin-block:4px 14px">الرمز من أستاذك أو من رابط الدفع. يعمل على جهازين.</p>
+      <div style="display:flex;gap:6px;direction:ltr;justify-content:center">
+        <span class="card flat num" style="padding:10px 0;width:54px;text-align:center;font-weight:700;font-size:20px">K7Q2M</span><span style="align-self:center">-</span><span class="card flat num" style="padding:10px 0;width:54px;text-align:center;font-weight:700;font-size:20px;color:var(--text-tertiary)">•••••</span>
+      </div>
+      <button class="btn primary" style="margin-block-start:18px" data-go="today">فعّل</button>
+    </div>
+
+    <div class="sheet" id="pay-sheet" role="dialog" aria-label="بطاقة الموسم">
+      <p class="eyebrow">بعد أن يرى أهلك البطاقة</p>
+      <p class="h2" style="margin-block:4px 6px">بطاقة الموسم</p>
+      <p class="muted small"><span class="num">10</span> تصحيحات يومياً حتى الدور الثاني والدور الخاص. لا تنتهي إذا احتجت الدور الثاني.</p>
+      <div class="card flat" style="margin-block:16px 10px">
+        <div class="price"><span class="semi">من أستاذك</span><span class="v"><span class="num">20,000</span> <span class="small muted">د.ع</span></span></div>
+        <p class="tiny muted">نقداً، والأستاذ يعطيك الرمز</p>
+      </div>
+      <div class="card flat">
+        <div class="price"><span class="semi">دفع مباشر</span><span class="v"><span class="num">25,000</span> <span class="small muted">د.ع</span></span></div>
+        <p class="tiny muted">كي كارد، FIB، زين كاش · مرة واحدة، بلا اشتراك</p>
+      </div>
+      <button class="btn primary" style="margin-block-start:18px" data-close>تم</button>
+    </div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

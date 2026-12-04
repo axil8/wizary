@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>وزاري · فكرة ج: مع أستاذك</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/proto.css">
+<style>
+  .role { display: inline-flex; background: var(--bg-sunken); border-radius: 999px; padding: 3px; gap: 2px; }
+  .role button { height: 30px; padding-inline: 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .role button.on { background: var(--bg-primary); color: var(--text-primary); box-shadow: var(--shadow-1); }
+  .stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat3 > div { background: var(--bg-primary); border-radius: 16px; padding: 12px; box-shadow: var(--shadow-1); }
+  .stat3 .tally.sm b { font-size: 22px; }
+  .saved { background: var(--a-900); color: #fff; border-radius: 24px; padding: 20px; position: relative; overflow: hidden; box-shadow: var(--shadow-2); }
+  .saved::after { content: ''; position: absolute; inset-inline-start: -50px; inset-block-start: -60px; width: 200px; height: 200px; border-radius: 999px; background: radial-gradient(circle, rgba(154,163,232,.32), transparent 70%); }
+  .saved .big { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .saved .muted { color: rgba(255,255,255,.72); }
+  .ls { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding-block: 12px; }
+  .ls + .ls { border-block-start: 1px solid var(--n-100); }
+  .ls .bar { grid-column: 1 / 3; }
+  .ls .bar > i { background: var(--error); opacity: .78; }
+  .ls .who { font-size: 13px; font-weight: 700; color: #A12C2C; white-space: nowrap; }
+  .heat { display: grid; grid-template-columns: 1fr repeat(4, 40px); gap: 6px; align-items: center; font-size: 13px; }
+  .heat .h { font-size: 11px; color: var(--text-tertiary); text-align: center; }
+  .heat .c { height: 30px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .pins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pins > div { background: var(--bg-primary); border-radius: 12px; padding: 10px 8px; box-shadow: var(--shadow-1); text-align: center; }
+  .pins .n { font-weight: 700; font-size: 15px; }
+  .pins .d { display: flex; gap: 3px; justify-content: center; margin-block-start: 6px; }
+  .pins .d i { width: 7px; height: 7px; border-radius: 99px; background: var(--n-200); }
+  .pins .d i.on { background: var(--accent); }
+  .pins > div.off { background: transparent; box-shadow: inset 0 0 0 1.5px dashed; box-shadow: none; border: 1.5px dashed var(--border-strong); }
+  .qpick { display: flex; gap: 12px; align-items: center; padding: 14px 16px; }
+  .qpick + .qpick { border-block-start: 1px solid var(--n-100); }
+  .qpick .box { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; color: #fff; flex: none; }
+  .qpick .box svg { width: 15px; height: 15px; }
+  .teacher-set { background: var(--bg-primary); border-radius: 24px; box-shadow: var(--shadow-2); overflow: hidden; }
+  .teacher-set .head { padding: 16px 18px; display: flex; gap: 12px; align-items: center; border-block-end: 1px solid var(--n-100); }
+  .avatar { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-tint); color: var(--accent); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .tq { display: flex; gap: 12px; align-items: center; padding: 12px 18px; }
+  .tq + .tq { border-block-start: 1px solid var(--n-100); }
+  .tq .s { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; flex: none; font-size: 13px; font-weight: 700; background: var(--bg-sunken); }
+  .tq .s.ok { background: var(--success-tint); color: var(--success); }
+  .tq .s svg { width: 15px; height: 15px; }
+  .margin { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 14px; }
+  .margin .v { font-weight: 700; text-align: end; }
+  .pack { border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; width: 100%; background: var(--bg-primary); }
+  .pack + .pack { margin-block-start: 10px; }
+  .pack.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+  .pc { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-2); background: var(--bg-primary); }
+  .pc-head { background: var(--a-900); color: #fff; padding: 20px; }
+  .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--n-100); }
+  .pc-grid > div { background: var(--bg-primary); padding: 14px 16px; }
+  .pc-grid .tally.sm b { font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <a class="back" href="../">→ كل الأفكار</a>
+    <span class="badge">الفكرة ج</span>
+    <h1 style="margin-block-start:10px">مع أستاذك</h1>
+    <p class="thesis">الأستاذ يملك انتباه الطالب وثقة الأهل. وزاري يصبح مساعده في التصحيح: يوزّع الرموز، يحدّد تدريب الأسبوع، ويرى أين يخسر صفّه الدرجات. حلقة الطالب والأهل فوق ذلك.</p>
+    <nav aria-label="الشاشات"></nav>
+    <p class="note">نموذج للعرض فقط. الأستاذ يرى أرقام الرموز وما أُنجز فقط، ولا يرى أسماء ولا صوراً ولا درجات فردية. أي إحصائية لأقل من <span class="num">5</span> طلاب تُخفى.</p>
+  </aside>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span class="icons">●●● ▮</span></div>
+
+    <!-- 1. Teacher: class pulse -->
+    <section class="screen has-tabs" id="pulse" data-title="الأستاذ: نبض الصف">
+      <div class="scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:14px">
+          <div class="role"><button class="on" data-go="pulse">الأستاذ</button><button data-go="student">الطالب</button></div>
+          <span class="badge"><svg style="width:13px;height:13px"><use href="../assets/icons.svg#i-lock"/></svg>هذه الصفحة لك فقط</span>
+        </div>
+        <p class="eyebrow">مجموعة الخميس · ثالث متوسط</p>
+        <h1 class="display" style="margin-block:2px 14px">صفّك هذا الأسبوع</h1>
+        <div class="saved fade-up">
+          <p class="small muted">صحّحنا بدلاً عنك</p>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-block:6px 4px"><span class="big num">112</span><span>حلاً مكتوباً</span></div>
+          <p class="small muted">قرابة <span class="num">4</span> ساعات من التصحيح، خطوة بخطوة.</p>
+        </div>
+        <div class="stat3 fade-up d1" style="margin-block-start:12px">
+          <div><span class="tally sm"><b>24</b><span>/ 28</span></span><div class="tiny muted">رموز مفعّلة</div></div>
+          <div><span class="tally sm"><b>19</b><span>/ 24</span></span><div class="tiny muted">أنجزوا الواجب</div></div>
+          <div><span class="tally sm"><b>71</b><span>/ 100</span></span><div class="tiny muted">معدّل الصف</div></div>
+        </div>
+        <div class="section-title"><span class="h3">أكثر خطوات خسرها صفّك</span><button data-go="weak">التفاصيل</button></div>
+        <div class="card fade-up d2" style="padding-block:4px">
+          <div class="ls"><span class="semi">قلب إشارة التباين عند القسمة على سالب</span><span class="who"><span class="num">11</span> طالباً</span><div class="bar thin"><i style="width:58%"></i></div></div>
+          <div class="ls"><span class="semi">إشارة الحد الأوسط في التحليل</span><span class="who"><span class="num">8</span> طلاب</span><div class="bar thin"><i style="width:42%"></i></div></div>
+          <div class="ls"><span class="semi">لم يكتب مجموعة الحل</span><span class="who"><span class="num">7</span> طلاب</span><div class="bar thin"><i style="width:37%"></i></div></div>
+        </div>
+        <button class="btn primary fade-up d3" style="margin-block-start:14px" data-go="assign"><svg><use href="../assets/icons.svg#i-plus"/></svg>حدّد تدريب الأسبوع القادم</button>
+        <p class="disclaimer">غير رسمي · لا علاقة له بوزارة التربية</p>
+      </div>
+      <nav class="tabbar"><button aria-current="page" data-go="pulse"><svg><use href="../assets/icons.svg#i-home"/></svg>الصف</button><button data-go="assign"><svg><use href="../assets/icons.svg#i-paper"/></svg>الواجب</button><button data-go="pins"><svg><use href="../assets/icons.svg#i-users"/></svg>الرموز</button><button data-go="buy"><svg><use href="../assets/icons.svg#i-plus"/></svg>حزمة</button></nav>
+    </section>
+
+    <!-- 2. Teacher: weak by chapter -->
+    <section class="screen" id="weak" data-title="الأستاذ: الفصول الضعيفة">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">أين يخسر صفّك</div><div class="spacer40"></div></div>
+        <p class="muted small" style="margin-block-end:14px">نسبة الدرجات المفقودة من مجموع الدرجات في كل فصل، آخر <span class="num">4</span> أسابيع.</p>
+        <div class="card">
+          <div class="heat">
+            <span></span><span class="h">أسبوع <span class="num">1</span></span><span class="h">أسبوع <span class="num">2</span></span><span class="h">أسبوع <span class="num">3</span></span><span class="h">هذا</span>
+            <span class="semi">المتباينات</span><span class="c num" style="background:#F6C9C9">52</span><span class="c num" style="background:#F8D6D6">44</span><span class="c num" style="background:#FAE2E2">35</span><span class="c num" style="background:#FCEDED">27</span>
+            <span class="semi">التحليل</span><span class="c num" style="background:#F8D6D6">41</span><span class="c num" style="background:#F8D6D6">43</span><span class="c num" style="background:#FAE2E2">33</span><span class="c num" style="background:#FAE2E2">31</span>
+            <span class="semi">المعادلات</span><span class="c num" style="background:#FCEDED">24</span><span class="c num" style="background:#FCEDED">22</span><span class="c num" style="background:#FDF3F3">18</span><span class="c num" style="background:#FDF3F3">15</span>
+            <span class="semi">الإحداثيات</span><span class="c faint" style="background:var(--bg-sunken)">—</span><span class="c faint" style="background:var(--bg-sunken)">—</span><span class="c num" style="background:#F4BDBD">58</span><span class="c num" style="background:#F6C9C9">49</span>
+          </div>
+        </div>
+        <p class="tiny faint" style="margin-block-start:8px">— لم يُدرَّس بعد أو أقل من <span class="num">5</span> طلاب أجابوا.</p>
+        <div class="card tint" style="margin-block-start:14px"><p class="small"><b>المتباينات تتحسّن</b>: من <span class="num">52</span>% مفقودة إلى <span class="num">27</span>% خلال <span class="num">4</span> أسابيع. الإحداثيات الآن أضعف فصل.</p></div>
+        <div class="section-title"><span class="h3">مثال من خطوة شائعة (بلا اسم)</span></div>
+        <div class="card">
+          <div class="step bad" style="padding-block:4px"><span class="ico"><svg><use href="../assets/icons.svg#i-x"/></svg></span><div class="work" style="grid-row:1;grid-column:2"><span class="m"><i>m</i> = (8 − 2) / (1 − 4)</span><p class="small muted">طرح السينات بترتيب معاكس للصادات</p></div><span class="pts" style="grid-row:1;grid-column:3"><span class="num">9</span> طلاب</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Teacher: assign -->
+    <section class="screen has-cta" id="assign" data-title="الأستاذ: واجب الأسبوع">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">تدريب الأسبوع القادم</div><div class="spacer40"></div></div>
+        <p class="eyebrow">اقتراحنا من أخطاء صفّك</p>
+        <div class="chips" style="margin-block:10px 14px"><button class="chip on" data-toggle="ch">الإحداثيات</button><button class="chip" data-toggle="ch">التحليل</button><button class="chip" data-toggle="ch">المتباينات</button><button class="chip" data-toggle="ch">مختلط</button></div>
+        <div class="list">
+          <div class="qpick"><span class="box"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1"><div class="semi small">جد ميل المستقيم المار بـ <span class="m">(2, 3)</span> و <span class="m">(6, 11)</span></div><div class="tiny muted"><span class="num">3</span> درجات · <span class="badge sample" style="height:18px">نموذج تجريبي</span></div></div></div>
+          <div class="qpick"><span class="box"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1"><div class="semi small">اكتب معادلة المستقيم ميله <span class="m">−3</span> ويمر بـ <span class="m">(1, 4)</span></div><div class="tiny muted"><span class="num">4</span> درجات</div></div></div>
+          <div class="qpick"><span class="box"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1"><div class="semi small">المسافة بين <span class="m">(−1, 2)</span> و <span class="m">(5, 10)</span></div><div class="tiny muted"><span class="num">4</span> درجات</div></div></div>
+          <div class="qpick"><span class="box"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1"><div class="semi small">نقطة منتصف القطعة بين <span class="m">(3, −4)</span> و <span class="m">(7, 2)</span></div><div class="tiny muted"><span class="num">3</span> درجات</div></div></div>
+          <div class="qpick"><span class="box" style="background:var(--error-tint);color:var(--error)"><svg><use href="../assets/icons.svg#i-flag"/></svg></span><div style="flex:1"><div class="semi small">مراجعة: قلب إشارة التباين</div><div class="tiny muted">يعود لكل طالب خسرها فقط</div></div></div>
+        </div>
+        <div class="card flat" style="margin-block-start:12px;display:flex;justify-content:space-between;align-items:center"><span class="semi">آخر موعد</span><span class="chip">الخميس <span class="num">2026-12-10</span></span></div>
+      </div>
+      <div class="cta"><button class="btn primary" data-go="sent"><svg><use href="../assets/icons.svg#i-send"/></svg>أرسل لـ <span class="num">24</span> طالباً</button></div>
+    </section>
+
+    <!-- 4. Sent / share to channel -->
+    <section class="screen has-cta" id="sent" data-title="الأستاذ: تم الإرسال">
+      <div class="scroll" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+        <div class="fade-up" style="width:72px;height:72px;border-radius:24px;background:var(--success-tint);color:var(--success);display:grid;place-items:center;margin:0 auto 18px"><svg style="width:34px;height:34px"><use href="../assets/icons.svg#i-check"/></svg></div>
+        <h1 class="display fade-up d1">وصل التدريب لصفّك</h1>
+        <p class="muted fade-up d2" style="margin-block:8px 22px">يظهر لكل طالب في الصفحة الرئيسية حتى الخميس. نصحّح حلولهم، وأنت ترى النتيجة هنا.</p>
+        <div class="card fade-up d3" style="text-align:start">
+          <p class="small muted" style="margin-block-end:8px">رسالة جاهزة لقناتك (بلا أسماء)</p>
+          <p class="small">صفّ الخميس: صحّح وزاري <span class="num">112</span> حلاً هذا الأسبوع. خسارة الصف في المتباينات نزلت من <span class="num">52</span>% إلى <span class="num">27</span>%. تدريب هذا الأسبوع: الهندسة الإحداثية.</p>
+          <button class="btn secondary sm" style="margin-block-start:12px;width:100%"><svg><use href="../assets/icons.svg#i-copy"/></svg>انسخ</button>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary" data-go="student">شاهد ما يراه الطالب</button></div>
+    </section>
+
+    <!-- 5. Teacher: PINs -->
+    <section class="screen has-tabs" id="pins" data-title="الأستاذ: الرموز">
+      <div class="scroll">
+        <h1 class="display" style="margin-block:8px 4px">الرموز</h1>
+        <p class="muted small">حزمة <span class="num">25</span> + <span class="num">3</span> من حزمة سابقة. ترى رقم الرمز وأيام الإنجاز فقط.</p>
+        <div class="chips" style="margin-block:14px"><button class="chip on" data-toggle="pf">الكل · <span class="num">28</span></button><button class="chip" data-toggle="pf">لم يُفعَّل · <span class="num">4</span></button><button class="chip" data-toggle="pf">لم ينجز الواجب · <span class="num">5</span></button></div>
+        <div class="pins">
+          <div><div class="n num">#01</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#02</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+          <div><div class="n num">#03</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#04</div><div class="d"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div><div class="n num">#05</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div><div class="n num">#06</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#07</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#08</div><div class="d"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div><div class="n num">#09</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#10</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#11</div><div class="d"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div><div class="n num">#12</div><div class="d"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="off"><div class="n num faint">#25</div><div class="tiny faint">غير مفعّل</div></div>
+          <div class="off"><div class="n num faint">#26</div><div class="tiny faint">غير مفعّل</div></div>
+          <div class="off"><div class="n num faint">#27</div><div class="tiny faint">غير مفعّل</div></div>
+          <div class="off"><div class="n num faint">#28</div><div class="tiny faint">غير مفعّل</div></div>
+        </div>
+        <button class="btn secondary" style="margin-block-start:16px"><svg><use href="../assets/icons.svg#i-copy"/></svg>اطبع بطاقات الرموز غير المفعّلة</button>
+        <p class="tiny faint" style="margin-block-start:10px">إن أردت أسماء، اكتبها على بطاقاتك الورقية. نحن لا نخزّن اسم أي طالب.</p>
+      </div>
+      <nav class="tabbar"><button data-go="pulse"><svg><use href="../assets/icons.svg#i-home"/></svg>الصف</button><button data-go="assign"><svg><use href="../assets/icons.svg#i-paper"/></svg>الواجب</button><button aria-current="page" data-go="pins"><svg><use href="../assets/icons.svg#i-users"/></svg>الرموز</button><button data-go="buy"><svg><use href="../assets/icons.svg#i-plus"/></svg>حزمة</button></nav>
+    </section>
+
+    <!-- 6. Teacher: buy a pack -->
+    <section class="screen has-cta" id="buy" data-title="الأستاذ: شراء حزمة">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">حزمة رموز</div><div class="spacer40"></div></div>
+        <h1 class="display" style="margin-block:4px 6px">بطاقة موسم لكل طالب</h1>
+        <p class="muted small">صالحة حتى الدور الثاني والدور الخاص. نبض الصف مجاني مع أي حزمة.</p>
+        <div style="margin-block-start:16px">
+          <button class="pack on" data-toggle="pk"><div><div class="semi"><span class="num">25</span> رمزاً</div><div class="tiny muted"><span class="num">10,000</span> د.ع للرمز</div></div><div class="bold"><span class="num">250,000</span> <span class="small muted">د.ع</span></div></button>
+          <button class="pack" data-toggle="pk"><div><div class="semi"><span class="num">50</span> رمزاً</div><div class="tiny muted"><span class="num">9,000</span> د.ع للرمز</div></div><div class="bold"><span class="num">450,000</span> <span class="small muted">د.ع</span></div></button>
+          <button class="pack" data-toggle="pk"><div><div class="semi"><span class="num">100</span> رمز</div><div class="tiny muted"><span class="num">8,000</span> د.ع للرمز</div></div><div class="bold"><span class="num">800,000</span> <span class="small muted">د.ع</span></div></button>
+        </div>
+        <div class="card tint" style="margin-block-start:14px">
+          <p class="semi small" style="margin-block-end:8px">إن بعت الرمز بالسعر المقترح</p>
+          <div class="margin"><span>تبيع <span class="num">25</span> × <span class="num">20,000</span></span><span class="v"><span class="num">500,000</span> د.ع</span><span>تدفع لنا</span><span class="v">−<span class="num">250,000</span> د.ع</span><span class="semi">لك</span><span class="v" style="color:var(--success)"><span class="num">250,000</span> د.ع</span></div>
+        </div>
+        <p class="tiny faint" style="margin-block-start:10px">الدفع برابط wayl: كي كارد، FIB، زين كاش. الرموز تظهر بعد الدفع مباشرة.</p>
+      </div>
+      <div class="cta"><button class="btn primary">ادفع <span class="num">250,000</span> د.ع</button></div>
+    </section>
+
+    <!-- 7. Student home -->
+    <section class="screen has-tabs" id="student" data-title="الطالب: الرئيسية">
+      <div class="scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:14px">
+          <div class="role"><button data-go="pulse">الأستاذ</button><button class="on" data-go="student">الطالب</button></div>
+          <span class="badge"><span class="num">167</span>&nbsp;يوماً للوزاري</span>
+        </div>
+        <h1 class="h2" style="margin-block-end:12px">مساء الخير</h1>
+        <div class="teacher-set fade-up">
+          <div class="head"><span class="avatar">م</span><div style="flex:1"><div class="semi">من الأستاذ مصطفى</div><div class="small muted">تدريب الأسبوع · حتى الخميس</div></div><span class="tally sm"><b>3</b><span>/ 5</span></span></div>
+          <div class="tq"><span class="s ok"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1" class="small">ميل المستقيم المار بـ <span class="m">(2, 3)</span> و <span class="m">(6, 11)</span></div><span class="small bold" style="color:#146F40"><span class="num">3 / 3</span></span></div>
+          <div class="tq"><span class="s ok"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1" class="small">معادلة المستقيم ميله <span class="m">−3</span></div><span class="small bold" style="color:#146F40"><span class="num">4 / 4</span></span></div>
+          <div class="tq"><span class="s ok"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div style="flex:1" class="small">المسافة بين <span class="m">(−1, 2)</span> و <span class="m">(5, 10)</span></div><span class="small bold" style="color:#A12C2C"><span class="num">2 / 4</span></span></div>
+          <button class="tq" style="width:100%;text-align:start" data-go="sresult"><span class="s num">4</span><div style="flex:1" class="small semi">نقطة المنتصف بين <span class="m">(3, −4)</span> و <span class="m">(7, 2)</span></div><svg class="chev" style="width:18px;height:18px;color:var(--text-tertiary)"><use href="../assets/icons.svg#i-chev"/></svg></button>
+          <div class="tq"><span class="s num">5</span><div style="flex:1" class="small">مراجعة: قلب إشارة التباين</div></div>
+        </div>
+        <div class="section-title"><span class="h3">تدريبك الخاص</span><span class="small muted">اختياري</span></div>
+        <div class="list">
+          <button class="row"><div class="grow"><div class="semi">أخطائي</div><div class="small muted"><span class="num">3</span> مستحقة اليوم</div></div><svg class="chev"><use href="../assets/icons.svg#i-chev"/></svg></button>
+          <button class="row" data-go="parent"><div class="grow"><div class="semi">أرسل تقرير الأسبوع لأهلي</div><div class="small muted">بلا اسم، عبر واتساب</div></div><svg class="chev"><use href="../assets/icons.svg#i-chev"/></svg></button>
+        </div>
+        <p class="small faint" style="margin-block-start:14px">أستاذك يرى أنك أنجزت التدريب، ومعدّل الصف فقط. لا يرى صورك.</p>
+      </div>
+      <nav class="tabbar"><button aria-current="page" data-go="student"><svg><use href="../assets/icons.svg#i-home"/></svg>الرئيسية</button><button><svg><use href="../assets/icons.svg#i-notebook"/></svg>أخطائي</button><button><svg><use href="../assets/icons.svg#i-paper"/></svg>البنك</button><button><svg><use href="../assets/icons.svg#i-chart"/></svg>تقدّمي</button></nav>
+    </section>
+
+    <!-- 8. Student result -->
+    <section class="screen has-cta" id="sresult" data-title="الطالب: نتيجة سؤال">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">السؤال <span class="num">4</span> من واجب الأستاذ</div><div class="spacer40"></div></div>
+        <div class="card fade-up" style="text-align:center;padding:22px 16px">
+          <div class="tally"><b>3</b><span>/ 3</span></div>
+          <p class="h3" style="margin-block-start:6px">درجة كاملة.</p>
+          <p class="small muted">هذه أول مرة تأخذ نقطة المنتصف كاملة.</p>
+        </div>
+        <div class="card" style="margin-block-start:12px;padding-block:4px">
+          <div class="step ok"><span class="ico"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div class="work" style="grid-row:1;grid-column:2"><span class="m">M = ((3 + 7)/2 , (−4 + 2)/2)</span><p class="small muted">القانون صحيح.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">1</span> من <span class="num">1</span></span></div>
+          <div class="step ok"><span class="ico"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div class="work" style="grid-row:1;grid-column:2"><span class="m">= (10/2 , −2/2)</span><p class="small muted">الجمع صحيح.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">1</span> من <span class="num">1</span></span></div>
+          <div class="step ok"><span class="ico"><svg><use href="../assets/icons.svg#i-check"/></svg></span><div class="work" style="grid-row:1;grid-column:2"><span class="m">M = (5, −1)</span><p class="small muted">الناتج صحيح.</p></div><span class="pts" style="grid-row:1;grid-column:3">حصلت على <span class="num">1</span> من <span class="num">1</span></span></div>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary" data-go="student">التالي: السؤال <span class="num">5</span></button></div>
+    </section>
+
+    <!-- 9. Parent card -->
+    <section class="screen has-cta" id="parent" data-title="بطاقة الأهل مع كلمة الأستاذ">
+      <div class="scroll">
+        <div class="appbar"><button class="iconbtn" data-back aria-label="رجوع"><svg><use href="../assets/icons.svg#i-back"/></svg></button><div class="title">تقرير الأسبوع</div><div class="spacer40"></div></div>
+        <div class="pc fade-up">
+          <div class="pc-head"><p class="small" style="opacity:.75">وزاري · مع الأستاذ مصطفى</p><p class="h2" style="margin-block:6px 2px">أنجز واجب الأستاذ كاملاً</p><p class="small" style="opacity:.75"><span class="num">2026-11-28</span> – <span class="num">2026-12-04</span></p></div>
+          <div class="pc-grid">
+            <div><span class="tally sm"><b>5</b><span>/ 5</span></span><div class="tiny muted">واجب الأستاذ</div></div>
+            <div><span class="tally sm"><b>18</b><span>/ 22</span></span><div class="tiny muted">درجات الواجب</div></div>
+            <div><div style="font-size:26px;font-weight:700;color:var(--success)" class="num">+6</div><div class="tiny muted">درجات استرجعها</div></div>
+            <div><span class="tally sm"><b>4</b><span>/ 7</span></span><div class="tiny muted">أيام تدريب</div></div>
+          </div>
+          <div style="padding:16px"><p class="small"><b>الأسبوع القادم:</b> الهندسة الإحداثية، كما حدّد الأستاذ.</p><p class="tiny faint" style="margin-block-start:10px">لا اسم ولا رقم في هذه البطاقة. غير رسمي، لا علاقة له بوزارة التربية.</p></div>
+        </div>
+      </div>
+      <div class="cta"><button class="btn primary"><svg><use href="../assets/icons.svg#i-send"/></svg>أرسل عبر واتساب</button></div>
+    </section>
+
+    <div class="scrim"></div>
+  </div>
+</div>
+<script src="../assets/proto.js"></script>
+</body>
+</html>

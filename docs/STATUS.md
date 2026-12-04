@@ -1,5 +1,33 @@
 # Status
 
+## For Zaid (2026-12-04, product direction)
+
+**You asked for a product vision and direction first, then 2–3 real concepts. Both are done and live:**
+
+- **Compare the concepts and read the recommendation:** https://wizary.zaid-hasan.workers.dev/concepts/
+- Prototypes (phone-sized, RTL, clickable; the screen list is on the side on desktop): [A, Daily coach](https://wizary.zaid-hasan.workers.dev/concepts/a/) · [B, Exam simulator](https://wizary.zaid-hasan.workers.dev/concepts/b/) · [C, Teacher-powered](https://wizary.zaid-hasan.workers.dev/concepts/c/)
+- **Product truth:** `docs/product/STRATEGY.md` (vision, problem, personas, positioning, principles, A-to-Z journey, v1 vs later, pricing in IQD, cost, metrics, risks, the conflicts between the reports and how each was resolved). Concept write-ups: `docs/product/concepts.md`. Moodboards: `docs/design/moodboards/concept-{a,b,c}.md`.
+
+**Recommendation:** build **A, the Daily coach**, as the product (a plan to exam day, today's 5 on paper, photo marking step by step, the mistakes notebook, readiness from marked work, a weekly parent card). Make **B's full paper** its spring phase (a Friday paper from March, two a week in April and May). Give teachers **C's "class pulse"** free with every pack (aggregate numbers only). Build full C only if ≥ 3 teachers prepay by 2027-01-31.
+
+**What the competitor census changed (`docs/product/discovery/census.md`, pulled today):**
+- Photo marking of handwriting is **not unique** any more: علمني, أستبق and يلا ندرس all claim it, across all subjects. Our edge is now: grade-9 maths only, **each step's mark set by a maths teacher**, teacher wholesale (nobody else does it), no accounts.
+- A free app called **"Wizari - وزاري"** holds both store listings and wizari.org. The name is now an urgent decision.
+- The real incumbents and channel are free YouTube teachers (عباس علي الدراجي 1.31M subscribers). That is why C's hook is part of the recommendation.
+
+**Your decisions, in order** (detail in STRATEGY §14):
+1. Direction: A + B's spring paper + C's class pulse (recommended), or another concept.
+2. The name, given "Wizari - وزاري".
+3. Stop new product code until the three gates report (marking accuracy ≥ 90% on 50 items, ≥ 3 prepaid teachers, the backtest), except the diagnostic and the parent card?
+4. The verifying teacher, the first 6 papers, and the real paper format (duration, total, questions).
+5. Prices: 25,000 IQD direct, 20,000 via teacher, wholesale 10,000 / 9,000 / 8,000 (as built), 15,000 "last 90 days", round 2 free for holders.
+6. Free tier 1 marking a day (Haiku) instead of 3; caps 10 a day / 250 a season instead of 20 / 400. AI ≈ $0.004 per marking routed, ≤ $1 per pass.
+7. Test علمني, أستبق, يلا ندرس and ManarWay by hand on the same 10 handwritten solutions this week.
+
+**How verified:** every concept screen screenshotted at 390 × 844 with Playwright, checked and fixed (no horizontal scroll, no page errors, every mark tally reads `awarded / max`); `/concepts/` page at 390 and 1280; `wrangler dev` served `/concepts/`, `/concepts/a|b|c/`, assets and shots (200), while `/bank` (SPA fallback) and `/api/health` still answer as before. `npm run typecheck && npm test && npm run build` green (70 tests, digits check OK).
+
+**Not done / caveats:** the spine design skill named in DESIGN.md is not installed in this environment (no `.claude/skills`), so the prototypes follow DESIGN.md directly; the prototypes are light mode only; all questions are labelled samples; every usage number is ASSUMED until interviews.
+
 ## Morning summary (2026-12-04)
 
 Built tonight, all on `main`, each milestone green on `npm run typecheck && npm test && npm run build` (70 tests: 62 API on a real local D1/R2, 5 shared, 3 web):

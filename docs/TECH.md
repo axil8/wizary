@@ -44,6 +44,7 @@ apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, sr
   seed/seed.sql      sample bank content (draft-sample)
   test/              Vitest on real local D1/R2 (harness.ts)
 apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
+  public/concepts/   static product-concept prototypes (not the app): index.html, a/, b/, c/, assets/, shots/
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
 scripts/             check-digits.mjs (build fails on Arabic-Indic digits)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
@@ -174,6 +175,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | Worker requests | 100k/day | static assets are free; ~20 API calls per active student per day → ~5k students/day |
 | D1 | 5M rows read, 100k written/day | bank reads are small; counters are single-row upserts |
 | R2 | 10 GB-month, 1M class A ops/month | photos are ≤ 1.5 MB and deleted after marking |
+
+## 8b. Concept prototypes (`/concepts/`)
+
+- Plain static HTML in `apps/web/public/concepts/`. Vite copies `public/` into `dist/`, and the Worker serves it as static assets **before** the SPA fallback (`assets.run_worker_first` covers only `/api/*`; `not_found_handling: single-page-application` applies only when no file matches). No Worker or SPA change was needed, and the live app's routes are unchanged.
+- Self-contained: fonts are copied from `@fontsource/ibm-plex-sans-arabic` into `assets/fonts/`, icons in `assets/icons.svg`, one stylesheet `assets/proto.css` (tokens from DESIGN.md) and one script `assets/proto.js` (screen router; `#screen-id` deep links). No network calls, nothing stored, `noindex`.
+- Covered by `scripts/check-digits.mjs` (it scans `apps/web/dist`), so English digits only.
 
 ## 9. Run, test, deploy
 
