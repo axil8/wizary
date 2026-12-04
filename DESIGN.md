@@ -84,6 +84,6 @@ Kit components used: Button (primary / secondary / ghost), Chip, ListRow, Sheet,
 
 ## Known gaps
 - Studio tokens are still a draft (graduation pass pending in design-ops); values may move.
-- Dark mode tokens ship, but screens were checked in light only tonight.
+- Dark mode: checked on Question and Landing at 390 (2026-12-04); other screens only in light.
 - No Figma file yet; this build is code-first.
 - Chapter and topic names follow the 2023+ grade-9 maths book as best known; a teacher must confirm them.
