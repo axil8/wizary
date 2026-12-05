@@ -44,3 +44,14 @@ Standing rule for everything built here, until Zaid says otherwise: it is Zaid, 
 - No hires, teachers, human checkers, partners, field sales, interviews, quote calls or other third parties with people, in how the product is made, checked, sold or run.
 - Where a plan needs a person, replace it with an AI pipeline, desk research or self-serve flow plus Zaid's review, and say what is lost.
 - No spending on anything that isn't ready: free tiers only; any paid tool needs Zaid's yes in chat.
+
+## Several agents at once (Zaid, 2026-12-05)
+More than one agent may work here at the same time. The risks are duplicate work, two agents taking the same numbered file, and production changing under someone.
+1. **Claim before you build.** List open PRs and PRs merged in the last day. If one covers the same area or files, don't start: tell Zaid. Open a draft PR on your first push, titled with the area (e.g. `WIP: billing page`). Open PRs are the claims board.
+2. **No direct pushes to `main`.** Every change goes through a PR. `main` deploys live.
+3. **Production changes only by merging to `main`.** Never redeploy, promote or roll back by hand (dashboard, API or CLI) without Zaid's yes. A hand redeploy of an older build silently drops everything merged after it.
+4. **Merge one at a time.** Right before merging, merge the latest `origin/main` into your branch. If that touched files your PR changes, or the lockfile, rerun build and tests first.
+5. **Numbered files** (`apps/api/migrations/`): take the next number from `origin/main` right before committing, and check open PRs for the same number. Never edit a migration after it is merged.
+6. **At most 3 agents in this repo at once**, each in a different area (e.g. app, website, docs).
+7. **Never create, rotate or print** Cloudflare tokens or app secrets.
+8. **Who merges:** an agent may merge its own PR once CI is green on its latest commit and the steps above are done (Zaid, 2026-12-05). Anything that changes production by hand still needs his yes.
