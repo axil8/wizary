@@ -54,4 +54,4 @@ More than one agent may work here at the same time. The risks are duplicate work
 5. **Numbered files** (`apps/api/migrations/`): take the next number from `origin/main` right before committing, and check open PRs for the same number. Never edit a migration after it is merged.
 6. **At most 3 agents in this repo at once**, each in a different area (e.g. app, website, docs).
 7. **Never create, rotate or print** Cloudflare tokens or app secrets.
-8. **Who merges:** ask Zaid before merging a PR (until he decides otherwise).
+8. **Who merges:** an agent may merge its own PR once CI is green on its latest commit and the steps above are done (Zaid, 2026-12-05). Anything that changes production by hand still needs his yes.
