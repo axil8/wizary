@@ -1,0 +1,31 @@
+/* studio theme: <slug> — copy to the project as tokens/<slug>.css and import AFTER tokens/default.css.
+   Override only what changes. Delete lines you keep at default. Keep light AND dark. */
+
+:root {
+  /* type — one family per script; personality device #1 if the project uses a display face */
+  --font-sans: '<Family>', system-ui, sans-serif;
+  /* --font-arabic: '<Arabic family>', sans-serif; */
+  /* --font-display: '<Display family>', serif;   only if the project earns a display moment */
+
+  /* neutral temperature — replace the ramp (warm example shown; delete for cool default) */
+  --n-0: #FFFFFF; --n-25: #FCFBF9; --n-50: #F7F5F1; --n-100: #F0ECE5; --n-200: #E3DDD3; --n-300: #CFC6B9;
+  --n-400: #A3998A; --n-500: #776D5F; --n-600: #5A5146; --n-700: #433C34; --n-800: #2C2722; --n-900: #1B1815; --n-950: #110F0D;
+
+  /* accent — the one voltage */
+  --a-50: #; --a-100: #; --a-300: #; --a-500: #; --a-600: #; --a-700: #; --a-900: #;
+  --on-accent: #FFFFFF;
+
+  /* radius scale — only if the brand is rounder/sharper than default (8/12/16/24) */
+  /* --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px; */
+}
+
+:root[data-theme='dark'] {
+  /* re-point dark accent + tints if the accent ramp changed */
+  --accent: var(--a-300);
+  --accent-hover: #;
+  --accent-pressed: var(--a-500);
+  --accent-tint: rgba(0,0,0,.16);          /* accent at 16% */
+  --accent-tint-strong: rgba(0,0,0,.28);   /* accent at 28% */
+  --on-accent: var(--n-950);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { /* same block as above */ } }

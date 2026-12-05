@@ -1,0 +1,32 @@
+/* studio Button — tokens only. Variant/size via data attributes so it works in plain HTML and React. */
+.btn {
+  --_h: var(--control-md); --_px: var(--space-4); --_fs: var(--text-15); --_r: var(--button-radius, var(--radius-md));
+  --_bg: var(--accent); --_bg-hover: var(--accent-hover); --_bg-press: var(--accent-pressed); --_fg: var(--on-accent); --_bd: transparent;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  box-sizing: border-box; min-height: var(--_h); min-width: var(--touch-min); padding-inline: var(--_px);
+  border: var(--stroke) solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg);
+  font: var(--weight-semibold) var(--_fs) / 1 var(--font-sans); letter-spacing: var(--tracking-tight);
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.btn:lang(ar) { font-family: var(--font-arabic); }
+.btn[data-size="sm"] { --_h: var(--control-sm); --_px: var(--space-3); --_fs: var(--text-13); --_r: var(--button-radius, var(--radius-sm)); }
+.btn[data-size="lg"] { --_h: var(--control-lg); --_px: var(--space-5); --_fs: var(--text-16); --_r: var(--button-radius, var(--radius-lg)); }
+.btn[data-full] { width: 100%; }
+
+.btn[data-variant="secondary"] { --_bg: var(--bg-tertiary); --_bg-hover: var(--border-secondary); --_bg-press: var(--border-primary); --_fg: var(--text-primary); }
+.btn[data-variant="ghost"]     { --_bg: transparent; --_bg-hover: var(--bg-tertiary); --_bg-press: var(--border-secondary); --_fg: var(--text-primary); }
+.btn[data-variant="destructive"] { --_bg: var(--error); --_bg-hover: color-mix(in srgb, var(--error) 88%, black); --_bg-press: color-mix(in srgb, var(--error) 78%, black); --_fg: #fff; }
+
+@media (hover: hover) { .btn:hover:not(:disabled):not([aria-busy="true"]) { background: var(--_bg-hover); } }
+.btn:active:not(:disabled):not([aria-busy="true"]) { background: var(--_bg-press); transform: scale(.98); }
+.btn:focus-visible { outline: var(--focus-ring) solid var(--accent); outline-offset: 2px; }
+.btn:disabled { background: var(--bg-disabled); color: var(--text-disabled); cursor: not-allowed; }
+.btn[aria-busy="true"] { pointer-events: none; }
+.btn[aria-busy="true"] .btn__label { opacity: .6; }
+
+.btn__icon { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; }
+[dir="rtl"] .btn__icon[data-directional] { transform: scaleX(-1); }
+.btn__spinner { inline-size: var(--icon-sm); block-size: var(--icon-sm); border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: btn-spin .8s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
