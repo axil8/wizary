@@ -38,6 +38,15 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z7 — similar questions and the mistakes notebook (2026-12-05)
+
+- When a student loses marks, they can say which step went wrong, and the app offers a similar question straight away: first the same question with other numbers, then another from the same topic.
+- «أخطائي» now shows each lost step with its stored "why it loses marks" note, and brings the question back after 3 days, then 7, then 14. Solved in full the last time, it leaves the notebook.
+- Chapter readiness on the home screen counts only marked work, never opening a question or reading hints.
+- New practice questions, all written by code (no AI) and every step proven by the maths check: 24 grade-9 "same method, other numbers" questions (live as samples now), and 20 grade-12 scientific maths questions for chapters 1 to 5 (complex numbers, conics, uses of derivatives, integration, differential equations). The grade-12 set waits for the review queue (Z4). All labelled «نموذج تجريبي», never with a year. Chapter 6 (space geometry) is proofs, which the check can't prove, so none were made.
+- To confirm: the grade-12 chapter names follow the current ministry book as best known.
+- $0 per use. Details: `docs/TECH.md` "Practice" and §8c.
+
 ## Z3 — hints, worked solutions and "why" notes (2026-12-05)
 
 - Every question now teaches: three hints opened one at a time (where to start, the next step's goal, the next step written out), then the worked solution, which stays locked until the student has tried or used all three hints.
