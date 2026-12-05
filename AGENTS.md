@@ -18,7 +18,7 @@ These rules apply to every agent (Claude Code, Cursor, Codex and the rest). They
 
 - Never use the words "predicted", "مرشحات", "توقعات" or "leaks" for anything. The exam map is **history with dates**.
 - A bank item is either `past-paper` (must point at a `paper` row with year, round and a real public `source_url`) or `sample` (status `draft-sample`, shown with a visible «نموذج تجريبي» label, never with a year). The database enforces both with CHECK constraints.
-- Only `approved` items ship once real content exists (`SHOW_SAMPLES=0`). Approval needs a subject teacher.
+- Only `approved` items ship once real content exists (`SHOW_SAMPLES=0`). Approval is Zaid's, after the AI checks (two models plus a CAS for maths); no subject teacher (solo and AI only, below).
 - Textbook text and pages are never reproduced.
 - Always show the disclaimer: unofficial, not affiliated with the Ministry of Education.
 
