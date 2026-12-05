@@ -2,6 +2,12 @@
 
 **Date:** 4 Dec 2026 · Companion to `STRATEGY.md` (§12 holds the recommendation). Updated with `discovery/census.md`: photo marking of handwriting is already claimed by علمني, أستبق and يلا ندرس, so no concept can rest on "AI marks your photo" alone. Prototypes: `/concepts/` (source `apps/web/public/concepts/`). Moodboards: `docs/design/moodboards/concept-{a,b,c}.md`.
 
+> **Update, 5 Dec 2026 (`PLAN-2027.md` §F):** the scope is now grades 6, 9 and 12, launching with grade-12 maths. The work is solo and AI-only, and the product teaches as well as marks.
+> - **A (Daily coach)** stays the spine, with a hint ladder in every question.
+> - **B (Exam simulator)** matters more for grade 12: a weekly full subject paper from March.
+> - **C (Teacher-powered) and C+ (creator partner)** are dropped under the solo rule.
+> - Distribution without partners replaces C (`PLAN-2027.md` §G.2).
+
 All three share the same engine (photo marking against a verified, mark-split bank), the same rules (no personal data, no predictions, access through every round) and the same pass. They differ in **what the student opens the app for**, **who drives the rhythm**, and **who we sell to first**.
 
 Cost figures use the routed price from STRATEGY §9: ≈ $0.004 per marking, ceiling 250 markings ≈ $1 per pass. Build effort is measured against what M0–M7 already built. Everything about usage is ASSUMED.

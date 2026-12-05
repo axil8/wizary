@@ -6,6 +6,20 @@ Where this document and an older one disagree, this one wins. The older ones (`P
 
 Concepts and clickable prototypes: `/concepts/` on the live app (source `apps/web/public/concepts/`). The recommendation is in §12.
 
+> **Update, 5 Dec 2026: `PLAN-2027.md` overrides this file where they differ.** Zaid changed the brief:
+> - **Scope:** all three ministerial stages, grades 6, 9 and **12 (the most important)**. **Launch slice: grade-12 scientific maths, ~15 Feb 2027**; grade-9 maths in March; grade 6 from Sep 2027.
+> - **Solo and AI only** (now in `AGENTS.md`): no teachers, partners, checkers or interviews. That removes:
+>   - teacher packs and the class pulse (concept C);
+>   - the verifying teacher, replaced by an AI pipeline with a CAS and Zaid's review;
+>   - the teacher-prepay gate;
+>   - interviews.
+>   Distribution becomes SEO pages per past question, daily short video, share cards, referrals and our own Telegram channel.
+> - **It must teach, not only mark.** Principle 1 below is rewritten. The product now has worked solutions, a hint ladder, why a step loses marks, and similar questions, all on our own verified bank.
+> - **Grade 12 has only علمي and أدبي since 2023-24**, and 2026 had a **third round** (Nov). The pass now runs through the third round.
+> - **Prices:** 25,000 IQD per grade-12 subject, 50,000 for the scientific trio, 20,000 grade 9, 15,000 grade 6. No wholesale.
+>
+> Sections still written for grade 9 and teachers are kept as history where they don't contradict the plan. Lines that do contradict it are marked **[superseded]**.
+
 ---
 
 ## 1. Vision
@@ -58,7 +72,7 @@ The student uses it, the parent pays, the teacher sells. Full personas with sour
 
 ## 5. Principles
 
-1. **We mark; we don't solve.** Photo marking runs only on bank questions where we hold a teacher-verified solution and mark split. It keeps marking accurate, cheap and cacheable, and keeps us from becoming a homework-cheating tool.
+1. **We teach and mark on our own verified questions; we never solve a random photo.** (Rewritten 5 Dec; was "we mark; we don't solve".) Every bank question has a worked solution, a hint ladder that reveals one step at a time, notes on why common steps lose marks, and similar practice. All of it is written once in the content pipeline and checked by a second model and a CAS. Help never extends to an arbitrary photographed question. That keeps it from being a homework-cheating tool, and keeps the AI cost per student near zero.
 2. **Paper first.** The exam is on paper. Practice is on paper. The phone is the marker, not the notebook.
 3. **Every number has a maximum.** `6 / 10`, never `6`. The mark tally is the hero of every result.
 4. **Earned, not tapped.** Readiness, the parent card and the plan move only on marked work.
@@ -104,7 +118,12 @@ The team has built M0–M7 (`docs/STATUS.md`). v1 is "the last months" season, r
 
 **Content bar to sell:** 6 complete past papers (3 years × 2 rounds) verified by a teacher, covering every chapter. 400+ questions is the target, not the floor.
 
-**Gates before any sale** (from PRD §9, unchanged): marking agreement with a teacher ≥ 90% on 50 real items; ≥ 3 teachers prepay a 25-PIN pack by 31 Jan 2027; the backtest decides whether the map is ever promoted.
+**Gates before any sale** (rewritten 5 Dec, `PLAN-2027.md` §G.3):
+- **G1:** the AI pipeline's final answers agree with the CAS on ≥ 98% of items, and Zaid's sample finds no wrong solution.
+- **G2:** ≥ 90% of deliberately planted errors are caught at the right step.
+- **G4:** ≥ 1,000 weekly active students and ≥ 100 paid passes by 30 Apr 2027.
+
+No teacher gates.
 
 ## 8. Business model and pricing (IQD)
 
@@ -114,10 +133,10 @@ The team has built M0–M7 (`docs/STATUS.md`). v1 is "the last months" season, r
 |---|---|---|---|---|
 | **Free** | Everyone | 0 | Bank, plan, notebook, self-marking, diagnostic, **1 photo marking a day** (Haiku), parent card | Proves value; capped cost. |
 | **Season pass, grade-9 maths** | Parent (wayl link) | **25,000** | 10 markings a day, 250 a season, mock papers, round 2 and special round | Below Abwaab G9 (≈ 31k), a fraction of one month of tutoring (80k–150k), far below the 66k HEPIQ backlash line. |
-| **Season pass via a teacher** | Teacher, resold | Wholesale **10,000 / 9,000 / 8,000** per PIN (packs of 25 / 50 / 100 = 250k / 450k / 800k, as built); suggested resale **20,000** | Same as above | The teacher's 10k–12k margin pays for distribution; the parent pays less than direct. |
+| **[superseded: no wholesale]** Season pass via a teacher | Teacher, resold | Wholesale **10,000 / 9,000 / 8,000** per PIN (packs of 25 / 50 / 100 = 250k / 450k / 800k, as built); suggested resale **20,000** | Same as above | The teacher's 10k–12k margin pays for distribution; the parent pays less than direct. |
 | **Last 90 days** | Parent, from 20 Feb | **15,000** | Same pass, same end date | For late starters. |
 | **Round 2 only** | New buyers, Jun–Oct | **10,000** | Rounds 2 and special | Existing pass holders pay nothing: the kept promise is the marketing. |
-| **Class pulse** (teacher) | Free with any pack | 0 | Aggregate class view (§12) | The hook that makes the teacher resell. |
+| **[superseded]** Class pulse (teacher) | — | — | — | Dropped under the solo rule. |
 | **School licence** | Private schools | Later (2028) | n/a | Needs a sales motion. |
 
 **Payment rails:** cash to the teacher (≈ 85% of Iraqi payments are cash, REPORTED), and wayl links for parents (Qi, FIB, ZainCash behind them). No Apple/Google IAP in v1. Amounts are integer IQD; the wayl webhook takes the amount from our database.
@@ -181,13 +200,13 @@ The team has built M0–M7 (`docs/STATUS.md`). v1 is "the last months" season, r
 | 1 | **Marking accuracy on Arabic handwriting and maths notation** (transcription is the main failure in the research) | High / fatal | Capture guide + crop; mark only verified items; show uncertainty («غير متأكد من هذه الخطوة»); appeal to teacher review; **the 50-item gate before any sale**. |
 | 2 | **Rivals already mark handwriting** (علمني, أستبق, يلا ندرس; ManarWay claims "practice correction"). علمني grows +20K installs a month with local payment rails. | **Certain** / high | Never pitch "AI marks your photo" alone. Pitch per-step marks set by a teacher, grade-9 maths depth, teacher wholesale. Test علمني, أستبق and يلا ندرس by hand on the same 10 handwritten solutions (decision 7). Re-check monthly. |
 | 2b | **Name collision**: "Wizari - وزاري" (free, live since Aug 2026) holds both store listings and wizari.org. | Certain / medium | Decide the name before any public launch (decision 2). |
-| 3 | **Teachers don't resell** | Medium / fatal | The money gate; the free class pulse as the hook; direct wayl link as a backup. |
+| 3 | **Organic distribution is too slow** (no teacher channel; rivals started earlier) | High / fatal | SEO pages per past question, daily short video, share cards and referrals; gate G4 decides whether to keep adding subjects (`PLAN-2027.md` §G.2). |
 | 4 | **Free gravity** (ChatGPT, Gauth, free PDFs) | High / high | "We mark, we don't solve." The first marking must find a real lost mark. |
 | 5 | **Regulation** (MoE licensing; parliament hostile to paid platforms) | Medium / high | Low price; never expire on failure; never "official"; one lawyer conversation (decision 10). |
 | 6 | **Leak association** | Low / fatal | No predictions; dated history only; quiet mode during exams; nobody near exam committees. |
-| 7 | **No verifying teacher** | High / high | Pay one teacher per verified paper; 6 papers is enough to launch. |
+| 7 | **AI-verified content is wrong, or our mark split differs from the ministry's** | Medium / high | Two models + a CAS + Zaid's 10% sample; students' reports hide an item after 3; never claim the exact ministry split (`PLAN-2027.md` §D.3). |
 | 8 | **AI cost blowout** | Low / medium | Haiku-only free tier; caps built; Console spend cap. |
-| 9 | **Payment friction** (cash economy) | High / medium | Teacher PIN (cash) first; wayl for parents. |
+| 9 | **Payment friction** (cash economy; no teacher cash route) | High / medium | wayl links (Qi, FIB, ZainCash); a family gift code; accept the lower conversion. |
 | 10 | **Minors' privacy** (a parent card or a photo leaks identity) | Low / high | No names anywhere; photos deleted after marking; card links unguessable and expiring; teacher sees PIN numbers only. |
 | 11 | **Seasonality** | Certain / medium | Accept it; round-2 tail; more subjects and grade 12 later. |
 | 12 | **Readiness misread as a prediction** ("you will get 68") | Medium / medium | Readiness describes your own marked work, never the paper; copy says «جاهزيتك من أوراقك المصحّحة». |
@@ -208,7 +227,7 @@ Three genuinely different answers to "how does Wizary deliver the vision?" Full 
 
 - **A is the spine** because the vision is a loop ("fix it until it sticks"), the loop needs daily contact, and most of A is already built.
 - **B becomes a phase, not a product:** from March the plan schedules a Friday paper; in April–May, two a week. A weak student (Ali) never meets a 2-hour paper in week one.
-- **C becomes the hook, not the product, and the census makes it non-negotiable:** the incumbents are free YouTube teachers with 1–5M reach, every app rival sells direct to students, and nobody sells teacher wholesale. **Launch through one creator partner:** a grade-9 maths teacher with a YouTube or Telegram audience (the census lists عباس علي الدراجي at 1.31M subscribers with 1.7M–2.8M views per review, علي صادق at 5.21M and 339K on Telegram, and mid-tier channels at 90K–700K). Their channel sells their own PIN packs; their students get "the teacher's weekly set" inside A; they keep the wholesale margin. One partner with reach beats 15 cold pitches. Every pack comes with a free "class pulse" (activated PINs, marked answers this week, the class's top 3 lost steps; no individual data beyond PIN numbers). Full assigning and a class gradebook wait until ≥ 3 teachers have prepaid (the money gate tells us if C is worth building).
+- **[superseded 5 Dec]** C (teacher hook and creator partner) is dropped under the solo rule. Its idea survives only as a public, name-free "where students lose marks this week" post for our own channels. For grade 12, B matters more: one full subject paper a week from March (`PLAN-2027.md` §F).
 
 ## 13. Conflicts between the reports, resolved
 
@@ -231,23 +250,11 @@ Three genuinely different answers to "how does Wizary deliver the vision?" Full 
 
 ## 14. Decisions for Zaid
 
-In order of what blocks the most.
+**Superseded by `PLAN-2027.md` §H (5 Dec 2026).** Those decisions replace the list that was here. The ones that still stand from it:
+- the name (now recommended: خطوة);
+- the free tier of 1 marking a day and the caps of 10 a day and 250 a season;
+- the parent card;
+- a legal check on licensing (desk research only, under the solo rule);
+- Workers Paid at about 5,000 active students.
 
-1. **Pick the direction.** Recommended: A as the product, B as its spring phase, C's class pulse as the hook (§12). Alternatives are in `/concepts/`.
-2. **The name, now.** A free app called "Wizari - وزاري" holds both store listings and wizari.org (census §2.5), and «وزاري» could also be read as official. Candidates (store names, domains and trademarks **not checked**; check before choosing):
-   - **خطوة** (Khatwa, "step"): says per-step marking; short; easy to say on YouTube.
-   - **سُلَّم** (Sullam, from سلّم التصحيح, "the marking scheme"): what teachers call the mark split.
-   - **مصحّحي** (Musahhihi, "my marker"): says exactly what it does; personal.
-   - **الدرجة الكاملة** (Full Mark): the goal in the student's words.
-   - **ورقتي** (Waraqti, "my paper"): paper-first; pairs with the photo.
-   Recommendation: **خطوة**, with the subtitle «مصحّح رياضيات الثالث المتوسط».
-3. **Stop new product code until the three gates report?** Recommended yes, except the diagnostic and the parent card, which are also the test instruments.
-4. **The verifying teacher**, the price per paper, and the first 6 papers (years and rounds). Also the real paper format: duration, total marks, question count, choices. This blocks the mock and readiness.
-5. **Prices:** 25k direct, 20k via teacher, 10k/9k/8k wholesale, 15k "last 90 days", 10k round 2 for new buyers. Test with 2 teachers and 5 parents before publishing.
-6. **Free tier:** 1 marking a day (Haiku) instead of 3 (built). Needs a one-line change in `packages/shared/src/limits.ts` when you agree.
-7. **Caps:** 10 a day / 250 a season instead of 20 / 400 (built).
-8. **Rivals by hand this week:** علمني Gold ($9.99), أستبق Pro ($9.99), يلا ندرس and ManarWay, all on the same 10 photographed handwritten solutions. Does any of them mark per step against real marks?
-9. **Parent card:** a WhatsApp-shared link with no names, expiring after 14 days. Comfortable?
-10. **Interviews:** 5 students, 5 parents, 3 teachers in Baghdad in December. Every ASSUMED line depends on it.
-11. **Legal:** does a paid grade-9 practice product need an MoE e-learning licence? One lawyer conversation.
-12. **Workers Paid ($5 a month)** at about 5,000 active students: your call when we get there.
+Interviews, the verifying teacher and teacher pricing are gone under the solo rule.

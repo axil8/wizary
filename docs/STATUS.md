@@ -1,6 +1,38 @@
 # Status
 
-## For Zaid (2026-12-04, product direction)
+## For Zaid (2026-12-05, the 2027 plan: three stages, solo, AI only)
+
+**Read first:** `docs/product/PLAN-2027.md`. It replaces the grade-9-only scope and the teacher channel; `STRATEGY.md` and `concepts.md` are updated to match. Evidence: `docs/product/discovery/exams-2026.md` (the three exams) and `discovery/census-grade12-grade6.md` (the grade-12 and grade-6 market).
+
+**Recommendation:**
+- **Launch with grade-12 scientific maths about 15 Feb 2027.** Then physics and chemistry plus grade-9 maths with real papers (March), literary maths (April), and grade 6 plus biology genetics problems in the 2027-28 season. No AI marking of Arabic, English or Islamic essays in 2027.
+- **The product teaches on our own verified questions:** worked solutions, a stored hint ladder, why a step loses marks, similar questions, then step marking. It never solves a random photo.
+- **Content is made by an AI pipeline:** two models plus a symbolic maths check (CAS), with you reviewing the flagged items and a 10% sample. Our mark split is labelled «توزيع تقريبي على نمط الوزاري».
+- **Distribution without partners:** a public page per past-paper question, a daily short video, name-free share cards, referrals, our own Telegram channel. Expect a slow start.
+- **Prices:** 25,000 IQD per grade-12 subject, 50,000 for the scientific trio, 20,000 grade 9, 15,000 grade 6. AI cost ≈ $0.55 per subject pass typical, ≈ $1.60 ceiling.
+
+**Key facts found:**
+- Grade 12 has had only علمي and أدبي since 2023-24.
+- 749,454 grade-12 candidates in 2026; medicine needed 99.67.
+- A third round ran in Nov 2026.
+- Grade-12 courses sell for 75,000–350,000 IQD per subject.
+- Four apps already photo-mark grade-12 answers, but none shows marks per step.
+
+**Your decisions (PLAN §H):**
+1. The launch slice.
+2. The name: **خطوة** recommended, because "Wizari - وزاري" owns our current name.
+3. Change the AGENTS.md rule "approval needs a subject teacher" to "AI pipeline + Zaid's review".
+4. Content spending: about $50–100 a subject on the API, or $0 using Claude Code.
+5. The "approximate mark split" wording.
+6. Prices.
+7. Drop teacher packs and accept losing the cash route.
+8. About 30 minutes a day for videos.
+9. Literary maths.
+10. Later spending (Play Store $25, Workers Paid).
+
+**Not done:** `discovery/international.md` had not landed when the plan was written; PLAN §9 lists what to check against it. 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
+
+## Earlier: product direction and concepts (2026-12-04)
 
 **You asked for a product vision and direction first, then 2–3 real concepts. Both are done and live:**
 
