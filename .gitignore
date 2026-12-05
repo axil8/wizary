@@ -8,3 +8,4 @@ coverage/
 screenshots/
 *.png
 !apps/web/public/*.png
+__pycache__/

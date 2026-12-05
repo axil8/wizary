@@ -1,0 +1,248 @@
+"""Run every check on one paper and write report.json + report.md.
+
+Verdict per question:
+  verified      solver A and solver B give the same final answer, the CAS agrees where it can
+                compute the answer itself, every machine-checkable step of A holds, and A's marks
+                add up to the question's marks.
+  needs-review  anything else; the reasons are listed. These go to Zaid's review queue.
+Independently, a deterministic 10% of questions is sampled for Zaid's spot check.
+"""
+from __future__ import annotations
+
+import hashlib
+from datetime import date
+from typing import Any
+
+from . import checks
+from .cas import Result
+
+SAMPLE_RATE = 10  # percent
+
+
+def sampled(paper_id: str, qid: str) -> bool:
+    h = int(hashlib.sha256(f"{paper_id}:{qid}".encode()).hexdigest(), 16)
+    return h % 100 < SAMPLE_RATE
+
+
+def _run_steps(sol: dict[str, Any] | None) -> list[dict[str, Any]]:
+    out = []
+    for i, st in enumerate((sol or {}).get("steps") or [], 1):
+        results = []
+        for c in st.get("checks") or []:
+            r = checks.run_check(c)
+            results.append({"check": c, **r.as_dict()})
+        out.append({"step": i, "marks": st.get("marks", 0), "has_key": st.get("key") is not None, "results": results})
+    return out
+
+
+def _step_summary(steps: list[dict[str, Any]]) -> dict[str, int]:
+    s = {"steps": len(steps), "checked": 0, "passed": 0, "failed": 0, "undecided": 0, "numeric_only": 0}
+    for st in steps:
+        real = [r for r in st["results"] if r["method"] != "skipped"]
+        if not real:
+            continue
+        s["checked"] += 1
+        if any(r["ok"] is False for r in real):
+            s["failed"] += 1
+        elif any(r["ok"] is None for r in real):
+            s["undecided"] += 1
+        else:
+            s["passed"] += 1
+            if any(r["method"] == "numeric" for r in real):
+                s["numeric_only"] += 1
+    return s
+
+
+def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, Any] | None, paper_id: str) -> dict[str, Any]:
+    reasons: list[str] = []
+    a_steps, b_steps = _run_steps(a), _run_steps(b)
+    a_sum, b_sum = _step_summary(a_steps), _step_summary(b_steps)
+    if a is None:
+        reasons.append("solver A has no solution")
+    if b is None:
+        reasons.append("solver B has no solution")
+
+    marks_a = sum(st.get("marks", 0) for st in (a or {}).get("steps") or [])
+    if a is not None and marks_a != q["marks"]:
+        reasons.append(f"A's step marks add to {marks_a}, the question is worth {q['marks']}")
+
+    cas_final: dict[str, Any] | None = None
+    cas_a = cas_b = None
+    if q.get("cas_task"):
+        try:
+            cas_final = checks.solve_task(q["cas_task"])
+        except Exception as exc:
+            reasons.append(f"the CAS could not compute the answer itself ({type(exc).__name__}: {exc})")
+        if cas_final:
+            ode = q.get("ode") or q["cas_task"].get("ode")
+            cas_a = checks.compare_finals((a or {}).get("final"), cas_final, ode) if a else None
+            cas_b = checks.compare_finals((b or {}).get("final"), cas_final, ode) if b else None
+            if cas_a is not None and cas_a.ok is not True:
+                reasons.append(f"A's final answer does not match the CAS ({cas_a.note or cas_a.method})")
+            if cas_b is not None and cas_b.ok is not True:
+                reasons.append(f"B's final answer does not match the CAS ({cas_b.note or cas_b.method})")
+
+    ab: Result | None = None
+    is_proof = q.get("answer_kind") == "proof"
+    if a and b:
+        ab = checks.compare_finals(a.get("final"), b.get("final"), q.get("ode"))
+        if not is_proof and ab.ok is not True:
+            reasons.append(f"A and B disagree on the final answer ({ab.note or ab.method})")
+
+    unkeyed = [n for n, st in enumerate((a or {}).get("steps") or [], 1) if st.get("marks", 0) > 0 and st.get("key") is None]
+    if unkeyed:
+        reasons.append(f"A's marked steps {unkeyed} have no key, so the self-check can't mark them")
+    if a_sum["failed"]:
+        reasons.append(f"{a_sum['failed']} of A's steps fail the CAS check")
+    if b_sum["failed"]:
+        reasons.append(f"{b_sum['failed']} of B's steps fail the CAS check")
+    if a_sum["undecided"]:
+        reasons.append(f"{a_sum['undecided']} of A's step checks could not be decided")
+    if is_proof and a_sum["checked"] == 0:
+        reasons.append("proof with no machine-checkable step")
+    if (a or {}).get("confidence") == "low" or (b or {}).get("confidence") == "low":
+        reasons.append("a solver marked its own confidence low")
+
+    verdict = "needs-review" if reasons else "verified"
+    return {
+        "id": q["id"],
+        "number": q["number"],
+        "marks": q["marks"],
+        "answer_kind": q.get("answer_kind"),
+        "verdict": verdict,
+        "reasons": reasons,
+        "sampled_for_review": sampled(paper_id, q["id"]),
+        "finals": {"A": (a or {}).get("final"), "B": (b or {}).get("final"), "CAS": cas_final},
+        "agreement": {
+            "A_vs_B": ab.as_dict() if ab else None,
+            "A_vs_CAS": cas_a.as_dict() if cas_a else None,
+            "B_vs_CAS": cas_b.as_dict() if cas_b else None,
+        },
+        "steps": {"A": a_sum, "B": b_sum},
+        "step_detail": {"A": a_steps, "B": b_steps},
+    }
+
+
+def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
+    finals = [i for i in items if i["answer_kind"] != "proof"]
+    with_cas = [i for i in finals if i["agreement"]["A_vs_CAS"] is not None]
+    cas_ok = [i for i in with_cas if i["agreement"]["A_vs_CAS"]["ok"] is True]
+    with_ab = [i for i in finals if i["agreement"]["A_vs_B"] is not None]
+    ab_ok = [i for i in with_ab if i["agreement"]["A_vs_B"]["ok"] is True]
+
+    def confirmed(i: dict[str, Any]) -> bool:
+        cas_r = i["agreement"]["A_vs_CAS"]
+        if cas_r is not None:
+            return cas_r["ok"] is True
+        ab_r = i["agreement"]["A_vs_B"]
+        return bool(ab_r and ab_r["ok"] is True and i["steps"]["A"]["failed"] == 0)
+
+    g1_ok = [i for i in finals if confirmed(i)]
+    steps_checked = sum(i["steps"]["A"]["checked"] for i in items)
+    steps_total = sum(i["steps"]["A"]["steps"] for i in items)
+    steps_failed = sum(i["steps"]["A"]["failed"] for i in items)
+    marked = [st for i in items for st in i["step_detail"]["A"] if st["marks"] > 0]
+    keyed = [st for st in marked if st["has_key"]]
+
+    def pct(n: int, d: int) -> float | None:
+        return round(100 * n / d, 1) if d else None
+
+    return {
+        "questions": len(items),
+        "verified": sum(i["verdict"] == "verified" for i in items),
+        "needs_review": sum(i["verdict"] == "needs-review" for i in items),
+        "sampled_for_review": sum(i["sampled_for_review"] for i in items),
+        "review_queue": sum(i["verdict"] == "needs-review" or i["sampled_for_review"] for i in items),
+        "g1": {
+            "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+            "confirmed": len(g1_ok), "of": len(finals), "percent": pct(len(g1_ok), len(finals)), "target_percent": 98.0,
+            "passes": (pct(len(g1_ok), len(finals)) or 0) >= 98.0,
+        },
+        "a_vs_cas": {"agree": len(cas_ok), "of": len(with_cas), "percent": pct(len(cas_ok), len(with_cas))},
+        "a_vs_b": {"agree": len(ab_ok), "of": len(with_ab), "percent": pct(len(ab_ok), len(with_ab))},
+        "steps_A": {"total": steps_total, "machine_checked": steps_checked, "failed": steps_failed,
+                    "coverage_percent": pct(steps_checked, steps_total)},
+        "rubric_A": {"marked_steps": len(marked), "with_key": len(keyed), "percent": pct(len(keyed), len(marked)),
+                     "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"},
+    }
+
+
+def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[str, Any] | None) -> dict[str, Any]:
+    pid = questions["paper"]["id"]
+    sa = (sol_a or {}).get("solutions") or {}
+    sb = (sol_b or {}).get("solutions") or {}
+    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid) for q in questions["questions"]]
+    return {
+        "schema": "wizary.pipeline.report/1",
+        "paper": questions["paper"],
+        "solvers": {
+            "A": {k: (sol_a or {}).get(k) for k in ("model", "prompt", "created_at")},
+            "B": {k: (sol_b or {}).get(k) for k in ("model", "prompt", "created_at")},
+        },
+        "generated_on": date.today().isoformat(),
+        "metrics": metrics(items),
+        "items": items,
+    }
+
+
+def _fmt_final(f: dict[str, Any] | None) -> str:
+    if not f:
+        return "none"
+    k = f.get("kind")
+    if k in ("set",):
+        return "{" + ", ".join(str(v) for v in f.get("values", [])) + "}"
+    if k == "tuple":
+        return "(" + ", ".join(str(v) for v in f.get("values", [])) + ")"
+    if k == "proof":
+        return "proof"
+    return str(f.get("value"))
+
+
+def to_markdown(rep: dict[str, Any]) -> str:
+    p, m = rep["paper"], rep["metrics"]
+    title = p.get("title") or p["id"]
+    src = p.get("source_url") or "none (sample content)"
+    lines = [
+        f"# Pipeline report: {title}",
+        "",
+        f"- Paper: `{p['id']}` ({p['kind']}), source: {src}",
+        f"- Solver A: {rep['solvers']['A'].get('model')}; solver B: {rep['solvers']['B'].get('model')}",
+        f"- Generated {rep['generated_on']} by `python3 scripts/pipeline/run.py`",
+        "",
+        "## Numbers",
+        "",
+        f"- **G1 (target ≥ 98%): {m['g1']['percent']}%**, {m['g1']['confirmed']} of {m['g1']['of']} final answers confirmed ({'passes' if m['g1']['passes'] else 'below target'}).",
+        f"- Solver A vs the CAS's own answer: {m['a_vs_cas']['agree']} of {m['a_vs_cas']['of']} ({m['a_vs_cas']['percent']}%).",
+        f"- Solver A vs solver B: {m['a_vs_b']['agree']} of {m['a_vs_b']['of']} ({m['a_vs_b']['percent']}%).",
+        f"- Solver A's steps: {m['steps_A']['machine_checked']} of {m['steps_A']['total']} machine-checked ({m['steps_A']['coverage_percent']}%), {m['steps_A']['failed']} failed.",
+        f"- Cheap-marking rubric: {m['rubric_A']['with_key']} of {m['rubric_A']['marked_steps']} marked steps have a CAS key ({m['rubric_A']['percent']}%).",
+        f"- Verdicts: {m['verified']} verified, {m['needs_review']} need review; {m['sampled_for_review']} sampled at random (10%). Zaid's queue: **{m['review_queue']}**.",
+        "",
+        "## For Zaid: items to review",
+        "",
+    ]
+    queue = [i for i in rep["items"] if i["verdict"] == "needs-review" or i["sampled_for_review"]]
+    if not queue:
+        lines.append("Nothing to review.")
+    for i in queue:
+        why = "; ".join(i["reasons"]) if i["reasons"] else "random 10% spot check"
+        lines += [
+            f"### {i['number']} (`{i['id']}`, {i['marks']} marks): {i['verdict']}",
+            "",
+            f"- Why: {why}",
+            f"- A: `{_fmt_final(i['finals']['A'])}` · B: `{_fmt_final(i['finals']['B'])}` · CAS: `{_fmt_final(i['finals']['CAS'])}`",
+        ]
+        for who in ("A", "B"):
+            for st in i["step_detail"][who]:
+                for r in st["results"]:
+                    if r["ok"] is False or (r["ok"] is None and r["method"] == "error"):
+                        lines.append(f"- {who} step {st['step']}: {r.get('note') or r['method']}")
+        lines.append("")
+    lines += ["## All items", "", "| Question | Marks | Verdict | A | B | CAS | A steps checked |", "|---|---|---|---|---|---|---|"]
+    for i in rep["items"]:
+        s = i["steps"]["A"]
+        lines.append(
+            f"| {i['number']} | {i['marks']} | {i['verdict']}{' · sampled' if i['sampled_for_review'] else ''} | `{_fmt_final(i['finals']['A'])}` | `{_fmt_final(i['finals']['B'])}` | `{_fmt_final(i['finals']['CAS'])}` | {s['checked']}/{s['steps']} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
