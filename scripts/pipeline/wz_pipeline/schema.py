@@ -19,13 +19,16 @@ import re
 from typing import Any
 
 from .cas import P, ParseError, parse_equation
+from .science import in_unit
+from .science import parse_equation as parse_chem
 from .text import banned_words, has_indic_digits
 
 QUESTIONS_SCHEMA = "wizary.pipeline.questions/1"
 SOLUTIONS_SCHEMA = "wizary.pipeline.solutions/1"
-ANSWER_KINDS = {"value", "set", "interval", "equation", "antiderivative", "ode_solution", "tuple", "choice", "text", "proof", "quantity"}
+ANSWER_KINDS = {"value", "set", "interval", "equation", "antiderivative", "ode_solution", "tuple", "choice", "text", "proof", "quantity", "chem_equation"}
 CHECK_TYPES = {"equal", "chain", "equation_equiv", "solve", "derivative", "integral", "limit", "eval",
-               "satisfies", "inequality", "ode", "units", "balanced", "note"}
+               "satisfies", "inequality", "ode", "units", "balanced", "note",
+               "dimensions", "molar_mass", "stoich", "approx"}
 ROUNDS = {1, 2, 3}  # 3 = the third (or special) round
 
 
@@ -107,6 +110,13 @@ def validate_solutions(doc: dict[str, Any], questions: dict[str, Any]) -> list[s
         final = s.get("final") or {}
         if final.get("kind") not in ANSWER_KINDS:
             errs.append(f"{qid}: final.kind {final.get('kind')!r} unknown")
+        if final.get("kind") == "quantity" and in_unit(str(final.get("value")), final.get("unit")) is None:
+            errs.append(f"{qid}: final quantity {final.get('value')!r} cannot be written in unit {final.get('unit')!r}")
+        if final.get("kind") == "chem_equation":
+            try:
+                parse_chem(str(final.get("value")))
+            except ValueError as exc:
+                errs.append(f"{qid}: final equation does not read ({exc})")
         for h in s.get("hints") or []:
             errs.extend(f"{qid} hint: {e}" for e in _text_rules(h))
     return errs

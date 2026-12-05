@@ -13,7 +13,7 @@ import hashlib
 from datetime import date
 from typing import Any
 
-from . import checks
+from . import checks, science
 from .cas import Result
 
 SAMPLE_RATE = 10  # percent
@@ -31,6 +31,9 @@ def _run_steps(sol: dict[str, Any] | None) -> list[dict[str, Any]]:
         for c in st.get("checks") or []:
             r = checks.run_check(c)
             results.append({"check": c, **r.as_dict()})
+        km = science.key_matches_step(st)
+        if km is not None:
+            results.append({"check": {"type": "key"}, **km.as_dict()})
         out.append({"step": i, "marks": st.get("marks", 0), "has_key": st.get("key") is not None, "results": results})
     return out
 
