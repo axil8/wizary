@@ -47,7 +47,7 @@ export function Pin() {
         <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h1 className="type-title" style={{ margin: 0 }}>أدخل رمز الاشتراك</h1>
           <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            تحصل على الرمز من مدرّسك. يعمل الرمز على جهازين كحد أقصى حتى نهاية امتحانات الدور الثاني.
+            تحصل على الرمز من مدرّسك. يعمل الرمز على جهازين كحد أقصى حتى نهاية امتحانات الدور الثالث (تشرين الثاني).
           </p>
         </div>
         <div className="field">

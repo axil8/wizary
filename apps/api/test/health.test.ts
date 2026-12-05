@@ -39,7 +39,7 @@ describe('skeleton', () => {
   });
 
   it('rejects an approved sample question at the database level', async () => {
-    await env.DB.prepare("INSERT INTO topic VALUES ('t1', 1, 'c', 't', 1)").run();
+    await env.DB.prepare("INSERT INTO topic VALUES ('t1', 'g9-math', 1, 'c', 't', 1)").run();
     const bad = env.DB.prepare(
       "INSERT INTO question (id, topic_id, text_md, marks, difficulty, status, source_kind, created_at, updated_at) VALUES ('x', 't1', 'q', 5, 1, 'approved', 'sample', 0, 0)",
     ).run();

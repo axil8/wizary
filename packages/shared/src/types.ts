@@ -2,10 +2,40 @@
 
 export type QuestionStatus = 'draft' | 'draft-sample' | 'approved' | 'rejected';
 export type SourceKind = 'sample' | 'past-paper';
-export type Round = 1 | 2;
+/** 1 = الدور الأول, 2 = الدور الثاني, 3 = special round (التكميلي, Oct), 4 = third round (الدور الثالث, Nov). */
+export type Round = 1 | 2 | 3 | 4;
+export type Stage = 6 | 9 | 12;
+/** Grades 6 and 9 have one track; grade 12 is علمي or أدبي (the احيائي/تطبيقي split ended in 2023-24). */
+export type Branch = 'general' | 'scientific' | 'literary';
+/** How a subject is marked: worked steps, short answers (keyword rubric), multiple choice (no AI), essay (not in 2027). */
+export type MarkingKind = 'steps' | 'short' | 'choice' | 'essay';
+
+/** One examined subject of one stage and branch, e.g. grade-12 scientific maths. */
+export interface ExamSubject {
+  id: string;
+  stage: Stage;
+  branch: Branch;
+  subject: string;
+  nameAr: string;
+  markingKind: MarkingKind;
+  /** Open to students (content and marking exist). */
+  live: boolean;
+  sort: number;
+}
+
+/**
+ * What a PIN paid for: one exam subject, or (examSubjectId null) every subject of a stage and branch,
+ * including subjects that go live later.
+ */
+export interface Entitlement {
+  stage: Stage;
+  branch: Branch;
+  examSubjectId: string | null;
+}
 
 export interface Topic {
   id: string;
+  examSubjectId: string;
   chapterNo: number;
   chapterName: string;
   name: string;
@@ -21,6 +51,10 @@ export interface SolutionStep {
 export interface QuestionSummary {
   id: string;
   topicId: string;
+  examSubjectId: string;
+  stage: Stage;
+  branch: Branch;
+  subject: string;
   textMd: string;
   marks: number;
   difficulty: 1 | 2 | 3;
@@ -36,6 +70,8 @@ export interface QuestionDetail extends QuestionSummary {
   steps: SolutionStep[];
   sourceNote: string | null;
   sourceUrl: string | null;
+  /** How this question's subject is marked; photo marking exists only for 'steps'. */
+  markingKind: MarkingKind;
 }
 
 export interface StepVerdict {
@@ -67,6 +103,8 @@ export interface SessionInfo {
   markingsLeftToday: number;
   markingsLeftSeason: number | null;
   devicesUsed: number | null;
+  /** PIN holders only: the exam subjects this PIN may be marked in. */
+  entitlements: Entitlement[] | null;
 }
 
 export interface ApiError {

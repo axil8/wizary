@@ -22,6 +22,8 @@ const TEXT: Record<string, string> = {
   marking_failed: 'ما قدرنا نصحح الصورة الآن. ما انحسبت عليك محاولة. حاول مرة ثانية.',
   tutor_limit: 'وصلت حد الأسئلة لهذا اليوم.',
   pin_required: 'هذه الميزة للمشتركين. أدخل رمز الاشتراك.',
+  subject_not_entitled: 'اشتراكك لا يشمل هذه المادة. التصحيح متاح للمواد التي اشتركت بها فقط.',
+  marking_kind_unsupported: 'تصحيح الصور غير متاح لهذه المادة بعد. راجع الحل النموذجي وصحّح نفسك.',
 };
 
 export function errorText(e: ApiErr): string {

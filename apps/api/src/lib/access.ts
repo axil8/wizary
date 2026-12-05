@@ -1,5 +1,5 @@
 // PIN codes, device binding and the free tier.
-import { LIMITS, generatePin, isValidPinShape, normalizePin } from '@wizary/shared';
+import { LIMITS, SEASON_ENDS_AT, generatePin, isValidPinShape, normalizePin, type Branch, type Entitlement, type Stage } from '@wizary/shared';
 import type { Env } from '../env';
 import { secret } from '../env';
 import { encryptText, hmacHex, randomBytes, randomToken, sha256Hex } from './crypto';
@@ -51,11 +51,64 @@ export async function redeemPin(env: Env, rawPin: string, existingDeviceHash: st
   return { ok: true, pinId: pin.id, deviceToken: token, expiresAt: pin.expires_at };
 }
 
+// ---------- entitlements: which exam subjects a PIN paid for ----------
+
+export type EntitlementSource = 'legacy' | 'pack' | 'pass' | 'admin';
+
+/** Teacher packs were sold for grade 9; until a pack says otherwise, its PINs hold all of grade 9. */
+export const DEFAULT_PACK_ENTITLEMENTS: Entitlement[] = [{ stage: 9, branch: 'general', examSubjectId: null }];
+
+export function grantStatements(env: Env, pinId: string, ents: Entitlement[], source: EntitlementSource, now: number): D1PreparedStatement[] {
+  return ents.map((g) =>
+    env.DB.prepare(
+      `INSERT INTO pin_entitlement (pin_id, stage, branch, exam_subject_id, source, granted_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+       ON CONFLICT DO NOTHING`,
+    ).bind(pinId, g.stage, g.branch, g.examSubjectId, source, now),
+  );
+}
+
+/** Adds entitlements to a PIN (e.g. a student pass). Idempotent: a grant it already holds is skipped. */
+export async function grantEntitlements(env: Env, pinId: string, ents: Entitlement[], source: EntitlementSource, now: number): Promise<void> {
+  if (ents.length) await env.DB.batch(grantStatements(env, pinId, ents, source, now));
+}
+
+export async function loadEntitlements(db: D1Database, pinId: string): Promise<Entitlement[]> {
+  const { results } = await db
+    .prepare('SELECT stage, branch, exam_subject_id FROM pin_entitlement WHERE pin_id = ?1 ORDER BY stage DESC, branch DESC, exam_subject_id')
+    .bind(pinId)
+    .all<{ stage: Stage; branch: Branch; exam_subject_id: string | null }>();
+  return results.map((r) => ({ stage: r.stage, branch: r.branch, examSubjectId: r.exam_subject_id }));
+}
+
+/** One query: does this PIN hold the exam subject, directly or through its stage-and-branch pass? */
+export async function isEntitled(db: D1Database, pinId: string, examSubjectId: string): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `SELECT 1 FROM pin_entitlement g JOIN exam_subject e ON e.id = ?2
+        WHERE g.pin_id = ?1 AND g.stage = e.stage AND g.branch = e.branch AND (g.exam_subject_id IS NULL OR g.exam_subject_id = e.id)
+        LIMIT 1`,
+    )
+    .bind(pinId, examSubjectId)
+    .first();
+  return row !== null;
+}
+
+/** A PIN lasts until the latest season end among the stages it covers. */
+export function seasonEndFor(ents: Entitlement[]): number {
+  return ents.reduce((a, g) => Math.max(a, SEASON_ENDS_AT[g.stage]), 0) || LIMITS.seasonEndsAt;
+}
+
 /** Creates a pack and its PINs. Returns the plain PINs once; only hashes are stored. */
 export async function createPack(
   env: Env,
-  opts: { teacherRef: string; size: 25 | 50 | 100; priceIqd: number; paid: boolean; now: number; waylReference?: string },
+  opts: {
+    teacherRef: string; size: 25 | 50 | 100; priceIqd: number; paid: boolean; now: number; waylReference?: string;
+    /** What every PIN in the pack may be marked in. Default: all of grade 9. */
+    entitlements?: Entitlement[];
+  },
 ): Promise<{ packId: string; viewToken: string; pins: string[] }> {
+  const ents = opts.entitlements?.length ? opts.entitlements : DEFAULT_PACK_ENTITLEMENTS;
+  const expiresAt = seasonEndFor(ents);
   const packId = `pk_${randomToken(9)}`;
   const viewToken = randomToken(24);
   const pins: string[] = [];
@@ -67,17 +120,19 @@ export async function createPack(
   ];
   for (let i = 0; i < opts.size; i++) {
     const code = generatePin(randomBytes);
+    const pinId = `pn_${randomToken(9)}`;
     pins.push(code);
     stmts.push(
       env.DB.prepare(
         `INSERT INTO pin (id, code_hash, code_enc, pack_id, status, created_at, expires_at, markings_cap) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`,
       ).bind(
-        `pn_${randomToken(9)}`, await pinHash(env, code), await encryptText(secret(env, 'PIN_PEPPER'), 'pin-copy', code),
-        packId, opts.paid ? 'active' : 'locked', opts.now, LIMITS.seasonEndsAt, LIMITS.pinMarkingsPerSeason,
+        pinId, await pinHash(env, code), await encryptText(secret(env, 'PIN_PEPPER'), 'pin-copy', code),
+        packId, opts.paid ? 'active' : 'locked', opts.now, expiresAt, LIMITS.pinMarkingsPerSeason,
       ),
+      ...grantStatements(env, pinId, ents, 'pack', opts.now),
     );
   }
-  await env.DB.batch(stmts); // one transaction: a pack never exists without all its PINs
+  await env.DB.batch(stmts); // one transaction: a pack never exists without all its PINs and their entitlements
   return { packId, viewToken, pins };
 }
 

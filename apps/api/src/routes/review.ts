@@ -15,8 +15,13 @@ const bad = (r: { success: boolean }) => {
 const StepIn = v.object({ textMd: v.pipe(v.string(), v.minLength(1), v.maxLength(2000)), marks: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(50)) });
 
 const PaperIn = v.object({
+  /** e.g. 'g12-sci-math' (GET /api/exams lists them). */
+  examSubjectId: v.pipe(v.string(), v.regex(/^[a-z0-9-]{2,40}$/)),
   year: v.pipe(v.number(), v.integer(), v.minValue(2000), v.maxValue(2100)),
-  round: v.picklist([1, 2]),
+  /** 1, 2, 3 = special round (التكميلي), 4 = third round (الدور الثالث). */
+  round: v.picklist([1, 2, 3, 4]),
+  /** Grade-12 papers from before 2023-24 only: the old احيائي / تطبيقي split. */
+  legacyBranch: v.optional(v.picklist(['biology', 'applied'])),
   sourceUrl: v.pipe(v.string(), v.url(), v.startsWith('https://')),
   sourceNote: v.optional(v.pipe(v.string(), v.maxLength(500))),
   examDate: v.optional(v.pipe(v.string(), v.regex(/^\d{4}-\d{2}-\d{2}$/))),
@@ -24,11 +29,15 @@ const PaperIn = v.object({
 
 review.post('/papers', vValidator('json', PaperIn, bad), async (c) => {
   const p = c.req.valid('json');
-  const id = `math9-${p.year}-r${p.round}`;
+  const exam = await c.env.DB.prepare('SELECT stage FROM exam_subject WHERE id = ?1').bind(p.examSubjectId).first<{ stage: number }>();
+  if (!exam) fail(404, 'exam_not_found');
+  if (p.legacyBranch && exam.stage !== 12) fail(400, 'bad_request');
+  const id = `${p.examSubjectId}-${p.year}-r${p.round}${p.legacyBranch ? `-${p.legacyBranch}` : ''}`;
   await c.env.DB.prepare(
-    `INSERT INTO paper (id, year, round, source_url, source_note, exam_date, ingested_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-     ON CONFLICT (id) DO UPDATE SET source_url = ?4, source_note = ?5, exam_date = ?6`,
-  ).bind(id, p.year, p.round, p.sourceUrl, p.sourceNote ?? null, p.examDate ?? null, c.get('now')).run();
+    `INSERT INTO paper (id, exam_subject_id, year, round, legacy_branch, source_url, source_note, exam_date, ingested_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+     ON CONFLICT (id) DO UPDATE SET source_url = ?6, source_note = ?7, exam_date = ?8`,
+  ).bind(id, p.examSubjectId, p.year, p.round, p.legacyBranch ?? null, p.sourceUrl, p.sourceNote ?? null, p.examDate ?? null, c.get('now')).run();
   return c.json({ paperId: id });
 });
 
@@ -46,10 +55,11 @@ const QuestionIn = v.object({
 review.post('/questions', vValidator('json', QuestionIn, bad), async (c) => {
   const q = c.req.valid('json');
   const now = c.get('now');
-  const paper = await c.env.DB.prepare('SELECT 1 FROM paper WHERE id = ?1').bind(q.paperId).first();
+  const paper = await c.env.DB.prepare('SELECT exam_subject_id AS e FROM paper WHERE id = ?1').bind(q.paperId).first<{ e: string }>();
   if (!paper) fail(404, 'paper_not_found');
-  const topic = await c.env.DB.prepare('SELECT 1 FROM topic WHERE id = ?1').bind(q.topicId).first();
+  const topic = await c.env.DB.prepare('SELECT exam_subject_id AS e FROM topic WHERE id = ?1').bind(q.topicId).first<{ e: string }>();
   if (!topic) fail(404, 'topic_not_found');
+  if (paper.e !== topic.e) fail(400, 'question_exam_mismatch'); // the database refuses it too
   const marks = q.steps.reduce((a, s) => a + s.marks, 0);
   if (marks <= 0) fail(400, 'bad_request');
   const id = `pp-${randomToken(8)}`;
@@ -66,9 +76,9 @@ review.post('/questions', vValidator('json', QuestionIn, bad), async (c) => {
 /** The queue: drafts first (oldest first), then anything students reported. */
 review.get('/review/queue', async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT q.id, q.status, q.source_kind, q.topic_id, q.text_md, q.marks, p.year, p.round,
+    `SELECT q.id, q.status, q.source_kind, q.topic_id, t.exam_subject_id, q.text_md, q.marks, p.year, p.round,
             (SELECT COUNT(*) FROM review r WHERE r.question_id = q.id AND r.decision = 'report') AS reports
-       FROM question q LEFT JOIN paper p ON p.id = q.paper_id
+       FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN paper p ON p.id = q.paper_id
       WHERE q.status = 'draft' OR EXISTS (SELECT 1 FROM review r WHERE r.question_id = q.id AND r.decision = 'report'
                                            AND r.created_at > COALESCE((SELECT MAX(created_at) FROM review r2 WHERE r2.question_id = q.id AND r2.decision != 'report'), 0))
       ORDER BY q.status = 'draft' DESC, q.created_at LIMIT 100`,
@@ -78,7 +88,7 @@ review.get('/review/queue', async (c) => {
 
 review.get('/review/:id', async (c) => {
   const id = c.req.param('id');
-  const q = await c.env.DB.prepare('SELECT q.*, p.year, p.round, p.source_url FROM question q LEFT JOIN paper p ON p.id = q.paper_id WHERE q.id = ?1').bind(id).first();
+  const q = await c.env.DB.prepare('SELECT q.*, t.exam_subject_id, p.year, p.round, p.legacy_branch, p.source_url FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN paper p ON p.id = q.paper_id WHERE q.id = ?1').bind(id).first();
   if (!q) fail(404, 'question_not_found');
   const [steps, history] = await Promise.all([
     c.env.DB.prepare('SELECT ord, text_md, marks FROM solution_step WHERE question_id = ?1 ORDER BY ord').bind(id).all(),

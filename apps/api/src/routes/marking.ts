@@ -5,7 +5,7 @@ import { LIMITS, MarkRequestSchema, ReportSchema, TutorSchema, UploadRequestSche
 import type { AppEnv } from '../app';
 import { secret } from '../env';
 import { getCaller, ipHash } from '../lib/caller';
-import { markingAllowance, reserveGlobalAi, reserveMarking } from '../lib/access';
+import { isEntitled, markingAllowance, reserveGlobalAi, reserveMarking } from '../lib/access';
 import { sha256Hex, signToken, verifyToken } from '../lib/crypto';
 import { dayStart, fail } from '../lib/http';
 import { bump } from '../lib/ratelimit';
@@ -96,6 +96,10 @@ marking.post('/mark', vValidator('json', MarkRequestSchema, bad), async (c) => {
   const caller = await getCaller(c);
   const q = await loadQuestion(c.env, questionId);
   if (!q) fail(404, 'question_not_found');
+  // Photo marking exists only for worked-step subjects (PLAN-2027 §D.1 marking_kind).
+  if (q.markingKind !== 'steps') fail(422, 'marking_kind_unsupported');
+  // A PIN marks only in the subjects it paid for. The free tier may try any subject within its daily limit.
+  if (caller.kind === 'pin' && !(await isEntitled(c.env.DB, caller.pinId, q.examSubjectId))) fail(403, 'subject_not_entitled');
 
   const obj = await c.env.UPLOADS.get(imageKey);
   if (!obj) fail(404, 'image_not_found');
@@ -191,6 +195,7 @@ marking.post('/tutor', vValidator('json', TutorSchema, bad), async (c) => {
   if (caller.kind !== 'pin') fail(403, 'pin_required');
   const q = await loadQuestion(c.env, questionId);
   if (!q) fail(404, 'question_not_found');
+  if (!(await isEntitled(c.env.DB, caller.pinId, q.examSubjectId))) fail(403, 'subject_not_entitled');
   const n = await bump(c.env.DB, `tutor:p:${caller.pinId}`, dayStart(now));
   if (n > LIMITS.pinTutorTurnsPerDay) fail(429, 'tutor_limit');
   if (!(await reserveGlobalAi(c.env, now))) fail(503, 'service_busy');

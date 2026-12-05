@@ -51,19 +51,21 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql`)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0003_exams.sql`)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 | Table | Purpose | Key rules |
 |---|---|---|
-| `topic` | chapter + topic tree | |
-| `paper` | a real past paper | `UNIQUE(subject, grade, year, round)`; `source_url NOT NULL` |
-| `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved` |
+| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = open to students. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
+| `topic` | chapter + topic tree, per exam subject | `exam_subject_id NOT NULL` (FK); chapter numbers repeat across subjects |
+| `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
+| `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
 | `solution_step` | worked steps with marks | PK `(question_id, ord)` |
 | `review` | teacher decisions + student "report a mistake" | |
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
+| `pin_entitlement` | what a PIN paid for (migration 0003) | one row = one exam subject, or `exam_subject_id NULL` = every subject of that stage and branch (the branch pass, which also covers subjects that go live later); `source ∈ legacy/pack/pass/admin`; trigger: a single-subject grant must match its stage and branch; PINs that existed before 0003 got all of grade 9 (`legacy`) |
 | `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
@@ -85,34 +87,45 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | Method | Path | Who | What |
 |---|---|---|---|
 | GET | `/api/health` | anyone | liveness |
-| GET | `/api/topics` | anyone | topics with visible question counts |
-| GET | `/api/questions?topic&chapter&year&round&difficulty` | anyone | visible questions |
+| GET | `/api/exams` | anyone | every exam subject (stage, branch, subject, Arabic name, marking kind, live) with its visible question count |
+| GET | `/api/topics?stage&branch&subject&exam` | anyone | topics with visible question counts |
+| GET | `/api/questions?stage&branch&subject&exam&topic&chapter&year&round&difficulty` | anyone | visible questions; each carries `examSubjectId`, `stage`, `branch`, `subject` |
 | GET | `/api/questions/:id` | anyone | question + hint + stepwise solution |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
-| GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used |
+| GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
 | POST | `/api/device/release` | PIN device | frees this device's slot, clears the cookie |
 | POST | `/api/data/delete` | anyone | deletes this caller's attempts and review cards |
 | POST | `/api/uploads` | anyone with markings left | `{contentType, bytes}` → signed upload URL (5 min) |
 | PUT | `/api/uploads/:token` | same caller | photo bytes → private R2 `img/<sha256>`; magic bytes checked, ≤ 1.5 MB |
-| POST | `/api/mark` | owner of the photo | `{questionId, imageKey}` → `MarkingResult`; cache, budgets, attempt, photo deleted |
+| POST | `/api/mark` | owner of the photo | `{questionId, imageKey}` → `MarkingResult`; 422 `marking_kind_unsupported` unless the subject is `steps`; 403 `subject_not_entitled` for a PIN without that subject (checked before the cache, budgets or any AI call); cache, budgets, attempt, photo deleted |
 | GET | `/api/img/:token` | Claude (signed, 2 min) | serves a photo by URL when `PUBLIC_ORIGIN` is set |
-| POST | `/api/tutor` | PIN device | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
+| POST | `/api/tutor` | PIN device entitled to the question's subject | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
-| GET | `/api/map` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
+| GET | `/api/map?exam` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
 | POST | `/api/attempts` | anyone | self-check `{questionId, score, source}` (score ≤ marks) |
-| GET | `/api/progress` | anyone | chapter progress, today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
+| GET | `/api/progress?exam` | anyone | chapter progress, today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
 | GET | `/api/mistakes` | anyone | notebook: cards with box, due date, last score |
-| GET | `/api/mock` | anyone | one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
+| GET | `/api/mock?exam` | anyone | one exam subject (the given one, else the first with questions), one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
 | POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
-| POST | `/api/admin/papers` | admin | `{year, round, sourceUrl (https), sourceNote?, examDate?}` → paper row |
+| POST | `/api/admin/papers` | admin | `{examSubjectId, year, round 1–4, legacyBranch?, sourceUrl (https), sourceNote?, examDate?}` → paper row `<exam>-<year>-r<round>[-<legacy>]` |
 | POST | `/api/admin/questions` | admin | ingest one past-paper question as `draft` (marks = sum of steps) |
 | GET | `/api/admin/review/queue` | admin | drafts + questions with unhandled student reports |
 | GET/POST | `/api/admin/review/:id` | admin | read / decide `approve` (past-paper only), `edit`, `reject`; can replace text and steps; clears that question's marking cache |
-| POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack; the only time plain PINs are returned |
+| POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack, optionally with `entitlements` (default: all of grade 9); the only time plain PINs are returned |
+
+### Exams and entitlements (Z1, migration 0003)
+
+- **One engine for every exam** (PLAN-2027 §D.1). The bank's unit is an *exam subject*: stage (6 / 9 / 12) × branch (`general`, or `scientific` / `literary` for grade 12) × subject. Topics belong to one; papers belong to one; a question inherits it from its topic. All grade-9 content sits under `g9-math`, unchanged.
+- **Rounds** are integers: 1, 2, 3 = special round (التكميلي, Oct), 4 = third round (Nov). Labels in `packages/shared/src/exams.ts` (`ROUND_AR`, `stageAr`).
+- **Entitlements**: `isEntitled(db, pinId, examSubjectId)` is one query (direct grant or the stage-and-branch pass). Marking and the tutor refuse a PIN outside its entitlements; the free tier may try any `steps` subject within its daily limit. Teacher packs default to all of grade 9; `createPack` and the admin route take an `entitlements` list; `grantEntitlements` is the hook for student passes (Z9).
+- **Season**: a PIN expires at the latest season end of the stages it covers (`SEASON_ENDS_AT`, 30 Nov 2027: through the third round).
+- **Bank screen**: a subject row (e.g. «السادس العلمي · الرياضيات») appears once more than one live subject has questions; the first is the default.
+- **Migration on live data**: D1 keeps foreign keys on, so `topic` and `paper` are rebuilt by copy → drop → create under the same name → copy back. Renaming a `_new` table fails at commit (tested: `exams.test.ts` runs 0001–0003 over grade-9 rows, and the file was applied with `wrangler d1 migrations apply --local` over the old seed).
+- **Not yet**: the AI prompts still say grade-9 maths (`apps/api/src/ai/prompts.ts`); they must name the question's stage and subject before grade-12 marking goes live.
 
 ### Bank content (M1)
 
@@ -212,4 +225,6 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-04 | Worker fails closed without real secrets; CI skips deploy on the placeholder D1 id | The repo already holds a Cloudflare token; a deploy must never hash PINs with a public value |
 | 2026-12-04 | Encrypted copy of each PIN for the teacher page | Teachers must re-open their codes after an async payment; lookups still use the hash only |
 | 2026-12-04 | wayl link creation left as an interface | No key and no access to newstep's client tonight; guessing a payment API is worse than a clear gap |
+| 2026-12-05 | Exam subject as a table, rounds as 1–4, entitlements as rows with a nullable subject (= branch pass) | PLAN-2027 §D.1; a branch pass must keep covering subjects added later at the same price |
+| 2026-12-05 | Topic and paper rebuilt in place instead of adding columns | SQLite cannot change a CHECK, and D1 refuses adding an FK column with a default while foreign keys are on |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |
