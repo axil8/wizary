@@ -1,7 +1,7 @@
 -- Z9: student passes. A student buys one exam subject (25,000 IQD) or every subject of their stage and
 -- branch (50,000 IQD) through a wayl link. Paying activates a PIN and grants pin_entitlement rows
 -- (source 'pass'). A caller already on a PIN gets the pass added to that PIN; anyone else gets a new
--- locked PIN that opens on payment. 0006 is taken by the open "similar questions and notebook" PR.
+-- locked PIN that opens on payment. 0006 is held by the open notebook PR, 0007 is the pipeline loader.
 CREATE TABLE pass (
   id              TEXT PRIMARY KEY,
   kind            TEXT NOT NULL CHECK (kind IN ('subject', 'branch')),

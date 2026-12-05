@@ -69,7 +69,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
 | `pin_entitlement` | what a PIN paid for (migration 0003) | one row = one exam subject, or `exam_subject_id NULL` = every subject of that stage and branch (the branch pass, which also covers subjects that go live later); `source ∈ legacy/pack/pass/admin`; trigger: a single-subject grant must match its stage and branch; PINs that existed before 0003 got all of grade 9 (`legacy`) |
-| `pass` | a student pass (migration 0007): one exam subject (`kind = subject`) or a whole stage and branch (`kind = branch`) | `status pending → paid`; `pin_id` = the caller's PIN when they had one (`new_pin = 0`), else a new locked PIN (`new_pin = 1`, `pack_id NULL`); private pass link stored as SHA-256; `wayl_reference` unique; CHECK subject ⇔ `exam_subject_id`; trigger: the subject matches the stage and branch |
+| `pass` | a student pass (migration 0008): one exam subject (`kind = subject`) or a whole stage and branch (`kind = branch`) | `status pending → paid`; `pin_id` = the caller's PIN when they had one (`new_pin = 0`), else a new locked PIN (`new_pin = 1`, `pack_id NULL`); private pass link stored as SHA-256; `wayl_reference` unique; CHECK subject ⇔ `exam_subject_id`; trigger: the subject matches the stage and branch |
 | `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
@@ -195,7 +195,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
 
-### Student passes (Z9, migration 0007)
+### Student passes (Z9, migration 0008)
 
 - **Prices** (`PASS_PRICES_IQD`, `packages/shared/src/limits.ts`, PLAN-2027 price row): grade 12 one subject 25,000 IQD or the whole branch 50,000; grade 9 one pass for the whole grade 20,000; grade 6 15,000 (a single-subject pass there answers 400 `pass_kind_not_sold`). A branch pass also covers subjects that go live later in the season (PLAN-2027 §D.1). Only live subjects are sold. The price always comes from this constant and the `pass` row, never from the client or the webhook payload.
 - **Closed until wayl is set up**: `GET /api/passes` says `open: false` and `POST` answers 503 unless both `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` exist. The web page `/passes` then shows a disabled «الدفع غير مفتوح بعد» button. Even with the key, link creation still goes through `WaylClient`, whose default throws `PaymentsNotConfigured` (→ 503, nothing written) until the real call is ported.
