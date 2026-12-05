@@ -64,7 +64,9 @@ describe('public question pages', () => {
     expect(p.text).toContain('<title>حل س3 الرياضيات الثالث المتوسط وزاري 2025 الدور الأول | وزاري</title>');
     expect(p.text).toContain('<math'); // maths rendered on the server (MathML)
     expect(p.text).toContain('الطرف الأيسر فرق بين مربعين.');
-    expect(p.text).toContain('تلميح <span class="num">3</span>');
+    expect(p.text).toContain('تلميح <span class="num">3</span> ·');
+    expect(p.text).toContain('<span class="num">4</span> درجات'); // Arabic counted noun
+    expect(p.text).toContain('<meta name="description" content="حل المعادلة x^2-9=0 ');
     expect(p.text).toContain('للمعادلة جذران');
     expect(p.text).toContain(`href="/q/${approvedId}"`); // free self-check in the app
     expect(p.text).toContain('https://example.org/papers/2025-r1.pdf');

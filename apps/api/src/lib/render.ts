@@ -41,14 +41,39 @@ export function md(src: string): string {
   return out;
 }
 
-/** Plain text for titles and meta descriptions: maths kept as its TeX source, whitespace collapsed. */
+const TEX_PLAIN: Record<string, string> = {
+  int: '∫', sqrt: '√', pi: 'π', times: '×', cdot: '·', div: '÷', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
+  infty: '∞', theta: 'θ', alpha: 'α', beta: 'β', pm: '±', to: '→', sin: 'sin', cos: 'cos', tan: 'tan', ln: 'ln', log: 'log', lim: 'lim',
+};
+
+/** TeX as readable plain text for meta descriptions: «\int_{1}^{2} (3x^2)\,dx» → «∫_1^2 (3x^2) dx». */
+function texPlain(t: string): string {
+  return t
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+    .replace(/\\([a-zA-Z]+)/g, (_m, w: string) => TEX_PLAIN[w] ?? '')
+    .replace(/\\[,;:! ]/g, ' ')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Plain text for titles and meta descriptions: maths as readable text, whitespace collapsed. */
 export function plain(src: string, max = 160): string {
-  const s = src.replace(/\$\$?([^$]+?)\$\$?/g, (_m, t: string) => t.trim()).replace(/\s+/g, ' ').trim();
+  const s = src.replace(/\$\$?([^$]+?)\$\$?/g, (_m, t: string) => texPlain(t)).replace(/\s+/g, ' ').trim();
   return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
 }
 
 /** A number as an LTR isolate with tabular figures. English digits only (AGENTS.md). */
 export const num = (n: number | string) => `<span class="num">${esc(String(n))}</span>`;
+
+/** Arabic counted noun after a numeral: 1 → one, 2 → two, 3–10 → few, 11+ → many (e.g. درجة، درجتان، درجات، درجة). */
+export function counted(n: number, one: string, two: string, few: string, many = one): string {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  return n >= 3 && n <= 10 ? few : many;
+}
+export const marksAr = (n: number) => counted(n, 'درجة', 'درجتان', 'درجات');
+export const stepsAr = (n: number) => counted(n, 'خطوة', 'خطوتان', 'خطوات');
 
 const LEGACY_AR: Record<string, string> = { biology: 'الإحيائي', applied: 'التطبيقي' };
 

@@ -1,5 +1,7 @@
 # Status
 
+**Public question pages (Z6, 2026-12-05):** every approved past-paper question gets its own public page at `/solution/<id>` with the question, three hints, the worked solution with marks, and a button to the free self-check; `/papers` lists them by subject and paper, and `sitemap.xml` tells search engines. Samples and anything not approved never appear. Nothing shows yet, because no real paper is approved yet. Details: `docs/TECH.md` "Public question pages".
+
 **Free self-check (Z5, 2026-12-05):** every question can now be marked for free with no AI: the student types each step's result on a maths keypad (or ticks prose steps), code checks it and stops at the first wrong step; short answers are a key-point checklist and multiple choice is instant. Photo marking with Claude is switched off and unlinked. All 22 grade-9 samples have step results. Details: `docs/TECH.md` "Free self-check".
 
 ## For Zaid (2026-12-05, the 2027 plan: three stages, solo, AI only)

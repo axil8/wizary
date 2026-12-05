@@ -6,7 +6,7 @@
 import { Hono, type Context } from 'hono';
 import type { AppEnv } from '../app';
 import { stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
-import { esc, examLabel, md, num, page, paperLabel, plain } from '../lib/render';
+import { esc, examLabel, marksAr, md, num, page, paperLabel, plain, stepsAr } from '../lib/render';
 
 export const publicPages = new Hono<AppEnv>();
 
@@ -69,7 +69,7 @@ const origin = (c: Context<AppEnv>) => new URL(c.req.url).origin;
 function html(c: Context<AppEnv>, body: string, status: 200 | 404 = 200) {
   // No scripts at all; styles and fonts only from our own origin. (Set here, not as middleware: this
   // sub-app is mounted at '/', where a '*' middleware would also run on every /api route.)
-  c.header('Content-Security-Policy', "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+  c.header('Content-Security-Policy', "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
   c.header('Content-Type', 'text/html; charset=utf-8');
@@ -106,7 +106,7 @@ publicPages.get('/papers', async (c) => {
     ? `<ul class="cards">${list
         .map(
           (e) => `<li><a class="card" href="/papers/${esc(e.id)}"><span class="card-title">${esc(examLabel({ stage: e.stage, branch: e.branch, nameAr: e.name_ar }))}</span>
-<span class="card-meta">${num(e.n)} سؤالاً محلولاً من ${num(e.papers)} ${e.papers === 1 ? 'ورقة' : 'أوراق'}</span></a></li>`,
+<span class="card-meta">الأسئلة المحلولة: ${num(e.n)} · الأوراق: ${num(e.papers)}</span></a></li>`,
         )
         .join('')}</ul>`
     : `<div class="empty"><p>لم ننشر أسئلة محلولة بعد. نراجع كل سؤال قبل نشره، وتظهر هنا أول الأوراق قريباً.</p><p><a class="btn" href="/start">جرّب التطبيق</a></p></div>`;
@@ -132,6 +132,7 @@ publicPages.get('/papers/:exam', async (c) => {
   const rows = sortRows(results);
   const first = rows[0]!;
   const name = examLabel(label(first));
+  const nameTitle = `${first.name_ar} ${stageAr(first.stage, first.branch)}`;
   const papers = new Map<string, Row[]>();
   for (const r of rows) papers.set(r.paper_id, [...(papers.get(r.paper_id) ?? []), r]);
   const sections = [...papers.values()]
@@ -141,7 +142,7 @@ publicPages.get('/papers/:exam', async (c) => {
 <p class="source">المصدر: <a href="${esc(p.source_url)}" rel="nofollow noopener" target="_blank">نسخة الورقة المنشورة</a></p>
 <ul class="qlist">${qs
         .map(
-          (q) => `<li><a href="/solution/${esc(q.id)}"><span class="qnum">${esc(qLabel(q))}</span><span class="qtext">${esc(plain(q.text_md, 110))}</span><span class="qmarks">${num(q.marks)} درجة</span></a></li>`,
+          (q) => `<li><a href="/solution/${esc(q.id)}"><span class="qnum">${esc(qLabel(q))}</span><span class="qtext">${esc(q.topic_name)}</span><span class="qmarks">${num(q.marks)} ${marksAr(q.marks)}</span></a></li>`,
         )
         .join('')}</ul></section>`;
     })
@@ -150,12 +151,12 @@ publicPages.get('/papers/:exam', async (c) => {
     c,
     page(
       {
-        title: `حلول أسئلة ${name} الوزارية | وزاري`,
-        description: `حلول أسئلة ${name} من الامتحانات الوزارية السابقة خطوة بخطوة مع توزيع الدرجات: ${[...new Set(rows.map((r) => r.year))].join('، ')}.`,
+        title: `حلول أسئلة ${nameTitle} الوزارية | وزاري`,
+        description: `حلول أسئلة ${nameTitle} من الامتحانات الوزارية السابقة خطوة بخطوة مع توزيع الدرجات: ${[...new Set(rows.map((r) => r.year))].join('، ')}.`,
         canonical: `${origin(c)}/papers/${exam}`,
         crumbs: [['حلول الأسئلة الوزارية', '/papers'], [name, null]],
       },
-      `<h1>${esc(name)}: حلول الأسئلة الوزارية</h1><p class="lead">${num(rows.length)} سؤالاً محلولاً. افتح أي سؤال لترى التلميحات ثم الحل خطوة بخطوة.</p>${sections}`,
+      `<h1>حلول أسئلة ${esc(nameTitle)} الوزارية</h1><p class="lead">الأسئلة المحلولة: ${num(rows.length)}. افتح أي سؤال لترى التلميحات ثم الحل خطوة بخطوة.</p>${sections}`,
     ),
   );
 });
@@ -192,14 +193,14 @@ publicPages.get('/solution/:id', async (c) => {
 
   const hintsHtml = hintRows.length
     ? `<section class="block"><h2>تلميحات قبل الحل</h2><p class="hint-note">افتح تلميحاً واحداً في كل مرة، وحاول بعده على ورقتك.</p>${hintRows
-        .map((h) => `<details class="hint"><summary>تلميح ${num(h.rung)}: ${esc(RUNG_AR[h.rung] ?? '')}</summary><div class="hint-body">${md(h.text_md)}</div></details>`)
+        .map((h) => `<details class="hint"><summary>تلميح ${num(h.rung)} · ${esc(RUNG_AR[h.rung] ?? '')}</summary><div class="hint-body">${md(h.text_md)}</div></details>`)
         .join('')}</section>`
     : '';
 
   const stepsHtml = stepRows
     .map((s) => {
       const notes = why.get(s.ord) ?? [];
-      return `<li class="step"><div class="step-head"><span class="step-n">${num(s.ord)}</span><span class="step-marks">${num(s.marks)} ${s.marks === 1 ? 'درجة' : 'درجات'}</span></div>
+      return `<li class="step"><div class="step-head"><span class="step-n">${num(s.ord)}</span><span class="step-marks">${num(s.marks)} ${marksAr(s.marks)}</span></div>
 <div class="step-text">${md(s.text_md)}</div>${
         notes.length
           ? `<div class="why"><p class="why-title">لماذا تضيع درجة هذه الخطوة؟</p><ul>${notes
@@ -216,16 +217,15 @@ publicPages.get('/solution/:id', async (c) => {
       }</nav>`
     : '';
 
-  const body = `<p class="eyebrow">${esc(name)} · ${esc(paper)}</p>
-<h1>${esc(title)}</h1>
+  const body = `<h1>${esc(title)}</h1>
 <section class="question" aria-label="نص السؤال">
-<div class="q-head"><span class="q-num">${esc(qLabel(r))}</span><span class="tally">${num(r.marks)}<span class="tally-of"> درجة</span></span></div>
+<div class="q-head"><span class="q-num">${esc(qLabel(r))}</span><span class="tally">${num(r.marks)}<span class="tally-of"> ${marksAr(r.marks)}</span></span></div>
 <div class="q-text">${md(r.text_md)}</div>
 <p class="source">المصدر: <a href="${esc(r.source_url)}" rel="nofollow noopener" target="_blank">ورقة ${esc(paper)} المنشورة</a> · ${esc(r.chapter_name)}: ${esc(r.topic_name)}</p>
 </section>
 ${hintsHtml}
 <section class="block cta"><h2>حلّها على ورقتك أولاً</h2><p>ثم صحّح حلّك خطوة بخطوة مجاناً: اكتب ناتج كل خطوة، ويخبرك وزاري أين ضاعت الدرجة.</p><p><a class="btn" href="/q/${esc(r.id)}">صحّح حلّي مجاناً</a></p></section>
-<section class="block"><details class="solution"><summary>الحل خطوة بخطوة <span class="sum-meta">(${num(stepRows.length)} ${stepRows.length === 1 ? 'خطوة' : 'خطوات'} · ${num(r.marks)} درجة)</span></summary>
+<section class="block"><details class="solution"><summary>الحل خطوة بخطوة <span class="sum-meta">(${num(stepRows.length)} ${stepsAr(stepRows.length)} · ${num(r.marks)} ${marksAr(r.marks)})</span></summary>
 <ol class="steps">${stepsHtml}</ol>
 <p class="split-note">توزيع الدرجات تقريبي على نمط الوزاري، من إعدادنا.</p></details></section>
 ${pager}`;
