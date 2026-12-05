@@ -26,7 +26,7 @@
 **Your decisions (PLAN §H):**
 1. The launch slice.
 2. The name: **خطوة** recommended, because "Wizari - وزاري" owns our current name.
-3. Change the AGENTS.md rule "approval needs a subject teacher" to "AI pipeline + Zaid's review".
+3. ~~The AGENTS.md approval rule~~: done by Zaid (approval is his, after the AI checks).
 4. Content spending: about $50–100 a subject on the API, or $0 using Claude Code.
 5. The "approximate mark split" wording.
 6. Prices.

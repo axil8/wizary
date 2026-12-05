@@ -8,7 +8,7 @@ Concepts and clickable prototypes: `/concepts/` on the live app (source `apps/we
 
 > **Update, 5 Dec 2026: `PLAN-2027.md` overrides this file where they differ.** Zaid changed the brief:
 > - **Scope:** all three ministerial stages, grades 6, 9 and **12 (the most important)**. **Launch slice: grade-12 scientific maths, ~15 Feb 2027**; grade-9 maths in March; grade 6 from Sep 2027.
-> - **Solo and AI only** (now in `AGENTS.md`): no teachers, partners, checkers or interviews. That removes:
+> - **Solo and AI only** (now in `AGENTS.md`; approval is Zaid's after the AI checks): no teachers, partners, checkers or interviews. That removes:
 >   - teacher packs and the class pulse (concept C);
 >   - the verifying teacher, replaced by an AI pipeline with a CAS and Zaid's review;
 >   - the teacher-prepay gate;
