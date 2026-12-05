@@ -195,6 +195,13 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - Self-contained: fonts are copied from `@fontsource/ibm-plex-sans-arabic` into `assets/fonts/`, icons in `assets/icons.svg`, one stylesheet `assets/proto.css` (tokens from DESIGN.md) and one script `assets/proto.js` (screen router; `#screen-id` deep links). No network calls, nothing stored, `noindex`.
 - Covered by `scripts/check-digits.mjs` (it scans `apps/web/dist`), so English digits only.
 
+## 8c. Content pipeline (`scripts/pipeline/`, offline, Python)
+
+- Not part of the Worker. Python 3.12 + SymPy 1.14.0 (`scripts/pipeline/requirements.txt`); CI job `.github/workflows/pipeline.yml` runs its tests and rebuilds every paper's report on PRs that touch it.
+- Flow: past-paper photo (public, dated URL) → `questions.json` → solver A (`solutions/A.json`: steps, mark split, per-step `key` + `accept`, three hints, common errors) → solver B (independent, other model) → `run.py` checks every step and the final answer with SymPy (units and balanced equations for physics/chemistry) → `report.json`/`report.md` (verdicts, G1, Zaid's review list) and `rubric.json` (what the app stores).
+- `rubric.json` stores each step's key as numbers at fixed sample points, so the free self-check marks a student's line with plain arithmetic in the Worker, no AI call. Loading it into D1 is task Z4.
+- Solutions are drafted in Claude Code at $0; `run.py solve --yes-spend` (API) needs Zaid's yes. Content lives in `content/pipeline/<subject>/<paper>/`; never the PDFs or photos. Details: `scripts/pipeline/README.md`, gate: `docs/product/discovery/gate-g1.md`.
+
 ## 9. Run, test, deploy
 
 - Dev: `npm run build -w apps/web` once (the Worker serves `apps/web/dist`), then `npm run dev` (wrangler on :8787, Vite on :5173 with `/api` proxied).
