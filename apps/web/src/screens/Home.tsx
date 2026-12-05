@@ -4,7 +4,7 @@ import { Link } from '../lib/router';
 import { useSession } from '../lib/session';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
-import { AppBar, EmptyState, ErrorState, Footer, Markings, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Footer, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 interface Progress {
   chapters: { no: number; name: string; total: number; done: number; score: number; max: number }[];
@@ -30,7 +30,7 @@ export function Home() {
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-5)' }}>
         {s && (
           <p className="type-label" style={{ margin: 0 }}>
-            {s.session.kind === 'pin' ? 'مشترك' : 'تجربة مجانية'} · باقي لك <Markings n={s.session.markingsLeftToday} /> بالصورة اليوم
+            {s.session.kind === 'pin' ? 'مشترك' : 'تجربة مجانية'} · التصحيح الذاتي مجاني وبلا حد
             {s.session.kind === 'free' && (<> · <Link to="/pin" style={{ color: 'var(--accent)' }}>أدخل الرمز</Link></>)}
           </p>
         )}

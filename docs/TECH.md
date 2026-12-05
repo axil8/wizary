@@ -51,7 +51,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0004_learning_loop.sql`)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0005_self_check.sql`)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -74,6 +74,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
 | `attempt` | every self-check, photo marking, mock answer | owner = `p:<pin id>` or `d:<anon hash>` |
 | `review_card` | mistakes notebook / spaced review | Leitner boxes 1–5 |
+| `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
 | `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
@@ -96,6 +97,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/questions/:id` | anyone | question + this caller's `help` (`rungTotal`, opened `rungs`, `solutionUnlocked`, `unlockedBy`); `steps` (each with `mistakes`) and `hintMd` only once unlocked, else `steps: []` and `stepCount` |
 | POST | `/api/questions/:id/hints` | anyone | `{rung}` opens the next rung; 409 `hint_out_of_order` for any other rung; 404 for a non-bank question or `no_hints` |
 | POST | `/api/questions/:id/attempted` | anyone | "I solved it on paper": counts as an attempt and unlocks the solution |
+| GET | `/api/check/:id` | anyone | the self-check form: `mode` (steps/short/choice), per step `input` (type/tick), `expect` (value/equation/set/tuple/interval), `tickMd` for ticked steps; never the typed answers |
+| POST | `/api/check` | anyone, no limit | `{questionId, answers:[{order, value?, ticked?}], choice?}` → `CheckResult`; marked by code, recorded as a `self` attempt; 422 `answer_unreadable` (message `step N`) records nothing |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
 | POST | `/api/device/release` | PIN device | frees this device's slot, clears the cookie |
@@ -141,6 +144,15 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Content format** for the pipeline and loader (Z2, Z4): per question, `hint_rung` rows `(question_id, rung 1–3, kind nudge/goal/step, text_md)` and `step_mistake` rows `(question_id, step_ord, sort from 1, mistake_md, why_md)`. Same `$…$` maths and English digits as the rest of the bank. Rung 3 must not be the final step. In the seed: `help` in `seed/content.mjs` (`[step, mistake, why]` triples; the build fails without exactly 3 rungs).
 - **Grade-9 samples**: all 22 have a ladder and 1–3 mistake notes (43 notes), labelled samples like their questions.
 
+### Free self-check (Z5, migration 0005)
+
+- **Marking with no AI, for every subject and every caller, no daily limit.** The student solves on paper, then on `/q/:id/mark` types each key step's result on the maths keypad (`components/MathKeypad.tsx`, `inputMode="none"` so the phone keyboard stays shut) or ticks a prose step against the stored step. `routes/check.ts` marks it; no AI client is built on this path (tested with a client that fails on any call; `ai_usage` stays empty after 60 checks in a row).
+- **Modes**: `choice_json` set → multiple choice, checked instantly. Else the exam subject's `marking_kind`: `steps` → steps in order, marks stop at the first wrong, empty or unticked step (the rest are `not-reached`), like the ministerial scheme; anything else (`short`) → an independent checklist, one tick per key point (`accept_md`, else the step text).
+- **Stored step result (`StepKey`, `packages/shared/src/stepkey.ts`)** is the pipeline's format `wizary.pipeline.rubric/1` (`scripts/pipeline/wz_pipeline/rubric.py`), stored verbatim: `{kind:"expr"|"equation", vars, points, values:[[re,im]…]}` (the result evaluated at fixed sample points: each free variable, sorted by name, index j, takes `[0.5, 1.3, 2.1][(k+j) % 3]` at sample k; one sample without variables), `{kind:"interval", parts:[{lo, hi, lo_open, hi_open}]}` (`"inf"`/`"-inf"` ends), `{kind:"set"|"tuple", items:[StepKey…]}` (unordered / ordered), `{kind:"none"}` (prose: ticked). A malformed key is treated as `none`. Z4 loads `rubric.json` into these columns.
+- **Equivalence (`packages/shared/src/equiv.ts`, no library)**: the typed line is parsed (keypad symbols, implicit multiplication, Arabic or English digits, س ص ع ن → x y z n, جا جتا ظا ظتا قا قتا → sin cos tan cot sec csc, لو → log10, لط → ln, °, %, ±, ∪/أو) and evaluated in complex numbers at the key's points; equal within 1e-6 (relative) at every point = same result. Equations match up to a non-zero constant factor; `x = 5` and `5` both match `x = 5`; a label (`x =`, `y =`, `f(x) =`) and a trailing unit (سم, وحدة, cm) are ignored; linear inequalities are solved to intervals (`-2x < 8` ≡ `x > -4` ≡ `(-4, ∞)`). Any method that reaches the same checkpoints gets the marks. A line that cannot be parsed comes back as 422 and costs nothing. 271 tests, over 230 of them equivalent/different pairs (`packages/shared/test/equiv.test.ts`).
+- **Seed**: `checks` in `seed/content.mjs` gives each sample step a reference as a student would type it plus its kind; `seed/build.mjs` runs `equiv.ts` directly (Node type stripping) to store the same numbers the pipeline would. 69 of the 75 sample steps are typed, 6 prose steps are ticked.
+- **Photo marking is off** (`PHOTO_MARKING` unset): `/api/uploads`, `/api/mark` and `/api/img` answer 404 and nothing in the app links to them. It comes back later as a cheap paid extra (Zaid, 2026-12-05).
+
 ### Bank content (M1)
 
 - `apps/api/seed/content.mjs` is the source; `npm run seed:build -w apps/api` writes `seed/seed.sql`.
@@ -185,6 +197,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - The ingest endpoint is where the PRD's Claude-vision step will post its JSON (not built tonight: it needs a key and real papers). Every decision is a `review` row; editing a mark scheme clears cached markings for that question.
 
 ## 7. AI design
+
+> Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
 
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
 - Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
@@ -244,3 +258,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Hints and the solution lock enforced on the server, per caller, in D1 (`help_state`) | A client-only lock is one devtools click away; the rule "a rung cannot be skipped" has to hold for any client |
 | 2026-12-05 | Live AI tutor off by default, replaced by stored hint ladders and mistake notes | Zaid: no paid model calls at runtime; stored text costs $0 and can be checked before students see it |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |
+| 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
+| 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |

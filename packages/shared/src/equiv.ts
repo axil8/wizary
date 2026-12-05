@@ -85,9 +85,9 @@ const ARABIC_WORDS: [RegExp, string][] = [
 export function normalize(input: string): string {
   // Superscripts first: NFKC would turn x² into x2.
   let s = input.replace(/²/g, '^2').replace(/³/g, '^3').replace(/¹/g, '^1').normalize('NFKC');
-  s = s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
-  s = s.replace(/٫/g, '.').replace(/[،٬]/g, ',');
-  s = s.replace(/ـ/g, '').replace(/[ً-ْ]/g, ''); // tatweel, harakat
+  s = s.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+  s = s.replace(/\u066b/g, '.').replace(/[\u060c\u066c]/g, ',');
+  s = s.replace(/\u0640/g, '').replace(/[\u064b-\u0652]/g, ''); // tatweel, harakat
   for (const [re, to] of ARABIC_WORDS) s = s.replace(re, to);
   s = s
     .replace(/[×·⋅∙]/g, '*').replace(/÷/g, '/').replace(/[−–—]/g, '-')

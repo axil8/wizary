@@ -1,5 +1,7 @@
 # Status
 
+**Free self-check (Z5, 2026-12-05):** every question can now be marked for free with no AI: the student types each step's result on a maths keypad (or ticks prose steps), code checks it and stops at the first wrong step; short answers are a key-point checklist and multiple choice is instant. Photo marking with Claude is switched off and unlinked. All 22 grade-9 samples have step results. Details: `docs/TECH.md` "Free self-check".
+
 ## For Zaid (2026-12-05, the 2027 plan: three stages, solo, AI only)
 
 **Read first:** `docs/product/PLAN-2027.md`. It replaces the grade-9-only scope and the teacher channel; `STRATEGY.md` and `concepts.md` are updated to match. Evidence: `docs/product/discovery/exams-2026.md` (the three exams) and `discovery/census-grade12-grade6.md` (the grade-12 and grade-6 market).

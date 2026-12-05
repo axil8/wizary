@@ -84,7 +84,7 @@ function Checker({ form }: { form: CheckForm }) {
   };
 
   const question = (
-    <details className="card">
+    <details className="card" open>
       <summary className="type-label" style={{ cursor: 'pointer', display: 'flex', gap: 'var(--space-2)', alignItems: 'center', minBlockSize: 32 }}>
         السؤال · <Marks n={form.marks} /> {form.sourceKind === 'sample' && <SampleBadge />}
       </summary>
@@ -96,7 +96,7 @@ function Checker({ form }: { form: CheckForm }) {
 
   const activeStep = form.steps.find((s) => s.order === active);
   return (
-    <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)', paddingBlockEnd: active !== null ? 320 : undefined }}>
+    <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)', paddingBlockEnd: active !== null ? 320 : form.mode === 'choice' ? undefined : 96 }}>
       {question}
 
       {form.mode === 'choice' && form.choices ? (
