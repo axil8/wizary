@@ -40,6 +40,13 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z4 — question loader and Zaid's review page (2026-12-05)
+
+- One command loads a finished pipeline folder into the question bank, with steps, marks, the self-check result per step, the three hints and the "why" notes. Loading it twice changes nothing.
+- Nothing loaded reaches students until Zaid approves it. The questions the checks could not prove and a random 10% come to him one by one on `/review` (phone-sized): why it is there, the two AI solutions side by side, what the maths checker proved. Once those are done, one button approves the rest of the paper.
+- Past papers need a year, a round and a public source link, or the loader refuses them. Samples stay labelled «نموذج تجريبي».
+- Tried on the 22 grade-9 samples: 5 spot checks in the queue, 17 wait for "approve the rest". Not loaded into the live site yet: that needs Zaid's yes.
+
 ## Z3 — hints, worked solutions and "why" notes (2026-12-05)
 
 - Every question now teaches: three hints opened one at a time (where to start, the next step's goal, the next step written out), then the worked solution, which stays locked until the student has tried or used all three hints.
