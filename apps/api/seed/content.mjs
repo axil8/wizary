@@ -168,6 +168,36 @@ export const questions = [
      ['$P(\\text{ليست حمراء}) = 1 - \\dfrac{2}{5} = \\dfrac{3}{5}$', 1]]],
 ];
 
+// Free self-check (migration 0005): the result of each step, typed by the student on the maths keypad and
+// checked by code (packages/shared/src/equiv.ts). One entry per step, in order: [reference, kind] or null when
+// the step is prose and the student ticks it against the solution instead. Kinds: expr (a value or an
+// expression), equation, set (unordered, e.g. roots), tuple (ordered, e.g. a point), interval.
+// build.mjs turns each reference into the stored numbers (format wizary.pipeline.rubric/1, stepkey.ts).
+export const checks = {
+  's-001': [['5√2'], ['6√2'], ['3√2'], ['8√2']],
+  's-002': [null, ['3'], ['6(√5+√2)/3'], ['2√5+2√2']],
+  's-003': [['-2x < 8', 'interval'], ['-2x < 8', 'interval'], ['x > -4', 'interval'], ['x > -4', 'interval']],
+  's-004': [['-4 <= 2x < 6', 'interval'], ['-2 <= x < 3', 'interval'], ['[-2, 3)', 'interval']],
+  's-005': [['2(x^2-9)'], ['2(x-3)(x+3)']],
+  's-006': [['x^3-3^3'], ['(x-3)(x^2+3x+9)']],
+  's-007': [['-3, -4', 'set'], ['(x-3)(x-4)']],
+  's-008': [['(x-3)(x+3)'], ['(x+2)(x+3)'], ['1'], ['1']],
+  's-009': [['(x-2)(x-3)=0', 'equation'], ['2'], ['3'], ['2, 3', 'set']],
+  's-010': [['2, -4, -3', 'tuple'], ['40'], ['(4±√40)/4', 'set'], ['(2±√10)/2', 'set'], ['(2±√10)/2', 'set']],
+  's-011': [['x^2+x=42', 'equation'], ['x^2+x-42=0', 'equation'], ['(x+7)(x-6)=0', 'equation'], ['-7, 6', 'set'], ['6']],
+  's-012': [['3x=12', 'equation'], ['4'], ['3'], ['(4, 3)', 'tuple']],
+  's-013': [['√((4-1)^2+(6-2)^2)'], ['√25'], ['5']],
+  's-014': [['5'], ['-6'], ['(5, -6)', 'tuple']],
+  's-015': [['2'], ['y-3=2(x-2)', 'equation'], ['y=2x-1', 'equation']],
+  's-016': [['2'], ['2'], null, null],
+  's-017': [null, ['55'], ['55']],
+  's-018': [null, ['90π'], ['90π']],
+  's-019': [['10'], ['4/5'], ['3/5']],
+  's-020': [['1/4'], ['1/4'], ['1'], ['3/2']],
+  's-021': [['6'], null, ['6']],
+  's-022': [['10'], ['2/5'], ['3/5']],
+};
+
 // The learning loop (migration 0004): per question, a three-rung hint ladder and, per solution step,
 // the common mistakes that lose that step's marks. Rungs: 1 nudge (where to start), 2 goal (what the next
 // step must achieve), 3 step (the next step written out). Mistakes: [step order, what students write, why it

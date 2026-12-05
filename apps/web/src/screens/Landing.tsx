@@ -18,20 +18,20 @@ const DEMO_STEPS = [
 function demoResult(q: QuestionDetail): MarkingResult {
   const steps = DEMO_STEPS.map((s, i) => ({
     order: s.order,
-    awarded: i === 2 ? 0 : s.marks,
+    awarded: i >= 2 ? 0 : s.marks,
     max: s.marks,
-    ok: i !== 2,
-    reason: i === 2 ? 'نسيت أن تقلب إشارة التباين عند القسمة على عدد سالب.' : 'الخطوة صحيحة.',
+    ok: i < 2,
+    reason: i === 2 ? 'كتبت $x < -4$: نسيت أن تقلب إشارة التباين عند القسمة على عدد سالب.' : i === 3 ? 'لم تُصحّح: التصحيح يتوقف عند أول خطوة خاطئة، مثل سلّم الوزاري.' : 'الخطوة صحيحة.',
     fix: i === 2 ? s.textMd : null,
   }));
-  return { questionId: q.id, score: steps.reduce((a, s) => a + s.awarded, 0), max: q.marks, steps, summary: 'ضاعت درجة في خطوة واحدة: قلب إشارة التباين.', unreadable: false, cached: false, engine: 'example' };
+  return { questionId: q.id, score: steps.reduce((a, s) => a + s.awarded, 0), max: q.marks, steps, summary: 'توقّف التصحيح عند الخطوة 3: قلب إشارة التباين.', unreadable: false, cached: false, engine: 'example' };
 }
 
 const FAQ: [string, string][] = [
   ['هل هذا تطبيق وزاري رسمي؟', 'لا. وزاري أداة تدريب مستقلة، لا علاقة لها بوزارة التربية العراقية.'],
   ['هل تعطوني أسئلة الامتحان القادم؟', 'لا، ولن نفعل. نعرض تاريخ الأسئلة السابقة بالسنوات فقط. أي جهة تدّعي معرفة أسئلة الامتحان القادم تكذب أو تخالف القانون.'],
   ['من يكتب الحلول؟', 'كل حل يراجعه مدرّس رياضيات قبل نشره. الأسئلة المعلّمة «نموذج تجريبي» لم تُراجع بعد، ونقولها بوضوح.'],
-  ['ماذا تحفظون عني؟', 'لا اسم ولا رقم هاتف ولا حساب. الرمز يرتبط بجهازك فقط، وصور الحل تُحذف بعد التصحيح مباشرة.'],
+  ['ماذا تحفظون عني؟', 'لا اسم ولا رقم هاتف ولا حساب. الرمز يرتبط بجهازك فقط. لا نطلب صورة حلّك.'],
   ['كيف أشترك؟', 'عن طريق مدرّسك: يشتري المدرّس حزمة رموز ويوزّعها على طلابه. يعمل كل رمز على جهازين حتى نهاية امتحانات الدور الثالث (تشرين الثاني).'],
 ];
 
@@ -44,7 +44,7 @@ export function Landing() {
         <span className="type-label" style={{ color: 'var(--accent)', fontWeight: 600 }}>{S.appName} · رياضيات الثالث المتوسط</span>
         <h1 className="type-display" style={{ margin: 0, fontSize: 'var(--text-32)' }}>اعرف وين تخسر الدرجات قبل الامتحان الوزاري.</h1>
         <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
-          حل السؤال على ورقتك، صوّره، وشوف أي خطوة أخذت درجتها وأي خطوة ضاعت، حسب سلّم الدرجات. مع بنك أسئلة بحلول مفصّلة، ودفتر يرجّع لك أخطاءك حتى تثبت.
+          حل السؤال على ورقتك، اكتب ناتج كل خطوة، وشوف فوراً أي خطوة أخذت درجتها وأي خطوة ضاعت، حسب سلّم الدرجات. التصحيح مجاني وبلا حد. مع بنك أسئلة بحلول مفصّلة، ودفتر يرجّع لك أخطاءك حتى تثبت.
         </p>
         <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
           <Link to="/home" className="btn btn-primary" style={{ flex: 1 }}>ابدأ مجاناً</Link>
@@ -64,8 +64,8 @@ export function Landing() {
         <h2 className="type-title" style={{ margin: 0 }}>كيف يعمل</h2>
         {[
           ['book', 'اختر سؤالاً', 'من بنك مرتّب حسب فصول الكتاب، لكل سؤال درجته وحله خطوة بخطوة.'],
-          ['camera', 'صوّر حلّك', 'من ورقتك مباشرة، بخطّك. لا نطلب كتابة شيء في التطبيق.'],
-          ['check', 'اعرف وين ضاعت الدرجة', 'كل خطوة: أخذت درجتها أو لا، وليش، والخطوة الصحيحة.'],
+          ['check', 'اكتب نواتجك', 'حل على الورقة، ثم اكتب ناتج كل خطوة بلوحة الرياضيات، أو أشّر على الخطوات التي كتبتها.'],
+          ['bulb', 'اعرف وين ضاعت الدرجة', 'كل خطوة: أخذت درجتها أو لا، والخطوة الصحيحة. أي طريقة صحيحة تصل للناتج نفسه تأخذ الدرجة.'],
         ].map(([icon, title, body], i) => (
           <div key={title} className="card" style={{ display: 'flex', gap: 'var(--space-3)' }}>
             <span className="num" style={{ flex: 'none', inlineSize: 32, blockSize: 32, borderRadius: 'var(--radius-full)', background: 'var(--accent-tint)', color: 'var(--accent)', display: 'grid', placeItems: 'center', fontWeight: 600 }}>{i + 1}</span>
@@ -82,7 +82,7 @@ export function Landing() {
         <p className="type-body" style={{ margin: 0 }}>
           الاشتراك يكون عن طريق المدرّس. سعر الرمز للمدرّس من <Num>{formatNumber(perPin(100))}</Num> إلى <Num>{formatNumber(perPin(25))}</Num> دينار حسب حجم الحزمة، والرمز صالح للموسم كاملاً.
         </p>
-        <p className="type-body" style={{ margin: 0 }}>بدون رمز: <Num>3</Num> تصحيحات بالصورة كل يوم، والبنك والحلول مفتوحة.</p>
+        <p className="type-body" style={{ margin: 0 }}>بدون رمز: التصحيح الذاتي مجاني وبلا حد، والبنك والحلول مفتوحة.</p>
       </section>
 
       <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
@@ -122,7 +122,7 @@ function DemoCard({ q }: { q: QuestionDetail }) {
               <span className="type-body" style={{ flex: 1 }}>الخطوة <Num>{s.order}</Num></span>
               <span className={`badge ${s.ok ? 'badge-ok' : 'badge-bad'}`}><Num>{s.awarded}</Num> من <Num>{s.max}</Num></span>
             </div>
-            {!s.ok && <span className="type-label">{s.reason}</span>}
+            {!s.ok && <span className="type-label"><MathText src={s.reason} /></span>}
             {s.fix && <div className="tint"><MathText src={s.fix} className="type-body" /></div>}
           </li>
         ))}

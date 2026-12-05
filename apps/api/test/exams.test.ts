@@ -56,7 +56,7 @@ async function pinClient(entitlements?: Parameters<typeof createPack>[1]['entitl
 beforeAll(async () => {
   ({ env, dispose } = await bootEnv({ seed: true }));
   // TUTOR_LIVE: the entitlement test below also covers the live tutor, which is off by default.
-  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', TUTOR_LIVE: '1' };
+  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', TUTOR_LIVE: '1', PHOTO_MARKING: '1' };
   await addGrade12();
 });
 afterAll(() => dispose());

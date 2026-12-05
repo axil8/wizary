@@ -39,14 +39,11 @@ export function Settings() {
                 <Row label="الحالة" value={<span className="badge badge-ok">مفعّل</span>} />
                 <Row label="ينتهي في" value={<Num>{isoDate(s.session.expiresAt!)}</Num>} />
                 <Row label="الأجهزة" value={<Num>{s.session.devicesUsed} / {s.maxDevices}</Num>} />
-                <Row label="تصحيحات اليوم المتبقية" value={<Num>{s.session.markingsLeftToday}</Num>} />
-                <Row label="تصحيحات الموسم المتبقية" value={<Num>{s.session.markingsLeftSeason}</Num>} />
               </>
             )}
             {s?.session.kind === 'free' && (
               <>
                 <Row label="الحالة" value="تجربة مجانية" />
-                <Row label="تصحيحات اليوم المتبقية" value={<Num>{s.session.markingsLeftToday}</Num>} />
                 <div style={{ paddingBlock: 'var(--space-3)' }}>
                   <Link to="/pin" className="btn btn-primary btn-block">أدخل رمز الاشتراك</Link>
                 </div>
@@ -59,7 +56,7 @@ export function Settings() {
           <h2 className="type-label" style={{ margin: 0 }}>هذا الجهاز</h2>
           <div className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
             <p className="type-meta" style={{ margin: 0 }}>
-              لا نحفظ اسماً ولا رقم هاتف. نحفظ فقط تدريبك مربوطاً برمز عشوائي على هذا الجهاز. صور الحل تُحذف بعد التصحيح مباشرة.
+              لا نحفظ اسماً ولا رقم هاتف. نحفظ فقط تدريبك مربوطاً برمز عشوائي على هذا الجهاز.
             </p>
             {s?.session.kind === 'pin' && (
               <button className="btn btn-secondary btn-block" onClick={() => setConfirm('release')}>حرّر هذا الجهاز من الرمز</button>

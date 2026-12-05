@@ -1,148 +1,224 @@
-import { useEffect, useRef, useState } from 'react';
-import type { MarkingResult, QuestionDetail } from '@wizary/shared';
+// The free self-check (صحّح حلّي): solve on paper, then type each key step's result or tick it against the
+// stored solution. Code marks it (POST /api/check): no AI, no photo, no daily limit, free for everyone.
+import { useRef, useState } from 'react';
+import type { CheckExpect, CheckForm, CheckResult } from '@wizary/shared';
 import { api, ApiErr, useApi } from '../lib/api';
-import { compressPhoto } from '../lib/image';
 import { Link } from '../lib/router';
-import { refreshSession, useSession } from '../lib/session';
 import { errorText } from '../lib/errors';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
-import { AppBar, ErrorState, Markings, Marks, Num, SampleBadge } from '../components/ui';
-import { QuestionSkeleton } from './Question';
-import { TutorSheet } from './Tutor';
+import { MathKeypad } from '../components/MathKeypad';
+import { AppBar, ErrorState, EmptyState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
-type Phase = { kind: 'pick' } | { kind: 'working'; preview: string; stage: number } | { kind: 'done'; result: MarkingResult; preview: string } | { kind: 'error'; error: ApiErr; preview?: string };
-
-const STAGES = ['نرفع الصورة…', 'نقرأ خطّك…', 'نقارن حلّك مع سلّم الدرجات…', 'نكتب الملاحظات…'];
+const PROMPT: Record<CheckExpect, string> = {
+  value: 'اكتب ناتج هذه الخطوة',
+  equation: 'اكتب المعادلة التي وصلت إليها',
+  set: 'اكتب الحلول، وافصل بينها بفاصلة',
+  tuple: 'اكتب الناتج بالترتيب، مثل (2, 3)',
+  interval: 'اكتب الفترة أو المتباينة، مثل x > 3',
+};
 
 export function MarkScreen({ id }: { id: string }) {
-  const q = useApi<{ question: QuestionDetail }>(`/api/questions/${encodeURIComponent(id)}`);
+  const f = useApi<{ form: CheckForm }>(`/api/check/${encodeURIComponent(id)}`);
   return (
     <>
       <AppBar title="صحّح حلّي" back={`/q/${id}`} />
-      {q.state === 'loading' && <QuestionSkeleton />}
-      {q.state === 'error' && <div className="screen-inner"><ErrorState error={q.error} onRetry={q.reload} /></div>}
-      {q.state === 'ready' && <Marker q={q.data.question} />}
+      {f.state === 'loading' && <div className="screen-inner" aria-busy="true"><SkeletonRows rows={4} /></div>}
+      {f.state === 'error' && <div className="screen-inner"><ErrorState error={f.error} onRetry={f.reload} /></div>}
+      {f.state === 'ready' &&
+        (f.data.form.mode !== 'choice' && f.data.form.steps.length === 0 ? (
+          <div className="screen-inner"><EmptyState title="ما عندنا سلّم درجات لهذا السؤال بعد" body="راجع الحل النموذجي وقارن حلّك به." /></div>
+        ) : (
+          <Checker key={id} form={f.data.form} />
+        ))}
     </>
   );
 }
 
-function Marker({ q }: { q: QuestionDetail }) {
-  const [phase, setPhase] = useState<Phase>({ kind: 'pick' });
-  const camRef = useRef<HTMLInputElement>(null);
-  const galRef = useRef<HTMLInputElement>(null);
-  const session = useSession();
+type Answers = Record<number, { value: string; ticked: boolean }>;
 
-  useEffect(() => {
-    if (phase.kind !== 'working') return;
-    const t = setInterval(() => setPhase((p) => (p.kind === 'working' ? { ...p, stage: Math.min(p.stage + 1, STAGES.length - 1) } : p)), 2200);
-    return () => clearInterval(t);
-  }, [phase.kind]);
+function Checker({ form }: { form: CheckForm }) {
+  const [answers, setAnswers] = useState<Answers>({});
+  const [active, setActive] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [unreadable, setUnreadable] = useState<number | null>(null);
+  const [error, setError] = useState<ApiErr | null>(null);
+  const [result, setResult] = useState<CheckResult | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const fieldRef = useRef<HTMLInputElement | null>(null);
 
-  async function onFile(file: File | undefined) {
-    if (!file) return;
-    const preview = URL.createObjectURL(file);
-    setPhase({ kind: 'working', preview, stage: 0 });
+  const set = (order: number, patch: Partial<{ value: string; ticked: boolean }>) => {
+    setAnswers((a) => ({ ...a, [order]: { value: '', ticked: false, ...a[order], ...patch } }));
+    if (unreadable === order) setUnreadable(null);
+  };
+
+  async function submit(choice?: number) {
+    setBusy(true);
+    setError(null);
+    setActive(null);
     try {
-      const blob = await compressPhoto(file).catch(() => {
-        throw new ApiErr(0, 'image_too_large');
-      });
-      const up = await api<{ uploadUrl: string }>('/api/uploads', { body: { contentType: 'image/jpeg', bytes: blob.size } });
-      const { imageKey } = await api<{ imageKey: string }>(up.uploadUrl, { method: 'PUT', raw: blob, headers: { 'content-type': 'image/jpeg' } });
-      const { result } = await api<{ result: MarkingResult }>('/api/mark', { body: { questionId: q.id, imageKey } });
-      setPhase({ kind: 'done', result, preview });
+      const body = {
+        questionId: form.questionId,
+        answers: form.steps.map((s) => ({ order: s.order, value: answers[s.order]?.value ?? '', ticked: answers[s.order]?.ticked ?? false })),
+        choice,
+      };
+      const { result } = await api<{ result: CheckResult }>('/api/check', { body });
+      setResult(result);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
-      setPhase({ kind: 'error', error: e instanceof ApiErr ? e : new ApiErr(0, 'marking_failed'), preview });
+      const err = e instanceof ApiErr ? e : new ApiErr(0, 'network');
+      if (err.code === 'answer_unreadable') {
+        // The API names the step in its message ("step 2"); fall back to the first typed step.
+        const typed = form.steps.find((s) => s.input === 'type' && (answers[s.order]?.value ?? '').trim());
+        const n = Number(/(\d+)/.exec(err.detail ?? '')?.[1]);
+        setUnreadable(Number.isFinite(n) && n > 0 ? n : typed?.order ?? null);
+      } else setError(err);
     } finally {
-      void refreshSession();
+      setBusy(false);
     }
   }
 
-  const left = session?.session.markingsLeftToday;
+  const again = () => {
+    setResult(null);
+    setPicked(null);
+  };
+
+  const question = (
+    <details className="card" open>
+      <summary className="type-label" style={{ cursor: 'pointer', display: 'flex', gap: 'var(--space-2)', alignItems: 'center', minBlockSize: 32 }}>
+        السؤال · <Marks n={form.marks} /> {form.sourceKind === 'sample' && <SampleBadge />}
+      </summary>
+      <div style={{ marginBlockStart: 'var(--space-3)' }}><MathText src={form.textMd} className="type-body" /></div>
+    </details>
+  );
+
+  if (result) return <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>{question}<Result form={form} result={result} again={again} /></div>;
+
+  const activeStep = form.steps.find((s) => s.order === active);
   return (
-    <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
-      <details className="card">
-        <summary className="type-label" style={{ cursor: 'pointer', display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-          السؤال · <Marks n={q.marks} /> {q.sourceKind === 'sample' && <SampleBadge />}
-        </summary>
-        <div style={{ marginBlockStart: 'var(--space-3)' }}><MathText src={q.textMd} className="type-body" /></div>
-      </details>
+    <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)', paddingBlockEnd: active !== null ? 320 : form.mode === 'choice' ? undefined : 96 }}>
+      {question}
 
-      <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-      <input ref={galRef} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-
-      {phase.kind === 'pick' && (
+      {form.mode === 'choice' && form.choices ? (
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="الخيارات">
+          <p className="type-label" style={{ margin: 0 }}>اختر الجواب الصحيح. نصححه فوراً.</p>
+          {form.choices.map((c, i) => (
+            <button
+              key={i}
+              className="ck-choice"
+              aria-pressed={picked === i}
+              disabled={busy}
+              onClick={() => {
+                setPicked(i);
+                void submit(i);
+              }}
+            >
+              <span className="badge badge-neutral num">{String.fromCharCode(65 + i)}</span>
+              <MathText src={c} className="type-body" />
+            </button>
+          ))}
+        </section>
+      ) : (
         <>
-          <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
-            <h2 className="type-section" style={{ margin: 0 }}>حتى يكون التصحيح دقيقاً</h2>
-            {[
-              ['image', 'صوّر الحل كاملاً من أول خطوة إلى الجواب.'],
-              ['bulb', 'صوّر في ضوء جيد، والورقة مستوية.'],
-              ['check', 'سؤال واحد في كل صورة.'],
-            ].map(([icon, text]) => (
-              <div key={text} style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
-                <span style={{ color: 'var(--icon-secondary)' }}><Icon name={icon!} /></span>
-                <span className="type-body">{text}</span>
-              </div>
-            ))}
-          </section>
-          <p className="type-meta" style={{ margin: 0 }}>
-            تُحذف الصورة بعد التصحيح مباشرة. لا تصوّر وجهك أو اسمك.
+          <p className="type-label" style={{ margin: 0 }}>
+            {form.mode === 'steps'
+              ? 'حلّ السؤال على ورقتك أولاً، ثم اكتب ناتج كل خطوة كما وصلت إليه. أي طريقة صحيحة تصل للناتج نفسه تأخذ الدرجة. التصحيح يتوقف عند أول خطوة خاطئة، مثل سلّم الوزاري.'
+              : 'حلّ السؤال على ورقتك أولاً، ثم أشّر على كل نقطة ذكرتها في جوابك. كل نقطة لها درجتها.'}
           </p>
-          {left !== undefined && (
-            <p className="type-label" style={{ margin: 0 }} role="status">
-              {left > 0 ? (<>باقي لك <Markings n={left} /> اليوم.</>) : 'خلصت تصحيحات اليوم.'}
-              {session?.session.kind === 'free' && <> <Link to="/pin" style={{ color: 'var(--accent)' }}>أدخل رمز الاشتراك</Link></>}
-            </p>
+          <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--space-3)' }}>
+            {form.steps.map((s) => {
+              const a = answers[s.order];
+              return (
+                <li key={s.order} className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-2)' }}>
+                    <span className="type-section">{form.mode === 'short' ? 'النقطة' : 'الخطوة'} <Num>{s.order}</Num></span>
+                    <span className="badge badge-neutral"><Marks n={s.marks} /></span>
+                  </div>
+                  {s.input === 'type' ? (
+                    <>
+                      <label className="type-meta" htmlFor={`step-${s.order}`}>{PROMPT[s.expect ?? 'value']}</label>
+                      <input
+                        id={`step-${s.order}`}
+                        ref={active === s.order ? fieldRef : undefined}
+                        className="mk-field"
+                        inputMode="none"
+                        autoComplete="off"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        dir="ltr"
+                        value={a?.value ?? ''}
+                        placeholder="اضغط هنا لتكتب"
+                        aria-invalid={unreadable === s.order}
+                        aria-describedby={unreadable === s.order ? `err-${s.order}` : undefined}
+                        onFocus={(e) => {
+                          fieldRef.current = e.currentTarget;
+                          setActive(s.order);
+                        }}
+                        onChange={(e) => set(s.order, { value: e.target.value })}
+                      />
+                      {unreadable === s.order && (
+                        <p id={`err-${s.order}`} className="type-meta" role="alert" style={{ margin: 0, color: 'var(--error)' }}>
+                          ما قدرنا نقرأ هذا السطر. راجع الأقواس والرموز. ما انحسبت عليك محاولة.
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <label className="ck-row">
+                      <input type="checkbox" checked={a?.ticked ?? false} onChange={(e) => set(s.order, { ticked: e.target.checked })} />
+                      <span style={{ display: 'grid', gap: 'var(--space-1)' }}>
+                        <span className="tint"><MathText src={s.tickMd ?? ''} className="type-body" /></span>
+                        <span className="type-meta">{form.mode === 'short' ? 'ذكرت هذه النقطة في جوابي' : 'كتبت هذه الخطوة في حلّي'}</span>
+                      </span>
+                    </label>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {error && (
+            <section className="card" role="alert" style={{ display: 'grid', gap: 'var(--space-2)', textAlign: 'center' }}>
+              <p className="type-section" style={{ margin: 0 }}>{errorText(error)}</p>
+            </section>
           )}
-          <div className="sticky-cta">
-            <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
-              <button className="btn btn-primary btn-block" disabled={left === 0} onClick={() => camRef.current?.click()}><Icon name="camera" /> صوّر الحل</button>
-              <button className="btn btn-secondary btn-block" disabled={left === 0} onClick={() => galRef.current?.click()}><Icon name="image" /> اختر من المعرض</button>
+          {active === null && (
+            <div className="sticky-cta">
+              <button className="btn btn-primary btn-block" disabled={busy} onClick={() => void submit()}>
+                <Icon name="check" /> {busy ? 'نصحّح…' : 'صحّح'}
+              </button>
             </div>
-          </div>
+          )}
         </>
       )}
 
-      {phase.kind === 'working' && (
-        <section className="card" style={{ display: 'grid', gap: 'var(--space-4)', justifyItems: 'center', textAlign: 'center', paddingBlock: 'var(--space-8)' }} aria-busy="true">
-          <img src={phase.preview} alt="" style={{ inlineSize: 120, blockSize: 160, objectFit: 'cover', borderRadius: 'var(--radius-md)', opacity: 0.85 }} />
-          <div className="progress" style={{ inlineSize: '60%' }}><i style={{ inlineSize: `${((phase.stage + 1) / STAGES.length) * 100}%`, transition: 'inline-size var(--dur-layout) var(--ease)' }} /></div>
-          <p className="type-section" style={{ margin: 0 }} role="status">{STAGES[phase.stage]}</p>
-        </section>
+      {form.mode === 'choice' && error && (
+        <section className="card" role="alert" style={{ textAlign: 'center' }}><p className="type-section" style={{ margin: 0 }}>{errorText(error)}</p></section>
       )}
 
-      {phase.kind === 'error' && (
-        <section className="card" role="alert" style={{ display: 'grid', gap: 'var(--space-3)', textAlign: 'center', paddingBlock: 'var(--space-6)' }}>
-          <span style={{ color: 'var(--error)', justifySelf: 'center' }}><Icon name="alert" size={28} /></span>
-          <p className="type-section" style={{ margin: 0 }}>{errorText(phase.error)}</p>
-          {['free_limit', 'pin_required'].includes(phase.error.code) ? (
-            <Link to="/pin" className="btn btn-primary btn-block">أدخل رمز الاشتراك</Link>
-          ) : (
-            <button className="btn btn-primary btn-block" onClick={() => setPhase({ kind: 'pick' })}><Icon name="refresh" /> حاول مرة ثانية</button>
-          )}
-        </section>
+      {activeStep && (
+        <MathKeypad
+          target={fieldRef}
+          value={answers[activeStep.order]?.value ?? ''}
+          onChange={(v) => set(activeStep.order, { value: v })}
+          onDone={() => {
+            fieldRef.current?.blur();
+            setActive(null);
+          }}
+        />
       )}
-
-      {phase.kind === 'done' && <Result q={q} result={phase.result} again={() => setPhase({ kind: 'pick' })} />}
     </div>
   );
 }
 
-export function Result({ q, result, again }: { q: QuestionDetail; result: MarkingResult; again: () => void }) {
-  const [tutor, setTutor] = useState(false);
+const STATUS_TEXT = {
+  right: 'صحيحة',
+  ticked: 'أشّرت عليها',
+  wrong: 'غير صحيحة',
+  unticked: 'لم تؤشّر عليها',
+  'not-reached': 'لم تُصحّح، توقّف التصحيح قبلها',
+} as const;
+
+function Result({ form, result, again }: { form: CheckForm; result: CheckResult; again: () => void }) {
   const [reported, setReported] = useState(false);
-  const session = useSession();
-  if (result.unreadable) {
-    return (
-      <section className="card" style={{ display: 'grid', gap: 'var(--space-3)', textAlign: 'center', paddingBlock: 'var(--space-6)' }}>
-        <span style={{ color: 'var(--warning)', justifySelf: 'center' }}><Icon name="image" size={28} /></span>
-        <p className="type-section" style={{ margin: 0 }}>ما قدرنا نقرأ الصورة.</p>
-        <p className="type-label" style={{ margin: 0 }}>تأكد أن الحل واضح وكامل وفي ضوء جيد. هذه المحاولة ما انحسبت عليك.</p>
-        <button className="btn btn-primary btn-block" onClick={again}><Icon name="camera" /> صوّر مرة ثانية</button>
-      </section>
-    );
-  }
   return (
     <>
       <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
@@ -150,54 +226,80 @@ export function Result({ q, result, again }: { q: QuestionDetail; result: Markin
         <div className="tally num" aria-label={`${result.score} من ${result.max}`}>
           {result.score}<small>/ {result.max}</small>
         </div>
-        <p className="type-body" style={{ margin: 0 }}><MathText src={result.summary} /></p>
-        {result.engine === 'mock' && (
-          <p className="type-meta" style={{ margin: 0 }}>تصحيح تجريبي للعرض (بدون ذكاء اصطناعي). النتيجة لا تعكس حلّك.</p>
-        )}
+        <p className="type-body" style={{ margin: 0 }}>
+          {result.score === result.max
+            ? 'أحسنت. أخذت الدرجة كاملة.'
+            : result.stoppedAt !== null
+              ? <>توقّف التصحيح عند الخطوة <Num>{result.stoppedAt}</Num>. راجع الخطوة الصحيحة تحتها.</>
+              : 'راجع ما فاتك تحت.'}
+        </p>
+        <p className="type-meta" style={{ margin: 0 }}>تصحيح ذاتي مجاني: قارنّا نواتجك بسلّم الدرجات المخزّن.</p>
       </section>
 
-      <ol className="card divided" style={{ listStyle: 'none', margin: 0, paddingBlock: 0 }} aria-label="التصحيح خطوة بخطوة">
-        {result.steps.map((s) => (
-          <li key={s.order} style={{ display: 'grid', gap: 'var(--space-2)', paddingBlock: 'var(--space-3)' }}>
-            <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
-              <span style={{ color: s.ok ? 'var(--success)' : 'var(--error)', display: 'grid' }}>
-                <Icon name={s.ok ? 'check' : 'x'} label={s.ok ? 'صحيحة' : 'فيها خسارة'} />
-              </span>
-              <span className="type-section" style={{ flex: 1 }}>الخطوة <Num>{s.order}</Num></span>
-              <span className={`badge ${s.ok ? 'badge-ok' : 'badge-bad'}`}>
-                حصلت على <Num>{s.awarded}</Num> من <Num>{s.max}</Num>
-              </span>
+      {result.choice && form.choices && (
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="الخيارات">
+          {form.choices.map((c, i) => (
+            <div key={i} className={`ck-choice ${i === result.choice!.correct ? 'ok' : i === result.choice!.picked ? 'bad' : ''}`}>
+              <span className="badge badge-neutral num">{String.fromCharCode(65 + i)}</span>
+              <MathText src={c} className="type-body" />
+              {i === result.choice!.correct && <span style={{ marginInlineStart: 'auto', color: 'var(--success)' }}><Icon name="check" label="الجواب الصحيح" /></span>}
+              {i === result.choice!.picked && i !== result.choice!.correct && <span style={{ marginInlineStart: 'auto', color: 'var(--error)' }}><Icon name="x" label="اختيارك" /></span>}
             </div>
-            <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}><MathText src={s.reason} /></p>
-            {s.fix && (
-              <div className="tint">
-                <span className="type-meta" style={{ display: 'block', marginBlockEnd: 'var(--space-1)' }}>الخطوة الصحيحة</span>
-                <MathText src={s.fix} className="type-body" />
-              </div>
-            )}
-          </li>
-        ))}
-      </ol>
+          ))}
+        </section>
+      )}
+
+      {result.steps.length > 0 && (
+        <ol className="card divided" style={{ listStyle: 'none', margin: 0, paddingBlock: 0 }} aria-label="التصحيح خطوة بخطوة">
+          {result.steps.map((s) => {
+            const ok = s.awarded === s.max;
+            const reached = s.status !== 'not-reached';
+            return (
+              <li key={s.order} style={{ display: 'grid', gap: 'var(--space-2)', paddingBlock: 'var(--space-3)' }}>
+                <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
+                  <span style={{ color: !reached ? 'var(--text-tertiary)' : ok ? 'var(--success)' : 'var(--error)', display: 'grid' }}>
+                    <Icon name={!reached ? 'clock' : ok ? 'check' : 'x'} label={STATUS_TEXT[s.status]} />
+                  </span>
+                  <span className="type-section" style={{ flex: 1 }}>{result.mode === 'short' ? 'النقطة' : 'الخطوة'} <Num>{s.order}</Num></span>
+                  <span className={`badge ${ok ? 'badge-ok' : reached ? 'badge-bad' : 'badge-neutral'}`}>
+                    حصلت على <Num>{s.awarded}</Num> من <Num>{s.max}</Num>
+                  </span>
+                </div>
+                <p className="type-meta" style={{ margin: 0 }}>{STATUS_TEXT[s.status]}</p>
+                {s.typed && (
+                  <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
+                    كتبت: <span dir="ltr" className="num" style={{ unicodeBidi: 'isolate' }}>{s.typed}</span>
+                  </p>
+                )}
+                {!ok && (
+                  <div className="tint">
+                    <span className="type-meta" style={{ display: 'block', marginBlockEnd: 'var(--space-1)' }}>{result.mode === 'short' ? 'النقطة المطلوبة' : 'الخطوة الصحيحة'}</span>
+                    <MathText src={s.solutionMd} className="type-body" />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
-        {session?.session.kind === 'pin' && (
-          <button className="btn btn-secondary btn-block" onClick={() => setTutor(true)}><Icon name="chat" /> ليش؟ اسأل عن الحل</button>
-        )}
-        <button className="btn btn-secondary btn-block" onClick={again}><Icon name="camera" /> صوّر مرة ثانية</button>
+        <Link to={`/q/${form.questionId}`} className="btn btn-primary btn-block">اعرض الحل كاملاً</Link>
+        <button className="btn btn-secondary btn-block" onClick={again}><Icon name="refresh" /> حاول مرة ثانية</button>
         <Link to="/bank" className="btn btn-ghost btn-block">سؤال آخر</Link>
         <button
           className="btn btn-ghost"
           style={{ color: 'var(--text-tertiary)', fontWeight: 400 }}
           disabled={reported}
           onClick={async () => {
-            await api('/api/report', { body: { questionId: q.id, note: `marking ${result.score}/${result.max}` } }).catch(() => undefined);
+            const typed = result.steps.map((s) => `${s.order}:${s.typed ?? (s.status === 'ticked' ? '+' : '-')}`).join(' ');
+            await api('/api/report', { body: { questionId: form.questionId, note: `self-check ${result.score}/${result.max} ${typed}`.slice(0, 500) } }).catch(() => undefined);
             setReported(true);
           }}
         >
-          <Icon name="flag" size={16} /> {reported ? 'وصلنا بلاغك. شكراً.' : 'التصحيح غلط؟ بلّغ عن خطأ'}
+          <Icon name="flag" size={16} /> {reported ? 'وصلنا بلاغك. شكراً.' : 'جوابي صحيح والتصحيح غلط؟ بلّغنا'}
         </button>
       </div>
-      {tutor && <TutorSheet q={q} onClose={() => setTutor(false)} />}
     </>
   );
 }
