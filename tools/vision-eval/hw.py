@@ -77,14 +77,17 @@ def render(atoms, pen, scale, rtl):
         return blank(pen, scale)
     asc = max(b for _, b in pieces); desc = max(im.height - b for im, b in pieces)
     gap = lambda: int(pen.size * scale * pen.rng.uniform(0.02, 0.06 + 0.06 * pen.mess))
-    W = sum(im.width for im, _ in pieces) + sum(gap() for _ in pieces)
-    out = Image.new('L', (W + 4, asc + desc + 4), 0)
+    gaps = [gap() for _ in pieces]
+    W = sum(im.width for im, _ in pieces) + sum(gaps)
+    pad = int(pen.size * scale * 0.2)
+    out = Image.new('L', (W + 4, asc + desc + 4 + 2 * pad), 0)
+    asc += pad
     order = pieces[::-1] if rtl else pieces
     x = 2
-    for im, b in order:
+    for (im, b), g in zip(order, gaps):
         jit = int(pen.rng.gauss(0, pen.size * scale * 0.03 * (1 + 2 * pen.mess)))
         out.paste(255, (x, 2 + asc - b + jit), im) if False else out.paste(im, (x, max(0, 2 + asc - b + jit)), im)
-        x += im.width + gap()
+        x += im.width + g
     return out.crop((0, 0, x + 2, out.height)), asc + 2
 
 def blank(pen, scale):
@@ -108,7 +111,7 @@ def text_img(t, pen, scale, rtl):
     big = Image.new('L', (int(f.size * (len(t) + 2) * 1.3), asc + desc + 20), 0)
     ImageDraw.Draw(big).text((10, 10), t, font=f, fill=255, **kw)
     bb = big.getbbox() or (0, 0, 4, 4)
-    im = big.crop((max(0, bb[0] - 3), 0, bb[2] + 3, big.height))
+    im = big.crop((max(0, bb[0] - 8), 0, bb[2] + 8, big.height))
     ang = pen.rng.gauss(0, 2.5 * (0.5 + pen.mess))
     im = im.rotate(ang, resample=Image.BICUBIC, expand=False)
     return im, asc + 10
