@@ -51,7 +51,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0007_pipeline_items.sql`)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0008_student_pass.sql`; 0006 is held by the open notebook PR)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -70,6 +70,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
 | `pin_entitlement` | what a PIN paid for (migration 0003) | one row = one exam subject, or `exam_subject_id NULL` = every subject of that stage and branch (the branch pass, which also covers subjects that go live later); `source ∈ legacy/pack/pass/admin`; trigger: a single-subject grant must match its stage and branch; PINs that existed before 0003 got all of grade 9 (`legacy`) |
+| `pass` | a student pass (migration 0008): one exam subject (`kind = subject`) or a whole stage and branch (`kind = branch`) | `status pending → paid`; `pin_id` = the caller's PIN when they had one (`new_pin = 0`), else a new locked PIN (`new_pin = 1`, `pack_id NULL`); private pass link stored as SHA-256; `wayl_reference` unique; CHECK subject ⇔ `exam_subject_id`; trigger: the subject matches the stage and branch |
 | `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
@@ -122,7 +123,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
-| POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
+| GET | `/api/passes` | anyone | `{open, prices}` (per stage, `null` = not sold): `open` only when `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` are both set |
+| POST | `/api/passes` | anyone (5/hour per IP) | `{kind:'subject', examSubjectId}` or `{kind:'branch', stage, branch}` → wayl link at our price + private `/pass/<token>` link; 503 `passes_not_open` while closed; 404 `subject_not_found` (not live); 409 `already_entitled` for a PIN that holds it |
+| GET | `/api/pass/:token` | holder of the private link | status, what it covers, price; the new PIN's code only once paid (never the code of an existing PIN the pass was added to) |
+| POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, then pays a pack (PINs active) or a student pass (below) |
 | POST | `/api/admin/papers` | admin | `{examSubjectId, year, round 1–4, legacyBranch?, sourceUrl (https), sourceNote?, examDate?}` → paper row `<exam>-<year>-r<round>[-<legacy>]` |
 | POST | `/api/admin/questions` | admin | ingest one past-paper question as `draft` (marks = sum of steps) |
 | GET | `/api/admin/review/queue` | admin | pipeline items the checks could not prove, then the 10% spot checks, then other drafts, then unhandled student reports. Proved, unsampled pipeline items are not listed (they wait for approve-rest) |
@@ -200,6 +204,15 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
 
+### Student passes (Z9, migration 0008)
+
+- **Prices** (`PASS_PRICES_IQD`, `packages/shared/src/limits.ts`, PLAN-2027 price row): grade 12 one subject 25,000 IQD or the whole branch 50,000; grade 9 one pass for the whole grade 20,000; grade 6 15,000 (a single-subject pass there answers 400 `pass_kind_not_sold`). A branch pass also covers subjects that go live later in the season (PLAN-2027 §D.1). Only live subjects are sold. The price always comes from this constant and the `pass` row, never from the client or the webhook payload.
+- **Closed until wayl is set up**: `GET /api/passes` says `open: false` and `POST` answers 503 unless both `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` exist. The web page `/passes` then shows a disabled «الدفع غير مفتوح بعد» button. Even with the key, link creation still goes through `WaylClient`, whose default throws `PaymentsNotConfigured` (→ 503, nothing written) until the real call is ported.
+- **Buy**: make the wayl link first (reference `wzs_<uuid>`, redirect to `/pass/<token>`), then write the rows in one batch, so a refused link leaves nothing. A caller already on a PIN gets the pass added to that PIN; anyone else gets a new `locked` PIN with no pack.
+- **Paid** (webhook, after signature, dedupe and amount check against the pass row): one batch, every statement idempotent: pass `paid`, PIN `locked → active`, `expires_at` raised to the pass's season end, `pin_entitlement` row with `source = 'pass'` (`lib/passes.ts`, `payPassStatements`).
+- **Web**: `/passes` (year, subject or whole set, price, buy; pass links bought on this device kept in `localStorage` as bare tokens), `/pass/:token` (status; the new code with «فعّله على هذا الجهاز», which redeems it). Linked from Settings and the landing prices.
+- Tested in `apps/api/test/passes.test.ts` (closed states, prices, upgrade, replay, wrong amount, rate limit, DB checks).
+
 ### Review tooling (M5, Z4)
 
 - `/review` (internal web page for Zaid, token in `sessionStorage` only, built for a 390-wide phone): each loaded run as a card ("review these N first, then approve the rest in one go"), then the queue. An item shows why it is there (reasons in plain Arabic), the two solvers' final answers side by side, the maths checker's own answer, each step of solver A with proved / wrong / not checked in words, solver B on demand, an optional note and two sticky buttons: «موافق، يظهر للطلاب» and «رفض». After a decision the next item opens. Editing steps stays in the API (`edit`), not on the phone page.
@@ -273,4 +286,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Notebook schedule 3 / 7 / 14 days, then out (was 1 / 3 / 7 / 14 / 30) | Sprint plan Z7: lost steps return after 3, 7 and 14 days |
 | 2026-12-05 | Practice questions and variants from code templates, not a model | $0, deterministic, and every step is proven by the CAS; a second solver adds nothing when the steps are computed |
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
+| 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
