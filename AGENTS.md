@@ -38,3 +38,9 @@ These rules apply to every agent (Claude Code, Cursor, Codex and the rest). They
 - After a milestone, update `docs/STATUS.md`.
 
 Design: read `DESIGN.md` first; it selects the design system (spine skill, studio) and the token overrides.
+
+## Solo and AI only (Zaid, 2026-12-05)
+Standing rule for everything built here, until Zaid says otherwise: it is Zaid, the AI and the tools.
+- No hires, teachers, human checkers, partners, field sales, interviews, quote calls or other third parties with people, in how the product is made, checked, sold or run.
+- Where a plan needs a person, replace it with an AI pipeline, desk research or self-serve flow plus Zaid's review, and say what is lost.
+- No spending on anything that isn't ready: free tiers only; any paid tool needs Zaid's yes in chat.
