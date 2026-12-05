@@ -55,7 +55,8 @@ async function pinClient(entitlements?: Parameters<typeof createPack>[1]['entitl
 
 beforeAll(async () => {
   ({ env, dispose } = await bootEnv({ seed: true }));
-  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', PHOTO_MARKING: '1' };
+  // TUTOR_LIVE: the entitlement test below also covers the live tutor, which is off by default.
+  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', TUTOR_LIVE: '1', PHOTO_MARKING: '1' };
   await addGrade12();
 });
 afterAll(() => dispose());
@@ -83,7 +84,7 @@ describe('exam dimension', () => {
     expect(all9.json.questions.every((q: any) => q.examSubjectId === 'g9-math' && q.stage === 9 && q.branch === 'general' && q.subject === 'math')).toBe(true);
     const q = await c.call('GET', '/api/questions/s-001');
     expect(q.json.question).toMatchObject({ id: 's-001', topicId: 'c1-roots', examSubjectId: 'g9-math', markingKind: 'steps', status: 'draft-sample' });
-    expect(q.json.question.steps).toHaveLength(4);
+    expect(q.json.question.stepCount).toBe(4); // the steps themselves stay locked until an attempt (help.test.ts)
     const topics = await c.call('GET', '/api/topics?exam=g9-math');
     expect(topics.json.topics).toHaveLength(13);
     expect(topics.json.topics.every((t: any) => t.examSubjectId === 'g9-math')).toBe(true);

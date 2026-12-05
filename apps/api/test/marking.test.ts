@@ -143,10 +143,11 @@ describe('photo marking', () => {
   });
 
   it('tutor is for PIN holders only, refuses off-topic, and is capped per day', async () => {
-    const free = makeClient(env, { now: () => NOW }, ip());
+    const live = { ...env, TUTOR_LIVE: '1' }; // the live tutor is off by default (help.test.ts); this test turns it on
+    const free = makeClient(live, { now: () => NOW }, ip());
     expect((await free.call('POST', '/api/tutor', { questionId: 's-009', message: 'ليش؟' })).json.code).toBe('pin_required');
-    const { pins } = await createPack(env, { teacherRef: 't', size: 25, priceIqd: 1, paid: true, now: NOW });
-    const c = makeClient(env, { now: () => NOW }, ip());
+    const { pins } = await createPack(live, { teacherRef: 't', size: 25, priceIqd: 1, paid: true, now: NOW });
+    const c = makeClient(live, { now: () => NOW }, ip());
     await c.call('POST', '/api/pin/redeem', { pin: pins[0] });
     const ok = await c.call('POST', '/api/tutor', { questionId: 's-009', message: 'ليش نساوي كل قوس بالصفر؟' });
     expect(ok.status).toBe(200);

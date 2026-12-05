@@ -38,6 +38,14 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z3 — hints, worked solutions and "why" notes (2026-12-05)
+
+- Every question now teaches: three hints opened one at a time (where to start, the next step's goal, the next step written out), then the worked solution, which stays locked until the student has tried or used all three hints.
+- Under each solution step, "ليش تضيع الدرجة هنا؟" shows the common mistakes on that step and why they lose the mark.
+- All of it is stored text: no AI call, $0 per use. The live AI tutor chat is off and gone from the app.
+- The 22 grade-9 samples have their hints and 43 mistake notes. They are still samples (labelled «نموذج تجريبي») until real papers replace them.
+- Details: `docs/TECH.md` "Learning loop".
+
 ## Earlier: product direction and concepts (2026-12-04)
 
 **You asked for a product vision and direction first, then 2–3 real concepts. Both are done and live:**

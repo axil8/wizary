@@ -70,3 +70,8 @@ export const CheckRequestSchema = v.object({
   ),
   choice: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(5))),
 });
+
+/** Open the next hint rung. `rung` must be exactly one more than the rungs already opened. */
+export const HintNextSchema = v.object({
+  rung: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(3)),
+});

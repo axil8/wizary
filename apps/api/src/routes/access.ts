@@ -86,6 +86,7 @@ access.post('/data/delete', async (c) => {
   await c.env.DB.batch([
     c.env.DB.prepare('DELETE FROM attempt WHERE owner = ?1').bind(caller.owner),
     c.env.DB.prepare('DELETE FROM review_card WHERE owner = ?1').bind(caller.owner),
+    c.env.DB.prepare('DELETE FROM help_state WHERE owner = ?1').bind(caller.owner),
   ]);
   return c.json({ ok: true });
 });
