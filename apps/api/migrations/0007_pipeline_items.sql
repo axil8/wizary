@@ -1,4 +1,4 @@
--- Z4: questions loaded from the content pipeline (scripts/pipeline/load.mjs) and Zaid's review of them.
+-- Z4 (0007; 0006 is taken by PR 7): questions loaded from the content pipeline (scripts/pipeline/load.mjs) and Zaid's review of them.
 -- One row per loaded question: what the machine checks found, and whether Zaid has let it through.
 -- A loaded question is never served to students until released_at is set (lib/bank.ts visibleWhere),
 -- and a past-paper question cannot become 'approved' while it is not released (trigger below).
