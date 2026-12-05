@@ -51,7 +51,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0008_student_pass.sql`; 0006 is held by the open notebook PR)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0009_similar_notebook.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -76,8 +76,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
 | `attempt` | every self-check, photo marking, mock answer | owner = `p:<pin id>` or `d:<anon hash>` |
 | `review_card` | mistakes notebook / spaced review | boxes 1–3: back after 3, 7, 14 days (Z7; the CHECK still allows 1–5) |
-| `lost_step` | which solution steps a caller lost at their latest marked attempt (0006) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
-| `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0006) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
+| `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
+| `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
