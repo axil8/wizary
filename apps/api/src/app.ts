@@ -62,6 +62,13 @@ export function createApp(deps: AppDeps = {}) {
     await next();
   });
 
+  // The live AI tutor is off unless TUTOR_LIVE is "1": students get the stored hint ladder and
+  // "why this step loses marks" notes instead, with no model call. Nothing in the web app links to it.
+  app.all('/api/tutor', async (c, next) => {
+    if (c.env.TUTOR_LIVE !== '1') return c.json({ error: 'not found', code: 'not_found' }, 404);
+    await next();
+  });
+
   app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
 
   app.route('/api', bank);

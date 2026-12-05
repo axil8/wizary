@@ -30,7 +30,9 @@
     "SHOW_SAMPLES": "1",
     // "auto": real Claude only when ANTHROPIC_API_KEY is set, otherwise the deterministic mock.
     // "mock": always the mock.
-    "AI_MODE": "auto"
+    "AI_MODE": "auto",
+    // "1" turns the live AI tutor on. Off: students get the stored hint ladder and mistake notes (no model call).
+    "TUTOR_LIVE": "0"
   },
   "observability": { "enabled": true }
   // Secrets (wrangler secret put): PIN_PEPPER, URL_SIGNING_KEY, ADMIN_TOKEN,
