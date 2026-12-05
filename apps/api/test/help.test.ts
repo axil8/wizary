@@ -28,7 +28,7 @@ describe('hint ladder', () => {
     const { results } = await env.DB.prepare(
       "SELECT q.id, GROUP_CONCAT(h.kind, ',') AS kinds FROM question q JOIN (SELECT * FROM hint_rung ORDER BY rung) h ON h.question_id = q.id GROUP BY q.id",
     ).all<{ id: string; kinds: string }>();
-    expect(results).toHaveLength(22);
+    expect(results).toHaveLength(46); // 22 samples + 24 similar-question variants (Z7)
     for (const r of results) expect(r.kinds, r.id).toBe('nudge,goal,step');
   });
 
@@ -120,7 +120,7 @@ describe('worked solution lock', () => {
          JOIN solution_step s ON s.question_id = h.question_id
         WHERE h.rung = 3 AND s.ord = (SELECT MAX(ord) FROM solution_step WHERE question_id = h.question_id)`,
     ).all<{ question_id: string; rung: string; last: string }>();
-    expect(results).toHaveLength(22);
+    expect(results).toHaveLength(46); // 22 samples + 24 similar-question variants (Z7)
     for (const r of results) expect(r.rung, r.question_id).not.toBe(r.last);
   });
 });

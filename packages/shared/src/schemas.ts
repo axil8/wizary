@@ -20,6 +20,8 @@ export const SelfCheckSchema = v.object({
   /** Marks the student gives themself after reading the solution. */
   score: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
   source: v.picklist(['self', 'mock']),
+  /** Optional: which solution steps lost marks (step order, from 1). Feeds the notebook. */
+  lostSteps: v.optional(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(40))), v.maxLength(40))),
 });
 
 export const TutorSchema = v.object({

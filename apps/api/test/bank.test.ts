@@ -31,7 +31,7 @@ describe('bank', () => {
     const { results } = await env.DB.prepare(
       'SELECT q.id, q.marks, SUM(s.marks) AS total, COUNT(s.ord) AS n FROM question q JOIN solution_step s ON s.question_id = q.id GROUP BY q.id',
     ).all<{ id: string; marks: number; total: number; n: number }>();
-    expect(results.length).toBe(22);
+    expect(results.length).toBe(46); // 22 samples + 24 similar-question variants (Z7)
     for (const r of results) {
       expect(r.total, r.id).toBe(r.marks);
       expect(r.n).toBeGreaterThanOrEqual(2);

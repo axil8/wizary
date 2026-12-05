@@ -1,0 +1,213 @@
+{
+  "schema": "wizary.variants/1",
+  "set": "practice-g12-math",
+  "topics": {
+    "g12m-c1-complex": [
+      1,
+      "الأعداد المركبة",
+      "العمليات على الأعداد المركبة والمعادلات"
+    ],
+    "g12m-c2-conics": [
+      2,
+      "القطوع المخروطية",
+      "القطع المكافئ والقطع الناقص"
+    ],
+    "g12m-c3-diffapp": [
+      3,
+      "تطبيقات التفاضل",
+      "النهايات المحلية والمماس"
+    ],
+    "g12m-c4-integral": [
+      4,
+      "التكامل",
+      "التكامل المحدد والمساحات"
+    ],
+    "g12m-c5-ode": [
+      5,
+      "المعادلات التفاضلية الاعتيادية",
+      "فصل المتغيرات"
+    ]
+  },
+  "items": [
+    {
+      "id": "g12p-complex-divide-1",
+      "template": "complex-divide",
+      "seed": 1243374583,
+      "parent": null,
+      "topic": "g12m-c1-complex",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-complex-divide-2",
+      "template": "complex-divide",
+      "seed": 3055507138,
+      "parent": null,
+      "topic": "g12m-c1-complex",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-complex-quadratic-1",
+      "template": "complex-quadratic",
+      "seed": 3228071067,
+      "parent": null,
+      "topic": "g12m-c1-complex",
+      "chapter": 1,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-complex-quadratic-2",
+      "template": "complex-quadratic",
+      "seed": 3468978618,
+      "parent": null,
+      "topic": "g12m-c1-complex",
+      "chapter": 1,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-parabola-1",
+      "template": "parabola",
+      "seed": 167739446,
+      "parent": null,
+      "topic": "g12m-c2-conics",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-parabola-2",
+      "template": "parabola",
+      "seed": 1704629650,
+      "parent": null,
+      "topic": "g12m-c2-conics",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-ellipse-1",
+      "template": "ellipse",
+      "seed": 1951486013,
+      "parent": null,
+      "topic": "g12m-c2-conics",
+      "chapter": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-ellipse-2",
+      "template": "ellipse",
+      "seed": 2718705100,
+      "parent": null,
+      "topic": "g12m-c2-conics",
+      "chapter": 2,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-extrema-1",
+      "template": "extrema",
+      "seed": 2059293638,
+      "parent": null,
+      "topic": "g12m-c3-diffapp",
+      "chapter": 3,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-extrema-2",
+      "template": "extrema",
+      "seed": 884939115,
+      "parent": null,
+      "topic": "g12m-c3-diffapp",
+      "chapter": 3,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-tangent-1",
+      "template": "tangent",
+      "seed": 3751358755,
+      "parent": null,
+      "topic": "g12m-c3-diffapp",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-tangent-2",
+      "template": "tangent",
+      "seed": 3385487786,
+      "parent": null,
+      "topic": "g12m-c3-diffapp",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-definite-integral-1",
+      "template": "definite-integral",
+      "seed": 17357412,
+      "parent": null,
+      "topic": "g12m-c4-integral",
+      "chapter": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-definite-integral-2",
+      "template": "definite-integral",
+      "seed": 86102398,
+      "parent": null,
+      "topic": "g12m-c4-integral",
+      "chapter": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-area-1",
+      "template": "area",
+      "seed": 4112536860,
+      "parent": null,
+      "topic": "g12m-c4-integral",
+      "chapter": 4,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-area-2",
+      "template": "area",
+      "seed": 1124205793,
+      "parent": null,
+      "topic": "g12m-c4-integral",
+      "chapter": 4,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-ode-separable-1",
+      "template": "ode-separable",
+      "seed": 2133662356,
+      "parent": null,
+      "topic": "g12m-c5-ode",
+      "chapter": 5,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-ode-separable-2",
+      "template": "ode-separable",
+      "seed": 3674920832,
+      "parent": null,
+      "topic": "g12m-c5-ode",
+      "chapter": 5,
+      "difficulty": 2
+    },
+    {
+      "id": "g12p-ode-direct-1",
+      "template": "ode-direct",
+      "seed": 2968542091,
+      "parent": null,
+      "topic": "g12m-c5-ode",
+      "chapter": 5,
+      "difficulty": 1
+    },
+    {
+      "id": "g12p-ode-direct-2",
+      "template": "ode-direct",
+      "seed": 3128688262,
+      "parent": null,
+      "topic": "g12m-c5-ode",
+      "chapter": 5,
+      "difficulty": 1
+    }
+  ]
+}
