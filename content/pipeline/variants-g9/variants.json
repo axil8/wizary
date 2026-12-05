@@ -1,0 +1,222 @@
+{
+  "schema": "wizary.variants/1",
+  "set": "variants-g9",
+  "items": [
+    {
+      "id": "g9v-roots-1",
+      "template": "roots",
+      "seed": 1935460462,
+      "parent": "s-001",
+      "topic": "c1-roots",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-roots-2",
+      "template": "roots",
+      "seed": 1920193047,
+      "parent": "s-001",
+      "topic": "c1-roots",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-linear-ineq-1",
+      "template": "linear-ineq",
+      "seed": 1690286774,
+      "parent": "s-003",
+      "topic": "c1-ineq",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-linear-ineq-2",
+      "template": "linear-ineq",
+      "seed": 1026839692,
+      "parent": "s-003",
+      "topic": "c1-ineq",
+      "chapter": 1,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-factor-squares-1",
+      "template": "factor-squares",
+      "seed": 2098422334,
+      "parent": "s-005",
+      "topic": "c2-factor",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-factor-squares-2",
+      "template": "factor-squares",
+      "seed": 1850771429,
+      "parent": "s-005",
+      "topic": "c2-factor",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-factor-trinomial-1",
+      "template": "factor-trinomial",
+      "seed": 2408916082,
+      "parent": "s-007",
+      "topic": "c2-factor",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-factor-trinomial-2",
+      "template": "factor-trinomial",
+      "seed": 1764085566,
+      "parent": "s-007",
+      "topic": "c2-factor",
+      "chapter": 2,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-quadratic-factor-1",
+      "template": "quadratic-factor",
+      "seed": 568671585,
+      "parent": "s-009",
+      "topic": "c3-quadratic",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-quadratic-factor-2",
+      "template": "quadratic-factor",
+      "seed": 1134091366,
+      "parent": "s-009",
+      "topic": "c3-quadratic",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-quadratic-formula-1",
+      "template": "quadratic-formula",
+      "seed": 2317177543,
+      "parent": "s-010",
+      "topic": "c3-quadratic",
+      "chapter": 3,
+      "difficulty": 2
+    },
+    {
+      "id": "g9v-quadratic-formula-2",
+      "template": "quadratic-formula",
+      "seed": 3713136592,
+      "parent": "s-010",
+      "topic": "c3-quadratic",
+      "chapter": 3,
+      "difficulty": 2
+    },
+    {
+      "id": "g9v-simultaneous-1",
+      "template": "simultaneous",
+      "seed": 527598142,
+      "parent": "s-012",
+      "topic": "c3-simul",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-simultaneous-2",
+      "template": "simultaneous",
+      "seed": 1557881951,
+      "parent": "s-012",
+      "topic": "c3-simul",
+      "chapter": 3,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-distance-1",
+      "template": "distance",
+      "seed": 3960011755,
+      "parent": "s-013",
+      "topic": "c4-distance",
+      "chapter": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-distance-2",
+      "template": "distance",
+      "seed": 3312045578,
+      "parent": "s-013",
+      "topic": "c4-distance",
+      "chapter": 4,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-line-1",
+      "template": "line",
+      "seed": 1481936257,
+      "parent": "s-015",
+      "topic": "c4-line",
+      "chapter": 4,
+      "difficulty": 2
+    },
+    {
+      "id": "g9v-line-2",
+      "template": "line",
+      "seed": 1304534590,
+      "parent": "s-015",
+      "topic": "c4-line",
+      "chapter": 4,
+      "difficulty": 2
+    },
+    {
+      "id": "g9v-cylinder-1",
+      "template": "cylinder",
+      "seed": 2232151462,
+      "parent": "s-018",
+      "topic": "c5-volume",
+      "chapter": 5,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-cylinder-2",
+      "template": "cylinder",
+      "seed": 3283273211,
+      "parent": "s-018",
+      "topic": "c5-volume",
+      "chapter": 5,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-trig-values-1",
+      "template": "trig-values",
+      "seed": 1922791168,
+      "parent": "s-020",
+      "topic": "c6-trig",
+      "chapter": 6,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-trig-values-2",
+      "template": "trig-values",
+      "seed": 2876949176,
+      "parent": "s-020",
+      "topic": "c6-trig",
+      "chapter": 6,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-mean-median-1",
+      "template": "mean-median",
+      "seed": 1767236113,
+      "parent": "s-021",
+      "topic": "c7-stats",
+      "chapter": 7,
+      "difficulty": 1
+    },
+    {
+      "id": "g9v-mean-median-2",
+      "template": "mean-median",
+      "seed": 1948532105,
+      "parent": "s-021",
+      "topic": "c7-stats",
+      "chapter": 7,
+      "difficulty": 1
+    }
+  ]
+}

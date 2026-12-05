@@ -1,0 +1,37 @@
+[
+  {
+    "id": "g12m-c1-complex",
+    "chapter_no": 1,
+    "chapter_name": "الأعداد المركبة",
+    "name": "العمليات على الأعداد المركبة والمعادلات",
+    "sort": 1
+  },
+  {
+    "id": "g12m-c2-conics",
+    "chapter_no": 2,
+    "chapter_name": "القطوع المخروطية",
+    "name": "القطع المكافئ والقطع الناقص",
+    "sort": 2
+  },
+  {
+    "id": "g12m-c3-diffapp",
+    "chapter_no": 3,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "النهايات المحلية والمماس",
+    "sort": 3
+  },
+  {
+    "id": "g12m-c4-integral",
+    "chapter_no": 4,
+    "chapter_name": "التكامل",
+    "name": "التكامل المحدد والمساحات",
+    "sort": 4
+  },
+  {
+    "id": "g12m-c5-ode",
+    "chapter_no": 5,
+    "chapter_name": "المعادلات التفاضلية الاعتيادية",
+    "name": "فصل المتغيرات",
+    "sort": 5
+  }
+]

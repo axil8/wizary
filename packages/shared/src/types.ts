@@ -96,6 +96,19 @@ export interface QuestionSummary {
   round: Round | null;
 }
 
+/** A question offered after a lost step: a CAS-proven variant of the same question first, else one from the same topic. */
+export interface SimilarQuestion extends QuestionSummary {
+  reason: 'variant' | 'topic';
+  /** True when this caller already has a marked attempt on it. */
+  tried: boolean;
+}
+
+/** A lost step in the notebook, with the first stored "why it loses marks" note for that step. */
+export interface LostStep {
+  order: number;
+  whyMd: string | null;
+}
+
 export interface QuestionDetail extends QuestionSummary {
   /** Legacy single hint. Served only once the solution is unlocked; the ladder replaces it. */
   hintMd: string | null;

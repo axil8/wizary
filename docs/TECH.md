@@ -51,7 +51,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0008_student_pass.sql`; 0006 is held by the open notebook PR)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0009_similar_notebook.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -75,7 +75,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
 | `attempt` | every self-check, photo marking, mock answer | owner = `p:<pin id>` or `d:<anon hash>` |
-| `review_card` | mistakes notebook / spaced review | Leitner boxes 1–5 |
+| `review_card` | mistakes notebook / spaced review | boxes 1–3: back after 3, 7, 14 days (Z7; the CHECK still allows 1–5) |
+| `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
+| `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
@@ -113,9 +115,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | GET | `/api/map?exam` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
-| POST | `/api/attempts` | anyone | self-check `{questionId, score, source}` (score ≤ marks) |
-| GET | `/api/progress?exam` | anyone | chapter progress, today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
-| GET | `/api/mistakes` | anyone | notebook: cards with box, due date, last score |
+| POST | `/api/attempts` | anyone | self-check `{questionId, score, source, lostSteps?}` (score ≤ marks; `lostSteps` = step numbers, feeds the notebook) |
+| GET | `/api/similar/:id?limit` | anyone | 1–10 similar questions: untried first; variants of the same question (or its parent and siblings) before others of the same topic; then closest difficulty. Each with `reason` (`variant`/`topic`) and `tried` |
+| GET | `/api/progress?exam` | anyone | chapter progress with `readiness` (% of marks at the latest marked attempt of each question, null until something is marked), today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
+| GET | `/api/mistakes` | anyone | notebook: cards with box of `boxes` (3), due date, last score, `lostSteps` (step number + first stored why note) |
 | GET | `/api/mock?exam` | anyone | one exam subject (the given one, else the first with questions), one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
@@ -191,7 +194,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 ### Practice (M6)
 
 - Every attempt (self, photo, mock) goes through `recordAttempt` (`apps/api/src/lib/practice.ts`), which clamps the score and updates the notebook in the same D1 batch.
-- Spaced review is a Leitner system: lost marks → box 1, due in 1 day (lapses + 1); full marks → next box, due in 3 / 7 / 14 / 30 days; full marks in box 5 → leaves the notebook. Tested step by step.
+- Spaced review (Z7): lost marks → box 1, back after 3 days (lapses + 1); full marks → box 2, back after 7 days → box 3, after 14 days; full marks in box 3 → leaves the notebook. Any new slip → box 1. Tested with a fake clock (`practice.test.ts`).
+- Lost steps (Z7): `recordAttempt` replaces the caller's `lost_step` rows for that question on every marked attempt, from `lostSteps` (self-check ticks) and from per-step verdicts with `awarded < max` (photo or typed marking). The notebook shows each lost step with its first stored "why" note.
+- Similar questions (Z7, `findSimilar` in `lib/practice.ts`): after a lost step the question screen and the notebook offer a similar question. No model call: stored questions only.
+- Readiness per chapter comes only from marked work (`attempt` rows). Opening a question, hints, "I solved it on paper" and similar-question lookups never move it (tested). Marked variants count toward readiness but not toward the bank's done/total.
 - Notebooks belong to the owner key (`p:` PIN or `d:` anonymous device); two devices on one PIN share one notebook.
 
 ### Teacher packs and payments (M7)
@@ -268,6 +274,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - `rubric.json` stores each step's key as numbers at fixed sample points, so the free self-check marks a student's line with plain arithmetic in the Worker, no AI call. 
 - **Loader (Z4)**: `node scripts/pipeline/load.mjs <folder>…` (a run folder, or a parent searched for runs) writes into the local dev D1 through wrangler; `--sql out.sql` only writes the SQL; `--remote` is the live database (Zaid's yes first, like the seed workflow). Per question: `question` (past paper → `draft` under a `paper` row `<exam>-<year>-r<round>`; sample → `draft-sample`), `solution_step` with `check_json` = the rubric `key` (NULL for `kind: none`) and `accept_md`, `hint_rung` 1–3 from `hints`, `step_mistake` from `common_errors`, `pipeline_item`. Question id = `bank_id` from questions.json if given (samples-g9 maps onto the seed rows `s-001`…), else `<paper id>-<question id>`. Optional `topics.json` in the folder creates missing topics. Every write is guarded by the item's content hash, so a second load changes nothing; a changed item goes back to unreleased (and `draft`). Refuses a past paper without year, round 1–4 and an https `source_url`, Arabic-Indic digits and banned words.
 - Do not re-run the `seed-samples` workflow after loading samples-g9: its `INSERT OR REPLACE` deletes and re-creates the rows, which drops their `pipeline_item` and their check keys.
+- **Generated practice (Z7, `variants.py`)**: code templates (`wz_pipeline/variant_templates.py`) draw numbers from a seeded generator and write the steps, mark split, keys, three hints and common errors; no AI. Output is a normal pipeline folder (questions carry `bank_id` and `difficulty`; `topics.json` for new topics) plus `variants.json` (parent, template, seed). Both sets load through the Z4 loader into Zaid's review queue, hidden until he approves them; the loader also writes `question_variant` (parent → variant) from `variants.json`, only where the parent question exists. Sets: `content/pipeline/variants-g9/` (24 variants of the grade-9 samples) and `content/pipeline/practice-g12-math/` (20 grade-12 scientific maths questions, chapters 1–5, with their topics; chapter 6 space geometry is proofs and is not generated). A generated set needs no solver B; instead every marked step must carry a passing machine check and the CAS's own answer must match where it can compute one (`report.py`). CI: `variants.py --check` (stale files) and `tests/test_variants.py` (every item verified). Everything is `sample`: no year, labelled «نموذج تجريبي».
 - Solutions are drafted in Claude Code at $0; `run.py solve --yes-spend` (API) needs Zaid's yes. Content lives in `content/pipeline/<subject>/<paper>/`; never the PDFs or photos. Details: `scripts/pipeline/README.md`, gate: `docs/product/discovery/gate-g1.md`.
 
 ## 9. Run, test, deploy
@@ -299,6 +306,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Hints and the solution lock enforced on the server, per caller, in D1 (`help_state`) | A client-only lock is one devtools click away; the rule "a rung cannot be skipped" has to hold for any client |
 | 2026-12-05 | Live AI tutor off by default, replaced by stored hint ladders and mistake notes | Zaid: no paid model calls at runtime; stored text costs $0 and can be checked before students see it |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |
+| 2026-12-05 | Notebook schedule 3 / 7 / 14 days, then out (was 1 / 3 / 7 / 14 / 30) | Sprint plan Z7: lost steps return after 3, 7 and 14 days |
+| 2026-12-05 | Practice questions and variants from code templates, not a model | $0, deterministic, and every step is proven by the CAS; a second solver adds nothing when the steps are computed |
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
