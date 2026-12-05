@@ -1,6 +1,10 @@
 import { Hono } from 'hono';
+import { vValidator } from '@hono/valibot-validator';
+import { HintNextSchema } from '@wizary/shared';
 import type { AppEnv } from '../app';
+import { getCaller } from '../lib/caller';
 import { fail } from '../lib/http';
+import { forCaller, isBankQuestion, loadHelp, markAttempted, openRung } from '../lib/help';
 import {
   QUESTION_SELECT, applyExamFilter, loadExamSubjects, loadQuestion, loadTopics, parseExamFilter, toSummary, visibleWhere,
   type QuestionRow,
@@ -54,8 +58,37 @@ bank.get('/questions', async (c) => {
   return c.json({ questions: results.map(toSummary) });
 });
 
+/** One question as this caller may see it: the worked solution stays locked until an attempt or the last hint. */
 bank.get('/questions/:id', async (c) => {
   const q = await loadQuestion(c.env, c.req.param('id'));
   if (!q) fail(404, 'question_not_found');
-  return c.json({ question: q });
+  const caller = await getCaller(c);
+  const help = await loadHelp(c.env, caller.owner, q.id);
+  return c.json({ question: await forCaller(c.env, q, help) });
+});
+
+const bad = (r: { success: boolean }) => {
+  if (!r.success) fail(400, 'bad_request');
+};
+
+/** Opens the next hint rung. Rungs come in order: asking for any other rung is refused (409). Stored text only. */
+bank.post('/questions/:id/hints', vValidator('json', HintNextSchema, bad), async (c) => {
+  const id = c.req.param('id');
+  if (!(await isBankQuestion(c.env, id))) fail(404, 'question_not_found');
+  const caller = await getCaller(c);
+  const before = await loadHelp(c.env, caller.owner, id);
+  if (before.rungTotal === 0) fail(404, 'no_hints');
+  const { rung } = c.req.valid('json');
+  if (!(await openRung(c.env, caller.owner, id, rung, c.get('now')))) fail(409, 'hint_out_of_order');
+  const q = (await loadQuestion(c.env, id))!;
+  return c.json({ question: await forCaller(c.env, q, await loadHelp(c.env, caller.owner, id)) });
+});
+
+/** "I solved it on paper": counts as an attempt and unlocks the worked solution. */
+bank.post('/questions/:id/attempted', async (c) => {
+  const q = await loadQuestion(c.env, c.req.param('id'));
+  if (!q) fail(404, 'question_not_found');
+  const caller = await getCaller(c);
+  await markAttempted(c.env, caller.owner, q.id, c.get('now'));
+  return c.json({ question: await forCaller(c.env, q, await loadHelp(c.env, caller.owner, q.id)) });
 });

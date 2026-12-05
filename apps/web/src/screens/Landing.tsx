@@ -6,9 +6,17 @@ import { Icon } from '../components/Icon';
 import { MathText } from '../components/Math';
 import { Footer, Num, SampleBadge } from '../components/ui';
 
-/** A fixed example result for the demo card: built from the sample question's own steps, labelled as an example. */
+/** The sample question's worked solution (s-003). Fixed here because the bank keeps a solution locked until an attempt. */
+const DEMO_STEPS = [
+  { order: 1, textMd: '$3x - 5x < 1 + 7$', marks: 1 },
+  { order: 2, textMd: '$-2x < 8$', marks: 1 },
+  { order: 3, textMd: 'نقسم على $-2$ ونقلب إشارة التباين: $x > -4$', marks: 1 },
+  { order: 4, textMd: 'مجموعة الحل: $\\{x : x > -4\\}$', marks: 1 },
+];
+
+/** A fixed example result for the demo card: built from the sample question's steps, labelled as an example. */
 function demoResult(q: QuestionDetail): MarkingResult {
-  const steps = q.steps.map((s, i) => ({
+  const steps = DEMO_STEPS.map((s, i) => ({
     order: s.order,
     awarded: i === 2 ? 0 : s.marks,
     max: s.marks,

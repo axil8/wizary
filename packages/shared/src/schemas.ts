@@ -53,3 +53,8 @@ export const EntitlementSchema = v.pipe(
   }),
   v.check((g) => (g.stage === 12) === (g.branch !== 'general'), 'grade 12 needs a branch; grades 6 and 9 have none'),
 );
+
+/** Open the next hint rung. `rung` must be exactly one more than the rungs already opened. */
+export const HintNextSchema = v.object({
+  rung: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(3)),
+});
