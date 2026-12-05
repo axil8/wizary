@@ -68,6 +68,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -252,6 +253,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -412,6 +414,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "interval",
@@ -573,6 +576,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "interval",
@@ -742,6 +746,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -858,6 +863,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -974,6 +980,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -1108,6 +1115,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -1281,6 +1289,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "set",
@@ -1465,6 +1474,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "set",
@@ -1673,6 +1683,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -1850,6 +1861,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "tuple",
@@ -2102,6 +2114,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -2245,6 +2258,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "tuple",
@@ -2443,6 +2457,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "equation",
@@ -2624,6 +2639,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "proof"
@@ -2817,6 +2833,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -2947,6 +2964,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -3073,6 +3091,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "set",
@@ -3289,6 +3308,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "value",
@@ -3467,6 +3487,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "set",
@@ -3621,6 +3642,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "set",

@@ -9,6 +9,7 @@ import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, Count, ErrorState, Marks, Num, SampleBadge } from '../components/ui';
+import { SimilarQuestions } from '../components/Similar';
 
 function Disclosure({ title, icon, children, defaultOpen = false }: { title: string; icon: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -87,19 +88,56 @@ export function Steps({ q }: { q: QuestionDetail }) {
   );
 }
 
+/**
+ * Self-marking after reading the worked solution. Full marks save at once. Lost marks ask (optionally) which
+ * steps were lost, so the notebook can bring exactly those back, then offer a similar question to practise.
+ */
 function SelfCheck({ q }: { q: QuestionDetail }) {
   const [v, setV] = useState<number | undefined>();
-  const [saved, setSaved] = useState(false);
+  const [lost, setLost] = useState<number[]>([]);
+  const [saved, setSaved] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const save = async (score: number, lostSteps: number[]) => {
+    setBusy(true);
+    await api('/api/attempts', { body: { questionId: q.id, score, source: 'self', ...(lostSteps.length ? { lostSteps } : {}) } }).catch(() => undefined);
+    setBusy(false);
+    setSaved(score);
+  };
+  const toggle = (n: number) => setLost((l) => (l.includes(n) ? l.filter((x) => x !== n) : [...l, n].sort((a, b) => a - b)));
+  const pending = v !== undefined && v < q.marks && saved === null;
   return (
-    <div style={{ display: 'grid', gap: 'var(--space-2)', borderBlockStart: 'var(--stroke) solid var(--border-secondary)', paddingBlockStart: 'var(--space-3)' }}>
+    <div style={{ display: 'grid', gap: 'var(--space-3)', borderBlockStart: 'var(--stroke) solid var(--border-secondary)', paddingBlockStart: 'var(--space-3)' }}>
       <span className="type-label">{S.selfCheckTitle}</span>
-      <ScorePicker max={q.marks} value={v} onChange={async (n) => {
+      <ScorePicker max={q.marks} value={v} onChange={(n) => {
         setV(n);
-        setSaved(false);
-        await api('/api/attempts', { body: { questionId: q.id, score: n, source: 'self' } }).catch(() => undefined);
-        setSaved(true);
+        setSaved(null);
+        setLost([]);
+        if (n === q.marks) void save(n, []);
       }} />
-      {saved && <span className="type-meta" role="status">{S.selfCheckSaved}{v !== undefined && v < q.marks ? ' أضفناه إلى «أخطائي» للمراجعة.' : ''}</span>}
+      {pending && (
+        <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
+          <span className="type-label">بأي خطوة ضاعت الدرجة؟ (اختياري، حتى نرجّعها لك بالمراجعة)</span>
+          <div className="chips" role="group" aria-label="الخطوات التي خسرت فيها">
+            {q.steps.filter((st) => st.marks > 0).map((st) => (
+              <button key={st.order} className="chip" aria-pressed={lost.includes(st.order)} onClick={() => toggle(st.order)} style={{ minInlineSize: 44 }}>
+                {S.step} <span className="num">{st.order}</span>
+              </button>
+            ))}
+          </div>
+          <button className="btn btn-primary btn-block" disabled={busy} onClick={() => void save(v, lost)}>سجّل درجتي</button>
+        </div>
+      )}
+      {saved !== null && (
+        <span className="type-meta" role="status">
+          {S.selfCheckSaved}{saved < q.marks && <> أضفناه إلى «أخطائي»، ويرجع لك بعد <Num>3</Num> أيام.</>}
+        </span>
+      )}
+      {saved !== null && saved < q.marks && (
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="سؤال مشابه">
+          <h3 className="type-section" style={{ margin: 0 }}>تمرّن الآن على سؤال مشابه</h3>
+          <SimilarQuestions questionId={q.id} limit={2} />
+        </section>
+      )}
     </div>
   );
 }
@@ -127,7 +165,7 @@ export function QuestionScreen({ id }: { id: string }) {
       {q.state === 'error' && (
         <div className="screen-inner"><ErrorState error={q.error} onRetry={q.reload} /></div>
       )}
-      {q.state === 'ready' && <QuestionBody q={q.data.question} />}
+      {q.state === 'ready' && <QuestionBody key={q.data.question.id} q={q.data.question} />}
     </>
   );
 }

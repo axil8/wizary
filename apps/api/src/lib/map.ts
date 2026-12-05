@@ -55,7 +55,7 @@ export async function buildMap(env: Env, owner: string, visibleWhere: string, fi
     ).bind(...ew.args).all<{ year: number; round: number; source_url: string; exam_date: string | null }>(),
     env.DB.prepare(
       `SELECT q.topic_id AS t, COUNT(*) AS n FROM question q JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id
-        WHERE ${visibleWhere}${ew.sql} GROUP BY q.topic_id`,
+        WHERE ${visibleWhere} AND NOT EXISTS (SELECT 1 FROM question_variant qv WHERE qv.question_id = q.id)${ew.sql} GROUP BY q.topic_id`,
     ).bind(...ew.args).all<{ t: string; n: number }>(),
     // The student's own record: latest attempt per question, summed by topic.
     env.DB.prepare(

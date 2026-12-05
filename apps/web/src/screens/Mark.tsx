@@ -8,6 +8,7 @@ import { errorText } from '../lib/errors';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { MathKeypad } from '../components/MathKeypad';
+import { SimilarQuestions } from '../components/Similar';
 import { AppBar, ErrorState, EmptyState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 const PROMPT: Record<CheckExpect, string> = {
@@ -281,6 +282,13 @@ function Result({ form, result, again }: { form: CheckForm; result: CheckResult;
             );
           })}
         </ol>
+      )}
+
+      {result.score < result.max && (
+        <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="سؤال مشابه">
+          <h2 className="type-section" style={{ margin: 0 }}>تمرّن الآن على سؤال مشابه</h2>
+          <SimilarQuestions questionId={form.questionId} limit={2} />
+        </section>
       )}
 
       <div style={{ display: 'grid', gap: 'var(--space-2)' }}>

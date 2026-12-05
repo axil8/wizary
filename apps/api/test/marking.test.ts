@@ -139,7 +139,10 @@ describe('photo marking', () => {
     }
     expect(lost).toBe(true);
     const card = await env.DB.prepare("SELECT box, due_at FROM review_card WHERE question_id = 's-010'").first<{ box: number; due_at: number }>();
-    expect(card).toMatchObject({ box: 1, due_at: NOW + 86_400_000 });
+    expect(card).toMatchObject({ box: 1, due_at: NOW + 3 * 86_400_000 });
+    // The steps the photo marking took marks off are kept for the notebook (Z7).
+    const lostSteps = await env.DB.prepare("SELECT COUNT(*) AS n FROM lost_step WHERE question_id = 's-010'").first<{ n: number }>();
+    expect(lostSteps!.n).toBeGreaterThan(0);
   });
 
   it('tutor is for PIN holders only, refuses off-topic, and is capped per day', async () => {
