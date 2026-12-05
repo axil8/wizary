@@ -55,3 +55,16 @@ More than one agent may work here at the same time. The risks are duplicate work
 6. **At most 3 agents in this repo at once**, each in a different area (e.g. app, website, docs).
 7. **Never create, rotate or print** Cloudflare tokens or app secrets.
 8. **Who merges:** an agent may merge its own PR once CI is green on its latest commit and the steps above are done (Zaid, 2026-12-05). Anything that changes production by hand still needs his yes.
+
+<!-- design-ops:begin -->
+## Design (managed by design-ops, edit it in axil8/design-ops, not here)
+
+- **Contract:** `DESIGN.md`. Read it before any UI work.
+- **System:** `studio` · tier `personal` · theme `wizary`. Route through the `spine` skill.
+- **Priority:** `family-values` and `emil-design-eng` win every conflict; `taste` governs how it looks.
+- **Numbers:** always English digits (0–9) in every language, Arabic and RTL included. Never Arabic-Indic (٠–٩) or Persian (۰–۹) digits, no locale exception. Rule: `spine/core/mobile-rtl.md`.
+- **Third-party skills** (Emil's set, taste-skill, `libraries-dev`, `better-*`, `impeccable`, `stageshow`, Layers and the rest listed in `.design-ops.json`) are advice under that stack: the contract, the system's tokens and `taste` override their defaults (fonts, palettes, effects). Use them only where `spine` routes to them.
+- **Mobbin:** keep queries basic (one to three words, mode `standard`, several short searches rather than one long one). Rule: `spine/core/mobbin-search.md`.
+- Baly tokens, components and fonts (Graphik Arabic is licensed to Baly) never appear here.
+- Skills are vendored in `.claude/skills/` and `.cursor/skills/` from design-ops 5108154 2026-11-07. Don't edit them here; they are overwritten on the next sync.
+<!-- design-ops:end -->
