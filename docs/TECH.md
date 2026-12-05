@@ -46,7 +46,7 @@ apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, sr
 apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
   public/concepts/   static product-concept prototypes (not the app): index.html, a/, b/, c/, assets/, shots/
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
-scripts/             check-digits.mjs (build fails on Arabic-Indic digits)
+scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
@@ -134,6 +134,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/admin/review/runs/:runId/approve-rest` | admin | `{reviewer}`: releases (and, for past papers, approves) every proved item of the run that was not queued; 409 `queue_not_done` while the run's queue has open items |
 | GET/POST | `/api/admin/review/:id` | admin | read (with `pipeline`: verdict, why queued, both solvers, proof per step) / decide `approve` (past-paper → approved; a pipeline sample is released and stays `draft-sample`; any other sample → 409), `edit`, `reject`; same step count edits steps in place (keeps their check keys and why notes); clears that question's marking cache |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack, optionally with `entitlements` (default: all of grade 9); the only time plain PINs are returned |
+| GET | `/papers` | anyone (HTML) | public hub: every exam subject with approved past-paper questions (Z6) |
+| GET | `/papers/:exam` | anyone (HTML) | that subject's papers, newest first, each with its questions; 404 when none is public |
+| GET | `/solution/:id` | anyone (HTML) | one approved past-paper question: text, hint ladder, worked solution with marks and why notes, link to the free self-check (`/q/:id`), source link, disclaimer; 404 otherwise |
+| GET | `/sitemap.xml`, `/robots.txt` | crawlers | the public pages only; robots keeps `/api/`, `/review`, `/teacher/` out |
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -203,6 +207,17 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Not done:** creating wayl links. `WaylClient` is an interface; the default throws `PaymentsNotConfigured`, and checkout then returns `payUrl: null`. Port the real call from newstep's `src/lib/wayl.ts` (not available tonight) instead of guessing wayl's API. The payload field names (`referenceId`, `status`, `total`) are assumptions to check against wayl's docs. Tonight there is one shared webhook secret; the stack study recommends a secret per link.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
+
+### Public question pages (Z6)
+
+- **What:** one server-rendered page per approved past-paper question (`/solution/:id`), an index per exam subject (`/papers/:exam`), a hub (`/papers`), `sitemap.xml` and `robots.txt`, for search traffic («حل س3 الرياضيات السادس العلمي وزاري 2025 الدور الأول»). Code: `apps/api/src/routes/public.ts`, `apps/api/src/lib/render.ts`. The Worker runs first for these paths (`run_worker_first` in `wrangler.jsonc`); everything else is still the SPA.
+- **Only approved past-paper questions, always.** `PUBLIC_WHERE`: `status = 'approved'`, `source_kind = 'past-paper'`, a paper row, and no unreleased `pipeline_item`. It ignores `SHOW_SAMPLES`, so a sample, draft, rejected or held-back item is a 404 (`noindex`) and never in the sitemap or a list (`test/public.test.ts`). With today's bank (samples only) the hub says nothing is published yet.
+- **No JavaScript.** Full HTML; maths is KaTeX rendered on the server to MathML (`output: 'mathml'`), which browsers draw natively, so no KaTeX CSS or fonts. Hints and the worked solution are `<details>` (one tap each, closed by default: try first). CSP `default-src 'none'`; style, font and connect from `self` only.
+- **Assets:** `apps/web/public/pages.css` (wizary theme values, light and dark, logical properties) and two IBM Plex Sans Arabic weights copied to stable names by `scripts/page-fonts.mjs` before the web build (`apps/web/public/fonts/`, git-ignored). A page is about 129 KiB in total. KaTeX brings the Worker to 359 KiB gzipped (`wrangler deploy --dry-run`), far under the free plan's 3 MiB.
+- **Cache:** pages `public, max-age=300`, so an approval or a rejection shows within 5 minutes; sitemap 1 hour.
+- **Copy:** English digits in `.num`; Arabic counted nouns (`marksAr`, `stepsAr`); the disclaimer on every page; the mark split labelled as ours; no banned framing (tested).
+- **Lighthouse 12** on one question page (mobile, simulated throttling, `wrangler dev`, 2026-12-05): performance 99, accessibility 100, best practices 100, SEO 100; FCP 1.5 s, LCP 1.8 s, TBT 0 ms, CLS 0.001.
+- **Not yet:** nothing links to `/papers` from the app or landing page (Z12 owns the landing page); no structured data (JSON-LD); questions with figures (`figure_svg`) render without the figure.
 
 ### Student passes (Z9, migration 0008)
 
@@ -279,6 +294,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-04 | Encrypted copy of each PIN for the teacher page | Teachers must re-open their codes after an async payment; lookups still use the hash only |
 | 2026-12-04 | wayl link creation left as an interface | No key and no access to newstep's client tonight; guessing a payment API is worse than a clear gap |
 | 2026-12-05 | Exam subject as a table, rounds as 1–4, entitlements as rows with a nullable subject (= branch pass) | PLAN-2027 §D.1; a branch pass must keep covering subjects added later at the same price |
+| 2026-12-05 | Public pages server-rendered in the Worker with MathML, not prerendered or hydrated | No build step per approval, no JavaScript on slow phones, pages change the moment Zaid approves or rejects |
 | 2026-12-05 | Topic and paper rebuilt in place instead of adding columns | SQLite cannot change a CHECK, and D1 refuses adding an FK column with a default while foreign keys are on |
 | 2026-12-05 | Hints and the solution lock enforced on the server, per caller, in D1 (`help_state`) | A client-only lock is one devtools click away; the rule "a rung cannot be skipped" has to hold for any client |
 | 2026-12-05 | Live AI tutor off by default, replaced by stored hint ladders and mistake notes | Zaid: no paid model calls at runtime; stored text costs $0 and can be checked before students see it |
