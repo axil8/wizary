@@ -31,8 +31,9 @@ def _num(v: sp.Basic) -> list[float] | None:
         c = complex(sp.N(v, 20))
     except Exception:  # booleans, sets, anything without a number
         return None
-    if c != c:
-        return None
+    import math
+    if not (math.isfinite(c.real) and math.isfinite(c.imag)):
+        return None  # NaN or infinity never reaches the app
     return [round(c.real, 10), round(c.imag, 10)]
 
 
