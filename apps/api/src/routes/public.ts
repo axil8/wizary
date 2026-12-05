@@ -5,7 +5,7 @@
 // All stored text, no model call.
 import { Hono, type Context } from 'hono';
 import type { AppEnv } from '../app';
-import { stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
+import { PRODUCT_NAME, stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
 import { esc, examLabel, marksAr, md, num, page, paperLabel, plain, stepsAr } from '../lib/render';
 
 export const publicPages = new Hono<AppEnv>();
@@ -82,7 +82,7 @@ function notFound(c: Context<AppEnv>) {
   return html(
     c,
     page(
-      { title: 'الصفحة غير موجودة | وزاري', description: 'الصفحة غير موجودة.', noindex: true },
+      { title: `الصفحة غير موجودة | ${PRODUCT_NAME}`, description: 'الصفحة غير موجودة.', noindex: true },
       `<h1>هذه الصفحة غير موجودة</h1><p class="lead">ربما نُقل السؤال أو لم يُنشر بعد.</p><p><a class="btn" href="/papers">كل الأسئلة المحلولة</a></p>`,
     ),
     404,
@@ -114,7 +114,7 @@ publicPages.get('/papers', async (c) => {
     c,
     page(
       {
-        title: 'حلول الأسئلة الوزارية خطوة بخطوة | وزاري',
+        title: `حلول الأسئلة الوزارية خطوة بخطوة | ${PRODUCT_NAME}`,
         description: 'حلول أسئلة الامتحانات الوزارية العراقية السابقة خطوة بخطوة، مع توزيع الدرجات وتلميحات قبل الحل وسبب ضياع كل درجة.',
         canonical: `${origin(c)}/papers`,
       },
@@ -151,7 +151,7 @@ publicPages.get('/papers/:exam', async (c) => {
     c,
     page(
       {
-        title: `حلول أسئلة ${nameTitle} الوزارية | وزاري`,
+        title: `حلول أسئلة ${nameTitle} الوزارية | ${PRODUCT_NAME}`,
         description: `حلول أسئلة ${nameTitle} من الامتحانات الوزارية السابقة خطوة بخطوة مع توزيع الدرجات: ${[...new Set(rows.map((r) => r.year))].join('، ')}.`,
         canonical: `${origin(c)}/papers/${exam}`,
         crumbs: [['حلول الأسئلة الوزارية', '/papers'], [name, null]],
@@ -224,7 +224,7 @@ publicPages.get('/solution/:id', async (c) => {
 <p class="source">المصدر: <a href="${esc(r.source_url)}" rel="nofollow noopener" target="_blank">ورقة ${esc(paper)} المنشورة</a> · ${esc(r.chapter_name)}: ${esc(r.topic_name)}</p>
 </section>
 ${hintsHtml}
-<section class="block cta"><h2>حلّها على ورقتك أولاً</h2><p>ثم صحّح حلّك خطوة بخطوة مجاناً: اكتب ناتج كل خطوة، ويخبرك وزاري أين ضاعت الدرجة.</p><p><a class="btn" href="/q/${esc(r.id)}">صحّح حلّي مجاناً</a></p></section>
+<section class="block cta"><h2>حلّها على ورقتك أولاً</h2><p>ثم صحّح حلّك خطوة بخطوة مجاناً: اكتب ناتج كل خطوة، ويخبرك ${esc(PRODUCT_NAME)} أين ضاعت الدرجة.</p><p><a class="btn" href="/q/${esc(r.id)}">صحّح حلّي مجاناً</a></p></section>
 <section class="block"><details class="solution"><summary>الحل خطوة بخطوة <span class="sum-meta">(${num(stepRows.length)} ${stepsAr(stepRows.length)} · ${num(r.marks)} ${marksAr(r.marks)})</span></summary>
 <ol class="steps">${stepsHtml}</ol>
 <p class="split-note">توزيع الدرجات تقريبي على نمط الوزاري، من إعدادنا.</p></details></section>
@@ -234,7 +234,7 @@ ${pager}`;
     c,
     page(
       {
-        title: `${title} | وزاري`,
+        title: `${title} | ${PRODUCT_NAME}`,
         description: `${plain(r.text_md, 120)} الحل خطوة بخطوة مع توزيع الدرجات.`,
         canonical: `${origin(c)}/solution/${r.id}`,
         crumbs: [['حلول الأسئلة الوزارية', '/papers'], [name, `/papers/${r.exam_id}`], [`${paper} ${qLabel(r)}`, null]],

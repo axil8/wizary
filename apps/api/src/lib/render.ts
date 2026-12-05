@@ -2,7 +2,7 @@
 // maths is rendered by KaTeX to MathML, which browsers draw natively, so a page needs one small
 // stylesheet and two font files, all served as static assets from our own origin.
 import katex from 'katex';
-import { ROUND_AR, stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
+import { PRODUCT_NAME, ROUND_AR, stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
 
 export function esc(s: string): string {
   return s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
@@ -127,7 +127,7 @@ ${meta.canonical ? `<link rel="canonical" href="${esc(meta.canonical)}">\n` : ''
 <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="/papers">وزاري</a><a class="top-link" href="/start">افتح التطبيق</a></header>
+<header class="top"><a class="brand" href="/">${esc(PRODUCT_NAME)}</a><a class="top-link" href="/start">افتح التطبيق</a></header>
 <main class="sheet">
 ${crumbs}${body}
 </main>

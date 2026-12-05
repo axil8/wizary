@@ -227,6 +227,13 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - `/review` (internal web page for Zaid, token in `sessionStorage` only, built for a 390-wide phone): each loaded run as a card ("review these N first, then approve the rest in one go"), then the queue. An item shows why it is there (reasons in plain Arabic), the two solvers' final answers side by side, the maths checker's own answer, each step of solver A with proved / wrong / not checked in words, solver B on demand, an optional note and two sticky buttons: «موافق، يظهر للطلاب» and «رفض». After a decision the next item opens. Editing steps stays in the API (`edit`), not on the phone page.
 - The ingest endpoint is where the PRD's Claude-vision step will post its JSON (not built tonight: it needs a key and real papers). Every decision is a `review` row; editing a mark scheme clears cached markings for that question.
 
+### Landing, welcome flow and product name (Z12)
+
+- **Product name** is one constant, `PRODUCT_NAME` in `packages/shared/src/brand.ts` (now وزاري; خطوة is the open proposal). The web strings (`S.appName`), `index.html` (`%PRODUCT_NAME%`, replaced by a small Vite plugin), the public pages' titles and header all read it. The word «الوزاري» for the exam itself stays in copy.
+- **`GET /api/catalog`** (`routes/catalog.ts`): every exam subject with `approved` (approved and released), `published` (has a public `/papers` page, same rule as `PUBLIC_WHERE`) and `samples` (0 when `SHOW_SAMPLES` is off). Counts only; cached 5 minutes.
+- **Landing `/`**: all three stages; per stage the subjects with approved questions (linking to `/papers/<exam>` when published), samples labelled «نموذج تجريبي», and the rest as «قيد التحضير». Promises the free self-check only, never photo marking. Links to `/papers` with a plain `<a>` (server-rendered, not the SPA router). Teacher packs are no longer advertised there.
+- **Welcome `/start`**: one question per screen: stage, branch (grade 12 only), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -295,3 +302,4 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
+| 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
