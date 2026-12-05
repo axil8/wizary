@@ -7,7 +7,8 @@
 Each set (wz_pipeline/variant_templates.py SETS) becomes a normal pipeline folder:
   questions.json        the questions (kind "sample": never a year, always labelled «نموذج تجريبي»)
   solutions/A.json      the template's worked steps, keys, hints and common errors (solver "variants.py")
-  variants.json         what the app needs beyond the pipeline: parent question, template, seed, difficulty, topics
+  variants.json         parent question, template and seed per item (the loader writes question_variant from it)
+  topics.json           new topics the questions use, if any (the loader creates missing ones)
 Then `run.py` proves every step and the final answer and writes report.json and rubric.json. For a generated
 set the report needs no solver B: instead the CAS must compute the answer itself and every marked step must pass
 a machine check (report.py). Numbers are drawn from a seeded generator, so the output is the same on every run.
@@ -59,8 +60,9 @@ def build_set(set_id: str, spec: dict) -> dict[str, dict]:
             made += 1
             qid = f"{spec['id_prefix']}-{t.id}-{made}"
             q = {
-                "id": qid, "number": f"{t.id} {made}", "chapter": t.chapter, "topic": t.topic, "text_md": item.text_md,
-                "marks": item.marks, "answer_kind": item.answer_kind,
+                # bank_id: the loader (load.mjs) keeps this id in the bank, so variants and the notebook stay stable.
+                "id": qid, "bank_id": qid, "number": f"{t.id} {made}", "chapter": t.chapter, "topic": t.topic,
+                "difficulty": t.difficulty, "text_md": item.text_md, "marks": item.marks, "answer_kind": item.answer_kind,
             }
             if item.cas_task:
                 q["cas_task"] = item.cas_task
@@ -80,11 +82,16 @@ def build_set(set_id: str, spec: dict) -> dict[str, dict]:
             "schema": "wizary.pipeline.solutions/1", "solver": "A", "model": "none: code templates (variants.py), no AI",
             "prompt": "wz_pipeline/variant_templates.py", "paper_id": paper["id"], "solutions": solutions,
         },
-        "variants.json": {"schema": "wizary.variants/1", "set": set_id, "topics": spec.get("topics", {}), "items": meta},
+        "variants.json": {"schema": "wizary.variants/1", "set": set_id, "items": meta},
+        # New topics for the loader (load.mjs creates the ones that are missing).
+        **({"topics.json": [
+            {"id": tid, "chapter_no": ch, "chapter_name": chn, "name": name, "sort": i + 1}
+            for i, (tid, (ch, chn, name)) in enumerate(spec["topics"].items())
+        ]} if spec.get("topics") else {}),
     }
 
 
-def dumps(obj: dict) -> str:
+def dumps(obj: dict | list) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
 
 

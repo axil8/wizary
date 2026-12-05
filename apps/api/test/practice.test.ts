@@ -1,4 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { join } from 'node:path';
+// @ts-expect-error plain ESM script, no types
+import { buildLoad, readRun } from '../../../scripts/pipeline/load.mjs';
 import { bootEnv, makeClient } from './harness';
 import type { Env } from '../src/env';
 
@@ -6,7 +9,19 @@ let env: Env;
 let dispose: () => Promise<void>;
 const DAY = 86_400_000;
 const T0 = Date.UTC(2027, 2, 1, 10);
-beforeAll(async () => ({ env, dispose } = await bootEnv({ seed: true })));
+const VARIANTS = join(import.meta.dirname, '../../../content/pipeline/variants-g9');
+
+/** Loads the generated variants through the Z4 loader. They stay hidden until released (Zaid's approval). */
+async function loadVariants(release: boolean) {
+  const { sql } = buildLoad(readRun(VARIANTS), { now: T0 });
+  for (let i = 0; i < sql.length; i += 50) await env.DB.batch(sql.slice(i, i + 50).map((x: string) => env.DB.prepare(x)));
+  if (release) await env.DB.prepare('UPDATE pipeline_item SET released_at = ?1 WHERE run_id = ?2').bind(T0, 'variants-g9').run();
+}
+
+beforeAll(async () => {
+  ({ env, dispose } = await bootEnv({ seed: true }));
+  await loadVariants(false);
+});
 afterAll(() => dispose());
 
 describe('self-check, notebook and spaced review', () => {
@@ -100,6 +115,17 @@ describe('home and mock exam', () => {
 });
 
 describe('similar questions', () => {
+  it('offers no variant before Zaid approves it, then links every variant to its parent', async () => {
+    const c = makeClient(env, { now: () => T0 }, '10.0.1.0');
+    const before = (await c.call('GET', '/api/similar/s-009?limit=10')).json.questions;
+    expect(before.every((q: any) => q.reason === 'topic' && !q.id.startsWith('g9v-'))).toBe(true);
+    const links = await env.DB.prepare('SELECT COUNT(*) AS n FROM question_variant').first<{ n: number }>();
+    expect(links!.n).toBe(24);
+    await loadVariants(true);
+    await loadVariants(true); // loading twice adds nothing
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM question_variant').first<{ n: number }>())!.n).toBe(24);
+  });
+
   it('offers CAS-proven variants of the same question first, untried before tried', async () => {
     const c = makeClient(env, { now: () => T0 }, '10.0.1.1');
     const r = await c.call('GET', '/api/similar/s-009');
@@ -160,3 +186,20 @@ describe('readiness comes only from marked work', () => {
     expect(after).toMatchObject({ readiness: 80, score: 4, max: 5, done: 0 });
   });
 });
+
+describe('our own grade-12 practice questions', () => {
+  it('load into Zaid\'s queue with their topics, hidden from students until approved', async () => {
+    const dir = join(import.meta.dirname, '../../../content/pipeline/practice-g12-math');
+    const { sql, summary } = buildLoad(readRun(dir), { now: T0 });
+    for (let i = 0; i < sql.length; i += 50) await env.DB.batch(sql.slice(i, i + 50).map((x: string) => env.DB.prepare(x)));
+    expect(summary).toMatchObject({ kind: 'sample', exam: 'g12-sci-math', questions: 20, paperId: null });
+    const topics = await env.DB.prepare("SELECT COUNT(DISTINCT chapter_no) AS n FROM topic WHERE exam_subject_id = 'g12-sci-math'").first<{ n: number }>();
+    expect(topics!.n).toBe(5);
+    const rows = await env.DB.prepare("SELECT status, source_kind, paper_id FROM question WHERE id LIKE 'g12p-%'").all<{ status: string; source_kind: string; paper_id: string | null }>();
+    expect(rows.results).toHaveLength(20);
+    expect(rows.results.every((r) => r.status === 'draft-sample' && r.source_kind === 'sample' && r.paper_id === null)).toBe(true);
+    const c = makeClient(env, { now: () => T0 }, '10.0.2.1');
+    expect((await c.call('GET', '/api/questions?exam=g12-sci-math')).json.questions).toEqual([]);
+  });
+});
+

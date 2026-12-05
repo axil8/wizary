@@ -1,0 +1,21 @@
+/* Maths keypad for the free self-check (docs/design/moodboards/self-check-keypad.md). */
+.mk-field { display: flex; align-items: center; gap: var(--space-2); inline-size: 100%; min-block-size: var(--control-lg); padding-inline: var(--space-3); border-radius: var(--radius-md); border: var(--stroke) solid var(--border-primary); background: var(--bg-primary); font: inherit; font-size: var(--text-18, 18px); color: var(--text-primary); direction: ltr; text-align: left; }
+.mk-field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+.mk-field[aria-invalid='true'] { border-color: var(--error); }
+.mk-field::placeholder { color: var(--text-tertiary); font-size: var(--text-14); direction: rtl; text-align: right; }
+.mk-tray { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--bg-tertiary); border-block-start: var(--stroke) solid var(--border-secondary); padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom)); box-shadow: var(--shadow-sheet); }
+.mk-tray > * { max-inline-size: 520px; margin-inline: auto; }
+.mk-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block-end: var(--space-2); }
+.mk-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; direction: ltr; }
+.mk-key { min-block-size: 46px; border: 0; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font: inherit; font-size: var(--text-18, 18px); font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.mk-key:active { transform: scale(0.96); background: var(--bg-secondary); }
+.mk-key.op { background: var(--bg-secondary); color: var(--text-secondary); }
+.mk-key.accent { background: var(--accent); color: var(--on-accent); font-size: var(--text-16); font-weight: var(--weight-semibold); }
+.mk-key.wide { grid-column: span 2; }
+@media (prefers-reduced-motion: reduce) { .mk-key { transition: none; } .mk-key:active { transform: none; } }
+.ck-row { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; min-block-size: 44px; }
+.ck-row input { inline-size: 22px; block-size: 22px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.ck-choice { display: flex; gap: var(--space-3); align-items: center; inline-size: 100%; min-block-size: 52px; padding-inline: var(--space-4); border-radius: var(--radius-md); border: var(--stroke) solid var(--border-primary); background: var(--bg-primary); font: inherit; color: var(--text-primary); cursor: pointer; text-align: start; }
+.ck-choice[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-tint); }
+.ck-choice.ok { border-color: var(--success); background: var(--success-tint); }
+.ck-choice.bad { border-color: var(--error); background: var(--error-tint); }

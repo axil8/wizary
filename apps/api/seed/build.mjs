@@ -1,6 +1,8 @@
 // Generates seed.sql from content.mjs. Run: npm run seed:build -w apps/api
-import { readFileSync, writeFileSync } from 'node:fs';
-import { examSubjectId, topics, questions, help } from './content.mjs';
+import { writeFileSync } from 'node:fs';
+import { examSubjectId, topics, questions, checks, help } from './content.mjs';
+// Node runs the TypeScript checker directly (type stripping), so seed keys use the same code as the Worker.
+import { keyFrom } from '../../../packages/shared/src/equiv.ts';
 
 const q = (s) => (s === null ? 'NULL' : `'${String(s).replace(/'/g, "''")}'`);
 const NOTE = 'نموذج تجريبي بأسلوب الوزاري، كُتب للعرض ولم يراجعه مدرّس بعد. ليس من امتحان سابق.';
@@ -17,8 +19,12 @@ for (const [id, topic, diff, text, hint, steps] of questions) {
     `INSERT OR REPLACE INTO question (id, paper_id, number, topic_id, text_md, hint_md, marks, difficulty, status, source_kind, source_note, created_at, updated_at) VALUES (${q(id)}, NULL, NULL, ${q(topic)}, ${q(text)}, ${q(hint)}, ${marks}, ${diff}, 'draft-sample', 'sample', ${q(NOTE)}, ${NOW}, ${NOW});`,
   );
   out.push(`DELETE FROM solution_step WHERE question_id = ${q(id)};`);
+  const keys = checks[id] ?? [];
+  if (keys.length !== steps.length) throw new Error(`${id}: ${keys.length} checks for ${steps.length} steps`);
   steps.forEach(([t, m], i) => {
-    out.push(`INSERT INTO solution_step (question_id, ord, text_md, marks) VALUES (${q(id)}, ${i + 1}, ${q(t)}, ${m});`);
+    const k = keys[i];
+    const key = k ? JSON.stringify(keyFrom(k[0], k[1] ?? 'expr')) : null;
+    out.push(`INSERT INTO solution_step (question_id, ord, text_md, marks, check_json) VALUES (${q(id)}, ${i + 1}, ${q(t)}, ${m}, ${q(key)});`);
   });
   // Hint ladder and mistake notes (migration 0004). Deleting the steps above already cleared the notes.
   const h = help[id];
@@ -32,43 +38,5 @@ for (const [id, topic, diff, text, hint, steps] of questions) {
     out.push(`INSERT INTO step_mistake (question_id, step_ord, sort, mistake_md, why_md) VALUES (${q(id)}, ${ord}, ${sorts[ord]}, ${q(mistake)}, ${q(why)});`);
   }
 }
-// Similar questions (Z7, migration 0006): the CAS-proven variants of these samples, made by
-// scripts/pipeline/variants.py. Only items the pipeline report marks verified are seeded. Upserts, not
-// INSERT OR REPLACE, so a re-run never deletes a question that students' attempts point at.
-const vdir = new URL('../../../content/pipeline/variants-g9/', import.meta.url);
-const read = (f) => JSON.parse(readFileSync(new URL(f, vdir), 'utf8'));
-const vq = read('questions.json').questions;
-const va = read('solutions/A.json').solutions;
-const vmeta = Object.fromEntries(read('variants.json').items.map((m) => [m.id, m]));
-const verified = new Set(read('report.json').items.filter((i) => i.verdict === 'verified').map((i) => i.id));
-const parents = new Set(questions.map(([id]) => id));
-const VNOTE = 'نموذج تجريبي: سؤال مشابه كتبناه بتغيير الأرقام، وكل خطوة فيه تحقق منها برنامج رياضيات. ليس من امتحان سابق.';
-let nv = 0;
-for (const v of vq) {
-  const m = vmeta[v.id];
-  const sol = va[v.id];
-  if (!verified.has(v.id) || !m || !sol) continue;
-  if (!parents.has(m.parent)) throw new Error(`${v.id}: parent ${m.parent} is not a seeded question`);
-  out.push(
-    `INSERT INTO question (id, paper_id, number, topic_id, text_md, hint_md, marks, difficulty, status, source_kind, source_note, created_at, updated_at) VALUES (${q(v.id)}, NULL, NULL, ${q(m.topic)}, ${q(v.text_md)}, NULL, ${v.marks}, ${m.difficulty}, 'draft-sample', 'sample', ${q(VNOTE)}, ${NOW}, ${NOW})` +
-      ` ON CONFLICT (id) DO UPDATE SET topic_id = excluded.topic_id, text_md = excluded.text_md, marks = excluded.marks, difficulty = excluded.difficulty, source_note = excluded.source_note, updated_at = excluded.updated_at;`,
-  );
-  out.push(`DELETE FROM solution_step WHERE question_id = ${q(v.id)};`);
-  sol.steps.forEach((st, i) => out.push(`INSERT INTO solution_step (question_id, ord, text_md, marks) VALUES (${q(v.id)}, ${i + 1}, ${q(st.text_md)}, ${st.marks});`));
-  if (sol.hints.length !== 3) throw new Error(`${v.id}: needs exactly 3 hints`);
-  out.push(`DELETE FROM hint_rung WHERE question_id = ${q(v.id)};`);
-  sol.hints.forEach((t, i) => out.push(`INSERT INTO hint_rung (question_id, rung, kind, text_md) VALUES (${q(v.id)}, ${i + 1}, '${KINDS[i]}', ${q(t)});`));
-  const vs = {};
-  for (const e of sol.common_errors) {
-    vs[e.step] = (vs[e.step] ?? 0) + 1;
-    out.push(`INSERT INTO step_mistake (question_id, step_ord, sort, mistake_md, why_md) VALUES (${q(v.id)}, ${e.step}, ${vs[e.step]}, ${q(e.error)}, ${q(e.why)});`);
-  }
-  out.push(
-    `INSERT INTO question_variant (question_id, parent_id, template, seed) VALUES (${q(v.id)}, ${q(m.parent)}, ${q(m.template)}, ${m.seed})` +
-      ` ON CONFLICT (question_id) DO UPDATE SET parent_id = excluded.parent_id, template = excluded.template, seed = excluded.seed;`,
-  );
-  nv++;
-}
-
 writeFileSync(new URL('./seed.sql', import.meta.url), out.join('\n') + '\n');
-console.log(`seed.sql: ${topics.length} topics, ${questions.length} questions, ${nv} similar-question variants`);
+console.log(`seed.sql: ${topics.length} topics, ${questions.length} questions`);

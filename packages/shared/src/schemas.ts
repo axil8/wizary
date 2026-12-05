@@ -56,6 +56,23 @@ export const EntitlementSchema = v.pipe(
   v.check((g) => (g.stage === 12) === (g.branch !== 'general'), 'grade 12 needs a branch; grades 6 and 9 have none'),
 );
 
+/** The free self-check: each step's typed result or tick, or the picked option. */
+export const CheckRequestSchema = v.object({
+  questionId: v.pipe(v.string(), v.minLength(1), v.maxLength(64)),
+  answers: v.optional(
+    v.pipe(
+      v.array(v.object({
+        order: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(40)),
+        value: v.optional(v.pipe(v.string(), v.maxLength(200))),
+        ticked: v.optional(v.boolean()),
+      })),
+      v.maxLength(40),
+    ),
+    [],
+  ),
+  choice: v.optional(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(5))),
+});
+
 /** Open the next hint rung. `rung` must be exactly one more than the rungs already opened. */
 export const HintNextSchema = v.object({
   rung: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(3)),

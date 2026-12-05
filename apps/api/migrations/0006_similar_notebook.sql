@@ -1,5 +1,5 @@
 -- Z7: similar questions and the notebook of lost steps. New tables only, so no parent table is rebuilt.
--- (0005 is taken by the free self-check, Z5.)
+-- (0006 was reserved for this by Z4, which took 0007; it applies after 0007 on the live database, which wrangler allows.)
 
 -- ---------- Similar questions ----------
 -- A variant is our own question made from a parent question by scripts/pipeline/variants.py: same method,

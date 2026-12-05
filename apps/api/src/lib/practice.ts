@@ -12,13 +12,15 @@ import { QUESTION_SELECT, toSummary, visibleWhere, type QuestionRow } from './ba
 export const REVIEW_DAYS = [3, 7, 14] as const;
 export const LAST_BOX = REVIEW_DAYS.length;
 
-/** Which steps lost marks, from a photo or typed marking's per-step verdicts ({order, awarded, max}). */
+/** Which steps lost marks, from a photo or typed marking's per-step verdicts ({order, awarded, max, status?}). */
 export function lostFromPerStep(perStep: unknown): number[] {
   if (!Array.isArray(perStep)) return [];
   const out: number[] = [];
   for (const s of perStep) {
     if (!s || typeof s !== 'object') continue;
-    const { order, awarded, max } = s as { order?: unknown; awarded?: unknown; max?: unknown };
+    const { order, awarded, max, status } = s as { order?: unknown; awarded?: unknown; max?: unknown; status?: unknown };
+    // The typed check stops at the first wrong step; the steps after it were never reached, so they are not lost steps.
+    if (status === 'not-reached') continue;
     if (Number.isInteger(order) && typeof awarded === 'number' && typeof max === 'number' && awarded < max) out.push(order as number);
   }
   return out;
