@@ -1,0 +1,252 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "samples-g9",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 9,
+    "branch": "general",
+    "title": "Dry run: the 22 grade-9 sample questions",
+    "source_note": "Our own SAMPLE questions from apps/api/seed/content.mjs (not a past paper, no year). Used only to exercise the pipeline before the 2025 grade-12 papers are transcribed."
+  },
+  "questions": [
+    {
+      "id": "g9s-001",
+      "number": "s-001",
+      "chapter": 1,
+      "topic": "c1-roots",
+      "text_md": "بسّط المقدار الآتي: $\\sqrt{50} + 3\\sqrt{8} - \\sqrt{18}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "sqrt(50)+3*sqrt(8)-sqrt(18)"
+      }
+    },
+    {
+      "id": "g9s-002",
+      "number": "s-002",
+      "chapter": 1,
+      "topic": "c1-roots",
+      "text_md": "اجعل مقام الكسر عدداً نسبياً ثم بسّط: $\\dfrac{6}{\\sqrt{5} - \\sqrt{2}}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "6/(sqrt(5)-sqrt(2))"
+      }
+    },
+    {
+      "id": "g9s-003",
+      "number": "s-003",
+      "chapter": 1,
+      "topic": "c1-ineq",
+      "text_md": "حل المتباينة الآتية في $\\mathbb{R}$: $3x - 7 < 5x + 1$",
+      "marks": 4,
+      "answer_kind": "interval",
+      "cas_task": {
+        "type": "inequality",
+        "ineq": "3*x-7 < 5*x+1",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9s-004",
+      "number": "s-004",
+      "chapter": 1,
+      "topic": "c1-ineq",
+      "text_md": "حل المتباينة المركبة الآتية في $\\mathbb{R}$: $-3 \\le 2x + 1 < 7$",
+      "marks": 5,
+      "answer_kind": "interval",
+      "cas_task": {
+        "type": "inequality",
+        "ineq": "(-3 <= 2*x+1) & (2*x+1 < 7)",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9s-005",
+      "number": "s-005",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "text_md": "حلّل المقدار الآتي تحليلاً تاماً: $2x^2 - 18$",
+      "marks": 4,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-006",
+      "number": "s-006",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "text_md": "حلّل المقدار الآتي: $x^3 - 27$",
+      "marks": 5,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-007",
+      "number": "s-007",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "text_md": "حلّل المقدار الثلاثي الآتي: $x^2 - 7x + 12$",
+      "marks": 4,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-008",
+      "number": "s-008",
+      "chapter": 2,
+      "topic": "c2-rational",
+      "text_md": "اكتب المقدار الآتي بأبسط صورة: $\\dfrac{x^2 - 9}{x^2 + 5x + 6} \\div \\dfrac{x - 3}{x + 2}$",
+      "marks": 6,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-009",
+      "number": "s-009",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "text_md": "حل المعادلة الآتية بالتحليل: $x^2 - 5x + 6 = 0$",
+      "marks": 5,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x**2-5*x+6=0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9s-010",
+      "number": "s-010",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "text_md": "حل المعادلة الآتية باستخدام الدستور: $2x^2 - 4x - 3 = 0$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "2*x**2-4*x-3=0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9s-011",
+      "number": "s-011",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "text_md": "عدد موجب إذا أُضيف إلى مربعه كان الناتج 42. جد العدد.",
+      "marks": 5,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-012",
+      "number": "s-012",
+      "chapter": 3,
+      "topic": "c3-simul",
+      "text_md": "حل المعادلتين الآتيتين آنياً: $x + y = 7$ ، $2x - y = 5$",
+      "marks": 6,
+      "answer_kind": "tuple"
+    },
+    {
+      "id": "g9s-013",
+      "number": "s-013",
+      "chapter": 4,
+      "topic": "c4-distance",
+      "text_md": "جد المسافة بين النقطتين $A(1, 2)$ و $B(4, 6)$.",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sqrt((4-1)**2+(6-2)**2)"
+      }
+    },
+    {
+      "id": "g9s-014",
+      "number": "s-014",
+      "chapter": 4,
+      "topic": "c4-distance",
+      "text_md": "إذا كانت $M(3, -1)$ منتصف القطعة $\\overline{AB}$ وكانت $A(1, 4)$ ، فجد إحداثيي النقطة $B$.",
+      "marks": 5,
+      "answer_kind": "tuple"
+    },
+    {
+      "id": "g9s-015",
+      "number": "s-015",
+      "chapter": 4,
+      "topic": "c4-line",
+      "text_md": "جد معادلة المستقيم المار بالنقطتين $(2, 3)$ و $(4, 7)$.",
+      "marks": 5,
+      "answer_kind": "equation"
+    },
+    {
+      "id": "g9s-016",
+      "number": "s-016",
+      "chapter": 4,
+      "topic": "c4-line",
+      "text_md": "أثبت أن المستقيم المار بالنقطتين $(1, 1)$ و $(3, 5)$ يوازي المستقيم $y = 2x + 4$.",
+      "marks": 5,
+      "answer_kind": "proof"
+    },
+    {
+      "id": "g9s-017",
+      "number": "s-017",
+      "chapter": 5,
+      "topic": "c5-circle",
+      "text_md": "في دائرة مركزها $M$ ، قياس الزاوية المركزية $\\angle AMB = 110^\\circ$. جد قياس الزاوية المحيطية $\\angle ACB$ المرسومة على القوس نفسه $\\overset{\\frown}{AB}$.",
+      "marks": 5,
+      "answer_kind": "value"
+    },
+    {
+      "id": "g9s-018",
+      "number": "s-018",
+      "chapter": 5,
+      "topic": "c5-volume",
+      "text_md": "أسطوانة دائرية قائمة طول نصف قطر قاعدتها 3 سم وارتفاعها 10 سم. جد حجمها (اترك الناتج بدلالة $\\pi$).",
+      "marks": 5,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "pi*3**2*10"
+      }
+    },
+    {
+      "id": "g9s-019",
+      "number": "s-019",
+      "chapter": 6,
+      "topic": "c6-trig",
+      "text_md": "المثلث $ABC$ قائم الزاوية في $B$ ، فيه $AB = 6$ سم و $BC = 8$ سم. جد طول $AC$ ، ثم جد $\\sin A$ و $\\cos A$.",
+      "marks": 6,
+      "answer_kind": "set"
+    },
+    {
+      "id": "g9s-020",
+      "number": "s-020",
+      "chapter": 6,
+      "topic": "c6-trig",
+      "text_md": "جد قيمة المقدار: $\\sin^2 30^\\circ + \\cos^2 60^\\circ + \\tan 45^\\circ$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sin(pi/6)**2+cos(pi/3)**2+tan(pi/4)"
+      }
+    },
+    {
+      "id": "g9s-021",
+      "number": "s-021",
+      "chapter": 7,
+      "topic": "c7-stats",
+      "text_md": "جد الوسط الحسابي والوسيط للقيم الآتية: 7 ، 3 ، 9 ، 5 ، 6",
+      "marks": 4,
+      "answer_kind": "set"
+    },
+    {
+      "id": "g9s-022",
+      "number": "s-022",
+      "chapter": 7,
+      "topic": "c7-prob",
+      "text_md": "صندوق فيه 4 كرات حمراء و 6 كرات زرقاء. سُحبت منه كرة واحدة عشوائياً. جد احتمال أن تكون حمراء، واحتمال ألا تكون حمراء.",
+      "marks": 4,
+      "answer_kind": "set"
+    }
+  ]
+}
