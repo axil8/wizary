@@ -15,6 +15,7 @@ import { marking } from './routes/marking';
 import { map } from './routes/map';
 import { practice } from './routes/practice';
 import { teacher } from './routes/teacher';
+import { publicPages } from './routes/public';
 import { passes } from './routes/passes';
 import { noWayl, type WaylClient } from './lib/wayl';
 
@@ -82,6 +83,8 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', teacher);
   app.route('/api', passes);
   app.route('/api/admin', admin);
+  // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
+  app.route('/', publicPages);
 
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
   app.onError((err, c) => {

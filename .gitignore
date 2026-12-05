@@ -9,3 +9,4 @@ screenshots/
 *.png
 !apps/web/public/*.png
 __pycache__/
+apps/web/public/fonts/
