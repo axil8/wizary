@@ -1,11 +1,15 @@
 import type { Env } from '../env';
 import type { Branch, Entitlement, ExamSubject, MarkingKind, QuestionDetail, QuestionSummary, Round, SolutionStep, Stage, Topic } from '@wizary/shared';
 
-/** SQL predicate for what a student may see. Drafts and rejected items are never served. */
+/**
+ * SQL predicate for what a student may see. Drafts and rejected items are never served, and neither is
+ * anything loaded from the content pipeline until Zaid has approved it (pipeline_item.released_at, Z4).
+ */
 export function visibleWhere(env: Env, alias = 'q'): string {
-  return env.SHOW_SAMPLES === '1'
+  const status = env.SHOW_SAMPLES === '1'
     ? `${alias}.status IN ('approved', 'draft-sample')`
     : `${alias}.status = 'approved'`;
+  return `(${status} AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = ${alias}.id AND pi.released_at IS NULL))`;
 }
 
 export interface QuestionRow {

@@ -51,7 +51,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0005_self_check.sql`)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0007_pipeline_items.sql`)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -62,7 +62,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
 | `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
 | `solution_step` | worked steps with marks | PK `(question_id, ord)` |
-| `review` | teacher decisions + student "report a mistake" | |
+| `review` | review decisions (Zaid) + student "report a mistake" | |
+| `pipeline_item` | one row per question loaded from the content pipeline (migration 0007): run, content hash, verdict, why it is queued (`unproven` / `spot-check` / `none`), `review_json` (both solvers' finals and steps, CAS answer, step-by-step proof state, reasons in English and Arabic), `released_at` | never served while `released_at IS NULL` (`visibleWhere`); trigger `pipeline_item_approve_gate`: a loaded question cannot become `approved` before it is released; `ON DELETE CASCADE` from `question` |
 | `hint_rung` | three-rung hint ladder per question (migration 0004) | PK `(question_id, rung)`; rung 1 = `nudge`, 2 = `goal`, 3 = `step` (CHECK ties kind to number) |
 | `step_mistake` | "why this step loses marks": common error + reason, per solution step (0004) | FK `(question_id, step_ord)` → `solution_step`, `ON DELETE CASCADE` (replacing a question's steps in review drops its notes) |
 | `help_state` | where a caller is on a question's ladder (0004) | PK `(owner, question_id)`; `rungs_seen` 0–3, only ever +1; `attempted_at` set by "I solved it on paper" |
@@ -121,8 +122,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
 | POST | `/api/admin/papers` | admin | `{examSubjectId, year, round 1–4, legacyBranch?, sourceUrl (https), sourceNote?, examDate?}` → paper row `<exam>-<year>-r<round>[-<legacy>]` |
 | POST | `/api/admin/questions` | admin | ingest one past-paper question as `draft` (marks = sum of steps) |
-| GET | `/api/admin/review/queue` | admin | drafts + questions with unhandled student reports |
-| GET/POST | `/api/admin/review/:id` | admin | read / decide `approve` (past-paper only), `edit`, `reject`; can replace text and steps; clears that question's marking cache |
+| GET | `/api/admin/review/queue` | admin | pipeline items the checks could not prove, then the 10% spot checks, then other drafts, then unhandled student reports. Proved, unsampled pipeline items are not listed (they wait for approve-rest) |
+| GET | `/api/admin/review/runs` | admin | every loaded pipeline run with counts: total, queued, queue_open, rest_open, released, rejected |
+| POST | `/api/admin/review/runs/:runId/approve-rest` | admin | `{reviewer}`: releases (and, for past papers, approves) every proved item of the run that was not queued; 409 `queue_not_done` while the run's queue has open items |
+| GET/POST | `/api/admin/review/:id` | admin | read (with `pipeline`: verdict, why queued, both solvers, proof per step) / decide `approve` (past-paper → approved; a pipeline sample is released and stays `draft-sample`; any other sample → 409), `edit`, `reject`; same step count edits steps in place (keeps their check keys and why notes); clears that question's marking cache |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack, optionally with `entitlements` (default: all of grade 9); the only time plain PINs are returned |
 
 ### Exams and entitlements (Z1, migration 0003)
@@ -191,9 +194,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
 
-### Review tooling (M5)
+### Review tooling (M5, Z4)
 
-- `/review` (internal web page, token in `sessionStorage` only) lists the queue, opens an editor with live KaTeX preview next to the source of the statement and each step, marks per step with the running total, notes, and approve / save / reject; after a decision the next item opens.
+- `/review` (internal web page for Zaid, token in `sessionStorage` only, built for a 390-wide phone): each loaded run as a card ("review these N first, then approve the rest in one go"), then the queue. An item shows why it is there (reasons in plain Arabic), the two solvers' final answers side by side, the maths checker's own answer, each step of solver A with proved / wrong / not checked in words, solver B on demand, an optional note and two sticky buttons: «موافق، يظهر للطلاب» and «رفض». After a decision the next item opens. Editing steps stays in the API (`edit`), not on the phone page.
 - The ingest endpoint is where the PRD's Claude-vision step will post its JSON (not built tonight: it needs a key and real papers). Every decision is a `review` row; editing a mark scheme clears cached markings for that question.
 
 ## 7. AI design
@@ -227,7 +230,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 - Not part of the Worker. Python 3.12 + SymPy 1.14.0 (`scripts/pipeline/requirements.txt`); CI job `.github/workflows/pipeline.yml` runs its tests and rebuilds every paper's report on PRs that touch it.
 - Flow: past-paper photo (public, dated URL) → `questions.json` → solver A (`solutions/A.json`: steps, mark split, per-step `key` + `accept`, three hints, common errors) → solver B (independent, other model) → `run.py` checks every step and the final answer with SymPy (units and balanced equations for physics/chemistry) → `report.json`/`report.md` (verdicts, G1, Zaid's review list) and `rubric.json` (what the app stores).
-- `rubric.json` stores each step's key as numbers at fixed sample points, so the free self-check marks a student's line with plain arithmetic in the Worker, no AI call. Loading it into D1 is task Z4.
+- `rubric.json` stores each step's key as numbers at fixed sample points, so the free self-check marks a student's line with plain arithmetic in the Worker, no AI call. 
+- **Loader (Z4)**: `node scripts/pipeline/load.mjs <folder>…` (a run folder, or a parent searched for runs) writes into the local dev D1 through wrangler; `--sql out.sql` only writes the SQL; `--remote` is the live database (Zaid's yes first, like the seed workflow). Per question: `question` (past paper → `draft` under a `paper` row `<exam>-<year>-r<round>`; sample → `draft-sample`), `solution_step` with `check_json` = the rubric `key` (NULL for `kind: none`) and `accept_md`, `hint_rung` 1–3 from `hints`, `step_mistake` from `common_errors`, `pipeline_item`. Question id = `bank_id` from questions.json if given (samples-g9 maps onto the seed rows `s-001`…), else `<paper id>-<question id>`. Optional `topics.json` in the folder creates missing topics. Every write is guarded by the item's content hash, so a second load changes nothing; a changed item goes back to unreleased (and `draft`). Refuses a past paper without year, round 1–4 and an https `source_url`, Arabic-Indic digits and banned words.
+- Do not re-run the `seed-samples` workflow after loading samples-g9: its `INSERT OR REPLACE` deletes and re-creates the rows, which drops their `pipeline_item` and their check keys.
 - Solutions are drafted in Claude Code at $0; `run.py solve --yes-spend` (API) needs Zaid's yes. Content lives in `content/pipeline/<subject>/<paper>/`; never the PDFs or photos. Details: `scripts/pipeline/README.md`, gate: `docs/product/discovery/gate-g1.md`.
 
 ## 9. Run, test, deploy
