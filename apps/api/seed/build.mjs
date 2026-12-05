@@ -1,6 +1,8 @@
 // Generates seed.sql from content.mjs. Run: npm run seed:build -w apps/api
 import { writeFileSync } from 'node:fs';
-import { examSubjectId, topics, questions, help } from './content.mjs';
+import { examSubjectId, topics, questions, checks, help } from './content.mjs';
+// Node runs the TypeScript checker directly (type stripping), so seed keys use the same code as the Worker.
+import { keyFrom } from '../../../packages/shared/src/equiv.ts';
 
 const q = (s) => (s === null ? 'NULL' : `'${String(s).replace(/'/g, "''")}'`);
 const NOTE = 'نموذج تجريبي بأسلوب الوزاري، كُتب للعرض ولم يراجعه مدرّس بعد. ليس من امتحان سابق.';
@@ -17,8 +19,12 @@ for (const [id, topic, diff, text, hint, steps] of questions) {
     `INSERT OR REPLACE INTO question (id, paper_id, number, topic_id, text_md, hint_md, marks, difficulty, status, source_kind, source_note, created_at, updated_at) VALUES (${q(id)}, NULL, NULL, ${q(topic)}, ${q(text)}, ${q(hint)}, ${marks}, ${diff}, 'draft-sample', 'sample', ${q(NOTE)}, ${NOW}, ${NOW});`,
   );
   out.push(`DELETE FROM solution_step WHERE question_id = ${q(id)};`);
+  const keys = checks[id] ?? [];
+  if (keys.length !== steps.length) throw new Error(`${id}: ${keys.length} checks for ${steps.length} steps`);
   steps.forEach(([t, m], i) => {
-    out.push(`INSERT INTO solution_step (question_id, ord, text_md, marks) VALUES (${q(id)}, ${i + 1}, ${q(t)}, ${m});`);
+    const k = keys[i];
+    const key = k ? JSON.stringify(keyFrom(k[0], k[1] ?? 'expr')) : null;
+    out.push(`INSERT INTO solution_step (question_id, ord, text_md, marks, check_json) VALUES (${q(id)}, ${i + 1}, ${q(t)}, ${m}, ${q(key)});`);
   });
   // Hint ladder and mistake notes (migration 0004). Deleting the steps above already cleared the notes.
   const h = help[id];
