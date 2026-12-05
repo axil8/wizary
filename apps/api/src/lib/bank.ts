@@ -1,5 +1,5 @@
 import type { Env } from '../env';
-import type { QuestionDetail, QuestionSummary, SolutionStep, Topic } from '@wizary/shared';
+import type { Branch, Entitlement, ExamSubject, MarkingKind, QuestionDetail, QuestionSummary, Round, SolutionStep, Stage, Topic } from '@wizary/shared';
 
 /** SQL predicate for what a student may see. Drafts and rejected items are never served. */
 export function visibleWhere(env: Env, alias = 'q'): string {
@@ -11,6 +11,12 @@ export function visibleWhere(env: Env, alias = 'q'): string {
 export interface QuestionRow {
   id: string;
   topic_id: string;
+  exam_subject_id: string;
+  chapter_no: number;
+  stage: Stage;
+  branch: Branch;
+  subject: string;
+  marking_kind: MarkingKind;
   text_md: string;
   hint_md: string | null;
   marks: number;
@@ -19,18 +25,24 @@ export interface QuestionRow {
   source_kind: QuestionSummary['sourceKind'];
   source_note: string | null;
   year: number | null;
-  round: 1 | 2 | null;
+  round: Round | null;
   source_url: string | null;
 }
 
-export const QUESTION_SELECT = `SELECT q.id, q.topic_id, q.text_md, q.hint_md, q.marks, q.difficulty, q.status, q.source_kind,
-  q.source_note, p.year, p.round, p.source_url
-  FROM question q LEFT JOIN paper p ON p.id = q.paper_id`;
+/** Every question query starts here: aliases q (question), t (topic), e (exam_subject), p (paper, may be NULL). */
+export const QUESTION_SELECT = `SELECT q.id, q.topic_id, t.exam_subject_id, t.chapter_no, e.stage, e.branch, e.subject, e.marking_kind,
+  q.text_md, q.hint_md, q.marks, q.difficulty, q.status, q.source_kind, q.source_note, p.year, p.round, p.source_url
+  FROM question q JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id
+  LEFT JOIN paper p ON p.id = q.paper_id`;
 
 export function toSummary(r: QuestionRow): QuestionSummary {
   return {
     id: r.id,
     topicId: r.topic_id,
+    examSubjectId: r.exam_subject_id,
+    stage: r.stage,
+    branch: r.branch,
+    subject: r.subject,
     textMd: r.text_md,
     marks: r.marks,
     difficulty: r.difficulty,
@@ -41,11 +53,78 @@ export function toSummary(r: QuestionRow): QuestionSummary {
   };
 }
 
-export async function loadTopics(db: D1Database): Promise<Topic[]> {
+/** Filter on the exam dimension. Every field is optional; an unknown value simply matches nothing. */
+export interface ExamFilter {
+  stage?: Stage;
+  branch?: Branch;
+  subject?: string;
+  examSubjectId?: string;
+}
+
+const STAGES = new Set([6, 9, 12]);
+const BRANCHES = new Set(['general', 'scientific', 'literary']);
+
+/** Reads ?stage, ?branch, ?subject and ?exam from a query string; refuses malformed values. */
+export function parseExamFilter(get: (k: string) => string | undefined): ExamFilter | null {
+  const f: ExamFilter = {};
+  const stage = get('stage');
+  const branch = get('branch');
+  const subject = get('subject');
+  const exam = get('exam');
+  if (stage !== undefined) {
+    const n = Number(stage);
+    if (!STAGES.has(n)) return null;
+    f.stage = n as Stage;
+  }
+  if (branch !== undefined) {
+    if (!BRANCHES.has(branch)) return null;
+    f.branch = branch as Branch;
+  }
+  if (subject !== undefined) {
+    if (!/^[a-z]{2,20}$/.test(subject)) return null;
+    f.subject = subject;
+  }
+  if (exam !== undefined) {
+    if (!/^[a-z0-9-]{2,40}$/.test(exam)) return null;
+    f.examSubjectId = exam;
+  }
+  return f;
+}
+
+/** Appends the filter's predicates on alias `e` (exam_subject) to `where`, binding into `args`. */
+export function applyExamFilter(f: ExamFilter, where: string[], args: (string | number)[], alias = 'e') {
+  if (f.stage !== undefined) { args.push(f.stage); where.push(`${alias}.stage = ?${args.length}`); }
+  if (f.branch !== undefined) { args.push(f.branch); where.push(`${alias}.branch = ?${args.length}`); }
+  if (f.subject !== undefined) { args.push(f.subject); where.push(`${alias}.subject = ?${args.length}`); }
+  if (f.examSubjectId !== undefined) { args.push(f.examSubjectId); where.push(`${alias}.id = ?${args.length}`); }
+}
+
+export async function loadExamSubjects(db: D1Database): Promise<ExamSubject[]> {
   const { results } = await db
-    .prepare('SELECT id, chapter_no, chapter_name, name, sort FROM topic ORDER BY chapter_no, sort')
-    .all<{ id: string; chapter_no: number; chapter_name: string; name: string; sort: number }>();
-  return results.map((t) => ({ id: t.id, chapterNo: t.chapter_no, chapterName: t.chapter_name, name: t.name, sort: t.sort }));
+    .prepare('SELECT id, stage, branch, subject, name_ar, marking_kind, live, sort FROM exam_subject ORDER BY stage DESC, branch DESC, sort')
+    .all<{ id: string; stage: Stage; branch: Branch; subject: string; name_ar: string; marking_kind: MarkingKind; live: number; sort: number }>();
+  return results.map((e) => ({ id: e.id, stage: e.stage, branch: e.branch, subject: e.subject, nameAr: e.name_ar, markingKind: e.marking_kind, live: e.live === 1, sort: e.sort }));
+}
+
+export async function loadTopics(db: D1Database, filter: ExamFilter = {}): Promise<Topic[]> {
+  const where: string[] = ['1 = 1'];
+  const args: (string | number)[] = [];
+  applyExamFilter(filter, where, args);
+  const { results } = await db
+    .prepare(
+      `SELECT t.id, t.exam_subject_id, t.chapter_no, t.chapter_name, t.name, t.sort
+         FROM topic t JOIN exam_subject e ON e.id = t.exam_subject_id
+        WHERE ${where.join(' AND ')}
+        ORDER BY e.stage DESC, e.branch DESC, e.sort, t.chapter_no, t.sort`,
+    )
+    .bind(...args)
+    .all<{ id: string; exam_subject_id: string; chapter_no: number; chapter_name: string; name: string; sort: number }>();
+  return results.map((t) => ({ id: t.id, examSubjectId: t.exam_subject_id, chapterNo: t.chapter_no, chapterName: t.chapter_name, name: t.name, sort: t.sort }));
+}
+
+/** True when this entitlement list covers the exam subject (one-subject grant or the whole stage and branch). */
+export function covers(ents: Entitlement[], exam: { id: string; stage: Stage; branch: Branch }): boolean {
+  return ents.some((g) => g.stage === exam.stage && g.branch === exam.branch && (g.examSubjectId === null || g.examSubjectId === exam.id));
 }
 
 export async function loadQuestion(env: Env, id: string): Promise<QuestionDetail | null> {
@@ -55,5 +134,5 @@ export async function loadQuestion(env: Env, id: string): Promise<QuestionDetail
     .bind(id)
     .all<{ ord: number; text_md: string; marks: number }>();
   const steps: SolutionStep[] = results.map((s) => ({ order: s.ord, textMd: s.text_md, marks: s.marks }));
-  return { ...toSummary(row), hintMd: row.hint_md, steps, sourceNote: row.source_note, sourceUrl: row.source_url };
+  return { ...toSummary(row), hintMd: row.hint_md, steps, sourceNote: row.source_note, sourceUrl: row.source_url, markingKind: row.marking_kind };
 }

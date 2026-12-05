@@ -22,9 +22,16 @@ export const LIMITS = {
   maxImageEdgePx: 1568,
   /** Signed upload / image URL lifetime. */
   signedUrlTtlSec: 300,
-  /** Season pass ends after the round-2 exams (UTC). */
-  seasonEndsAt: Date.UTC(2027, 7, 31),
+  /** Default season end: after the third round (Nov 2027), PLAN-2027 §A.2. Per stage below. */
+  seasonEndsAt: Date.UTC(2027, 10, 30),
 } as const;
+
+/** A PIN's season ends after its stage's last round of the year (third round, November). */
+export const SEASON_ENDS_AT: Record<6 | 9 | 12, number> = {
+  6: Date.UTC(2027, 10, 30),
+  9: Date.UTC(2027, 10, 30),
+  12: Date.UTC(2027, 10, 30),
+};
 
 /** Wholesale pack prices in IQD (PRD §8: ~7–10k per PIN). PLACEHOLDERS until Zaid sets them. */
 export const PACK_PRICES_IQD: Record<25 | 50 | 100, number> = { 25: 250_000, 50: 450_000, 100: 800_000 };

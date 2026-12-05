@@ -55,7 +55,7 @@ describe('bank', () => {
 
   it('never serves drafts, and hides samples when SHOW_SAMPLES is off', async () => {
     await env.DB.prepare(
-      "INSERT INTO paper (id, year, round, source_url, ingested_at) VALUES ('p1', 2024, 1, 'https://example.org/p1', 0)",
+      "INSERT INTO paper (id, exam_subject_id, year, round, source_url, ingested_at) VALUES ('p1', 'g9-math', 2024, 1, 'https://example.org/p1', 0)",
     ).run();
     await env.DB.prepare(
       "INSERT INTO question (id, paper_id, topic_id, text_md, marks, difficulty, status, source_kind, created_at, updated_at) VALUES ('d-1', 'p1', 'c1-roots', 'draft', 4, 1, 'draft', 'past-paper', 0, 0)",

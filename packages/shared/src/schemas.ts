@@ -43,3 +43,13 @@ export const MockSubmitSchema = v.object({
     v.maxLength(40),
   ),
 });
+
+/** One entitlement: a single exam subject, or (examSubjectId null) a whole stage and branch. */
+export const EntitlementSchema = v.pipe(
+  v.object({
+    stage: v.picklist([6, 9, 12]),
+    branch: v.picklist(['general', 'scientific', 'literary']),
+    examSubjectId: v.nullable(v.pipe(v.string(), v.regex(/^[a-z0-9-]{2,40}$/))),
+  }),
+  v.check((g) => (g.stage === 12) === (g.branch !== 'general'), 'grade 12 needs a branch; grades 6 and 9 have none'),
+);

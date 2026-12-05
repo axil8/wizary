@@ -4,7 +4,7 @@ import { getCookie } from 'hono/cookie';
 import { LIMITS, RedeemPinSchema, type SessionInfo } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import { PIN_COOKIE, clearPinCookie, getCaller, ipHash, setPinCookie } from '../lib/caller';
-import { markingAllowance, redeemPin } from '../lib/access';
+import { loadEntitlements, markingAllowance, redeemPin } from '../lib/access';
 import { sha256Hex } from '../lib/crypto';
 import { fail } from '../lib/http';
 import { bump, peek, windowStart } from '../lib/ratelimit';
@@ -47,11 +47,14 @@ access.get('/session', async (c) => {
   const caller = await getCaller(c);
   const allowance = await markingAllowance(c.env, caller, await ipHash(c), now);
   let devicesUsed: number | null = null;
+  let entitlements: SessionInfo['entitlements'] = null;
   if (caller.kind === 'pin') {
-    const row = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM device WHERE pin_id = ?1 AND released_at IS NULL')
-      .bind(caller.pinId)
-      .first<{ n: number }>();
+    const [row, ents] = await Promise.all([
+      c.env.DB.prepare('SELECT COUNT(*) AS n FROM device WHERE pin_id = ?1 AND released_at IS NULL').bind(caller.pinId).first<{ n: number }>(),
+      loadEntitlements(c.env.DB, caller.pinId),
+    ]);
     devicesUsed = row?.n ?? 1;
+    entitlements = ents;
   }
   const info: SessionInfo = {
     kind: caller.kind,
@@ -59,6 +62,7 @@ access.get('/session', async (c) => {
     markingsLeftToday: allowance.ok ? allowance.leftToday : 0,
     markingsLeftSeason: caller.kind === 'pin' ? caller.markingsCap - caller.markingsUsed : null,
     devicesUsed,
+    entitlements,
   };
   return c.json({ session: info, maxDevices: LIMITS.maxDevicesPerPin });
 });

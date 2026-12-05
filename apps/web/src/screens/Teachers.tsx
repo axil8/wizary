@@ -34,7 +34,7 @@ export function Teachers() {
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h1 className="type-title" style={{ margin: 0 }}>حزم رموز لطلابك</h1>
           <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            اشترِ حزمة رموز ووزّعها على طلابك. كل رمز يعمل على جهازين حتى نهاية امتحانات الدور الثاني. تشوف أي رمز تفعّل، بدون أسماء الطلاب.
+            اشترِ حزمة رموز ووزّعها على طلابك. كل رمز يعمل على جهازين حتى نهاية امتحانات الدور الثالث (تشرين الثاني). تشوف أي رمز تفعّل، بدون أسماء الطلاب.
           </p>
         </section>
         {!out && (

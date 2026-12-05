@@ -19,10 +19,10 @@ describe('ingest + review', () => {
 
   it('ingests a past-paper draft, which students cannot see until approved', async () => {
     const c = makeClient(env);
-    const paper = await c.call('POST', '/api/admin/papers', { year: 2025, round: 1, sourceUrl: 'https://example.org/papers/2025-r1.pdf', examDate: '2025-05-25' }, auth);
-    expect(paper.json.paperId).toBe('math9-2025-r1');
+    const paper = await c.call('POST', '/api/admin/papers', { examSubjectId: 'g9-math', year: 2025, round: 1, sourceUrl: 'https://example.org/papers/2025-r1.pdf', examDate: '2025-05-25' }, auth);
+    expect(paper.json.paperId).toBe('g9-math-2025-r1');
     const q = await c.call('POST', '/api/admin/questions', {
-      paperId: 'math9-2025-r1', number: 'س1/أ', topicId: 'c3-quadratic', textMd: 'حل $x^2-9=0$', difficulty: 1,
+      paperId: 'g9-math-2025-r1', number: 'س1/أ', topicId: 'c3-quadratic', textMd: 'حل $x^2-9=0$', difficulty: 1,
       steps: [{ textMd: '$(x-3)(x+3)=0$', marks: 2 }, { textMd: '$x=\\pm 3$', marks: 2 }],
     }, auth);
     expect(q.json.marks).toBe(4);
@@ -51,7 +51,7 @@ describe('ingest + review', () => {
     const r = await c.call('POST', '/api/admin/review/s-001', { decision: 'approve', reviewer: 't' }, auth);
     expect(r.status).toBe(409);
     expect(r.json.code).toBe('sample_cannot_be_approved');
-    expect((await c.call('POST', '/api/admin/papers', { year: 2024, round: 1, sourceUrl: 'not a url' }, auth)).status).toBe(400);
+    expect((await c.call('POST', '/api/admin/papers', { examSubjectId: 'g9-math', year: 2024, round: 1, sourceUrl: 'not a url' }, auth)).status).toBe(400);
   });
 
   it('puts student reports in the queue until a reviewer acts', async () => {

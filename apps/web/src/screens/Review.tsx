@@ -1,6 +1,7 @@
 // Internal: a subject teacher verifies drafts and student reports. Bearer ADMIN_TOKEN, kept in sessionStorage.
 import { useCallback, useEffect, useState } from 'react';
 import { api, ApiErr } from '../lib/api';
+import { ROUND_AR, type Round } from '@wizary/shared';
 import { MathText } from '../components/Math';
 import { AppBar, EmptyState, ErrorState, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
@@ -53,7 +54,7 @@ export function Review() {
                 <div style={{ flex: 1, display: 'grid', gap: 'var(--space-1)' }}>
                   <MathText src={i.text_md.slice(0, 120)} className="type-body" />
                   <span className="type-meta" style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
-                    {i.year ? (<><Num>{i.year}</Num> · {i.round === 2 ? 'الدور الثاني' : 'الدور الأول'}</>) : <SampleBadge />}
+                    {i.year ? (<><Num>{i.year}</Num> · {i.round ? ROUND_AR[i.round as Round] : ''}</>) : <SampleBadge />}
                     · <Num>{i.marks}</Num> درجات · {i.status === 'draft' ? 'مسودة' : i.status}
                     {i.reports > 0 && <span className="badge badge-bad">بلاغات <Num>{i.reports}</Num></span>}
                   </span>
@@ -107,7 +108,7 @@ function Editor({ id, headers, reviewer, onDone, onClose }: { id: string; header
   return (
     <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
       <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-        <span className="type-section" style={{ flex: 1 }}>{d.question.year ? (<><Num>{d.question.year}</Num> · {d.question.round === 2 ? 'الدور الثاني' : 'الدور الأول'}</>) : <SampleBadge />}</span>
+        <span className="type-section" style={{ flex: 1 }}>{d.question.year ? (<><Num>{d.question.year}</Num> · {d.question.round ? ROUND_AR[d.question.round as Round] : ''}</>) : <SampleBadge />}</span>
         {d.question.source_url && <a className="type-label" href={d.question.source_url} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>المصدر</a>}
         <button className="btn btn-ghost" onClick={onClose}>رجوع للقائمة</button>
       </div>
