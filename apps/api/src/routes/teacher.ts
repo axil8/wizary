@@ -1,4 +1,5 @@
-// Teacher packs: buy (pending pack + wayl link), see PINs through a private link, wayl webhook.
+// Teacher packs: buy (pending pack + wayl link), see PINs through a private link, wayl webhook
+// (which also pays student passes, routes/passes.ts).
 import { Hono } from 'hono';
 import * as v from 'valibot';
 import { vValidator } from '@hono/valibot-validator';
@@ -11,6 +12,7 @@ import { createPack } from '../lib/access';
 import { ipHash } from '../lib/caller';
 import { bump, windowStart } from '../lib/ratelimit';
 import { PaymentsNotConfigured, verifyWaylSignature } from '../lib/wayl';
+import { payPassStatements, type PassRow } from '../lib/passes';
 
 export const teacher = new Hono<AppEnv>();
 
@@ -100,11 +102,23 @@ teacher.post('/webhooks/wayl', async (c) => {
   if (!ins.meta.changes) return c.json({ ok: true, duplicate: true });
 
   const pack = await c.env.DB.prepare('SELECT id, price_iqd, status FROM pack WHERE wayl_reference = ?1').bind(ref).first<{ id: string; price_iqd: number; status: string }>();
-  if (!pack) return c.json({ ok: true, ignored: 'unknown_reference' });
+  // Not a teacher pack: maybe a student pass (Z9).
+  const pass = pack
+    ? null
+    : await c.env.DB.prepare('SELECT id, kind, stage, branch, exam_subject_id, price_iqd, status, pin_id, new_pin, created_at, paid_at FROM pass WHERE wayl_reference = ?1')
+        .bind(ref)
+        .first<PassRow>();
+  if (!pack && !pass) return c.json({ ok: true, ignored: 'unknown_reference' });
   if (!/^(complete|completed|paid|success)$/i.test(status)) return c.json({ ok: true, ignored: 'status' });
   // If wayl reports an amount, it must match ours; a mismatch is recorded and not acted on.
   const reported = Number(body.total ?? body.amount ?? NaN);
-  if (Number.isFinite(reported) && reported !== pack.price_iqd) return c.json({ ok: true, ignored: 'amount_mismatch' });
+  const ours = pack ? pack.price_iqd : pass!.price_iqd;
+  if (Number.isFinite(reported) && reported !== ours) return c.json({ ok: true, ignored: 'amount_mismatch' });
+  if (pass) {
+    await c.env.DB.batch(payPassStatements(c.env, pass, now));
+    return c.json({ ok: true });
+  }
+  if (!pack) return c.json({ ok: true, ignored: 'unknown_reference' });
 
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE pack SET status = 'paid', paid_at = ?2 WHERE id = ?1 AND status = 'pending'").bind(pack.id, now),

@@ -39,13 +39,17 @@ export function Settings() {
                 <Row label="الحالة" value={<span className="badge badge-ok">مفعّل</span>} />
                 <Row label="ينتهي في" value={<Num>{isoDate(s.session.expiresAt!)}</Num>} />
                 <Row label="الأجهزة" value={<Num>{s.session.devicesUsed} / {s.maxDevices}</Num>} />
+                <div style={{ paddingBlock: 'var(--space-3)' }}>
+                  <Link to="/passes" className="btn btn-secondary btn-block">أضف مواد لاشتراكك</Link>
+                </div>
               </>
             )}
             {s?.session.kind === 'free' && (
               <>
                 <Row label="الحالة" value="تجربة مجانية" />
-                <div style={{ paddingBlock: 'var(--space-3)' }}>
-                  <Link to="/pin" className="btn btn-primary btn-block">أدخل رمز الاشتراك</Link>
+                <div style={{ paddingBlock: 'var(--space-3)', display: 'grid', gap: 'var(--space-2)' }}>
+                  <Link to="/passes" className="btn btn-primary btn-block">اشترك بنفسك</Link>
+                  <Link to="/pin" className="btn btn-ghost btn-block">عندي رمز اشتراك</Link>
                 </div>
               </>
             )}
