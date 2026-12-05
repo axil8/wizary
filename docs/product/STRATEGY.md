@@ -18,6 +18,8 @@ Concepts and clickable prototypes: `/concepts/` on the live app (source `apps/we
 > - **Grade 12 has only علمي and أدبي since 2023-24**, and 2026 had a **third round** (Nov). The pass now runs through the third round.
 > - **Prices:** 25,000 IQD per grade-12 subject, 50,000 for the scientific trio, 20,000 grade 9, 15,000 grade 6. No wholesale.
 >
+> **What the solo rule costs** (the verifying teacher, the teacher channel and the cash route, the creator partner, the teacher-prepay gate, the 10 interviews) is listed with its replacement in `PLAN-2027.md` §J.
+>
 > Sections still written for grade 9 and teachers are kept as history where they don't contradict the plan. Lines that do contradict it are marked **[superseded]**.
 
 ---
@@ -42,7 +44,7 @@ Concepts and clickable prototypes: `/concepts/` on the live app (source `apps/we
 
 ## 3. Audience and personas
 
-The student uses it, the parent pays, the teacher sells. Full personas with sources: `discovery/strategy.md` §3.4. Everything here is ASSUMED until 10 interviews (§14, decision 9).
+The student uses it and the parent pays. **[superseded 5 Dec]** The teacher no longer sells, and there are no interviews: personas stay ASSUMED until in-product data replaces them (`PLAN-2027.md` §J). Full personas with sources: `discovery/strategy.md` §3.4.
 
 | Persona | Who | Job to be done | What wins them | What loses them |
 |---|---|---|---|---|
@@ -178,7 +180,7 @@ No teacher gates.
 |---|---|---|
 | Activation | Visitors who finish the diagnostic marking | ≥ 40% |
 | Activation | Median time to first marked result | < 3 min |
-| Trust | Agreement with a teacher on full marks (blind, 50 items) | **≥ 90%** (launch gate) |
+| Trust | Planted-error test: errors caught at the right step (50 items, no teacher) **[changed 5 Dec]** | **≥ 90%** (gate G2); the agreement rate between double-markings is published weekly |
 | Trust | "Report a mistake" per marking | < 2% |
 | Habit | D7 return among students with ≥ 1 marking | ≥ 35% |
 | Habit | Days practised per active week | ≥ 4 / 7 |
@@ -186,7 +188,7 @@ No teacher gates.
 | Learning | Mock score trend over 3 papers | Up for most active students |
 | Buyer | Parent cards opened per active student per week | ≥ 1 |
 | Money | Free → paid among devices that hit the daily limit 3+ times | ≥ 5% |
-| Money | Prepaid teachers by 31 Jan 2027 (gate) | ≥ 3 |
+| Money | **[superseded]** Paid passes by 30 Apr 2027 (gate G4) | ≥ 100, with ≥ 1,000 weekly active |
 | Money | PIN sell-through (activated / sold) | ≥ 70% |
 | Cost | AI cost / net revenue per paid student | < 10% |
 | Promise | Round-2 students active in August | Track |

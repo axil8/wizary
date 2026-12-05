@@ -9,7 +9,12 @@
 - **The product teaches on our own verified questions:** worked solutions, a stored hint ladder, why a step loses marks, similar questions, then step marking. It never solves a random photo.
 - **Content is made by an AI pipeline:** two models plus a symbolic maths check (CAS), with you reviewing the flagged items and a 10% sample. Our mark split is labelled «توزيع تقريبي على نمط الوزاري».
 - **Distribution without partners:** a public page per past-paper question, a daily short video, name-free share cards, referrals, our own Telegram channel. Expect a slow start.
-- **Prices:** 25,000 IQD per grade-12 subject, 50,000 for the scientific trio, 20,000 grade 9, 15,000 grade 6. AI cost ≈ $0.55 per subject pass typical, ≈ $1.60 ceiling.
+- **Prices:** 25,000 IQD per grade-12 subject, or 50,000 for every subject we mark in the branch (about 2× one subject, per the international benchmarks); 20,000 grade 9; 15,000 grade 6. AI cost ≈ $0.55 per subject pass typical, ≈ $1.60 ceiling.
+- **International evidence** (`discovery/international.md`, applied in PLAN §I):
+  - Grade 12 is the durable market; grade-9-type exams get dropped abroad.
+  - Brazil's Letrus trial found AI-only feedback as good as AI plus humans.
+  - Marking design copied: transcribe-then-confirm, double-marking a sample, publishing the agreement rate.
+  - What the solo rule costs is listed in PLAN §J.
 
 **Key facts found:**
 - Grade 12 has had only علمي and أدبي since 2023-24.
@@ -29,8 +34,9 @@
 8. About 30 minutes a day for videos.
 9. Literary maths.
 10. Later spending (Play Store $25, Workers Paid).
+11. A self-serve affiliate code paid in free markings, not cash; and no bookshop PIN cards under the solo rule.
 
-**Not done:** `discovery/international.md` had not landed when the plan was written; PLAN §9 lists what to check against it. 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
+**Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
 ## Earlier: product direction and concepts (2026-12-04)
 
