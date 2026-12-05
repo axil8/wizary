@@ -20,6 +20,8 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   TURNSTILE_SECRET?: string;
   WAYL_WEBHOOK_SECRET?: string;
+  /** wayl API key for creating payment links. Unset: student passes show "not open yet" and no link is made. */
+  WAYL_API_KEY?: string;
 }
 
 /** Dev fallback so `npm run dev` and tests work without secrets. Only used when ALLOW_DEV_SECRETS=1 (.dev.vars, tests). */

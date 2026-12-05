@@ -1,4 +1,4 @@
-import { PACK_PRICES_IQD, formatNumber, type MarkingResult, type QuestionDetail } from '@wizary/shared';
+import { PACK_PRICES_IQD, PASS_PRICES_IQD, formatNumber, type MarkingResult, type QuestionDetail } from '@wizary/shared';
 import { Link } from '../lib/router';
 import { useApi } from '../lib/api';
 import { S } from '../lib/strings';
@@ -80,7 +80,10 @@ export function Landing() {
       <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
         <h2 className="type-title" style={{ margin: 0 }}>الأسعار</h2>
         <p className="type-body" style={{ margin: 0 }}>
-          الاشتراك يكون عن طريق المدرّس. سعر الرمز للمدرّس من <Num>{formatNumber(perPin(100))}</Num> إلى <Num>{formatNumber(perPin(25))}</Num> دينار حسب حجم الحزمة، والرمز صالح للموسم كاملاً.
+          اشتراك الطالب للموسم كاملاً: السادس الإعدادي مادة واحدة بـ <Num>{formatNumber(PASS_PRICES_IQD[12].subject!)}</Num> دينار أو كل مواد الفرع بـ <Num>{formatNumber(PASS_PRICES_IQD[12].branch!)}</Num>، الثالث المتوسط <Num>{formatNumber(PASS_PRICES_IQD[9].branch!)}</Num>، السادس الابتدائي <Num>{formatNumber(PASS_PRICES_IQD[6].branch!)}</Num>.
+        </p>
+        <p className="type-body" style={{ margin: 0 }}>
+          وعن طريق المدرّس: سعر الرمز من <Num>{formatNumber(perPin(100))}</Num> إلى <Num>{formatNumber(perPin(25))}</Num> دينار حسب حجم الحزمة.
         </p>
         <p className="type-body" style={{ margin: 0 }}>بدون رمز: التصحيح الذاتي مجاني وبلا حد، والبنك والحلول مفتوحة.</p>
       </section>
