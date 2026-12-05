@@ -4,6 +4,8 @@ export interface Env {
   ASSETS?: Fetcher;
   SHOW_SAMPLES?: string;
   AI_MODE?: string;
+  /** '1' turns on the paid photo-marking path (/api/uploads, /api/mark, /api/img). Off by default: the free self-check is the marking. */
+  PHOTO_MARKING?: string;
   /** Public origin Claude can fetch images from (production only). Without it images go inline. */
   PUBLIC_ORIGIN?: string;
   /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */

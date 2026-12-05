@@ -18,6 +18,16 @@ const bad = (r: { success: boolean }) => {
   if (!r.success) fail(400, 'bad_request');
 };
 
+// Photo marking is off unless PHOTO_MARKING=1 (Zaid, 2026-12-05: the free self-check replaces paid AI marking;
+// photo reading returns later as a cheap paid extra). Off, its routes answer as if they did not exist.
+const photoOff = (c: { env: { PHOTO_MARKING?: string } }) => c.env.PHOTO_MARKING !== '1';
+for (const path of ['/uploads', '/uploads/*', '/img/*', '/mark']) {
+  marking.use(path, async (c, next) => {
+    if (photoOff(c)) fail(404, 'not_found');
+    await next();
+  });
+}
+
 type UploadToken = { exp: number; ct: string; max: number; own: string };
 type ImageToken = { exp: number; key: string };
 

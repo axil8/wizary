@@ -13,7 +13,10 @@ const NOW = Date.UTC(2027, 2, 1, 10);
 let ipSeq = 0;
 const ip = () => `192.0.2.${++ipSeq}`;
 
-beforeAll(async () => ({ env, dispose } = await bootEnv({ seed: true })));
+beforeAll(async () => {
+  ({ env, dispose } = await bootEnv({ seed: true }));
+  env = { ...env, PHOTO_MARKING: '1' }; // the paid photo path is off by default (check.test.ts)
+});
 afterAll(() => dispose());
 beforeEach(async () => {
   await env.DB.batch(['rate_limit', 'free_use', 'marking_cache', 'attempt', 'review_card', 'ai_usage'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));

@@ -113,3 +113,55 @@ export interface ApiError {
   code: string;
   retryAfterSec?: number;
 }
+
+/** What the student types for a step: a value, an equation, unordered results, an ordered pair, an interval. */
+export type CheckExpect = 'value' | 'equation' | 'set' | 'tuple' | 'interval';
+
+/** The free self-check's form for one question. It carries no answer for typed steps. */
+export interface CheckForm {
+  questionId: string;
+  textMd: string;
+  marks: number;
+  sourceKind: SourceKind;
+  /** steps: typed or ticked in order, stops at the first wrong step. short: key points, ticked one by one. choice: pick one option. */
+  mode: 'steps' | 'short' | 'choice';
+  steps: CheckFormStep[];
+  /** Multiple choice only. */
+  choices: string[] | null;
+}
+
+export interface CheckFormStep {
+  order: number;
+  marks: number;
+  /** type: the student types the step's result on the keypad. tick: the student compares with `tickMd` and ticks it. */
+  input: 'type' | 'tick';
+  /** Typed steps only: the shape of result expected. */
+  expect: CheckExpect | null;
+  /** Ticked steps only: the stored step (or key point) the student compares with. */
+  tickMd: string | null;
+}
+
+export type CheckStepStatus = 'right' | 'wrong' | 'ticked' | 'unticked' | 'not-reached';
+
+export interface CheckStepResult {
+  order: number;
+  max: number;
+  awarded: number;
+  status: CheckStepStatus;
+  /** What the student typed, echoed back. */
+  typed: string | null;
+  /** The stored step, shown once checked. */
+  solutionMd: string;
+}
+
+export interface CheckResult {
+  questionId: string;
+  score: number;
+  max: number;
+  mode: CheckForm['mode'];
+  /** Worked steps: the first step that lost marks; marking stops there. */
+  stoppedAt: number | null;
+  steps: CheckStepResult[];
+  /** Multiple choice only. */
+  choice: { picked: number; correct: number } | null;
+}

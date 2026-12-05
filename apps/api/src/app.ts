@@ -8,6 +8,7 @@ import { verifyTurnstile } from './lib/turnstile';
 import type { AiClient } from './ai/client';
 import { pickAiClient } from './ai/pick';
 import { bank } from './routes/bank';
+import { check } from './routes/check';
 import { access } from './routes/access';
 import { admin } from './routes/admin';
 import { marking } from './routes/marking';
@@ -66,6 +67,7 @@ export function createApp(deps: AppDeps = {}) {
 
   app.route('/api', bank);
   app.route('/api', access);
+  app.route('/api', check);
   app.route('/api', marking);
   app.route('/api', map);
   app.route('/api', practice);

@@ -55,7 +55,7 @@ async function pinClient(entitlements?: Parameters<typeof createPack>[1]['entitl
 
 beforeAll(async () => {
   ({ env, dispose } = await bootEnv({ seed: true }));
-  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001' };
+  env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', PHOTO_MARKING: '1' };
   await addGrade12();
 });
 afterAll(() => dispose());
