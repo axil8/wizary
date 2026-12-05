@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Sequencer: the test tool from the article. Pick icons, then click the preview (or press space)
+     to step through them. Watch every pair; describe what feels off; fix the data or the group.
+     Serve the folder (python3 -m http.server) and open /sequencer.html; ?seq=menu,cross&size=48 presets it. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Morphing icons · sequencer</title>
+<style>
+  :root { --bg: #fff; --ink: #1b1b1d; --faint: #8a8a8f; --line: rgba(0,0,0,.08); --accent: #3b6cf6; }
+  body { margin: 0; font: 13px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--bg);
+         display: grid; place-items: center; min-height: 100vh; }
+  main { display: grid; gap: 24px; justify-items: center; padding: 32px; }
+  #preview { width: 96px; height: 96px; border: 0; border-radius: 20px; background: var(--accent); color: #fff;
+             display: grid; place-items: center; cursor: pointer; }
+  #preview:active { transform: scale(.97); }
+  #seq { color: var(--faint); min-height: 18px; text-align: center; }
+  #grid { display: grid; grid-template-columns: repeat(7, 44px); gap: 8px; }
+  #grid button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+                 color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  #grid button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+</style>
+<main>
+  <button id="preview" aria-label="Next icon"></button>
+  <div id="seq"></div>
+  <div id="grid"></div>
+</main>
+<script type="module">
+  import { mountMorphingIcon, ICON_NAMES } from './morph.js'
+  const q = new URLSearchParams(location.search)
+  const size = +(q.get('size') || 40)
+  let seq = (q.get('seq') || 'menu,cross').split(',').filter(n => ICON_NAMES.includes(n)), i = 0
+  const big = mountMorphingIcon(document.getElementById('preview'), { icon: seq[0] || 'menu', size })
+  const label = () => document.getElementById('seq').textContent = seq.map((n, k) => k === i ? `[${n}]` : n).join(' → ')
+  const next = () => { if (!seq.length) return; i = (i + 1) % seq.length; big.set(seq[i]); label() }
+  document.getElementById('preview').onclick = next
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); next() } })
+  const grid = document.getElementById('grid')
+  for (const n of ICON_NAMES) {
+    const b = document.createElement('button'); b.title = n; b.setAttribute('aria-pressed', seq.includes(n))
+    mountMorphingIcon(b, { icon: n, size: 16 })
+    b.onclick = () => {
+      seq = seq.includes(n) ? seq.filter(x => x !== n) : [...seq, n]
+      b.setAttribute('aria-pressed', seq.includes(n)); i = Math.min(i, Math.max(0, seq.length - 1)); label()
+    }
+    grid.appendChild(b)
+  }
+  label()
+  window.__morph = big   // for filming: window.__morph.set('check')
+</script>
+</html>

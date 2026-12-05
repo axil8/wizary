@@ -1,0 +1,2761 @@
+{
+  "source": "x-bookmarks.html",
+  "topic": "Design",
+  "count": 306,
+  "bookmarks": [
+    {
+      "id": "2096277023740051586",
+      "url": "https://x.com/pdotcv/status/2096277023740051586",
+      "handle": "pdotcv",
+      "name": "Paul Macgregor",
+      "text": "(Interface) design and (front end) engineering. Maybe.\n\nBut design is much bigger than interface design, and engineering is much more than front end.\n\nDesigning a brand and patching security vulnerabilities in complex distributed systems won’t be done by the same person.",
+      "time": "Sat Sep 05 16:39:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2096307290814947807",
+      "url": "https://x.com/PaulSolt/status/2096307290814947807",
+      "handle": "PaulSolt",
+      "name": "Paul Solt",
+      "text": "Making an app?\n\nUse these iOS SKILLs in Codex.",
+      "time": "Sat Sep 05 18:39:40 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2096268581743079681",
+      "url": "https://x.com/rsms/status/2096268581743079681",
+      "handle": "rsms",
+      "name": "Rasmus Andersson",
+      "text": "Inter is having impact beyond my wildest dreams.\n\nWhen I started working on Inter ten years ago, I didn’t even expect it to survive the prototyping stage. Now it’s used by governments (including Switzerland, which is ironic in a way) and non-profit organizations around the world,",
+      "time": "Sat Sep 05 16:05:51 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2096195231788286420",
+      "url": "https://x.com/UltraLinx/status/2096195231788286420",
+      "handle": "UltraLinx",
+      "name": "Oliur",
+      "text": "Wow this is the first time I'm actually legitimately impressed with the UI generation.",
+      "time": "Sat Sep 05 11:14:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095881590110835067",
+      "url": "https://x.com/toddsaunders/status/2095881590110835067",
+      "handle": "toddsaunders",
+      "name": "Todd Saunders",
+      "text": "Grok bot makes it official. \n\nANY web UI is now an API.",
+      "time": "Fri Sep 04 14:28:05 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095922016977391938",
+      "url": "https://x.com/shadcn/status/2095922016977391938",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "Here's an example. A week ago I asked an agent (frontier model) to watch a restaurant and let me know when reservations open for Dec 20. Said okay, it will ping me.\n\nA few days later I checked (just to make sure it was working). \"Still closed.\" Two days later, same asnwer.\n\nThen",
+      "time": "Fri Sep 04 17:08:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2096002608368693388",
+      "url": "https://x.com/bnj/status/2096002608368693388",
+      "handle": "bnj",
+      "name": "Ben South",
+      "text": "3 years ago, if you had told me that 3D, code, image and video gen would be solved at a high level before UI design I wouldn’t have believed it",
+      "time": "Fri Sep 04 22:28:58 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095570958350499868",
+      "url": "https://x.com/pengzheng_/status/2095570958350499868",
+      "handle": "pengzheng_",
+      "name": "Peng Zheng",
+      "text": "wrote down some of the design thinking behind Grok Bot.\n\npersistent roles, clear state, scoped context, coordinated teams — an interface designed to move you from operating AI to delegating work.\n\nhttps://t.co/37On6hzsyl https://t.co/SDDYqjVhmi",
+      "time": "Thu Sep 03 17:53:44 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095575314969567285",
+      "url": "https://x.com/leerob/status/2095575314969567285",
+      "handle": "leerob",
+      "name": "Lee Robinson",
+      "text": "This is a wonderful article. I love the design details.\n\nRecommended reading!",
+      "time": "Thu Sep 03 18:11:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095457349678862387",
+      "url": "https://x.com/nicomrti/status/2095457349678862387",
+      "handle": "nicomrti",
+      "name": "Nicolas",
+      "text": "I’m currently working on a project and I wanted its mascot to feel organic, expressive, and alive.\n\nIt’s not just a black circle. It acts like a living form that reacts to your cursor — movement, proximity, tension, interaction — giving it its own mood and personality. https://t.co/RAkgb9jTHV",
+      "time": "Thu Sep 03 10:22:18 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095386422156906672",
+      "url": "https://x.com/i/status/2095386422156906672",
+      "handle": "",
+      "name": "",
+      "text": "Looking for a motion designer that could help me with some mascot animations.",
+      "time": "Thu Sep 03 05:40:28 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095503165156204841",
+      "url": "https://x.com/dariusdan/status/2095503165156204841",
+      "handle": "dariusdan",
+      "name": "Darius Dan",
+      "text": "Bye bye dribbble.👋 https://t.co/9xPIYPj4W1",
+      "time": "Thu Sep 03 13:24:21 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095527384095359104",
+      "url": "https://x.com/AdamWhitcroft/status/2095527384095359104",
+      "handle": "AdamWhitcroft",
+      "name": "Adam Whitcroft",
+      "text": "The heat Cole is bringing to Owner design is wild 🥵",
+      "time": "Thu Sep 03 15:00:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095344965559930962",
+      "url": "https://x.com/Joshua_Ariza/status/2095344965559930962",
+      "handle": "Joshua_Ariza",
+      "name": "Joshua Ariza",
+      "text": "Design lost its aura when brand designers became less prominent in favor of UI/UX people.",
+      "time": "Thu Sep 03 02:55:44 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095458117773373570",
+      "url": "https://x.com/hobdaydesign/status/2095458117773373570",
+      "handle": "hobdaydesign",
+      "name": "Anthony Hobday",
+      "text": "You should absolutely change the mock-ups you put in your portfolio so that they're the best visual design you can produce, regardless of how long ago they were designed, or what the company actually shipped based on your designs.",
+      "time": "Thu Sep 03 10:25:21 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095516559305212019",
+      "url": "https://x.com/jesseddy/status/2095516559305212019",
+      "handle": "jesseddy",
+      "name": "Jess - UI Goodies ♡",
+      "text": "Design inspiration and resources.\n\nSaaS, branding, design engineering tools, and more.\n\nCheck it out → https://t.co/YGyg0Bxk08 https://t.co/14k2BmbyYV",
+      "time": "Thu Sep 03 14:17:35 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095074502317166633",
+      "url": "https://x.com/David_Rudnick/status/2095074502317166633",
+      "handle": "David_Rudnick",
+      "name": "ཊལབསརངཧ",
+      "text": "very simple metric but if you, your startup, or your project use the typeface \"instrument\", you are communicating clearly and effectively that you have nothing resembling what you refer to as \"taste\". You enjoy cheap simulacras of things you dont understand",
+      "time": "Wed Sep 02 09:01:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094478782258425953",
+      "url": "https://x.com/darrenmarble/status/2094478782258425953",
+      "handle": "darrenmarble",
+      "name": "Darren Marble",
+      "text": "Paul Graham built the YC brand. Watching him destroy it in real-time is astonishing.",
+      "time": "Mon Aug 31 17:33:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095397675135062079",
+      "url": "https://x.com/hieudinh_/status/2095397675135062079",
+      "handle": "hieudinh_",
+      "name": "Hieu Dinh",
+      "text": "Nice\n\nA sneak peek at @getfinny v1.18\n\nMight be my favorite UI update yet 😍",
+      "time": "2026-09-03T06:25:11.000Z",
+      "topic": "Design"
+    },
+    {
+      "id": "2095277195535265884",
+      "url": "https://x.com/eliakuratli/status/2095277195535265884",
+      "handle": "eliakuratli",
+      "name": "Elia",
+      "text": "New mrkr footer",
+      "time": "2026-09-02T22:26:26.000Z",
+      "topic": "Design"
+    },
+    {
+      "id": "2094864219170607355",
+      "url": "https://x.com/driceroland/status/2094864219170607355",
+      "handle": "driceroland",
+      "name": "Drice",
+      "text": "Sep 1\nmade a figma with 4,400+ of frames from viral launch videos.\nbegan as a reference folder for one project.\nnow it's best reference file i've ever had.\n0:12 / 0:28",
+      "time": "Sep 1",
+      "topic": "Design"
+    },
+    {
+      "id": "2052876326315376749",
+      "url": "https://x.com/i/status/2052876326315376749",
+      "handle": "",
+      "name": "",
+      "text": "For the past 3 years, @MSchwaibold and I have been researching and collecting \"Tiny UI\".\n\nIt's not about \"good\" or \"bad\" design— just unique, sometimes wild clusters of dense information.\n\nWe gave it a proper home: https://t.co/MLToEPsL46 https://t.co/JbJABvsH2K",
+      "time": "Fri May 08 22:20:31 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094779677995122910",
+      "url": "https://x.com/MengTo/status/2094779677995122910",
+      "handle": "MengTo",
+      "name": "Meng To",
+      "text": "I pretty much one-shotted this Japanese garden landing page with MiniMax Code.\n\nIt got the design and frontend right, then generated the ink-wash images, ambient video, and soundtrack inside the same project.\n\nI usually need Codex or Claude Code plus Higgsfield and several MCPs https://t.co/QfZ1sD2Nb6",
+      "time": "Tue Sep 01 13:29:29 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094837776348790843",
+      "url": "https://x.com/i/status/2094837776348790843",
+      "handle": "",
+      "name": "",
+      "text": "Today, we're launching a completely redesigned Superhuman Mail mobile experience. \n\nSee what changed and why 👇",
+      "time": "Tue Sep 01 17:20:20 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094524951025914278",
+      "url": "https://x.com/olavlj/status/2094524951025914278",
+      "handle": "olavlj",
+      "name": "olav",
+      "text": "many have asked how we built our landing page. today we are spilling the tea!\n\nexcited to see what you come up with",
+      "time": "2026-08-31T20:37:17.000Z",
+      "topic": "Design"
+    },
+    {
+      "id": "2094686947436315093",
+      "url": "https://x.com/dariusdan/status/2094686947436315093",
+      "handle": "dariusdan",
+      "name": "Darius Dan",
+      "text": "Happy to be here along other incredible designers like:\n\n@mrblackstudio @PeterTarka @ayushsoni_io @stevelauda_ @socoloffalex @robably__ @driceroland @moguzbulbul and many many others. 🤍",
+      "time": "Tue Sep 01 07:21:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094577179048698164",
+      "url": "https://x.com/agusegui/status/2094577179048698164",
+      "handle": "agusegui",
+      "name": "Agu Seguí",
+      "text": "This man is 10 years ahead, as always\n\nGuillermo wrote Pure UI in 2015 and never mentioned coding agents once. I mean, who could? Early React: describe the states, let something render them from the spec, good old JSON lol\n\nIt's just wild that now the spec is Markdown and an https://t.co/PCSBLxL2U4",
+      "time": "Tue Sep 01 00:04:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094634886762316023",
+      "url": "https://x.com/rahulbhadoriiya/status/2094634886762316023",
+      "handle": "rahulbhadoriiya",
+      "name": "Rahul Singh Bhadoriya",
+      "text": "On thing i love about Nick’s work is that he isn’t designing for Designers but rather the company.\n\nRecently I was going through a tougher phase designing a brand and when I sat to breakdown, why I was feeling this\n\nI found the problem was I was designing for X engagement, Not",
+      "time": "Tue Sep 01 03:54:08 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092360613540376879",
+      "url": "https://x.com/repponen/status/2092360613540376879",
+      "handle": "repponen",
+      "name": "Anton Repponen",
+      "text": "I completely reworked my LayerLoops app from scratch. The app lets you draw and record video loops inside your drawings.\n\nNew UI, new export pipeline, and some new features. Currently in testing on TestFlight.\n\nOnce completed, it will be available on the App Store. https://t.co/tzmcoyf6XB",
+      "time": "Tue Aug 25 21:16:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092552906851438949",
+      "url": "https://x.com/daveyheuser/status/2092552906851438949",
+      "handle": "daveyheuser",
+      "name": "Davey Heuser",
+      "text": "So… @paper is INSANE?! Can't believe I slept on this product for so long because it aligns super well with how we work as a small company. \n\nClaude + Paper recreated all these CRM card states so I can maintain that overview I miss when I design in code. https://t.co/4AJJ5QyYdR",
+      "time": "Wed Aug 26 10:01:05 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092250905655812121",
+      "url": "https://x.com/EXM7777/status/2092250905655812121",
+      "handle": "EXM7777",
+      "name": "Machina",
+      "text": "i finally cracked frontend design with AI... without using any skill\n\nfrontend needs taste to not look like slop, and i'm more of an engineer than an artist, so i'm genuinely bad at it\n\nmy way around it: collecting inspirations and modules from other people, building a lego of https://t.co/c5PHosjS3s",
+      "time": "Tue Aug 25 14:01:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092298910190448727",
+      "url": "https://x.com/eptwts/status/2092298910190448727",
+      "handle": "eptwts",
+      "name": "EP",
+      "text": "here are some more resources you can send to your agent to improve your UI...\n\n- https://t.co/2fnUAMjM05\n- https://t.co/z5euWxczDv\n- https://t.co/YqjZX4zSjf\n- https://t.co/mGjZvrKa7I\n- https://t.co/0VYZhpRBZO",
+      "time": "Tue Aug 25 17:11:47 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091622360591831535",
+      "url": "https://x.com/AmrKamalRashed/status/2091622360591831535",
+      "handle": "AmrKamalRashed",
+      "name": "Amr",
+      "text": "For those who still believe that AI can't design landing pages! this is purely Claude and I have the rest of the page still to show https://t.co/QmQV585iim",
+      "time": "Sun Aug 23 20:23:25 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091592891650961895",
+      "url": "https://x.com/AmrKamalRashed/status/2091592891650961895",
+      "handle": "AmrKamalRashed",
+      "name": "Amr",
+      "text": "AI can't design dashboards but can do landing pages, until today!",
+      "time": "Sun Aug 23 18:26:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091626618385043923",
+      "url": "https://x.com/emilkowalski/status/2091626618385043923",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "IIn a few years, once we’ve completely forgotten how to code by hand, people will start doing hand-coding competitions to see who can still center a div without asking an AI.\n\nI forgot how to change border radius of just one corner today (it’s border-bottom-left-radius).",
+      "time": "Sun Aug 23 20:40:21 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091198696092246273",
+      "url": "https://x.com/raphaelschaad/status/2091198696092246273",
+      "handle": "raphaelschaad",
+      "name": "Raphael Schaad",
+      "text": "Product design shifts and certainly matters.\n\nLet's say you were to design an AI-native Strava:\n\nYou'd build it around data and tool exposure from the get go. Users may decide to consume its data and use its tools through their agents' chat interface. But you'd still need a",
+      "time": "Sat Aug 22 16:19:56 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090651990649086450",
+      "url": "https://x.com/yshan2u/status/2090651990649086450",
+      "handle": "yshan2u",
+      "name": "Ying Shan",
+      "text": "Aug 21\nFigmaTrace: first computer-use dataset for design, with 200+ hours and 3400+ trajectories of real design work in Figma.\nFrom\nAnand Kannappan\n0:03 / 0:19",
+      "time": "Aug 21",
+      "topic": "Design"
+    },
+    {
+      "id": "2090499988833107978",
+      "url": "https://x.com/anandnk24/status/2090499988833107978",
+      "handle": "anandnk24",
+      "name": "Anand Kannappan",
+      "text": "Aug 20\nToday, we're open sourcing the first computer-use dataset for design.\nWe captured 200+ hours and 3400+ trajectories of real design work in Figma, recording step by step how designers execute complex, long-horizon tasks.\nFigmaTrace dataset, paper, and blog below :)\n@PatronusAI\n0:13 / 0:19",
+      "time": "Aug 20",
+      "topic": "Design"
+    },
+    {
+      "id": "2090876483942461440",
+      "url": "https://x.com/designertom/status/2090876483942461440",
+      "handle": "designertom",
+      "name": "Tommy Geoco 🇺🇸",
+      "text": "Aug 21\nSpline just rebuilt its editor around agents.\nFramer just shipped for agents and appears to be doubling down.\nFlora is optimizing for agents.\nMagicPath, Paper, Pen, Figma, MagicPatterns - all of the design canvases are optimizing for agentic usage.\nThe question every tool has\nQuote\nSpline\n@splinetool\n·\nAug 20\nIntroducing Spline V2, a complete rebuild of our 3d editor for the agentic era.\n- New UI\n- AI Agent Mode and Spline MCP\n- Faster WebGPU engine\n- PBR/HDR workflows\n- Custom Code/Scripting\n- and more!",
+      "time": "Aug 21",
+      "topic": "Design"
+    },
+    {
+      "id": "2090153827835982120",
+      "url": "https://x.com/emilkowalski/status/2090153827835982120",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "Worked on this animation for a recent Linear blog post.\n\nThe way it works is that since each wire in the frame is a path, we can reuse that same path as a track and make the numbered chips move along it with SVG’s &lt;animateMotion&gt; element.\n\nIt also uses some ease-in-out easing.",
+      "time": "Wed Aug 19 19:08:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090746237934883043",
+      "url": "https://x.com/Griveau/status/2090746237934883043",
+      "handle": "Griveau",
+      "name": "Adrien Griveau",
+      "text": "Recent UI components and icons for @linear https://t.co/eJ0Iv2obk9",
+      "time": "Fri Aug 21 10:22:01 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090478944873328772",
+      "url": "https://x.com/dishashah66/status/2090478944873328772",
+      "handle": "dishashah66",
+      "name": "Disha Shah",
+      "text": "the best product designers i’ve worked with—and learned most of my product design fundamentals from—have this annoying ability to notice when the company itself is creating the problem.\n\nthey have this obsessive need to keep working at the experience until the user actually gets",
+      "time": "Thu Aug 20 16:39:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090107649220034974",
+      "url": "https://x.com/max_iriani/status/2090107649220034974",
+      "handle": "max_iriani",
+      "name": "Max Iriani",
+      "text": "Vault® — Brand Strategy, Identity &amp; Web.\n\nThis is definitely the last thing i’m posting about this project😂\n\nThe project started as a simple fintech branding exercise and slowly grew into a complete brand system — from strategy and identity to cards, digital products, social, https://t.co/f9CwpvFtud",
+      "time": "Wed Aug 19 16:04:30 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089691305308008794",
+      "url": "https://x.com/adriankuleszo/status/2089691305308008794",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "Full visual system (brand + decks + LP) delivered for a client in under 1 month.\n\nSubscription clients don't wait on proposals between phases, which is where most of the time goes on project work.\n\nThey send the next priority, we deliver it. That's the entire process. https://t.co/Qy87mJRxnc",
+      "time": "Tue Aug 18 12:30:06 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089731834095489430",
+      "url": "https://x.com/OJOaidesign/status/2089731834095489430",
+      "handle": "OJOaidesign",
+      "name": "OJO",
+      "text": "Today, we're introducing OJO: The first Design Agent Team Workspace.\n\nBuild your own design agent team, add specialized skills, and turn ideas into product strategy, PRDs, interactive prototypes, and launch-ready designs on one editable canvas.\n\nDesign is not just how it looks, https://t.co/V0N10OpEG2",
+      "time": "Tue Aug 18 15:11:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089792195717177720",
+      "url": "https://x.com/i/status/2089792195717177720",
+      "handle": "",
+      "name": "",
+      "text": "I've always believed taste can be engineered.\n\nTaste is making calls under constraints. And in design, those calls usually happen with a team: people looking at the problem from different angles, making decisions together toward the same goal.\n\nI got early access to OJO recently",
+      "time": "Tue Aug 18 19:11:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089471692762673408",
+      "url": "https://x.com/ClaudeDevs/status/2089471692762673408",
+      "handle": "ClaudeDevs",
+      "name": "ClaudeDevs",
+      "text": "Claude Code can design now. The new /design skill (research preview) brings Claude Design's artboard workflow into the CLI and Desktop, built on artifacts.\n\nRun /design to get editable artboards for your UI — pick one, tweak it, then have Claude implement it. https://t.co/uttl4F1G0e",
+      "time": "Mon Aug 17 21:57:26 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089494708066177048",
+      "url": "https://x.com/iAbdullahYousef/status/2089494708066177048",
+      "handle": "iAbdullahYousef",
+      "name": "عبد الله يوسف",
+      "text": "انبسطوا ي مصممين \n\nانثروبيك اضافوا ميزة جوا كلاود كود , \n\n تقدر من خلالها تفتح artbored, وتخلي كلاود يراجع التصميم ويسوي عليه reaserch، ويكتب ملاحظاته.\n\nمساعد ممتاز جدا في التصميم، وهذا كان الحلقة الناقصة ب الذكاء الاصطناعي فهم الـ Design كـ UX بشكل بشري اكثر .",
+      "time": "Mon Aug 17 23:28:53 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089117846563590452",
+      "url": "https://x.com/i/status/2089117846563590452",
+      "handle": "",
+      "name": "",
+      "text": "Designers are the unhappiest people in tech.\n\nI sat down with @OpenAI's Head of Design @iansilber to talk about why—and why he still thinks this is the best time in history to be one.\n\nWe discuss:\n🔸 His theory for why designers are so unhappy right now\n🔸 Why he thinks this is",
+      "time": "Sun Aug 16 22:31:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087341319664664620",
+      "url": "https://x.com/i/status/2087341319664664620",
+      "handle": "",
+      "name": "",
+      "text": "Link/tag the highest craft design leads you know. \n\nNot decent, not even good. I want GREAT. Goated even. \n\nGo!",
+      "time": "Wed Aug 12 00:52:06 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088940156480815210",
+      "url": "https://x.com/shadcn/status/2088940156480815210",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "👀 Can \n@kapish_dima\n save me from learning After Effects?\n\nIntroducing Remocn Studio. Waitlist for early access. This is what I've been working on for the past several months. I made every video in Claude Code, and over and over I kept repeating the same thing.\n\n\"Why not build myself an app that gets rid of this,\" I thought\n\nSo I built",
+      "time": "2026-08-16T10:45:18.000Z",
+      "topic": "Design"
+    },
+    {
+      "id": "2088366530702516489",
+      "url": "https://x.com/sarimrmalik/status/2088366530702516489",
+      "handle": "sarimrmalik",
+      "name": "Sarim Malik",
+      "text": "On good API design \n\nhttps://t.co/jMZpaa4Jkq",
+      "time": "Fri Aug 14 20:45:55 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088212168051466532",
+      "url": "https://x.com/adityafinal_psd/status/2088212168051466532",
+      "handle": "adityafinal_psd",
+      "name": "aditya",
+      "text": "instagram's wordmark explorations are fascinating.\n\na few iconic typefaces you'll recognize instantly, but the final pick trades familiarity for brand personality. can't stop staring at this grid though. https://t.co/yvwsm8PSAs",
+      "time": "Fri Aug 14 10:32:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088420142489420106",
+      "url": "https://x.com/andymadrick/status/2088420142489420106",
+      "handle": "andymadrick",
+      "name": "andy",
+      "text": "Aug 15\n@flowstated\nand i just completed a design system for a new app.\nwe built it in 2 days.\nlotta agents, in both\n@cursor_ai\nand\n@figma\nas well as a lotta elbow grease.\nnever been a better time to be a designer.",
+      "time": "Aug 15",
+      "topic": "Design"
+    },
+    {
+      "id": "2088631872712777877",
+      "url": "https://x.com/jiholimm/status/2088631872712777877",
+      "handle": "jiholimm",
+      "name": "Jiho Lim",
+      "text": "The design inspiration space has come a long way over the past decade.\n\nAfter 8.5 years of building @Mobbin, I’ve learned just how hard it is to consistently curate high-quality content while continuing to improve the overall user experience.\n\nMad respect to everyone pushing the",
+      "time": "Sat Aug 15 14:20:18 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087176390571684306",
+      "url": "https://x.com/Abhinavstwt/status/2087176390571684306",
+      "handle": "Abhinavstwt",
+      "name": "Abhinav",
+      "text": "Places I go to when I need design inspiration (updated with new additions) :\n\nPinterest (Goat)\nMobbin\nFramer\nDribbble\nBehance\n60fps\nAwwwards\nGodly website\nBest designs on X\nRecent design\n404s design\nnavbar design\nfooter design\nLand-book\nCollect UI\nRefero\nMovin design\nSiteInspire",
+      "time": "Tue Aug 11 13:56:44 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088625257410408658",
+      "url": "https://x.com/baseddesigner/status/2088625257410408658",
+      "handle": "baseddesigner",
+      "name": "max based",
+      "text": "See what real companies ship for their socials\n\nUpdated every day - only on \nhttps://\nposts.design",
+      "time": "2026-08-15T13:54:00.000Z",
+      "topic": "Design"
+    },
+    {
+      "id": "2088218656312266984",
+      "url": "https://x.com/adriankuleszo/status/2088218656312266984",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "@heyalawy I’d say practice as much as possible. Find a design you like? Screenshot, replicate, analyze, try and understand why it „works”, modify, build a mental library of design patterns. The more you do it the better you get. It’s a volume game for sure https://t.co/zsHOqVewmi",
+      "time": "Fri Aug 14 10:58:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087940717054476396",
+      "url": "https://x.com/jp/status/2087940717054476396",
+      "handle": "jp",
+      "name": "Joey Primiani",
+      "text": "Aug 13\nCrit is now available in the\n@figma\nCommunity 🎉\nBuilt from my own design review process, Crit thoroughly reviews your work across UX heuristics, accessibility standards, visual hierarchy, interaction design, brand consistency, product thinking and polish. Catch issues and make",
+      "time": "Aug 13",
+      "topic": "Design"
+    },
+    {
+      "id": "2087945405212282980",
+      "url": "https://x.com/avstorm/status/2087945405212282980",
+      "handle": "avstorm",
+      "name": "Andreas Storm",
+      "text": "The new Instagram brand system https://t.co/F9nOmedrc0",
+      "time": "Thu Aug 13 16:52:31 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087939678695805147",
+      "url": "https://x.com/mitchellh/status/2087939678695805147",
+      "handle": "mitchellh",
+      "name": "Mitchell Hashimoto",
+      "text": "I'm so incredibly tired of seeing low-effort AI-designed web pages. I basically bounce off any new product immediately when I see it (never get a chance to judge the product itself). Lots of thin lines, glowy styles, inconsistent fonts, lots of monospace. You know who you are.",
+      "time": "Thu Aug 13 16:29:46 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2086481119889740179",
+      "url": "https://x.com/irzg_z/status/2086481119889740179",
+      "handle": "irzg_z",
+      "name": "رِزق",
+      "text": "I built my new template store on @framer in just 24 hours with the help of Framer Agent 🚀!\n\nIn this thread, I’ll show you how it helped me move through revisions faster and turn days of building into hours 🧵👇 https://t.co/rUPYM5m0gr",
+      "time": "Sun Aug 09 15:53:58 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2084535135433871430",
+      "url": "https://x.com/elayadesigns/status/2084535135433871430",
+      "handle": "elayadesigns",
+      "name": "Elaya",
+      "text": "You can make your AI design tools produce far less slop by using genuinely good skills.\n\nLink to my landing page design skill: \nhttps://t.co/Gs1RT1BZxi https://t.co/gB88SrxV8d",
+      "time": "Tue Aug 04 07:01:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089699537736638496",
+      "url": "https://x.com/ilyamiskov/status/2089699537736638496",
+      "handle": "ilyamiskov",
+      "name": "Ilya Miskov",
+      "text": "Designers must design. Engineers must engineer.\n\nIf you can do both, its great and gives you a competitive advantage. But if you like design more or you like to code more – do what you enjoy.\n\nAI can't do either very well right now. It does the heavy lifting but still generates",
+      "time": "Tue Aug 18 13:02:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089681366283931894",
+      "url": "https://x.com/shl/status/2089681366283931894",
+      "handle": "shl",
+      "name": "Sahil Lavingia",
+      "text": "Code is mostly solved, but design isn’t.\n\nIntroducing Tastelint!\n\nAn agent that runs on every PR and surfaces design feedback.\n\nReply below if you’d like to try it. https://t.co/TqVfT5GFMf",
+      "time": "Tue Aug 18 11:50:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092638003789439075",
+      "url": "https://x.com/reactiverobot/status/2092638003789439075",
+      "handle": "reactiverobot",
+      "name": "Matt Dailey",
+      "text": "Here's my advice for engineers looking to up their design game. https://t.co/oBFur0Izaf",
+      "time": "Wed Aug 26 15:39:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091655104906629566",
+      "url": "https://x.com/almmaasoglu/status/2091655104906629566",
+      "handle": "almmaasoglu",
+      "name": "Alim",
+      "text": "Not trying to glaze nous here but I think they are on the right side of this. One of the worst things to happen to design was turning \"good ux\" into the highest possible virtue.\n\nWe look at tech from the late 90s and 2000s and we see bazillion of extremely cool shit. Translucent",
+      "time": "Sun Aug 23 22:33:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090987968873766979",
+      "url": "https://x.com/i/status/2090987968873766979",
+      "handle": "",
+      "name": "",
+      "text": "japanese design twitter is so goated",
+      "time": "Sat Aug 22 02:22:35 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090722001132650986",
+      "url": "https://x.com/i/status/2090722001132650986",
+      "handle": "",
+      "name": "",
+      "text": "This is what happens when we combine the luxury+minimalism into the landing page visual design.\n\nAnd guess what, it doesn’t cost $10K, wild right?😅 https://t.co/kbEN2LuiIo",
+      "time": "Fri Aug 21 08:45:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090231977743888632",
+      "url": "https://x.com/ilyamiskov/status/2090231977743888632",
+      "handle": "ilyamiskov",
+      "name": "Ilya Miskov",
+      "text": "I advise anyone wanting to practice and get better at the craft of visual design (especially in the era of liquid glass and a new form of skeuomorphism) — to study iOS 6 and Mac OS Mavericks (or older).\n\nEven better if you can get your hands on one of the older iPhones/Macs, https://t.co/9fCXfxFcOz",
+      "time": "Thu Aug 20 00:18:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090223966657089884",
+      "url": "https://x.com/i/status/2090223966657089884",
+      "handle": "",
+      "name": "",
+      "text": "design tip.",
+      "time": "Wed Aug 19 23:46:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089889039499309146",
+      "url": "https://x.com/Motor1com/status/2089889039499309146",
+      "handle": "Motor1com",
+      "name": "Motor1",
+      "text": "Hyundai has released the next-generation Tucson.   \n\nSlated to launch in South Korea later this year, the next Tucson should see a United States release in the coming months.  \n\nThe car features an all-new exterior and interior design, along with an XRT trim. https://t.co/agifQtMJaA",
+      "time": "Wed Aug 19 01:35:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2089795692998893730",
+      "url": "https://x.com/i/status/2089795692998893730",
+      "handle": "",
+      "name": "",
+      "text": "Helicopters are a fundamentally unstable design\n\n@grok fact check me",
+      "time": "Tue Aug 18 19:24:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088969190744920503",
+      "url": "https://x.com/i/status/2088969190744920503",
+      "handle": "",
+      "name": "",
+      "text": "teaching a designer to dev is far easier than teaching a developer to design",
+      "time": "Sun Aug 16 12:40:40 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088530195175166212",
+      "url": "https://x.com/i/status/2088530195175166212",
+      "handle": "",
+      "name": "",
+      "text": "It's officially 10 more days until enrollment opens for @emilkowalski brilliant course on building great animations on the web. \nI've been looking for a pathway into design engineering, and a friend recommended this.\n\nI'm excited and can't wait. My notifcations are on Emil!.",
+      "time": "Sat Aug 15 07:36:16 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087888983628091847",
+      "url": "https://x.com/darylginn/status/2087888983628091847",
+      "handle": "darylginn",
+      "name": "Daryl Ginn",
+      "text": "Google's 2026 budget:\n\nGemini: $200,000,000,000.00\nSearch: $100,000,000,000.00\nDesign: $5",
+      "time": "Thu Aug 13 13:08:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2086990948383547748",
+      "url": "https://x.com/i/status/2086990948383547748",
+      "handle": "",
+      "name": "",
+      "text": "A more aspirational version championed by Apple’s design team used even more glass, instead of metal, but was scrapped early on. The company encountered problems connecting glass panels together. The design didn’t hold up when Apple had to figure out how to mass-produce it.",
+      "time": "Tue Aug 11 01:39:51 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2084690374833143893",
+      "url": "https://x.com/motion_so/status/2084690374833143893",
+      "handle": "motion_so",
+      "name": "Motion",
+      "text": "Aug 4\nToday we're launching Claude for motion graphics.\nOne skill turns it into a full design team:\nDescribe a video: animated graphics, kinetic type, sound design come back\nSay \"different palette\" or \"slower cuts\": it re-renders on the spot, no keyframes\nPoint it at a video you\n0:09 / 0:23",
+      "time": "Aug 4",
+      "topic": "Design"
+    },
+    {
+      "id": "2084036577202737637",
+      "url": "https://x.com/Replit/status/2084036577202737637",
+      "handle": "Replit",
+      "name": "Replit ⠕",
+      "text": "Found a look you love? Extract it into a design system.\n\nReplit Design distills any frame into a living style guide of your colors, type, and styles, so every new screen, post, and app comes out on brand. No handoffs, no drift, no watered-down version of what you started with. https://t.co/bxTWqIcTkA",
+      "time": "Sun Aug 02 22:00:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2083893068764504505",
+      "url": "https://x.com/i/status/2083893068764504505",
+      "handle": "",
+      "name": "",
+      "text": "Used my landing page design skills with Claude, Higgsfield, and Kling 3 to build this landing page.\n\nskill :\nhttps://t.co/Gs1RT1BZxi https://t.co/bzerrvh2GT",
+      "time": "Sun Aug 02 12:29:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2083884856531177942",
+      "url": "https://x.com/i/status/2083884856531177942",
+      "handle": "",
+      "name": "",
+      "text": "Only if education could be this interactive ❤️‍🔥\n\nI've had a looong wish to build something genuinely useful through vibe coding, and I finally did it. \n\nA 3D human anatomy application built with @threejs using GPT 5.6 Sol. \n\nIt all started with a single design image that I created https://t.co/vuevYA24Sn",
+      "time": "Sun Aug 02 11:57:21 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2083202380833890638",
+      "url": "https://x.com/i/status/2083202380833890638",
+      "handle": "",
+      "name": "",
+      "text": "officially launching \"Backyard Designers\"\n\ndraft your design dream team and see how many easter eggs you can find along the way 🥚\n\n⇢ https://t.co/B32Zdzg8x0\n\np.s.  who is missing that I should add?? https://t.co/DTCCM0p1V0",
+      "time": "Fri Jul 31 14:45:26 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2083141697043607957",
+      "url": "https://x.com/MotreskuKosta/status/2083141697043607957",
+      "handle": "MotreskuKosta",
+      "name": "Kosta",
+      "text": "Found this website where you can find mini design tools, pretty cool\n\nhttps://t.co/etaLrDzzrh https://t.co/kRZsVulruc",
+      "time": "Fri Jul 31 10:44:18 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082838373715357787",
+      "url": "https://x.com/i/status/2082838373715357787",
+      "handle": "",
+      "name": "",
+      "text": "A new design pattern that's popping up: tab + dropdown\n\nNavigational tabs mixed with complex dropdown behaviour, mimicking a mega menu! Our apps are getting so complex that we're bending traditional simplicity rules\n\nAlternatives may include: \nDropTab\nPillDrop\nMegaTab\nPopTab https://t.co/wmZqaH7R91",
+      "time": "Thu Jul 30 14:39:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082518108523114626",
+      "url": "https://x.com/BenGeskin/status/2082518108523114626",
+      "handle": "BenGeskin",
+      "name": "Ben Geskin",
+      "text": "I recently ordered a custom PlayStation 5 Pro from ColorWare and the website showed two images of how my custom Jet Black Matte PS5 Pro + Retro Light Gray / Black DualSense would look, but I wanted to see the design from more angles. \n\nSo I used AI to turn those renders into a https://t.co/HbxW1eGZo9",
+      "time": "Wed Jul 29 17:26:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082515001949221152",
+      "url": "https://x.com/benjitaylor/status/2082515001949221152",
+      "handle": "benjitaylor",
+      "name": "Benji Taylor",
+      "text": "I love all the launch videos we've created recently, all of which are made by our new in-house motion design team. Great products deserve great launches! https://t.co/gWeogxsT9b",
+      "time": "Wed Jul 29 17:14:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082152914114548120",
+      "url": "https://x.com/writenicecode/status/2082152914114548120",
+      "handle": "writenicecode",
+      "name": "Dhruvin",
+      "text": "This is the exact reason I think why retainers work best in Product Design. \n\nEvery good product is build with hundreds  of micro iterations. \n\nFixed fee projects create tension. If the founder does not like the direction or vision, they feel unsatisfied. If they iterate and",
+      "time": "Tue Jul 28 17:15:13 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082083722564907119",
+      "url": "https://x.com/EngMoElgaraihy/status/2082083722564907119",
+      "handle": "EngMoElgaraihy",
+      "name": "Mo Elgaraihy",
+      "text": "Jul 28\nإمكانات مرعبة غير مسبوقة في عالم تصميم وتطوير المواقع! 🚨🎨💻\nنموذج Claude Opus 5 يثبت أنه في كوكب آخر تماماً عندما يتعلق الأمر بـ Web Design والبرمجة! 🤯⚡️\nقام أحد المحترفين بنشر دليل شامل (16 دقيقة) يشرح فيه خطوة بخطوة كيف تبني مواقع إلكترونية حائزة على جوائز عالمية\nFrom\nMIKE\n0:44 / 16:11",
+      "time": "Jul 28",
+      "topic": "Design"
+    },
+    {
+      "id": "2082073038896726109",
+      "url": "https://x.com/heysatya_/status/2082073038896726109",
+      "handle": "heysatya_",
+      "name": "Satya",
+      "text": "Just finished one full mobile app design for a famous learning app.\n\nIt’s currently NDA, but trust me it’s so good.\n\nHere are few mobile apps we designed recently.\n\nNow taking new mobile app projects -&gt; https://t.co/eDXHCsRAgb https://t.co/ZmIMNsJDuU",
+      "time": "Tue Jul 28 11:57:50 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081878591927685629",
+      "url": "https://x.com/ilyamiskov/status/2081878591927685629",
+      "handle": "ilyamiskov",
+      "name": "Ilya Miskov",
+      "text": "Jul 27\nMade some revisions to my previous portfolio design during the weekend.\nIt's still in Figma, but it scratches the itch quite well.",
+      "time": "Jul 27",
+      "topic": "Design"
+    },
+    {
+      "id": "2081756537249202319",
+      "url": "https://x.com/i/status/2081756537249202319",
+      "handle": "",
+      "name": "",
+      "text": "Introducing North Automations\n\nUse plain language to design automated workflows with accurate results. Regardless of technical ability, Cohere enables all employees to harness the power of AI. https://t.co/599Bhfu9wg",
+      "time": "Mon Jul 27 15:00:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081749689204936894",
+      "url": "https://x.com/i/status/2081749689204936894",
+      "handle": "",
+      "name": "",
+      "text": "Claude Opus 5 is ridiculously good at web design.\n\nthis guy just uploaded a 16-minute step by step guide on building award winning websites with Claude Code + Opus 5.\n\nbookmark this before it gets lost in your feed. https://t.co/L0yD7pTczZ",
+      "time": "Mon Jul 27 14:32:57 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081633723028586657",
+      "url": "https://x.com/i/status/2081633723028586657",
+      "handle": "",
+      "name": "",
+      "text": "Opus 5.0 vs design agency  \n\nClaude already had access to branding and some design system elements but there is no match in design quality and attention to details.\n\nOne produced a dashboard, the other produced hierarchy, focus and a clear path through the product. https://t.co/xJDRIzPWia",
+      "time": "Mon Jul 27 06:52:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2080583043929223469",
+      "url": "https://x.com/i/status/2080583043929223469",
+      "handle": "",
+      "name": "",
+      "text": "Where I go when I run out of design ideas. Save this 👇\n\n- https://t.co/FCZV9qE0gv - best of social post design\n- https://t.co/u6xNahfclU - daily web design inspiration\n- https://t.co/PZq5xDjQnJ - minimal websites directory\n- https://t.co/2UBWCcj9pJ - OG images done right\n- https://t.co/ckg9PaGGyE",
+      "time": "Fri Jul 24 09:17:07 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2078976761639903254",
+      "url": "https://x.com/baileypaserk/status/2078976761639903254",
+      "handle": "baileypaserk",
+      "name": "Bailey",
+      "text": "Jul 19\nI have been a Figma fan for years but kept hearing about Paper, so I finally gave it a try.\nI’m building a design resource for one of my Shopify clients website.\nSame prompt in both. Just had it pull from the url I gave it. Paper nearly one-shotted it. Figma result was so funny",
+      "time": "Jul 19",
+      "topic": "Design"
+    },
+    {
+      "id": "2077840176370602179",
+      "url": "https://x.com/johnlindquist/status/2077840176370602179",
+      "handle": "johnlindquist",
+      "name": "John Lindquist",
+      "text": "I asked k3:\n\n\"I want you to push the boundaries of what's possible in web design with the absolute latest in css, webgl, shaders, etc as of July 2026 and create the most impressive, informational single-page experience you can imagine\"\n\nResult:",
+      "time": "Thu Jul 16 19:37:57 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077824029126504525",
+      "url": "https://x.com/arena/status/2077824029126504525",
+      "handle": "arena",
+      "name": "Arena.ai",
+      "text": "Jul 16\nBig news: Kimi-K3 by\n@Kimi_Moonshot\nis now #1 in the Frontend Code Arena with 1679 pts, surpassing Claude Fable 5.\nThis is a 17-place jump from Kimi-k2.6 (#18 -> #1).\nIn Frontend, Kimi-K3 ranked #1 in 6 of 7 domains: Brand & Marketing, Reference-Based Design, Data & Analytics,\nQuote\nKimi.ai\n@Kimi_Moonshot\n·\nJul 16\n0:56\nMeet Kimi K3",
+      "time": "Jul 16",
+      "topic": "Design"
+    },
+    {
+      "id": "2077360138302730602",
+      "url": "https://x.com/i/status/2077360138302730602",
+      "handle": "",
+      "name": "",
+      "text": "user feedback used to stress me out.\n\npeople would complain about the same issues, over and over. design team would make recommendations, but they'd get lost into a backlog and were rarely implemented, then i'd get blamed for \"not listening to users\" when the same feedback kept",
+      "time": "Wed Jul 15 11:50:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077151328762241268",
+      "url": "https://x.com/i/status/2077151328762241268",
+      "handle": "",
+      "name": "",
+      "text": "SpaceX has just officially unveiled its next-generation @Starlink V5 terminal, featuring a much smaller lighter design.\n\n• Speeds up to 375+ Mbps\n• 50% more power efficient than V4 (V5 has an avg power consumption of just 35-50W)\n• 35% smaller dish than V4\n• Dish weight: 2.4 https://t.co/4Pds0YvhBm",
+      "time": "Tue Jul 14 22:00:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077115458080149960",
+      "url": "https://x.com/i/status/2077115458080149960",
+      "handle": "",
+      "name": "",
+      "text": "one of the fundamental things about product development is that you should focus on planting “seeds” instead of focusing on the leaves. most ppl are only capable of the latter, &amp; not the former. this is by natural design. nature in general cannot support infinite trees (this is",
+      "time": "Tue Jul 14 19:38:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077078710499287410",
+      "url": "https://x.com/aaayandev/status/2077078710499287410",
+      "handle": "aaayandev",
+      "name": "Aayan",
+      "text": "Introducing Slop.md...\n\nA 80,000+ Character .MD File that removes all common AI Slop design language.\n\n- A general guideline, use it anywhere.\n- Not a \"website maker\" but prevents slop design.\n- Made by weeks of consistent additions to the .MD of common slop structure by AI in https://t.co/noWH94l6dU",
+      "time": "Tue Jul 14 17:12:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077068765150453905",
+      "url": "https://x.com/i/status/2077068765150453905",
+      "handle": "",
+      "name": "",
+      "text": "After spending the last few weeks trying out different skills from UI Skills\n\nThese are the 10 that stood out to me the most:\n\n1. emil-design-eng\nLink: https://t.co/xRJIMvZduv\n\n2. make-interfaces-feel-better\nLink: https://t.co/1mrBPW8dUF\n\n3. 12-principles-of-animation\nLink:",
+      "time": "Tue Jul 14 16:32:38 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092505284350537965",
+      "url": "https://x.com/emblemo/status/2092505284350537965",
+      "handle": "emblemo",
+      "name": "Pawel Olek",
+      "text": "Aug 26\nFeels like\n@figma\nMCP + vibe coding is quietly eating Framer's market.\nAnyone else notice this?",
+      "time": "Aug 26",
+      "topic": "Design"
+    },
+    {
+      "id": "2085867512999419971",
+      "url": "https://x.com/zendadddy/status/2085867512999419971",
+      "handle": "zendadddy",
+      "name": "Frank ☼ Bach",
+      "text": "Aug 7\nWhen I started at Anthropic, I challenged myself to work as close to production as possible.\nThat meant working in code and spinning up prototypes with real states and depth, not just simple flows.\nSoon, I realized I hadn’t touched Figma in a week. It's now been over a month.",
+      "time": "Aug 7",
+      "topic": "Design"
+    },
+    {
+      "id": "2077288686312403386",
+      "url": "https://x.com/dzzgnr/status/2077288686312403386",
+      "handle": "dzzgnr",
+      "name": "Daniil",
+      "text": "Jul 15\nfable and 5.6 are so good at turning figma designs to code that it makes sense to spend more time in figma again",
+      "time": "Jul 15",
+      "topic": "Design"
+    },
+    {
+      "id": "2072502221758181670",
+      "url": "https://x.com/LottieFiles/status/2072502221758181670",
+      "handle": "LottieFiles",
+      "name": "LottieFiles",
+      "text": "Jul 2\nFigma Motion doesn't export to Lottie.\nSo we built it. Now live in the LottieFiles plugin.\nClick export, get an Lottie file you can ship anywhere.\nShould this be free? Tell us.\n0:05 / 0:29",
+      "time": "Jul 2",
+      "topic": "Design"
+    },
+    {
+      "id": "2072011086899949969",
+      "url": "https://x.com/emaike_/status/2072011086899949969",
+      "handle": "emaike_",
+      "name": "Emmanuel Ikechukwu",
+      "text": "Jun 30\nWhat is even figma anymore? Is it a design tool, an animation tool, a 3D tool? A bird?  An airplane? 🤷 😂\nQuote\nPiers Cowburn\n@pierscowburn\n·\nJun 30\n3D extrusion shader in @figma.\nDraw content inside a frame with the shader applied and it'll be transformed into 3D live as you're drawing. Stack with other shaders and animate to create 3D animations.\nClone this file to grab the shader!\nhttps://\nfigma.com/design/a3WA5fH\naTCNKQM5nOlu8gc/3D-Extrude\n…",
+      "time": "Jun 30",
+      "topic": "Design"
+    },
+    {
+      "id": "2071951743622013186",
+      "url": "https://x.com/alex_barashkov/status/2071951743622013186",
+      "handle": "alex_barashkov",
+      "name": "Alex Barashkov",
+      "text": "Jun 30\nForget trying to design everything in Figma. You can build your own design tools with AI.\nIntroducing Toolcraft - a starter kit and UI library for building beautiful creative apps. It's free and available for you today.\nnpx  @​pixel-point/toolcraft create\nUse it to build apps\n0:22",
+      "time": "Jun 30",
+      "topic": "Design"
+    },
+    {
+      "id": "2070618274728157210",
+      "url": "https://x.com/weberwongwong/status/2070618274728157210",
+      "handle": "weberwongwong",
+      "name": "weber",
+      "text": "Jun 26\nFigma announced a\n@floraai\ncopycat at Config this week. It's pretty surreal that a creative tool I started building in art school 2 years ago has now been copied by one of the biggest design tooling companies.\nCopycats are just a repost from the market, so at FLORA we take it as",
+      "time": "Jun 26",
+      "topic": "Design"
+    },
+    {
+      "id": "2070609609522626877",
+      "url": "https://x.com/figma/status/2070609609522626877",
+      "handle": "figma",
+      "name": "Figma",
+      "text": "Jun 26\nhttp://\nshaders.figma.com",
+      "time": "Jun 26",
+      "topic": "Design"
+    },
+    {
+      "id": "2070192545678954782",
+      "url": "https://x.com/jgulden/status/2070192545678954782",
+      "handle": "jgulden",
+      "name": "Josiah Gulden",
+      "text": "Jun 25\nlet’s talk about this.\nFigma keeps using this phrase — “code is a material for design”— and if that’s your working mental model, the execution of code layers makes sense. executable code sits inside frames on the canvas, alongside other “materials” like boolean vectors, bitmap\nQuote\nDylan Field\n@zoink\n·\nJun 24\nFor years, the design industry has talked about \"design vs code\"\nAnd tools (including Figma!) have forced a choice.\nBut this is a false debate. Code isn't the opposite of design. Code is a material for design.\nSo we're bringing code to the Figma canvas with Code Layers.",
+      "time": "Jun 25",
+      "topic": "Design"
+    },
+    {
+      "id": "2069861586160976115",
+      "url": "https://x.com/i/status/2069861586160976115",
+      "handle": "",
+      "name": "",
+      "text": "Everything we announced at Config, all in the canvas\n\n→ Figma Motion\n→ Code Layers \n→ Weave tools\n→ Generative plugins\n→ Shader effects and fills\nhttps://t.co/DV9MXzvd9T",
+      "time": "Wed Jun 24 19:13:52 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069818009351590039",
+      "url": "https://x.com/i/status/2069818009351590039",
+      "handle": "",
+      "name": "",
+      "text": "📣 Just in time for Config – here's the brand new @Figma Apple Design Kits for iOS, iPadOS, and macOS 27.\n\nhttps://t.co/vhgEetVn6L https://t.co/zqvKwh1tjQ",
+      "time": "Wed Jun 24 16:20:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069811537091457221",
+      "url": "https://x.com/i/status/2069811537091457221",
+      "handle": "",
+      "name": "",
+      "text": "At Uber, design source of truth was a big problem for design and engineering teams.\n\nNo one knew what the app truly looked like. So every week, a group of designers would sit in a meeting room and check that engineers had correctly implemented the Figma designs.\n\nNow coding https://t.co/LmuqFYtPyu",
+      "time": "Wed Jun 24 15:55:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069791078341812693",
+      "url": "https://x.com/i/status/2069791078341812693",
+      "handle": "",
+      "name": "",
+      "text": "can someone explain to me why I shouldn't buy figma stock right now?\n\nthey beat revenue projections every quarter since ipo and the stock is down 85%.\n\ni don't know a single designer that uses claude design. \n\nsomething doesn't add up. https://t.co/Pi5DcBOhZo",
+      "time": "Wed Jun 24 14:33:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069133349386670277",
+      "url": "https://x.com/TweetsByTBI/status/2069133349386670277",
+      "handle": "TweetsByTBI",
+      "name": "The Brand Identity",
+      "text": "The Brand Identity\n@TweetsByTBI\n·\nJun 22\nAkoya Mockups has created a complete Figma presentation system designed to help you present ideas with clarity and confidence.⁠\n3\n6\n97\n5.7K",
+      "time": "Jun 22",
+      "topic": "Design"
+    },
+    {
+      "id": "2064826394589442448",
+      "url": "https://x.com/trq212/status/2064826394589442448",
+      "handle": "trq212",
+      "name": "Thariq is on vacation",
+      "text": "Lots of people asked how I used Fable to edit its own launch video so I made a video about that!\n\nTLDR it wrote a lot of code &amp;  tool calls to use transcription services, ffmpeg, do colorgrading, use the figma mcp, make remotion UI and render it. \n\nI didn't touch a video editor. https://t.co/hJRdJye5Fy",
+      "time": "Wed Jun 10 21:45:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2055406898573365501",
+      "url": "https://x.com/zendadddy/status/2055406898573365501",
+      "handle": "zendadddy",
+      "name": "Frank ☼ Bach",
+      "text": "Frank ☼ Bach\n@zendadddy\n·\nMay 15\nI hate to admit it, but sometimes I spent hours wrestling with Cursor on prototypes I could have built in Figma in half the time. \n\nThe first 5 mins are epic - I'm moving so quickly. But as the proto gets more complex, something breaks, then I spend the afternoon trying to undo\nShow more\n107\n36\n664\n36K",
+      "time": "May 15",
+      "topic": "Design"
+    },
+    {
+      "id": "2048141632760074404",
+      "url": "https://x.com/i/status/2048141632760074404",
+      "handle": "",
+      "name": "",
+      "text": "I think this is worth some nuance. \n\nIn recent history, many companies have employed 'product designers' whose primary activity and output has been the creation of software interface facsimiles, e.g. mockups in a drawing tool like Figma.\n\nThose making mockups have of course been",
+      "time": "Sat Apr 25 20:46:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046677865828069588",
+      "url": "https://x.com/i/status/2046677865828069588",
+      "handle": "",
+      "name": "",
+      "text": "WE HAVE MADE CONTACT WITH THE DESIGNER\n\nNot remotion (told ya), but lots of the assets were made with Claude Design and Figma, then into After effects. \n\nGetting more info..",
+      "time": "Tue Apr 21 19:50:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045196244553707821",
+      "url": "https://x.com/i/status/2045196244553707821",
+      "handle": "",
+      "name": "",
+      "text": "I’m rooting for @zoink and the @figma team.\n\nIt’s because of this insane dude that so many designers have been able to participate in the financial gain of the golden age of software.\n\nI remember when they opened their office 2 blocks from my apartment and Dylan was placing a bet",
+      "time": "Fri Apr 17 17:42:37 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2093438356927529116",
+      "url": "https://x.com/mweinbach/status/2093438356927529116",
+      "handle": "mweinbach",
+      "name": "Max Weinbach",
+      "text": "I have like 4 really good banking services and I’m struggling to figure out which I want to use as my primary personal \n\nX Money has great APR and I like the UI\nMercury is fantastic and easy with fast transfers\nRobinhood Banking is just easy\nJP Morgan has the best support",
+      "time": "Fri Aug 28 20:39:33 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092287440434409551",
+      "url": "https://x.com/dishashah66/status/2092287440434409551",
+      "handle": "dishashah66",
+      "name": "Disha Shah",
+      "text": "UI components &amp; patterns — Data visualisations\n\nOne thing I’ve really enjoyed about my projects over the last 4–5 months is how varied they’ve been — across mobile and desktop products, all heavily driven by data and information visualisation.\n\nIt’s also an area I’ve become very https://t.co/U40VrxZVEY",
+      "time": "Tue Aug 25 16:26:13 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2092253084072206420",
+      "url": "https://x.com/Khaled_fig/status/2092253084072206420",
+      "handle": "Khaled_fig",
+      "name": "Khaled Osama",
+      "text": "نداء إلى كل ال UI UX designers الشطار في الوطن العربي ، ما تشاركونا البورتفوليو بتاعكم عايزين نغسل عنينا بشغلكم الجميل.",
+      "time": "Tue Aug 25 14:09:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090473433175921148",
+      "url": "https://x.com/Jakubantalik/status/2090473433175921148",
+      "handle": "Jakubantalik",
+      "name": "Jakub Antalik",
+      "text": "Made a skill for UI transitions:\nIt reviews a project, identifies transitions, and suggests improvements or replacements based on the source Transitions-dev library, making them more polished and snappy.\n\nnpx skills add Jakubantalik/transitions.dev https://t.co/DvXh8KEFUl",
+      "time": "Thu Aug 20 16:18:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088978205546017219",
+      "url": "https://x.com/patrickc/status/2088978205546017219",
+      "handle": "patrickc",
+      "name": "Patrick Collison",
+      "text": "I love agentic coding harnesses, but they shouldn't be primarily terminal-based. The terminal is great for quick and precise commands, but information density is extremely low and UI affordances are minimal. Maybe provision of TUIs is worthwhile for occasional use (when",
+      "time": "Sun Aug 16 13:16:30 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2084603446041231764",
+      "url": "https://x.com/bruvimtired/status/2084603446041231764",
+      "handle": "bruvimtired",
+      "name": "ahmet",
+      "text": "ahmet\n@bruvimtired\n·\nAug 4\nbest harness for ui work?\n70\n15\n418\n129K",
+      "time": "Aug 4",
+      "topic": "Design"
+    },
+    {
+      "id": "2082453964100952196",
+      "url": "https://x.com/i/status/2082453964100952196",
+      "handle": "",
+      "name": "",
+      "text": "صانع المعجزات البصرية الجديد وصل! 🚨🎨💥\n\n​أطلقت علي بابا نموذج Qwen-Image-3.0 المُصمم خصيصاً لإنشاء المحتوى المعقد بضغطة زر واحدة.. ابتداءً من المخططات التوضيحية والبيانية المعقدة وحتى واجهات المستخدم (UI)! 🤯💻✨\n\n​💡 المميزات التي تضع النموذج في صدارة المشهد:\n• مدخلات فائقة",
+      "time": "Wed Jul 29 13:11:29 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081934083266114044",
+      "url": "https://x.com/alexcooldev/status/2081934083266114044",
+      "handle": "alexcooldev",
+      "name": "Alex Nguyen",
+      "text": "Bruh, I just found some random guy who copied all of my apps on the App Store 1:1. Yeah, literally every single app on “App Store”. Even the UI screams vibe coding.\n\nAll of the apps were launched within a very short time frame. My guess is that he has some kind of automation tool",
+      "time": "Tue Jul 28 02:45:40 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2080326823376826404",
+      "url": "https://x.com/orcdev/status/2080326823376826404",
+      "handle": "orcdev",
+      "name": "OrcDev",
+      "text": "Introducing shadscan 🪓\n\nDeterministic UI audits for React shadcn apps. No AI, no API keys. Fully open source.\n\nOne command. No install.\n\nnpx [@]shadscan/cli\n\nBuilt for your terminal and your CI. 🧵 https://t.co/IUYjp5yxGR",
+      "time": "Thu Jul 23 16:18:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2080241381667201051",
+      "url": "https://x.com/orcdev/status/2080241381667201051",
+      "handle": "orcdev",
+      "name": "OrcDev",
+      "text": "Jul 23\nThis is the craziest UI library I've ever seen!\nI can't wait to try this one out!\nVideo coming soon. 👀\nQuote\nDavid Haz\n@davidhdev\n·\nJul 23\nIntroducing Canvas UI, the first ever html-in-canvas component library.\nYour DOM is the render target now. Real-time shaders over real, interactive UI.\n24 components. React, Vue, Svelte, vanilla TS.\nFree. Open source. 🧵\nhttp://\ncanvasui.dev\n0:03 / 0:49",
+      "time": "Jul 23",
+      "topic": "Design"
+    },
+    {
+      "id": "2080232585209250053",
+      "url": "https://x.com/davidhdev/status/2080232585209250053",
+      "handle": "davidhdev",
+      "name": "David Haz",
+      "text": "David Haz\n@davidhdev\n·\nJul 23\nThis is the next generation of UI libraries. This is a first.\nCanvas UI: Creative Canvas, WebGL and WebGPU Component Library\nFrom canvasui.dev\n15\n34\n583\n48K",
+      "time": "Jul 23",
+      "topic": "Design"
+    },
+    {
+      "id": "2080224101432447094",
+      "url": "https://x.com/i/status/2080224101432447094",
+      "handle": "",
+      "name": "",
+      "text": "Introducing Canvas UI, the first ever html-in-canvas component library.\n\nYour DOM is the render target now. Real-time shaders over real, interactive UI.\n\n24 components. React, Vue, Svelte, vanilla TS.\n\nFree. Open source. 🧵\nhttps://t.co/Y5ZZDNxPUX https://t.co/zrHgmlH1Mg",
+      "time": "Thu Jul 23 09:30:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079528929279250534",
+      "url": "https://x.com/emilkowalski/status/2079528929279250534",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "New skill: /pick-ui-library\n\nHave your agent pick the right UI library for the task based on libraries I use and trust, instead of letting AI hand-roll a toast component or install an abandoned package.\n\nIncludes Sonner, cmdk, base-ui, Satori, and more.\n\nhttps://t.co/jCwhthpi20",
+      "time": "Tue Jul 21 11:28:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079373785824932297",
+      "url": "https://x.com/i/status/2079373785824932297",
+      "handle": "",
+      "name": "",
+      "text": "My dear UI developers, ML practitioners, and fans of programming language:\n\nMany months &amp; billions of tokens later, I’m proud to present to you the first step in our long, long collective journey to turn vibe coding onto proof engineering, starting with: making user interfaces https://t.co/o5iDDc8fEx",
+      "time": "Tue Jul 21 01:11:58 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079240472531267795",
+      "url": "https://x.com/drbarnard/status/2079240472531267795",
+      "handle": "drbarnard",
+      "name": "David Barnard",
+      "text": "It’s never been easier to clone UI, but UI does not a product make.\n\nMuch of what makes Flighty great is invisible. It’s all the data they aggregate and all the clever ways their backend processes that data to deliver notifications at just the right moment or reliably update the",
+      "time": "Mon Jul 20 16:22:13 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2076963700066447834",
+      "url": "https://x.com/socoloffalex/status/2076963700066447834",
+      "handle": "socoloffalex",
+      "name": "Alexandr.",
+      "text": "Alexandr.\n@socoloffalex\n·\nJul 14\nEvery time I share some of my custom built tools, most of the compliments I get are about the UI. 😅\n\nAnd if you know me, you know I can’t keep good things to myself. So I’m building a set of custom UI components you can drop straight into your next vibe coding project.\n\nNo more\nShow more\nQuote\nAlexandr.\n@socoloffalex\n·\nJul 14\n0:34\nBuilding a gradient blur lab, apply to any text or logos to add that gradient map blur. It took me a good amount of time to add this effect in photoshop so I decided to give a Fable 5 a shot, and it worked perfectly!\n14\n4\n200\n13K",
+      "time": "Jul 14",
+      "topic": "Design"
+    },
+    {
+      "id": "2075718875346256156",
+      "url": "https://x.com/i/status/2075718875346256156",
+      "handle": "",
+      "name": "",
+      "text": "الى الان هناك 3 محاكيات PS5 قيد التطوير\n\nالأول Kyty PS5\nتقدمه سريع وعليه ~20 لعبة جاري صقلها وتشغيلها\n\nالثاني SharpEmu\nيشغل مقدمة Silent H SM و Sarah وبداية Demons Souls\n\nالثالث RPCSX\nيشغل PS5 safemode و UI وبعض النظام\n\nكلهم في تقدم سريع وأسرع من أي جيل!\nأتمنى يجتمعون بمشروع واحد https://t.co/bSIlfXhb3G",
+      "time": "Fri Jul 10 23:08:39 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2074169272717152716",
+      "url": "https://x.com/emilkowalski/status/2074169272717152716",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "Emil Kowalski\n@emilkowalski\n·\nJul 6\nSome of my favorite UI libraries:\n\nNumberFlow for animating numbers.\ninput-otp for one-time passwords.\nLiveline for real-time charts.\nLeva for customizable GUIs.\ncmdk for command menus.\nVirtuoso for virtualization.\ndnd kit for drag and drop.\nSonner for notifications.\n51\n263\n4.9K\n238K",
+      "time": "Jul 6",
+      "topic": "Design"
+    },
+    {
+      "id": "2073932454503608814",
+      "url": "https://x.com/i/status/2073932454503608814",
+      "handle": "",
+      "name": "",
+      "text": "This is a real problem! Don't use AI to copy someone else's work and then presume it is yours and just had the help of AI. We will learn to regret this in the future when humans become so utterly unrespectful of human made craft. @felipedotdesign created this simple UI, which https://t.co/zZAA3Vu3Jl",
+      "time": "Mon Jul 06 00:50:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073172736617422916",
+      "url": "https://x.com/i/status/2073172736617422916",
+      "handle": "",
+      "name": "",
+      "text": "This is an insane Fable 5 UI/UX hack.\n\nThis \"Taste\" skill completely kills generic AI-slop and gives Fable 5 the tools &amp; instructions needed to ship beautiful design.\n\nThis might just be the best AI skill I've ever used.\n\nhttps://t.co/XVQ6JpjYCy https://t.co/aQvw9rB2HJ",
+      "time": "Fri Jul 03 22:31:12 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073052884208611451",
+      "url": "https://x.com/MengTo/status/2073052884208611451",
+      "handle": "MengTo",
+      "name": "Meng To",
+      "text": "Meng To\n@MengTo\n·\nJul 3\nAs someone who's built a lot of ui controls, this saves so much time for creating well-crafted sliders, color pickers, drop-downs and infinite canvases. \n\nCan't believe it's free and open-source.\nQuote\nAlex Barashkov\n@alex_barashkov\n·\nJun 30\nForget trying to design everything in Figma. You can build your own design tools with AI.\n\nIntroducing Toolcraft - a starter kit and UI library for building beautiful creative apps. It's free and available for you today.\n\nnpx  @​pixel-point/toolcraft create\n\nUse it to build apps\n8\n46\n846\n134K",
+      "time": "Jul 3",
+      "topic": "Design"
+    },
+    {
+      "id": "2073021571342520343",
+      "url": "https://x.com/shadcn/status/2073021571342520343",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "Starting today, we are making @base_ui the default component library in shadcn/ui.\n\nFirst, a bit of history. When shadcn/ui launched in 2023, it was built on Radix. At the time, nothing else came close. Headless. Accessible. Composable.\n\nFast forward a few years and the team who https://t.co/VEXqc6D45Y",
+      "time": "Fri Jul 03 12:30:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2072687864156967124",
+      "url": "https://x.com/isaaczara_/status/2072687864156967124",
+      "handle": "isaaczara_",
+      "name": "ZΛRΛ",
+      "text": "Jul 2\nGood news for designers/creatives!!\nThe UK has officially expanded its Global Talent Visa with a dedicated pathway for the design industry.\nIf you're a graphic designer, UX/UI designer, product designer, brand designer, industrial designer or work in any eligible design field,",
+      "time": "Jul 2",
+      "topic": "Design"
+    },
+    {
+      "id": "2072331238946324833",
+      "url": "https://x.com/i/status/2072331238946324833",
+      "handle": "",
+      "name": "",
+      "text": "That otter is genuinely charming. It's the first thing your eye lands on and it gives the app real personality.\n\nBut right now it only shows up in a couple of frames. The rest are beige UI screens that blend into each other, so your best asset gets buried under similar-looking https://t.co/jHrgU6F2Fu",
+      "time": "Wed Jul 01 14:47:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070608601652044045",
+      "url": "https://x.com/i/status/2070608601652044045",
+      "handle": "",
+      "name": "",
+      "text": "describing an aesthetic in a prompt can be tough, so we made a button for it\n \nintroducing Design Variations\n\ninstantly generate, explore, and apply beautiful new UI layouts with a single click\n\ntry it today in AI Studio https://t.co/cVnR4hjJZe https://t.co/JEyuImiWcP",
+      "time": "Fri Jun 26 20:42:15 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070553472488145323",
+      "url": "https://x.com/i/status/2070553472488145323",
+      "handle": "",
+      "name": "",
+      "text": "We’re bringing dynamic trays to 𝕏 in the coming weeks and months. It’s no secret I love a dynamic tray. In 𝕏, they’ll allow us to keep the underlying product UI simple while still creating advanced features that leverage progressive disclosure. https://t.co/oGt338r3QZ",
+      "time": "Fri Jun 26 17:03:11 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070227785751109799",
+      "url": "https://x.com/shadcn/status/2070227785751109799",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "\"Slack is close to being the perfect UI for most apps.\"\n\nhttps://t.co/XbCp9Evbqu",
+      "time": "Thu Jun 25 19:29:01 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070152429627142484",
+      "url": "https://x.com/guerriero_se/status/2070152429627142484",
+      "handle": "guerriero_se",
+      "name": "Sebastiano Guerriero",
+      "text": "Sebastiano Guerriero\n@guerriero_se\n·\nJun 25\nThe most important rule when adding depth to a UI: don't overdo it.\n37\n22\n899\n53K",
+      "time": "Jun 25",
+      "topic": "Design"
+    },
+    {
+      "id": "2069759948977066387",
+      "url": "https://x.com/adriankuleszo/status/2069759948977066387",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "Clean layouts. Better UX. Higher conversions.\n\nHere are 5 UI elements and design patterns that top-performing sites keep reusing:",
+      "time": "Wed Jun 24 12:30:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2068715109065613564",
+      "url": "https://x.com/jakubkrehel/status/2068715109065613564",
+      "handle": "jakubkrehel",
+      "name": "Jakub Krehel",
+      "text": "Jakub Krehel\n@jakubkrehel\n·\nJun 21\nIt’s incredible that /make-interfaces-feel-better has already been installed more than 30,000 times.\n\nIt contains a lot of tips that make interfaces feel better, across UI, animations, performance and more.\n\nnpx skills add jakubkrehel/make-interfaces-feel-better\n55\n275\n6.9K\n385K",
+      "time": "Jun 21",
+      "topic": "Design"
+    },
+    {
+      "id": "2067333019329806386",
+      "url": "https://x.com/nateparrott/status/2067333019329806386",
+      "handle": "nateparrott",
+      "name": "nate parrott",
+      "text": "typically you've had to choose: prototype with code, or prototype in an editor. why not both?\n\nwe created a new format for writing React components that lets us direct edit real UI, while keeping it interactive... https://t.co/uAixYhRFuK",
+      "time": "Wed Jun 17 19:46:15 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067306165650821150",
+      "url": "https://x.com/i/status/2067306165650821150",
+      "handle": "",
+      "name": "",
+      "text": "تحديث صادم: كتبت برومبت يسوي Polish للـ UI لـ GLM-5.2\n\nو هذي النتيجة الأسطورية ! عدل على Front-Ent و خلاه بطابع حصري مع أيقونات و حركات ودلع.\n\nبكذا أقدر أقول GLM-5.2 تفوق بالتصميم ايضاً على Opus 4.8 !!!\n\nالي حاب يشترك في GLM هذا كود خصم يخصم لك 10%:\nhttps://t.co/Qt3nkNLadI https://t.co/QSStMxSYeK",
+      "time": "Wed Jun 17 17:59:33 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2062081545373184039",
+      "url": "https://x.com/_chenglou/status/2062081545373184039",
+      "handle": "_chenglou",
+      "name": "Cheng Lou",
+      "text": "OpenAI’s upcoming superapp overtaking the native ChatGPT Mac app (as opposed to the other way around) is  an unsurprising but damning indictment of Apple’s failure to compensate for the distribution advantages of cross-platform UI toolkits through superior native UX\n\nIt used to",
+      "time": "Wed Jun 03 07:58:46 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2059336274322886970",
+      "url": "https://x.com/mattshumer_/status/2059336274322886970",
+      "handle": "mattshumer_",
+      "name": "Matt Shumer",
+      "text": "Massively useful Codex trick for 10x better frontend:\n\nYou can ask Codex to use Claude as a sub-agent to have Claude handle frontend/design work.\n\nJust say “Use claude -p with an excellent, well-scoped, but un-opinionated (UI/UX-wise) prompt anytime you need a design change).”",
+      "time": "Tue May 26 18:10:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2053607555650253155",
+      "url": "https://x.com/i/status/2053607555650253155",
+      "handle": "",
+      "name": "",
+      "text": "and this is why this app is undefeated\n\nbrian (airbnb ceo): chat ui doesn’t work\nben (ex-apple design): lemme try\nbrian: let’s talk \nben: 📫 https://t.co/UWqF3zNZFL",
+      "time": "Sun May 10 22:46:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2049230878463951100",
+      "url": "https://x.com/i/status/2049230878463951100",
+      "handle": "",
+      "name": "",
+      "text": "\"design is the first AI casualty\" &gt; meanwhile YC drops \"dynamic software interfaces\" on their RFS.\n\nUI is going generative. \n\nthe new design problem: how do you design something an agent forms on the user's behalf?\n\nnot a future thing. literally working on this with 2 startups.",
+      "time": "Tue Apr 28 20:54:48 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048343676082962871",
+      "url": "https://x.com/AmrKamalRashed/status/2048343676082962871",
+      "handle": "AmrKamalRashed",
+      "name": "Amr",
+      "text": "بدور على Senior UX/Product Designer بيتكلم عربي، لشغل full-time remote مع شركة في السعودية.\n\nمحتاجين حد شاطر في الـ product thinking، يعرف يمسك الموضوع من أوله، يحوّل الأفكار لتجربة واضحة، ويشتغل hands-on على UX/UI.\n\nالمكان مش فارق، المهم البورتفوليو قوي والشخص عنده ownership.",
+      "time": "Sun Apr 26 10:09:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048177865536197090",
+      "url": "https://x.com/i/status/2048177865536197090",
+      "handle": "",
+      "name": "",
+      "text": "1. This definition of product design is so sadly thin given where Gokul worked. Product designers do help with UI design systems but that's a fraction of what they do which also includes what product to build, how it should work, how to ensure people understand how to use it, how",
+      "time": "Sat Apr 25 23:10:31 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046812786278441316",
+      "url": "https://x.com/i/status/2046812786278441316",
+      "handle": "",
+      "name": "",
+      "text": "It me\n\nI’ve been attempting this workflow for a while now, and images 2.0 is now really good at ui. \n 1/3",
+      "time": "Wed Apr 22 04:46:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045192876347326882",
+      "url": "https://x.com/i/status/2045192876347326882",
+      "handle": "",
+      "name": "",
+      "text": "WHO IS MAING THESE VIDEOS \n\nthey are so well done. I need to see the process they use to slice up and animate the UI",
+      "time": "Fri Apr 17 17:29:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079597230445773048",
+      "url": "https://x.com/bradkowalk/status/2079597230445773048",
+      "handle": "bradkowalk",
+      "name": "brad",
+      "text": "We just solved the biggest UX problem in AI.\n\nToday, we're releasing AI Autocomplete, a SDK that gives every text box a brain.\n\nIt boosts your conversions by 50%+ by guiding your users as they type with what your product can do, and 500+ companies have already signed up.\n\nSo https://t.co/vUOldNFOiE",
+      "time": "Tue Jul 21 15:59:51 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2074900040506871940",
+      "url": "https://x.com/kamranbekirovyz/status/2074900040506871940",
+      "handle": "kamranbekirovyz",
+      "name": "Kamran Bekirov",
+      "text": "UX Tip: don't show same snackbar twice, shake it instead.\n\nFlutter code below 👇🏻 https://t.co/FhnC8uGP2e",
+      "time": "Wed Jul 08 16:54:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2043815995748561383",
+      "url": "https://x.com/im_roy_lee/status/2043815995748561383",
+      "handle": "im_roy_lee",
+      "name": "Roy",
+      "text": "here's my two cents on this as a random gen z kid\n\nfirst impression: i only wanna see this sort of font when i open duolingo or candy crush, not 24/7 when im on my phone. feels too silly.\n\nwhen you're taking a swing so big as to change the entire default ux of an iphone, you need",
+      "time": "Mon Apr 13 22:18:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2072296663939736037",
+      "url": "https://x.com/adriankuleszo/status/2072296663939736037",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "Bad typography kills good design.\n\nThat’s my biggest lesson after 10+ years designing.\n\nHere's 8 simple tips to instantly improve your typography (feed it to your agents):",
+      "time": "Wed Jul 01 12:30:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2054588519100645717",
+      "url": "https://x.com/jakubkrehel/status/2054588519100645717",
+      "handle": "jakubkrehel",
+      "name": "Jakub Krehel",
+      "text": "Introducing Interfaces\n\nA design engineering magazine about building great interfaces.\n\nA new issue is released every month covering topics across animation, typography, layout, color and everything else that makes an interface feel great.\n\nhttps://t.co/5i4Ab4kW3e https://t.co/KEwV8bcy78",
+      "time": "Wed May 13 15:44:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090817187900780961",
+      "url": "https://x.com/MengTo/status/2090817187900780961",
+      "handle": "MengTo",
+      "name": "Meng To",
+      "text": "I open-sourced ThreeUI, my library of three.js components and landing pages.\n\n160+ are free, and the tool is free too. It includes procedural 3D hero sections, icons, and motion designs. Copy the prompt or source, give it to your agent, then change the theme, lighting, motion or https://t.co/YagCLibnqu",
+      "time": "Fri Aug 21 15:03:57 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2084116197415772667",
+      "url": "https://x.com/DanKulkov/status/2084116197415772667",
+      "handle": "DanKulkov",
+      "name": "Dan Kulkov",
+      "text": "&gt; give claude code API access to Namecheap\n&gt; build new ios app\n&gt; claude buys domain\n-- name .app\n-- nameapp .com\n&gt; claude ships Astro landing page for new app\n&gt; claude publishes 30 SEO articles about your app\n-- Best X in 2026\n-- Competitor vs. X\n-- Competitor Alternatives\n&gt; https://t.co/oq5SPeMyHS",
+      "time": "Mon Aug 03 03:16:37 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082345566353215565",
+      "url": "https://x.com/Hartdrawss/status/2082345566353215565",
+      "handle": "Hartdrawss",
+      "name": "Harshil Tomar",
+      "text": "I found a site with 1000+ of the most beautiful landing pages on the internet.\n\nAnd it's completely FREE !\n\nEndless scroll of real live landing pages\nEvery style, every niche, every layout\nPure inspiration with no noise\n\nBookmark this. Open it every time you start a new project. https://t.co/r1AaAizdDC",
+      "time": "Wed Jul 29 06:00:45 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082051762111037841",
+      "url": "https://x.com/viktoroddy/status/2082051762111037841",
+      "handle": "viktoroddy",
+      "name": "Viktor Oddy",
+      "text": "Grok + Cursor is absolute beast for creating landing pages. It understands designs details and animations so well https://t.co/XnuHpYHvv8",
+      "time": "Tue Jul 28 10:33:17 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081983154940694997",
+      "url": "https://x.com/Hartdrawss/status/2081983154940694997",
+      "handle": "Hartdrawss",
+      "name": "Harshil Tomar",
+      "text": "I found a site with 900+ landing page examples from the best SaaS companies in the world.\n\nAnd it's completely FREE !\n\n&gt;Real pages from top SaaS products, not templates\n&gt;Filter by section type\n&gt;Steal what's already proven to convert\n\nBefore building any landing page, open this https://t.co/7WqKlKE1Hl",
+      "time": "Tue Jul 28 06:00:40 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075033876930724339",
+      "url": "https://x.com/the_cyw/status/2075033876930724339",
+      "handle": "the_cyw",
+      "name": "Peter Wang",
+      "text": "Jul 9\nI built a skill to let my Claude Code build premium landing pages like this in one shot. The 3 sites in the video are one-shot results, ~$10-15 each.\nRegister\n@higgsfield_ai\n, install the CLI and scroll-world skill, hand the rest to Claude Code.",
+      "time": "Jul 9",
+      "topic": "Design"
+    },
+    {
+      "id": "2064347877502030202",
+      "url": "https://x.com/adriankuleszo/status/2064347877502030202",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "We got our first serious lead from Dribbble 🎉\n\nTook roughly 7 weeks of daily posting.\n\nI'll schedule enough posts to last a whole year and will keep reporting back on the results every few weeks. https://t.co/E5zM5V3ngS",
+      "time": "Tue Jun 09 14:04:22 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079442389819605318",
+      "url": "https://x.com/bluemintues/status/2079442389819605318",
+      "handle": "bluemintues",
+      "name": "Blue Minutes",
+      "text": "'SPIDERMAN: BRAND NEW DAY' post credit scene leaked online \n\nNed's Spidey tracker unable to detect Spider-Man and says as he is no longer on Earth but in Space. Spider-Man will return in 'AVENGERS: DOOMSDAY' https://t.co/iQFrAJ26k4",
+      "time": "Tue Jul 21 05:44:34 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073398829328544117",
+      "url": "https://x.com/justinmfarrugia/status/2073398829328544117",
+      "handle": "justinmfarrugia",
+      "name": "Justin Farrugia",
+      "text": "everyone wants their brand to be feel like Apple\n\nvery few will commit to the paranoia of having zero tolerance for deviation of standards",
+      "time": "Sat Jul 04 13:29:37 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070311138966024533",
+      "url": "https://x.com/TweetsByTBI/status/2070311138966024533",
+      "handle": "TweetsByTBI",
+      "name": "The Brand Identity",
+      "text": "Gradients inspired by the unique beauty and meticulous craftsmanship of Japanese art and design, now conveniently cropped for your phone's wallpaper. https://t.co/uEWlfNCIC8",
+      "time": "Fri Jun 26 01:00:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069888353139626315",
+      "url": "https://x.com/Astryxdesign/status/2069888353139626315",
+      "handle": "Astryxdesign",
+      "name": "Astryx from Meta",
+      "text": "🚀 Introducing Astryx from Meta – an open source design system that’s AI fluent and fully customizable without dependencies. 150+ accessible components, brand-level theming, ship-ready templates, and a CLI. Built at Meta over 8 years, now yours.  Astryx Design → https://t.co/QpMfCIh3zc",
+      "time": "Wed Jun 24 21:00:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046273405859811717",
+      "url": "https://x.com/LumaLabsAI/status/2046273405859811717",
+      "handle": "LumaLabsAI",
+      "name": "Luma",
+      "text": "Luma\n@LumaLabsAI\n·\nApr 20\nDrop in the raw: clips, stills, PDFs, audio, or logos.   \n\nWrite a sentence. Then, Luma Agents get to work.\n\nStitching the cuts. Adding the audio. Applying the overlays. Locking the brand. Structuring the deck. Sealing the PDF. Moments later: a cinematic 16:9 video and a\nShow more\n19\n28\n350\n90K",
+      "time": "Apr 20",
+      "topic": "Design"
+    },
+    {
+      "id": "2070211830694510891",
+      "url": "https://x.com/raffichill/status/2070211830694510891",
+      "handle": "raffichill",
+      "name": "Raffi",
+      "text": "Today, we're excited to launch Zaro.\n\nWe couldn't grab the handle zaroai or getzaro but we did manage getzaroai and we found a variation of dots for our logo that we're pretty sure isn't a direct copy of someone else's logo.\n\nAsk everything. Do nothing. Connect anything.\n\nWe're",
+      "time": "Thu Jun 25 18:25:37 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2060508544957546736",
+      "url": "https://x.com/bnj/status/2060508544957546736",
+      "handle": "bnj",
+      "name": "Ben South",
+      "text": "Famous story about Jobs that I think is misunderstood:\n\nJobs hired Paul Rand (godfather of modern corporate logos) to design the NeXT logo\n\nWhen jobs asked for several option, Rand told him “No. I will solve your problem, and you will pay me…if you want options go talk to other",
+      "time": "Fri May 29 23:48:14 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2047688261653635557",
+      "url": "https://x.com/anishmoonka/status/2047688261653635557",
+      "handle": "anishmoonka",
+      "name": "Anish Moonka",
+      "text": "Look at almost any logo from ten years ago next to today’s version. The shine and depth are gone. BMW, Toyota, Pepsi, Burger King, even Twitter when it became X all stripped down to flat shapes. The new Xbox logo just reversed all of it.\n\nOlder logos had something physical about",
+      "time": "Fri Apr 24 14:45:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046492221927539183",
+      "url": "https://x.com/ianmiles/status/2046492221927539183",
+      "handle": "ianmiles",
+      "name": "Ian Miles",
+      "text": "Marc Andreessen just revealed the Elon Musk philosophy that completely broke his brain: \"The best product in the world shouldn't even need a logo.\"\n\nWe all know Elon is relentless about quality. As Marc puts it: \"Do you want the best car in the world or not, right? Like that's https://t.co/kUhHN3Rnx8",
+      "time": "Tue Apr 21 07:32:22 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2071520796745289988",
+      "url": "https://x.com/koenbok/status/2071520796745289988",
+      "handle": "koenbok",
+      "name": "Koen Bok",
+      "text": "Looks like we found a way to make the @framer agent 2x more token efficient (read: cheaper). I'm betting we'll get the price to basically free before the end of the year.",
+      "time": "Mon Jun 29 09:06:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070681023466422472",
+      "url": "https://x.com/adriankuleszo/status/2070681023466422472",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "Wireframe → Final design ✨ https://t.co/kVBvped2ka",
+      "time": "Sat Jun 27 01:30:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2054264701790421135",
+      "url": "https://x.com/emilkowalski/status/2054264701790421135",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "Emil Kowalski\n@emilkowalski\n·\nMay 12\nDon’t animate keyboard-initiated actions.\n\nAs an example, I use Raycast hundreds of times a day. If it animated every time I opened it, it would make it feel slow, delayed, and disconnected from my actions.\n\nBut there’s no animation at all. That’s the optimal experience.\n46\n76\n2.1K\n321K",
+      "time": "May 12",
+      "topic": "Design"
+    },
+    {
+      "id": "2075188252877672732",
+      "url": "https://x.com/i/status/2075188252877672732",
+      "handle": "",
+      "name": "",
+      "text": "New skill: /apple-design\n\nApple’s WWDC videos are a goldmine of knowledge. I’ve combed through my favorite ones and came up with 17 design and motion principles.\n\nUse them to review existing work or when working on something new to get it right.\n\nhttps://t.co/jCwhthpi20",
+      "time": "Thu Jul 09 12:00:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073489218781737176",
+      "url": "https://x.com/fedesanchez0/status/2073489218781737176",
+      "handle": "fedesanchez0",
+      "name": "Fede Sánchez",
+      "text": "Fede Sánchez\n@fedesanchez0\n·\nJul 4\nIf you want to see more of the work I did at\n\n@createwithplay\n, I added a 'Motion Sickness' toggle to my portfolio that autoplays all visible videos at once.\n\nSoon I'll add the mysterious and important work I'm doing at \n@BitrigApp\n.\nQuote\nAndreas Storm\n@avstorm\n·\nJun 29\nApple acquires Play. Design Mode in Xcode incoming.\n8\n1\n181\n18K",
+      "time": "Jul 4",
+      "topic": "Design"
+    },
+    {
+      "id": "2071515431765254185",
+      "url": "https://x.com/i/status/2071515431765254185",
+      "handle": "",
+      "name": "",
+      "text": "Motion design is finally having its moment 🥹 and i have a lot to share. \n\n1. Learn the principles, pick up any tool. your eyes will know good motion before your hands do.\n\nAnimations made in @LottielabHQ https://t.co/zUJsRb4k33",
+      "time": "Mon Jun 29 08:45:40 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2084345751266857079",
+      "url": "https://x.com/brian_lovin/status/2084345751266857079",
+      "handle": "brian_lovin",
+      "name": "Brian Lovin",
+      "text": "\"Did I cook??\"\n\n[picture of generic saas app sidebar]",
+      "time": "Mon Aug 03 18:28:47 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069126444585033749",
+      "url": "https://x.com/i/status/2069126444585033749",
+      "handle": "",
+      "name": "",
+      "text": "companies with take-home design exercises are missing out on top talent (and frankly wasting their time)\n\nthe best designers aren’t desperate and won’t spend a weekend working on your feature request \n\nmore junior-mid folks might, but the quality won’t be there\n\n- portfolio",
+      "time": "Mon Jun 22 18:32:41 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2055644411552272471",
+      "url": "https://x.com/moguzbulbul/status/2055644411552272471",
+      "handle": "moguzbulbul",
+      "name": "Oğuz B",
+      "text": "Oğuz B\n@moguzbulbul\n·\nMay 16\nAfter 10 years, I finally designed my portfolio. wdyt fellas\n\n\nhttp://\noguz.design\n44\n11\n502\n27K",
+      "time": "May 16",
+      "topic": "Design"
+    },
+    {
+      "id": "2067253344100561216",
+      "url": "https://x.com/garrytan/status/2067253344100561216",
+      "handle": "garrytan",
+      "name": "Garry Tan",
+      "text": "If you need a website, this is the best website creator on the planet: Ploy by Bryant Chou\n\nDrop everything and use this to improve your website now. A total redesign to your taste is at your fingertips. Try it with a side project and you'll bring it to your main project in 2",
+      "time": "Wed Jun 17 14:29:39 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2047373470867271685",
+      "url": "https://x.com/lil_dill/status/2047373470867271685",
+      "handle": "lil_dill",
+      "name": "Katie Dill",
+      "text": "A homepage isn't just a sales tool, it's a manifesto of a company's purpose and values. Feeling the full weight of that was definitely the hardest part of our recent redesign of the @stripe homepage. Loved diving into that journey with @aaron_epstein and @ycombinator.",
+      "time": "Thu Apr 23 17:54:08 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2053091112051450035",
+      "url": "https://x.com/i/status/2053091112051450035",
+      "handle": "",
+      "name": "",
+      "text": "After building 4 design systems since December — mostly for AI-first products evolving beyond basic MVPs — one thing I’ve realised is:\n\nPeople often underestimate how much (or how little) needs to go into color systems.\n\nNot every product needs an extensive palette from day one. https://t.co/jApYZr6JCq",
+      "time": "Sat May 09 12:34:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2085163855408214356",
+      "url": "https://x.com/shadcn/status/2085163855408214356",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "Alright. I want you to read this.\n\nEarlier today, I released a new component.\n\nWhat you see is the finished result.\n\nWhat you don’t see are the days of planning, research, testing, designing, simplifying, throwing ideas away, and trying again before I felt it was ready.\n\nWithin",
+      "time": "Thu Aug 06 00:39:38 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079609095079047494",
+      "url": "https://x.com/Jakubantalik/status/2079609095079047494",
+      "handle": "Jakubantalik",
+      "name": "Jakub Antalik",
+      "text": "Thinking Orbs, animated component library\n\n6 types, optimized for large and small sizes, light &amp; dark mode, playground, zero dependencies\n\nhttps://t.co/PdGxwi6Kws\nnpm install thinking-orbs\n\nCollaborated on this with @a_brinza  who did a lot of work https://t.co/08aFenh4wj",
+      "time": "Tue Jul 21 16:47:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090768637342740747",
+      "url": "https://x.com/shadcn/status/2090768637342740747",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "If you don't trust your agent to push to main, why should I trust it with my data?",
+      "time": "Fri Aug 21 11:51:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082519375194763675",
+      "url": "https://x.com/shadcn/status/2082519375194763675",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "Launching Copper, a Mac app for capturing things you want to keep and prompts you want to try next while working with AI.\n\nThe more I use AI, the more I find myself collecting little things I don't want to lose.\n\nYou're in ChatGPT and think, \"I'll need this later,\" but you don't https://t.co/RTmKFTAlP8",
+      "time": "Wed Jul 29 17:31:25 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2080259921816220118",
+      "url": "https://x.com/shadcn/status/2080259921816220118",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "This is indeed one of the most impressive registries I've seen. tbh I don't even know how half of this even work. congrats on the launch @davidhdev",
+      "time": "Thu Jul 23 11:53:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077996062384480268",
+      "url": "https://x.com/shadcn/status/2077996062384480268",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "shadcn\n@shadcn\n·\nJul 16\nfew weeks ago, Fable 5 was so advanced it needed the gov and had to be taken offline.\n\ntoday, we have access to arguably better models for $20/month.\n\ntook what? six weeks?\n365\n897\n23K\n872K",
+      "time": "Jul 16",
+      "topic": "Design"
+    },
+    {
+      "id": "2076040049926320186",
+      "url": "https://x.com/REMIX_KSA/status/2076040049926320186",
+      "handle": "REMIX_KSA",
+      "name": "Khalid 🅙",
+      "text": "Khalid 🅙\n@REMIX_KSA\n·\nJul 11\nأداة خطيرة للمطورين: Improve من shadcn\n\nتخلي أقوى موديل مثل Fable5 يراجع مشروعك ويطلع خطط تنفيذ دقيقة، ثم تسلّمها لموديل أرخص للتنفيذ.\n\nالتشغيل:\nnpx skills add shadcn/improve\n\nادخل مجلد المشروع وشغّل:\n/improve\nGitHub - shadcn/improve: Use your most capable model to audit your codebase and write plans for...\nFrom github.com\n3\n20\n300\n42K",
+      "time": "Jul 11",
+      "topic": "Design"
+    },
+    {
+      "id": "2073425845520150962",
+      "url": "https://x.com/shadcn/status/2073425845520150962",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "Jul 4\nWoah thank you for the incredible video\n@_remocn\nand\n@kapish_dima\n. Amazing project.\nQuote\nRemocn\n@_remocn\n·\nJul 4\nIntroducing shadcn/ui\nNot just a component library - a new way to build UIs\n→ 1M apps built with shadcn/ui\n→ 229 community registries\n→ 100K+ GitHub stars\nP.S. This isn't an official video - it's a tribute to @shadcn",
+      "time": "Jul 4",
+      "topic": "Design"
+    },
+    {
+      "id": "2071289256887058852",
+      "url": "https://x.com/shadcn/status/2071289256887058852",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "I didn't expect this tweet to be controversial. But here we are.\n\nOkay so look at the most popular apps you use every day. Now think about what they looked like two years ago vs today. \n\nThey're all converging on the same three panels. An explorer on the left. A chat in the",
+      "time": "Sun Jun 28 17:46:56 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2064671805856415997",
+      "url": "https://x.com/shadcn/status/2064671805856415997",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "shadcn\n@shadcn\n·\nJun 10\nReplying to \n@shadcn\nThe idea: use your smartest model for intelligence and cheaper models for execution.\n\nYou can run it across your whole codebase or on your current working branch.\n\nEvery plan comes with audit, discovery, scope, execution, testing and stop conditions.\n\nGitHub:\nShow more\nGitHub - shadcn/improve: Use your most capable model to audit your codebase and write plans for...\nFrom github.com\n15\n44\n937\n133K",
+      "time": "Jun 10",
+      "topic": "Design"
+    },
+    {
+      "id": "2048403149539709179",
+      "url": "https://x.com/markgurman/status/2048403149539709179",
+      "handle": "markgurman",
+      "name": "Mark Gurman",
+      "text": "Power On: Tim Cook leaves new CEO John Ternus with a tailwind of an unprecedented 10 new product categories launching in the next few years. Cook launched three since 2011. https://t.co/3pBxvqZAlK",
+      "time": "Sun Apr 26 14:05:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075567715788435524",
+      "url": "https://x.com/dariusdan/status/2075567715788435524",
+      "handle": "dariusdan",
+      "name": "Darius Dan",
+      "text": "Darius Dan\n@dariusdan\n·\nJul 10\nMy favourite isometric illustration I did.🩶\n49\n15\n684\n21K",
+      "time": "Jul 10",
+      "topic": "Design"
+    },
+    {
+      "id": "2049511566232650150",
+      "url": "https://x.com/i/status/2049511566232650150",
+      "handle": "",
+      "name": "",
+      "text": "this is a ridiculously simple design\n\nbut there are lot of little details that I like\n\nand even more than that I like the fact that Claude one-shotted it b/c it understands my system 😇 https://t.co/PcEKuLuJ7r",
+      "time": "Wed Apr 29 15:30:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048173386590048560",
+      "url": "https://x.com/i/status/2048173386590048560",
+      "handle": "",
+      "name": "",
+      "text": "The first casualty won’t be design. It’s the deliverable.\n\nState of Prototyping survey, March '26 (n=1,478):\n\n- 80.9% of design engineers spend the majority of their week vibe coding\n- 59% shipped their own internal tool in the last six months\n- 5 of the top 10 weekly tools are",
+      "time": "Sat Apr 25 22:52:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077051469480489464",
+      "url": "https://x.com/DataChaz/status/2077051469480489464",
+      "handle": "DataChaz",
+      "name": "Chaz Wargnier ☄️",
+      "text": "✅ Claude Code\n✅ Claude Cowork\n✅ Claude Design\n✅ Claude Finance\n✅ Claude Science\n✅ Claude Teacher\n⬜ Claude HR\n⬜ Claude Analytics\n⬜ Claude Marketing\n⬜ Claude Sales\n⬜ Claude Legal\n⬜ Claude R&amp;D\n⬜ Claude Procurement\n⬜ Claude Accounting\n⬜ Claude Engineering https://t.co/q522bSCgxk",
+      "time": "Tue Jul 14 15:23:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095602637013963225",
+      "url": "https://x.com/i/status/2095602637013963225",
+      "handle": "",
+      "name": "",
+      "text": "Cybercab UI is built on Unreal Engine. Tesla specifically credits Epic Games",
+      "time": "Thu Sep 03 19:59:37 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095998237362790454",
+      "url": "https://x.com/designerdaniyel/status/2095998237362790454",
+      "handle": "designerdaniyel",
+      "name": "Dan | D33",
+      "text": "Design and engineering will become 1 role",
+      "time": "Fri Sep 04 22:11:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2096245538039419108",
+      "url": "https://x.com/SaberNaeemi/status/2096245538039419108",
+      "handle": "SaberNaeemi",
+      "name": "Saber",
+      "text": "Inter font is so popular these days on @googlefonts. Designed by @rsms, did you know at the beginning it was launched under the name \"Interface\" before being renamed to \"Inter UI\" and eventually shortened to just \"Inter\"? https://t.co/aEUUhRRaTa",
+      "time": "Sat Sep 05 14:34:17 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095871268683759751",
+      "url": "https://x.com/shadcn/status/2095871268683759751",
+      "handle": "shadcn",
+      "name": "shadcn",
+      "text": "agents cheat too much for me to trust them with anything other than code right now.",
+      "time": "Fri Sep 04 13:47:04 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048132579099062313",
+      "url": "https://x.com/i/status/2048132579099062313",
+      "handle": "",
+      "name": "",
+      "text": "DESIGN: THE FIRST AI CASUALTY\n\nI'm increasingly sure that 2026 signals the end of product design as a full-fledged stand-alone function within companies. If so, it will be the first role / function to be eliminated by AI on a go-forward basis.\n\nInstead of hiring FT designers,",
+      "time": "Sat Apr 25 20:10:33 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091148898077188178",
+      "url": "https://x.com/berman66/status/2091148898077188178",
+      "handle": "berman66",
+      "name": "Andy Berman",
+      "text": "@raphaelschaad Here’s my real question: what does it mean for design? \n\nDoes product design still matter?",
+      "time": "Sat Aug 22 13:02:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2074510110089449975",
+      "url": "https://x.com/i/status/2074510110089449975",
+      "handle": "",
+      "name": "",
+      "text": "Four iOS apps.\nOne design language.\nZero subscriptions.\n\nVoid for writing.\nLoop for timing.\nProtocol for sound.\nStack for habits.\n\nNow available as a bundle. https://t.co/E40te7oal2",
+      "time": "Tue Jul 07 15:05:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073721340142424413",
+      "url": "https://x.com/i/status/2073721340142424413",
+      "handle": "",
+      "name": "",
+      "text": "Airpods Max micro-interactions\nMade with Figma &amp; Cursor.\n\nThoughts? https://t.co/vlEbRPeBc6",
+      "time": "Sun Jul 05 10:51:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2093460629206032521",
+      "url": "https://x.com/i/status/2093460629206032521",
+      "handle": "",
+      "name": "",
+      "text": "I am trying to replace every single thing I own with something I'll never have to buy again, I've been using an old cheap Gillette safety razor for about 5 years now.\n\nIdk if this is any good, but I got this Mühle Companion, the brand seems trusty and the thing looks sick did I https://t.co/nF2EuN5sX4",
+      "time": "Fri Aug 28 22:08:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091402259124900186",
+      "url": "https://x.com/i/status/2091402259124900186",
+      "handle": "",
+      "name": "",
+      "text": "One thing I hear almost nothing about these days: devs working with designers. Or, in general: about the importance of deliberate design / thoughtful UX in products.\n\nIf you work with designers as a dev: has it changed, from before? Is so, how?",
+      "time": "Sun Aug 23 05:48:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082192123395494236",
+      "url": "https://x.com/i/status/2082192123395494236",
+      "handle": "",
+      "name": "",
+      "text": "Shipped 12 brand new skills for https://t.co/RP4FIdUZHG today made out of the course’s content. Here are some of them:\n\n/motion-brief - asks you questions and comes back with a brief, properties to animate, timing, easing curve, etc, or advice to not animate at all. Similar to",
+      "time": "Tue Jul 28 19:51:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2087917528001794393",
+      "url": "https://x.com/brian_lovin/status/2087917528001794393",
+      "handle": "brian_lovin",
+      "name": "Brian Lovin",
+      "text": "First impressions of Grok Bot:\n\n- With Grok Bot you don't juggle threads, you juggle named/personified agents. This seems like a ~fine mental model: hire a team of specialists that can talk among themselves to get work done.\n\n- But this creates some problems when you want to https://t.co/0099oHGw5D",
+      "time": "Thu Aug 13 15:01:44 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2085118669609472397",
+      "url": "https://x.com/evilrabbit_/status/2085118669609472397",
+      "handle": "evilrabbit_",
+      "name": "Evil Rabbit",
+      "text": "Nikita has stepped back from leading Product at X. This is a great example of using a timeline to summarize your impact.\n\nTry Lifeline to build yours!\nhttps://t.co/m2LvgMdENw https://t.co/kDb6DOff1j",
+      "time": "Wed Aug 05 21:40:05 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2095053964186108277",
+      "url": "https://x.com/i/status/2095053964186108277",
+      "handle": "",
+      "name": "",
+      "text": "New Claude Fable 5.1 vs Design Agency\n\nIt's possible to achieve same quality as on 2nd image with Claude, but It will take much more time IMO. https://t.co/AOcFZEtpLK",
+      "time": "Wed Sep 02 07:39:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2091927158088183919",
+      "url": "https://x.com/katarinabatina/status/2091927158088183919",
+      "handle": "katarinabatina",
+      "name": "Katarina Batina",
+      "text": "The only wrong answer is to do nothing, that’s been my main message to the @shopify design team as AI shifts how we work. I enjoyed diving into this with @designerfund, especially as we invest in apprenticeships in a time when designers are becoming more capable and creative than",
+      "time": "Mon Aug 24 16:34:35 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2090747253694533643",
+      "url": "https://x.com/i/status/2090747253694533643",
+      "handle": "",
+      "name": "",
+      "text": "While I really like prototypes, because you can convey ideas easier by interacting with the real thing, it’s also important to know when not to do them. \n\nPrototypes have this flaw that because everything is already built, and it looks so real, people might assume that all the",
+      "time": "Fri Aug 21 10:26:04 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2082074453245379027",
+      "url": "https://x.com/maybepratikk/status/2082074453245379027",
+      "handle": "maybepratikk",
+      "name": "Pratik",
+      "text": "my client has spent $20k + working with me over the last few months.\n\nnot once did i hear,\n\"can we get a refund?\"\ninstead, the conversations were:\n\n\"let's build this next.\"\n\"can we improve this flow too?\"\n\"what if we redesign the entire thing?\"\n\nthat's probably the biggest https://t.co/THPz4sicPf",
+      "time": "Tue Jul 28 12:03:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081726294757196031",
+      "url": "https://x.com/i/status/2081726294757196031",
+      "handle": "",
+      "name": "",
+      "text": "My salary as a product designer:\n\nYear 1: $24K\nYear 2: $26K\nYear 3: $32K\nYear 4: $38K\nYear 5: $45K\n\nThen something kept nagging at me… that I should quit and start freelancing.\n\nSo I did.\n\nFreelancing slowly turned into an agency. And once the agency found its footing, we built",
+      "time": "Mon Jul 27 12:59:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2081698110795808938",
+      "url": "https://x.com/i/status/2081698110795808938",
+      "handle": "",
+      "name": "",
+      "text": "got influenced today\n\nngl they cooked on this one\n\nand this is what I mean when people talk about redesigning with agents in mind from the beginning. \n\ni just want to see more and more of these kinds of experiences where agents are first-class citizens. \n\neverything is made for",
+      "time": "Mon Jul 27 11:08:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2080337489647341852",
+      "url": "https://x.com/brian_lovin/status/2080337489647341852",
+      "handle": "brian_lovin",
+      "name": "Brian Lovin",
+      "text": "Liquid Glass is still too goopy, drawing attention to itself in annoying ways (like opening menus, or the way notifications appear in iOS 27). I want the OS to be quick and snappy and let me focus on my task/content, not draw attention to wobbly morph animations.",
+      "time": "Thu Jul 23 17:01:22 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2078426607975538728",
+      "url": "https://x.com/i/status/2078426607975538728",
+      "handle": "",
+      "name": "",
+      "text": "Just wrapped a landing page design+dev from our recent Full web design+dev project Lumtiv.\n\nHere is the first look 👇 https://t.co/pOhA1gPxmN",
+      "time": "Sat Jul 18 10:28:13 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2078191586215633295",
+      "url": "https://x.com/emilkowalski/status/2078191586215633295",
+      "handle": "emilkowalski",
+      "name": "Emil Kowalski",
+      "text": "Something I like to do recently is ask Fable to make me a skill out of someone’s publicly shared knowledge.\n\nIf someone writes about say marketing for developers, I send Fable a link to their articles and tell it to make me a skill out of it.\n\nThen before sending a marketing",
+      "time": "Fri Jul 17 18:54:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2065605098747879685",
+      "url": "https://x.com/i/status/2065605098747879685",
+      "handle": "",
+      "name": "",
+      "text": "BREAKING: the U.S. govt shut off Fable 5.\n\nOur design system agent will still run perfectly on Auto / Opus 4.8, and design system credits are still free until end of day today!",
+      "time": "Sat Jun 13 01:20:07 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2064734626287878619",
+      "url": "https://x.com/i/status/2064734626287878619",
+      "handle": "",
+      "name": "",
+      "text": "Introducing a Design System Agent, powered by Fable 5.\n\nSync your components, typography, spacing, colors, rules.\n\nShare with your team, design anything.\n\nWatch me change everything within Duolingo's design system on @magicpatterns: https://t.co/XQBDr31l2R",
+      "time": "Wed Jun 10 15:41:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2083142947978047937",
+      "url": "https://x.com/LeonardoAi/status/2083142947978047937",
+      "handle": "LeonardoAi",
+      "name": "Leonardo.Ai",
+      "text": "MiniMax H3 is on Leonardo.\n\nMost video models give you a clip. H3 gives you the clip and the soundtrack — with your character and voice locked in from refs. Expect:\n\n- Commercial-grade quality across ads, e-commerce, gaming &amp; UI\n- Best value in its class\n- One lightweight model, https://t.co/vubAYMu6Sk",
+      "time": "Fri Jul 31 10:49:16 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2074807281632612449",
+      "url": "https://x.com/i/status/2074807281632612449",
+      "handle": "",
+      "name": "",
+      "text": "Claude Fable 5 is actually beast for web design\n\n❤️‍🔥 Just recorded a full guide on how to Design &amp; Build Interactive Animated 3D websites with Claude Code + Fable 5 (0 Design + 0 Coding) https://t.co/LRdi79Kygz",
+      "time": "Wed Jul 08 10:46:18 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046778441320792310",
+      "url": "https://x.com/i/status/2046778441320792310",
+      "handle": "",
+      "name": "",
+      "text": "a designer on our team saw some ui in our app today that was unowned and not great, used image gen to riff on some ideas to improve it then dropped it into codex to build and submit a pr. fun new tool to add to the kit.",
+      "time": "Wed Apr 22 02:29:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2063655840910069838",
+      "url": "https://x.com/i/status/2063655840910069838",
+      "handle": "",
+      "name": "",
+      "text": "A directory of ui skills for design engineers.\n\nLink : https://t.co/DYeRfibUuq https://t.co/fhQpEk6Nfb",
+      "time": "Sun Jun 07 16:14:28 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2072311761273794686",
+      "url": "https://x.com/i/status/2072311761273794686",
+      "handle": "",
+      "name": "",
+      "text": "Design engineer tip:\n\nDon't block typing at the character limit. Block the submit.\n\nLet people finish their thought. https://t.co/vGR4NYE1hx",
+      "time": "Wed Jul 01 13:30:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069827742800253230",
+      "url": "https://x.com/i/status/2069827742800253230",
+      "handle": "",
+      "name": "",
+      "text": "FIGMA MOTION IS HERE \nFIGMA MOTION IS HERE \nFIGMA MOTION IS HERE \n\nLive from Config 2026 https://t.co/ut7OFVZKQS",
+      "time": "Wed Jun 24 16:59:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2065868921341632881",
+      "url": "https://x.com/i/status/2065868921341632881",
+      "handle": "",
+      "name": "",
+      "text": "Seems like @Zai_org actually took the criticism to heart. \n\nGLM 5.2 is:\n\n&gt; Notably faster than GLM 5.1\n&gt; I tested it with 6 bug fixes and an implementation on OpenCode; everything went through cleanly with solid planning.\n&gt; It's also good for DB and system design stuff when you",
+      "time": "Sat Jun 13 18:48:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048469272129933817",
+      "url": "https://x.com/i/status/2048469272129933817",
+      "handle": "",
+      "name": "",
+      "text": "There are two Designs. One of them is dead, the other is more alive than ever.\n\n1. Design as the production of visual assets is over soon. This is unfortunately 90% of design jobs in industry. We won’t even need agencies to create design systems like Gokul thinks - they will get",
+      "time": "Sun Apr 26 18:28:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2066940737011560652",
+      "url": "https://x.com/i/status/2066940737011560652",
+      "handle": "",
+      "name": "",
+      "text": "BREAKING: GLM-5.2 is now 1st on Design Arena.\n\nWith an Elo of 1360, GLM-5.2 has jumped ahead of the now unavailable Claude Fable 5. \n\nAnd it's open weights.\n\nThis is an improvement of 4 positions and 27 Elo points to achieve one of the highest Elo scores in our code categories https://t.co/7cYgVJwvXL",
+      "time": "Tue Jun 16 17:47:28 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045492112054165813",
+      "url": "https://x.com/i/status/2045492112054165813",
+      "handle": "",
+      "name": "",
+      "text": "Claude Design is insane.\n\n❤️‍🔥Just recorded a 18-min tutorial on how to build animated, award-winning websites with Claude Design + Opus 4.7! https://t.co/WnUvKYdKFj",
+      "time": "Sat Apr 18 13:18:17 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2077004650184581484",
+      "url": "https://x.com/i/status/2077004650184581484",
+      "handle": "",
+      "name": "",
+      "text": "واحد من مهاراتي هي Ai system design\nفا انا احدد الشكل حق الايجنت واجزائه واخلي الAI يبنيه وهلم جرًا بالتطوير\n\nبعدها اقول له اقترح حلول وجربها وسو بنش مارك مقابل السيستم ديزاين حقي\n\nالحمدلله للحين انا افوز اغلب الوقت لكن تفاجات اليوم بحل واحدة من اكبر المشاكل بالمنتج حقي من قبل",
+      "time": "Tue Jul 14 12:17:52 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075290218660298807",
+      "url": "https://x.com/i/status/2075290218660298807",
+      "handle": "",
+      "name": "",
+      "text": "I have been thinking about whether to comment on this. Not clear if Gal is serious, rage baiting, etc. Whatever the case, it has spread enough in the design community that I want to share some thoughts.\n\nThe psychological journey people go through with AI is quite fascinating to",
+      "time": "Thu Jul 09 18:45:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2074854464729629060",
+      "url": "https://x.com/i/status/2074854464729629060",
+      "handle": "",
+      "name": "",
+      "text": "It’s over. I’m quitting design.\n \nA client of mine just created a logo with Fable 5, and the result left me speechless.\n \nIt understood the brand story, values, audience, strategy, and turned all of it into a smart, minimal symbol. A genuinely brilliant concept. The kind of idea",
+      "time": "Wed Jul 08 13:53:47 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075016514860650685",
+      "url": "https://x.com/ctatedev/status/2075016514860650685",
+      "handle": "ctatedev",
+      "name": "Chris Tate",
+      "text": "Introducing Native SDK\n\nThe toolkit for building native apps\n\n→ Hot reload\n→ Markup + Zig\n→ Instant launch\n→ macOS, Windows and Linux\n→ GPU engine built from scratch\n→ Built-in design system and themes\n→ Custom components + design tokens https://t.co/UCm7S2bzwP",
+      "time": "Thu Jul 09 00:37:43 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2071993730886947015",
+      "url": "https://x.com/i/status/2071993730886947015",
+      "handle": "",
+      "name": "",
+      "text": "This might piss off a lot of you, especially designers and AI naysayers.\n\nAnd no, I’m not posting this for engagement. I’m just sharing something that’s been on my mind.\n\nI’m a big fan of great design, and recently I came across @adriankuleszo’s design exploration for Statiq. I https://t.co/iu1PFrz8e0",
+      "time": "Tue Jun 30 16:26:15 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2065086804173193323",
+      "url": "https://x.com/i/status/2065086804173193323",
+      "handle": "",
+      "name": "",
+      "text": "You spent months getting your brand right.\n\nThe logo. The colors. The type. The voice.\n\nThe kind of thing that quietly disappears the moment you start generating with AI.\n\nWe fixed that.\n\nIntroducing Brand Kit in ImagineArt.\nMake anything. Stay on-brand. https://t.co/hXFXTWccNX",
+      "time": "Thu Jun 11 15:00:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2079226033287344625",
+      "url": "https://x.com/i/status/2079226033287344625",
+      "handle": "",
+      "name": "",
+      "text": "Invite screen redesign 🔥\nBefore -&gt; After https://t.co/C15xVxqdPf",
+      "time": "Mon Jul 20 15:24:51 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2076823209589313910",
+      "url": "https://x.com/i/status/2076823209589313910",
+      "handle": "",
+      "name": "",
+      "text": "still sorta breaks my brain to see our models be good at design finally",
+      "time": "Tue Jul 14 00:16:53 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075628592583581839",
+      "url": "https://x.com/i/status/2075628592583581839",
+      "handle": "",
+      "name": "",
+      "text": "this still holds 5 months later. don't let the design fear mongering get to you",
+      "time": "Fri Jul 10 17:09:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2075221793925955897",
+      "url": "https://x.com/i/status/2075221793925955897",
+      "handle": "",
+      "name": "",
+      "text": "Emil has some of the best design engineering skills out there. Worth pairing with:\n\nEngineering skills\nhttps://t.co/Z1cydTOWXM\n\nAgent orchestration skills\nhttps://t.co/xx9yDVEzWn\n\nTogether they cover design engineering, software engineering, and agent workflows.\n\nAll free and",
+      "time": "Thu Jul 09 14:13:26 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2073277317464682723",
+      "url": "https://x.com/i/status/2073277317464682723",
+      "handle": "",
+      "name": "",
+      "text": "If you think codex sucks at design, try \"use imagegen to re-imagine this design and implement that\".",
+      "time": "Sat Jul 04 05:26:46 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2072728782801142243",
+      "url": "https://x.com/i/status/2072728782801142243",
+      "handle": "",
+      "name": "",
+      "text": "The Design Talent War has expanded from companies to countries.",
+      "time": "Thu Jul 02 17:07:05 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2071945191737438217",
+      "url": "https://x.com/pierscowburn/status/2071945191737438217",
+      "handle": "pierscowburn",
+      "name": "Piers Cowburn",
+      "text": "3D extrusion shader in @figma.\n\nDraw content inside a frame with the shader applied and it'll be transformed into 3D live as you're drawing. Stack with other shaders and animate to create 3D animations.\n\nClone this file to grab the shader! https://t.co/8QgYS0ZOrL https://t.co/CZrd1IZ6Jp",
+      "time": "Tue Jun 30 13:13:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2071982730787586247",
+      "url": "https://x.com/i/status/2071982730787586247",
+      "handle": "",
+      "name": "",
+      "text": "Fixing @openclaw's mobile app design 👇 https://t.co/I99JpqaPwp",
+      "time": "Tue Jun 30 15:42:33 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2071651083479371972",
+      "url": "https://x.com/i/status/2071651083479371972",
+      "handle": "",
+      "name": "",
+      "text": "Apple acquires Play. Design Mode in Xcode incoming. https://t.co/vzcQfHLHPj",
+      "time": "Mon Jun 29 17:44:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069822106876137720",
+      "url": "https://x.com/zoink/status/2069822106876137720",
+      "handle": "zoink",
+      "name": "Dylan Field",
+      "text": "For years, the design industry has talked about \"design vs code\"\n\nAnd tools (including Figma!) have forced a choice.\n\nBut this is a false debate. Code isn't the opposite of design. Code is a material for design.\n\nSo we're bringing code to the Figma canvas with Code Layers. https://t.co/kt9NFIU7jG",
+      "time": "Wed Jun 24 16:37:00 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2070151158795030560",
+      "url": "https://x.com/justinmfarrugia/status/2070151158795030560",
+      "handle": "justinmfarrugia",
+      "name": "Justin Farrugia",
+      "text": "this launch is great\n\nbut after 6 months of working mostly in Claude Code and a terminal, I'm not sure I need an abstraction or prototype layer anymore\n\nI still think the canvas is here to stay\n\nbut for a lot of work now, code feels like the design file",
+      "time": "Thu Jun 25 14:24:32 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069831667397886362",
+      "url": "https://x.com/figma/status/2069831667397886362",
+      "handle": "figma",
+      "name": "Figma",
+      "text": "Live from Config: Meet Code Layers, bringing the full power of code directly onto the Figma canvas https://t.co/gLNk8mETYv",
+      "time": "Wed Jun 24 17:14:59 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2069742622252445866",
+      "url": "https://x.com/i/status/2069742622252445866",
+      "handle": "",
+      "name": "",
+      "text": "I’ve been tinkering with some new skills for my skills repo over the weekend, and it seems like there’s so much untapped potential for design engineering skills.   \n\n/emil-design-eng skill can already help you a ton, and it’s doing more than 100k installs already, but there’s",
+      "time": "Wed Jun 24 11:21:09 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2068312466103107640",
+      "url": "https://x.com/i/status/2068312466103107640",
+      "handle": "",
+      "name": "",
+      "text": "تكلم مع الايجنت حقك.\n\nافتح كوديكس، اضغط علامة المايك، تكلم وقول شعورك عن الميزة الحالية وكيف تبيها تكون وليش هي مهمة وكيف المفروض تكون الخ...\n\nبيرجع لك بجواب كمل سوالف معه، عطه وصول للويب، عطه @Context7AI وعطه سكلز مثل Product Design وحاول تخليه يفكر بكل الجوانب بشكل مستميت لأن https://t.co/3jDUeA13Wt",
+      "time": "Sat Jun 20 12:38:13 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067635319135232093",
+      "url": "https://x.com/i/status/2067635319135232093",
+      "handle": "",
+      "name": "",
+      "text": "Fluid transitions are one of those things that looks better in the design process than in actual use. \n\nOne recommendation if you do these - store a cookie called transitionCount.\n\nSet your transition duration and distance to x/tC. Transitions will get snappier as a user uses.",
+      "time": "Thu Jun 18 15:47:29 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067587483957887011",
+      "url": "https://x.com/i/status/2067587483957887011",
+      "handle": "",
+      "name": "",
+      "text": "Means &amp; Methods is now live on https://t.co/51EnluPYHn. \n\nA collection of practical techniques to achieve excellence in interface design, covering 100+ topics across 11 chapters, with plenty of interactive examples and code.\n\nNew members welcome; enjoy! https://t.co/3vgVLpBWrd",
+      "time": "Thu Jun 18 12:37:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067410003049201833",
+      "url": "https://x.com/i/status/2067410003049201833",
+      "handle": "",
+      "name": "",
+      "text": "both v0 and Claude Design introduced layer lists today\n\npretty soon we'll be iterating in fully interactive code directly on an infinite canvas\n\nand then there will be little point in drawing a line between design tools and coding tools",
+      "time": "Thu Jun 18 00:52:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067225385117655188",
+      "url": "https://x.com/i/status/2067225385117655188",
+      "handle": "",
+      "name": "",
+      "text": "هنا Open Design Slides\n\nمستودع قوالب العروض التقديمية…\n\nسوق جديد ينشط سريعاً",
+      "time": "Wed Jun 17 12:38:33 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2067221569907065058",
+      "url": "https://x.com/i/status/2067221569907065058",
+      "handle": "",
+      "name": "",
+      "text": "Introducing Open Design Slides.\n\n80+ beautiful slide templates for your next deck.\n\n30 new templates added. 50 existing templates refreshed.\n\nLess time formatting. More time shaping your story. https://t.co/K78IULd6wk",
+      "time": "Wed Jun 17 12:23:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2066307498416726118",
+      "url": "https://x.com/i/status/2066307498416726118",
+      "handle": "",
+      "name": "",
+      "text": "There’s no way people are still treating the design process like this 😭",
+      "time": "Sun Jun 14 23:51:12 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2066197488437219378",
+      "url": "https://x.com/i/status/2066197488437219378",
+      "handle": "",
+      "name": "",
+      "text": "wireframe -&gt; design https://t.co/KfHRfG4Dnr",
+      "time": "Sun Jun 14 16:34:03 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2016186974579916921",
+      "url": "https://x.com/ridd_design/status/2016186974579916921",
+      "handle": "ridd_design",
+      "name": "Ridd 🤿",
+      "text": "at this point I'll put the Dive Talent Network up against any design recruiter in the world\n\nthe caliber of listeners is bananas 🍌\n\nhttps://t.co/dFSR4rHsOj https://t.co/fK973xYctR",
+      "time": "Tue Jan 27 16:30:08 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2060106260209627595",
+      "url": "https://x.com/i/status/2060106260209627595",
+      "handle": "",
+      "name": "",
+      "text": "How do you measure Design productivity? \n\nThe best I can do is \"Overall PRs of the team / Design IC headcount.\"\n\nAny other means of measuring productivity? I'm interested only in measuring productivity, not quality (I have plenty of ways to measure that).",
+      "time": "Thu May 28 21:09:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2059074835280785764",
+      "url": "https://x.com/i/status/2059074835280785764",
+      "handle": "",
+      "name": "",
+      "text": "Ferrari's Chief Designer Officer Flavio Manzoni explains the design of the Ferrari Luce EV:\n\n\"Normally, when we design another type of Ferrari in terms of aerodynamics, the main objective is the downforce...The [main objective for an EV] is the drag coefficient. The parameters https://t.co/JEZkKM8SWb",
+      "time": "Tue May 26 00:51:11 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2058920192265052649",
+      "url": "https://x.com/i/status/2058920192265052649",
+      "handle": "",
+      "name": "",
+      "text": "Great account if you want to get into the weeds of AI compute and chip design!",
+      "time": "Mon May 25 14:36:41 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2057061739464704343",
+      "url": "https://x.com/i/status/2057061739464704343",
+      "handle": "",
+      "name": "",
+      "text": "إزاي تقدر تعمل Perfecting Design Reviews Like a Pro\n\nكتير من مراجعات التصميم Design Reviews بتضعف لأنها بتبدأ من الشكل الخارجي مباشرة. حد يبص على الشاشة ويقول “شكلها حلو”، “حاسسها فاضية”، “ممكن نخليها مودرن أكتر؟”، أو “مش حابب اللون ده”. المشكلة مش إن التعليقات دي دايمًا غلط، لكن https://t.co/3PCvHb8TdI",
+      "time": "Wed May 20 11:31:51 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2056763786359624090",
+      "url": "https://x.com/i/status/2056763786359624090",
+      "handle": "",
+      "name": "",
+      "text": "Kate Bergeron, a John Ternus deputy who has long led Product Design, is moving up to run Product Reliability for all Apple devices. That’s the prior role of Tom Marieb, the new head of all hardware who is replacing Ternus.",
+      "time": "Tue May 19 15:47:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2056763371555557689",
+      "url": "https://x.com/i/status/2056763371555557689",
+      "handle": "",
+      "name": "",
+      "text": "NEW: Apple is shaking up its hardware engineering ranks, changing its management of Product Design and expanding the roles of several key silicon and hardware leaders. https://t.co/uyJfRGkXqm",
+      "time": "Tue May 19 15:46:15 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2054291387873390773",
+      "url": "https://x.com/i/status/2054291387873390773",
+      "handle": "",
+      "name": "",
+      "text": "Design systems hold you back",
+      "time": "Tue May 12 20:03:28 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "1980985237950665038",
+      "url": "https://x.com/i/status/1980985237950665038",
+      "handle": "",
+      "name": "",
+      "text": "Since 2022, I’ve built design systems of all scales and sizes for Salesforce, React, Angular, Vue, and briefly for iOS — across a wide range of web, tablet, and mobile applications.\n\nHere’s a little BTS sneak peek into the style guides I have built over the years. https://t.co/waPx06Uk8D",
+      "time": "Wed Oct 22 13:11:00 +0000 2025",
+      "topic": "Design"
+    },
+    {
+      "id": "2049875406719959269",
+      "url": "https://x.com/i/status/2049875406719959269",
+      "handle": "",
+      "name": "",
+      "text": "Today, we're thrilled to announce the @a16z Design Engineer Fellowship!\n\nA new 8-week cohort of AI-native design leaders who have absorbed engineering into their craft and are thinking in systems, not screens.\n\nWith world-class design leaders like @benjitaylor, @JohnPhamous, https://t.co/HL5tz6gfhV",
+      "time": "Thu Apr 30 15:35:56 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048218549207052507",
+      "url": "https://x.com/i/status/2048218549207052507",
+      "handle": "",
+      "name": "",
+      "text": "Disagree. Designers are taking additional pm and eng responsibilities. A number of my designer friends (L6+) have transitioned to PM or Design engineer roles. Those roles cannot be filled by vanilla eng or PM candidates. The first casualty should be PM roles in big tech. A vast",
+      "time": "Sun Apr 26 01:52:10 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2048065890760184080",
+      "url": "https://x.com/i/status/2048065890760184080",
+      "handle": "",
+      "name": "",
+      "text": "A common dynamic I observe with AI: it feels most impressive when you don’t know much about the subject, don’t care or don’t have a clear idea of what the you want.\n\nThis applies across design, code, legal, and more. If I don’t know code very well, every piece of code it writes",
+      "time": "Sat Apr 25 15:45:34 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046624729403142320",
+      "url": "https://x.com/i/status/2046624729403142320",
+      "handle": "",
+      "name": "",
+      "text": "Today, we’re open-sourcing the draft specification for DESIGN.md, so it can be used across any tool or platform. We’re also adding new capabilities.\n\nDESIGN.md lets you easily export and import your design rules from project to project. Instead of guessing intent, agents know https://t.co/lTSaq23jfd",
+      "time": "Tue Apr 21 16:18:54 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046407588556775855",
+      "url": "https://x.com/i/status/2046407588556775855",
+      "handle": "",
+      "name": "",
+      "text": "Making free tools for the design community is one of the highest forms of professional generosity I’ve ever seen. Josh keeps setting the bar",
+      "time": "Tue Apr 21 01:56:04 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046388725912076760",
+      "url": "https://x.com/i/status/2046388725912076760",
+      "handle": "",
+      "name": "",
+      "text": "Pica is a fully native app for managing your fonts on MacOS. \n\nOrganize into collections, test color themes and logos, watch folders, manage what's installed, and much more.\n\nAvailable for free at https://t.co/8CqZi0hyIO https://t.co/xOzSXoYzwS",
+      "time": "Tue Apr 21 00:41:06 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045356057132937616",
+      "url": "https://x.com/i/status/2045356057132937616",
+      "handle": "",
+      "name": "",
+      "text": "I’m from a generation that has seen and adapted to many design tools over the past 20 years: starting with Microsoft FrontPage (yeah), Dreamweaver (yup), Photoshop, Fireworks, Sketch, Adobe XD, and probably even Claude Design.\n\nMy advice: stay tool-agnostic. Don’t get attached to",
+      "time": "Sat Apr 18 04:17:39 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045239193971179851",
+      "url": "https://x.com/i/status/2045239193971179851",
+      "handle": "",
+      "name": "",
+      "text": "This is really neat but it’s not a design tool as much as it’s a design _production_ tool.\n\nThe practice of design is mostly about what comes before production. \n\nThere’s no doubt in my mind that all parts of software production will become automated very soon. Writing code,",
+      "time": "Fri Apr 17 20:33:17 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045186427491930523",
+      "url": "https://x.com/i/status/2045186427491930523",
+      "handle": "",
+      "name": "",
+      "text": "very cool to see. I gave it a quick test - provided an app design mock of mine and asked it to create it in swiftui (i know this isn't what you'd usually do with it..)\n\nit created a web based version that missed a lot of details:\n- text weights and sizes all over the place and",
+      "time": "Fri Apr 17 17:03:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045168742846341370",
+      "url": "https://x.com/i/status/2045168742846341370",
+      "handle": "",
+      "name": "",
+      "text": "can someone explain to me why everyone thinks an ai lab made up entirely of engineers is going to build a better design product than a company who has lived and breathed the needs of designers for a decade",
+      "time": "Fri Apr 17 15:53:20 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045162321589252458",
+      "url": "https://x.com/i/status/2045162321589252458",
+      "handle": "",
+      "name": "",
+      "text": "🧵 My tips for getting the best results out of Claude Design! I’m on the verticals team at Anthropic which means I serve 7 different products. Claude Design makes it possible!\n1. Set up your design system and your core screens. An hour of setup and refinement here is worth it",
+      "time": "Fri Apr 17 15:27:49 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044919594867978721",
+      "url": "https://x.com/i/status/2044919594867978721",
+      "handle": "",
+      "name": "",
+      "text": "Best design team in the world.",
+      "time": "Thu Apr 16 23:23:18 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044880925561851951",
+      "url": "https://x.com/i/status/2044880925561851951",
+      "handle": "",
+      "name": "",
+      "text": "We recently shipped Shopify Design.    \nHere's a technical breakdown of how I built it. 🧵 https://t.co/9MjgwSFqV8",
+      "time": "Thu Apr 16 20:49:39 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044459837598404973",
+      "url": "https://x.com/i/status/2044459837598404973",
+      "handle": "",
+      "name": "",
+      "text": "Ferrari has released a new video of the interior for its first ever all-electric car, called the Ferrari Luce.\n\nIt was designed with Apple's former head of design, Jony Ive, who recently said \"a large touchscreen doesn't work in a car.\"\n\nCar info:\n• Four-door four-seater\n• 122 https://t.co/jiYUIca5Ax",
+      "time": "Wed Apr 15 16:56:24 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044091760628863106",
+      "url": "https://x.com/i/status/2044091760628863106",
+      "handle": "",
+      "name": "",
+      "text": "I finally have this review coming soon, but Dell's 2026 XPS 14 is quite possibly the best laptop I've ever used. \n\nLove the keyboard, touchpad, build quality, design, and this is the tandem OLED model with Intel Core Ultra X7 358H, 23GB, and 1TB SSD, which is 🔥\n\nThe only thing I https://t.co/Bh47V1vOw7",
+      "time": "Tue Apr 14 16:33:47 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2049537964980728255",
+      "url": "https://x.com/i/status/2049537964980728255",
+      "handle": "",
+      "name": "",
+      "text": "we made a skill to help coding agents + humans write &amp; design in the vercel way\n\n- how to write and use our design system\n- consistent terminology and workflows\n- clear &amp; concise writing https://t.co/YSLrYoOxnm",
+      "time": "Wed Apr 29 17:15:04 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046982383430496444",
+      "url": "https://x.com/i/status/2046982383430496444",
+      "handle": "",
+      "name": "",
+      "text": "Imagine every pixel on your screen, streamed live directly from a model. No HTML, no layout engine, no code. Just exactly what you want to see.\n\n@eddiejiao_obj, @drewocarr and I built a prototype to see how this could actually work, and set out to make it real. We're calling it https://t.co/C4BEi1lse8",
+      "time": "Wed Apr 22 16:00:05 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2078447867795238999",
+      "url": "https://x.com/SubhanHQ/status/2078447867795238999",
+      "handle": "SubhanHQ",
+      "name": "Kiyotaka",
+      "text": "Introducing Amicro.\n\nA curated library of premium micro-interactions and transition components for React.\n\nAdd beautiful card hovers, button interactions, and seamless transitions to your app with a single CLI command. ✨\n\nOpen source.\n\nTry it: https://t.co/2QtGnxtcZb https://t.co/RNQnnoJZHa",
+      "time": "Sat Jul 18 11:52:42 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044452464724967550",
+      "url": "https://x.com/sundarpichai/status/2044452464724967550",
+      "handle": "sundarpichai",
+      "name": "Sundar Pichai",
+      "text": "Introducing Gemini on Mac.\n\nIt’s the first time we’re bringing the @Geminiapp to desktop. The team built this initial release with @Antigravity, and it went from an idea to a native Swift app prototype in a few days.\n\nMore features on the way! https://t.co/YRy0Pqq6zo",
+      "time": "Wed Apr 15 16:27:06 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2054259408759030125",
+      "url": "https://x.com/i/status/2054259408759030125",
+      "handle": "",
+      "name": "",
+      "text": "POV: Product Designers after watching this right now: https://t.co/eKN7jqFzF9",
+      "time": "Tue May 12 17:56:23 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2051666230663102799",
+      "url": "https://x.com/i/status/2051666230663102799",
+      "handle": "",
+      "name": "",
+      "text": "JUST IN: Coinbase to test AI-native “one-person teams” that combine engineering, design, &amp; product roles.",
+      "time": "Tue May 05 14:12:02 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2044110429027484117",
+      "url": "https://x.com/garrytan/status/2044110429027484117",
+      "handle": "garrytan",
+      "name": "Garry Tan",
+      "text": "Just shipped in GStack today: our skills now have greatly upgraded user experience (UX) capabilities augmented by Steve Krug's principles from \"Don't Make Me Think\" https://t.co/lbs5XCtlM5",
+      "time": "Tue Apr 14 17:47:58 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2045806943294357734",
+      "url": "https://x.com/adriankuleszo/status/2045806943294357734",
+      "handle": "adriankuleszo",
+      "name": "Adrian",
+      "text": "Keep hearing that Dribbble still works for some studios, so I scheduled 77 daily posts just to test it. \n\nWill report back 🫡 https://t.co/0FDhmZev0f",
+      "time": "Sun Apr 19 10:09:19 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2088944759729476039",
+      "url": "https://x.com/leobenzoni/status/2088944759729476039",
+      "handle": "leobenzoni",
+      "name": "leo",
+      "text": "Just made claude spin up 8 different logo entrance animation to test different ideas directly inside Figma. \n\nNo one is already perfect but at least i have something on paper to start playing with. https://t.co/PAN4uNoZUC",
+      "time": "Sun Aug 16 11:03:36 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2047443739984175294",
+      "url": "https://x.com/CultureCrave/status/2047443739984175294",
+      "handle": "CultureCrave",
+      "name": "Culture Crave 🍿",
+      "text": "The new Xbox logo 🟢 https://t.co/XlujVKUvvv",
+      "time": "Thu Apr 23 22:33:21 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2094482968576164271",
+      "url": "https://x.com/dariusdan/status/2094482968576164271",
+      "handle": "dariusdan",
+      "name": "Darius Dan",
+      "text": "I'm the first on the popular page https://t.co/25VMxLYJJn 🥇👀😁. https://t.co/v4ON6FBGuQ",
+      "time": "Mon Aug 31 17:50:27 +0000 2026",
+      "topic": "Design"
+    },
+    {
+      "id": "2046180792074965473",
+      "url": "https://x.com/chalaska/status/2046180792074965473",
+      "handle": "chalaska",
+      "name": "Chris Halaska",
+      "text": "The role of a designer is slowly changing to explaining why we shouldn't build this AI prototype a team-member created.",
+      "time": "Mon Apr 20 10:54:51 +0000 2026",
+      "topic": "Design"
+    }
+  ]
+}

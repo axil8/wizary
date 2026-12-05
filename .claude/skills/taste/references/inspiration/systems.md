@@ -1,0 +1,24 @@
+# Reference systems — take / ignore
+
+Structure, contracts and discipline are transferable. Palettes, radii and fonts are not.
+
+| System | Type | Take | Ignore |
+|---|---|---|---|
+| **Vercel design.md** (vercel.com/design.md) | Agent contract as a single public file + a published CSS class API | Reader's job first; priority order when requirements conflict; four passes (frame → compose → visual system → inspect privately); the explicit *reject generated-design reflexes* list; "don't compensate with sterile anti-design." Ship a `DESIGN.md` per repo the same way. | Geist, report-page specifics |
+| **getdesign.md analyses** (Airbnb, Stripe, Raycast, Cursor — in this folder) | Reverse-engineered DESIGN.md with YAML tokens + prose | The *shape* of a good DESIGN.md: frontmatter tokens (colors, typography, rounded, spacing, components) then Overview / Colors / Typography / Layout / Elevation / Components / Responsive / Known Gaps. The honesty of "Known Gaps." | Their values |
+| **Airbnb** | Photo-led marketplace | Single accent used scarcely; modest display weights because photography carries weight; one shadow tier; "open hero, dense grid"; loudest type reserved for the trust number | Rausch, Cereal |
+| **Stripe** | Type-led fintech | Numeric typography, tabular figures, calm dashboards, gradient reserved for brand moments only | Purple |
+| **Raycast** / **Linear** | Dark-first product + marketing | Dense keyboard-first UI, restraint, product-as-hero screenshots, no animation on frequent actions, icon craft (@Griveau) | Palette |
+| **Cursor** | Editorial marketing | Composition variety, product screenshots as imagery, quiet type | — |
+| **Family** (benji.org/family-values) | Interaction philosophy | Simplicity, Fluidity, Delight; Gradual Revelation, Contextual Continuity, Selective Emphasis — see `family-values` skill | — |
+| **Emil Kowalski** (emilkowal.ski/skill) | Design-engineering polish | Animation decision framework, component feedback, origin-aware, transform/opacity, reduced-motion, review checklist — installed as all 15 skills from emilkowalski/skills | — |
+| **Untitled UI** | Figma kit + React lib | Variable/token *architecture in Figma*, layer naming, variant matrix discipline, Figma↔code token pairing at kit scale — the model for the studio kit's Figma side | Its look (generic SaaS) |
+| **Uber Base** | Mobile mobility DS | Exhaustive component states, dense mobile patterns, primitives → theme → overrides model (one component, many themes) — the model for studio theming | Web-heavy parts |
+| **shadcn/ui** (now on Base UI) | Registry + CLI + rules | "Existing components first, built-in variants first, semantic colors only"; private registry pattern so agents can `add` from *our* kit; behavior primitives worth reusing | Default visuals — every one must be rebound to system tokens |
+| **Astryx** (Meta) | AI-native React DS, 170+ comps, MCP + CLI | Agent contract (manifest, search/get via MCP, dense docs); theme-via-variable-cascade = system modes; template layer (dashboard/settings/forms) | React 19 / StyleX stack unless chosen; beta |
+| **Beautiful UI** (beautifului.dev) | AI-native primitives | Loading with elapsed time, thinking traces, streaming with sources, approval cards, tool chips, task rows, diff tables, recommendation cards with confidence — the vocabulary for any AI surface | Copy-paste visuals |
+| **Apple HIG** (via `apple-ui-designer`, `apple-design`) | Native iOS | Native controls for input/nav, SF optical sizing, materials for overlays, springs for gestures, "feels inevitable" | Making everything look like Settings.app |
+| **21st.dev** (CLI `npx @21st-dev/cli`; skills `21st-ui-explore/build/review`, `21st-cli-use`, `21st-registry`, `21st-design-sync`, `21st-ai`) | Community registry + AI generation, shadcn-shaped | Grounded inspiration for directions; pull behavior/structure from registry items; publish the **studio kit** to a private 21st team library once graduated (`21st-registry`) so `npx shadcn add` works against *our* kit | Community visuals as-is — every pulled item is rebound to system tokens |
+| **RewampUI** | Copy-paste React effects library (CLI `npx rewampui add`) | The *effect vocabulary* — what a caustic background, a liquid cursor, a morphing capsule or a kinetic headline actually costs to build; Tailwind-4 CSS-variable theming that maps onto our tokens | Its aesthetic as a system: these are ornaments. One per surface, never the structure. Rebind every color to system tokens |
+| **Mobbin** | Screens corpus | Flow structure, states, empty/onboarding patterns per category — boards in `spine/systems/studio/references/mobbin-boards.md` | Colors, type, radius, LTR |
+| **Tools:** Figma MCP + skills, figma-console-mcp (token export/sync, audits), Code Connect, DTCG JSON | Pipeline | Figma ↔ code token sync; agents only emit what verifiably exists (v0 grounding principle) | — |
