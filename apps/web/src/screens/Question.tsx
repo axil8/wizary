@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ScorePicker } from './Mock';
-import type { QuestionDetail } from '@wizary/shared';
+import { ROUND_AR, type QuestionDetail } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { S } from '../lib/strings';
@@ -112,7 +112,7 @@ function QuestionBody({ q }: { q: QuestionDetail }) {
           {q.sourceKind === 'sample' && <SampleBadge />}
           {q.year && (
             <span className="badge badge-neutral">
-              <Num>{q.year}</Num> · {q.round === 2 ? 'الدور الثاني' : 'الدور الأول'}
+              <Num>{q.year}</Num> · {q.round ? ROUND_AR[q.round] : ''}
             </span>
           )}
         </div>

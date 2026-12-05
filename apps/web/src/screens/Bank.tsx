@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { QuestionSummary, Topic } from '@wizary/shared';
+import { ROUND_AR, stageAr, type ExamSubject, type QuestionSummary, type Topic } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { S } from '../lib/strings';
@@ -8,6 +8,7 @@ import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Marks, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
 
 type TopicWithCount = Topic & { questionCount: number };
+type ExamWithCount = ExamSubject & { questionCount: number };
 
 /** First line of the statement only, so rows stay one idea tall. */
 function firstLine(md: string) {
@@ -18,8 +19,17 @@ export function Bank({ search }: { search: string }) {
   const params = new URLSearchParams(search);
   const chapter = params.get('chapter');
   const topic = params.get('topic');
-  const topics = useApi<{ topics: TopicWithCount[] }>('/api/topics');
-  const qs = useApi<{ questions: QuestionSummary[] }>(`/api/questions${topic ? `?topic=${encodeURIComponent(topic)}` : chapter ? `?chapter=${chapter}` : ''}`);
+  // Which exam (stage × branch × subject). Only live subjects with questions are offered; the first one is the default.
+  const exams = useApi<{ exams: ExamWithCount[] }>('/api/exams');
+  const offered = useMemo(() => (exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0), [exams.data]);
+  const exam = offered.find((e) => e.id === params.get('exam'))?.id ?? offered[0]?.id ?? null;
+  const ready = exams.state !== 'loading';
+  const q = new URLSearchParams();
+  if (exam) q.set('exam', exam);
+  if (topic) q.set('topic', topic);
+  else if (chapter) q.set('chapter', chapter);
+  const topics = useApi<{ topics: TopicWithCount[] }>(ready ? `/api/topics${exam ? `?exam=${exam}` : ''}` : null);
+  const qs = useApi<{ questions: QuestionSummary[] }>(ready ? `/api/questions${q.size ? `?${q}` : ''}` : null);
 
   const chapters = useMemo(() => {
     const m = new Map<number, string>();
@@ -34,12 +44,29 @@ export function Bank({ search }: { search: string }) {
       .filter((g) => g.items.length > 0);
   }, [qs, topics]);
 
-  const setChapter = (c: number | null) => navigate(c ? `/bank?chapter=${c}` : '/bank', { replace: true });
+  const go = (next: { exam?: string | null; chapter?: number | null }) => {
+    const p = new URLSearchParams();
+    const e = next.exam !== undefined ? next.exam : exam;
+    if (e && e !== offered[0]?.id) p.set('exam', e);
+    if (next.chapter) p.set('chapter', String(next.chapter));
+    navigate(p.size ? `/bank?${p}` : '/bank', { replace: true });
+  };
+  const setChapter = (c: number | null) => go({ chapter: c });
 
   return (
     <>
       <AppBar title={S.bankTitle} />
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
+        {offered.length > 1 && (
+          <div className="chips" role="toolbar" aria-label="المادة">
+            {offered.map((e) => (
+              <button key={e.id} className="chip" aria-pressed={exam === e.id} onClick={() => go({ exam: e.id, chapter: null })}>
+                {stageAr(e.stage, e.branch)} · {e.nameAr}
+              </button>
+            ))}
+          </div>
+        )}
+        {exams.state === 'error' && <ErrorState error={exams.error} onRetry={exams.reload} />}
         <div className="chips" role="toolbar" aria-label="الفصول">
           <button className="chip" aria-pressed={!chapter && !topic} onClick={() => setChapter(null)}>{S.all}</button>
           {chapters.map(([no, name]) => (
@@ -53,7 +80,7 @@ export function Bank({ search }: { search: string }) {
           <p className="type-label" style={{ margin: 0 }}>{chapters.find(([n]) => String(n) === chapter)?.[1]}</p>
         )}
 
-        {(qs.state === 'loading' || topics.state === 'loading') && <SkeletonRows rows={5} />}
+        {(!ready || qs.state === 'loading' || topics.state === 'loading') && <SkeletonRows rows={5} />}
         {qs.state === 'error' && <ErrorState error={qs.error} onRetry={qs.reload} />}
         {topics.state === 'error' && qs.state !== 'error' && <ErrorState error={topics.error} onRetry={topics.reload} />}
         {qs.state === 'ready' && topics.state === 'ready' && grouped.length === 0 && (
@@ -80,7 +107,7 @@ export function Bank({ search }: { search: string }) {
                       {q.sourceKind === 'sample' && <SampleBadge />}
                       {q.year && (
                         <span className="badge badge-neutral">
-                          <Num>{q.year}</Num> · {q.round === 2 ? 'الدور الثاني' : 'الدور الأول'}
+                          <Num>{q.year}</Num> · {q.round ? ROUND_AR[q.round] : ''}
                         </span>
                       )}
                     </div>

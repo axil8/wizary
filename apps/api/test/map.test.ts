@@ -11,7 +11,7 @@ afterAll(() => dispose());
 
 async function fixturePaper(year: number, round: 1 | 2, items: [string, number][], status = 'approved') {
   const pid = `fx-${year}-${round}`;
-  await env.DB.prepare('INSERT OR IGNORE INTO paper (id, year, round, source_url, ingested_at) VALUES (?1, ?2, ?3, ?4, 0)')
+  await env.DB.prepare("INSERT OR IGNORE INTO paper (id, exam_subject_id, year, round, source_url, ingested_at) VALUES (?1, 'g9-math', ?2, ?3, ?4, 0)")
     .bind(pid, year, round, `https://example.org/fixture/${year}-${round}`).run();
   let i = 0;
   for (const [topic, marks] of items) {

@@ -4,7 +4,7 @@ import { MockSubmitSchema, SelfCheckSchema } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import { getCaller } from '../lib/caller';
 import { fail } from '../lib/http';
-import { QUESTION_SELECT, toSummary, visibleWhere, type QuestionRow } from '../lib/bank';
+import { QUESTION_SELECT, applyExamFilter, parseExamFilter, toSummary, visibleWhere, type QuestionRow } from '../lib/bank';
 import { recordAttempt } from '../lib/practice';
 
 export const practice = new Hono<AppEnv>();
@@ -27,29 +27,36 @@ practice.post('/attempts', vValidator('json', SelfCheckSchema, bad), async (c) =
 practice.get('/progress', async (c) => {
   const now = c.get('now');
   const caller = await getCaller(c);
-  const vis = visibleWhere(c.env);
+  const filter = parseExamFilter((k) => c.req.query(k));
+  if (!filter) fail(400, 'bad_request');
+  // ?1 = owner and ?2 = now in every query below; the exam predicates bind after them.
+  const ew: string[] = [];
+  const eargs: (string | number)[] = [caller.owner, now];
+  applyExamFilter(filter, ew, eargs);
+  const vis = [visibleWhere(c.env), ...ew].join(' AND ');
   const [chapters, due, latest, last] = await Promise.all([
     c.env.DB.prepare(
-      `SELECT t.chapter_no AS no, t.chapter_name AS name, COUNT(DISTINCT q.id) AS total,
+      `SELECT t.exam_subject_id AS exam, t.chapter_no AS no, t.chapter_name AS name, COUNT(DISTINCT q.id) AS total,
               COUNT(DISTINCT a.question_id) AS done,
               COALESCE(SUM(CASE WHEN a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id) THEN a.score END), 0) AS score,
               COALESCE(SUM(CASE WHEN a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id) THEN a.max END), 0) AS max
-         FROM topic t JOIN question q ON q.topic_id = t.id AND ${vis}
+         FROM topic t JOIN exam_subject e ON e.id = t.exam_subject_id JOIN question q ON q.topic_id = t.id AND ${vis}
          LEFT JOIN attempt a ON a.question_id = q.id AND a.owner = ?1
-        GROUP BY t.chapter_no, t.chapter_name ORDER BY t.chapter_no`,
-    ).bind(caller.owner).all<{ no: number; name: string; total: number; done: number; score: number; max: number }>(),
+        WHERE ?2 = ?2
+        GROUP BY t.exam_subject_id, t.chapter_no, t.chapter_name ORDER BY e.stage DESC, e.branch DESC, e.sort, t.chapter_no`,
+    ).bind(...eargs).all<{ exam: string; no: number; name: string; total: number; done: number; score: number; max: number }>(),
     c.env.DB.prepare(
       `${QUESTION_SELECT} JOIN review_card r ON r.question_id = q.id AND r.owner = ?1
         WHERE r.due_at <= ?2 AND ${vis} ORDER BY r.due_at LIMIT 5`,
-    ).bind(caller.owner, now).all<QuestionRow>(),
+    ).bind(...eargs).all<QuestionRow>(),
     // Unattempted questions, weakest topics first (topics with lost marks), then easiest first.
     c.env.DB.prepare(
       `${QUESTION_SELECT}
         LEFT JOIN (SELECT q2.topic_id AS tid, 1.0 * SUM(a.score) / SUM(a.max) AS acc
                      FROM attempt a JOIN question q2 ON q2.id = a.question_id WHERE a.owner = ?1 GROUP BY q2.topic_id) w ON w.tid = q.topic_id
-        WHERE ${vis} AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.owner = ?1 AND a.question_id = q.id)
+        WHERE ?2 = ?2 AND ${vis} AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.owner = ?1 AND a.question_id = q.id)
         ORDER BY COALESCE(w.acc, 2) ASC, q.difficulty ASC, q.id LIMIT 5`,
-    ).bind(caller.owner).all<QuestionRow>(),
+    ).bind(...eargs).all<QuestionRow>(),
     c.env.DB.prepare('SELECT question_id FROM attempt WHERE owner = ?1 ORDER BY id DESC LIMIT 1').bind(caller.owner).first<{ question_id: string }>(),
   ]);
   const seen = new Set<string>();
@@ -64,11 +71,10 @@ practice.get('/mistakes', async (c) => {
   const now = c.get('now');
   const caller = await getCaller(c);
   const { results } = await c.env.DB.prepare(
-    `SELECT q.id, q.topic_id, q.text_md, q.hint_md, q.marks, q.difficulty, q.status, q.source_kind, q.source_note,
-            p.year, p.round, p.source_url, r.box, r.due_at, r.lapses,
-            (SELECT score FROM attempt a WHERE a.owner = r.owner AND a.question_id = q.id ORDER BY a.id DESC LIMIT 1) AS last_score
-       FROM review_card r JOIN question q ON q.id = r.question_id LEFT JOIN paper p ON p.id = q.paper_id
-      WHERE r.owner = ?1 AND ${visibleWhere(c.env)} ORDER BY r.due_at, q.id`,
+    `SELECT x.*, r.box, r.due_at, r.lapses,
+            (SELECT score FROM attempt a WHERE a.owner = r.owner AND a.question_id = x.id ORDER BY a.id DESC LIMIT 1) AS last_score
+       FROM review_card r JOIN (${QUESTION_SELECT} WHERE ${visibleWhere(c.env)}) x ON x.id = r.question_id
+      WHERE r.owner = ?1 ORDER BY r.due_at, x.id`,
   ).bind(caller.owner).all<QuestionRow & { box: number; due_at: number; lapses: number; last_score: number | null }>();
   return c.json({
     items: results.map((r) => ({ question: toSummary(r), box: r.box, dueAt: r.due_at, due: r.due_at <= now, lapses: r.lapses, lastScore: r.last_score })),
@@ -79,13 +85,20 @@ practice.get('/mistakes', async (c) => {
 practice.get('/mock', async (c) => {
   const now = c.get('now');
   const seed = Math.floor(now / 86_400_000);
-  const { results } = await c.env.DB.prepare(`${QUESTION_SELECT} JOIN topic t ON t.id = q.topic_id WHERE ${visibleWhere(c.env)} ORDER BY t.chapter_no, q.id`).all<
-    QuestionRow & { chapter_no?: number }
-  >();
-  const byChapter = new Map<string, QuestionRow[]>();
+  // A mock paper is one exam subject: ?exam=<id>, or else the first exam subject that has visible questions.
+  const filter = parseExamFilter((k) => c.req.query(k));
+  if (!filter) fail(400, 'bad_request');
+  const where = [visibleWhere(c.env)];
+  const args: (string | number)[] = [];
+  applyExamFilter(filter, where, args);
+  const { results } = await c.env.DB.prepare(`${QUESTION_SELECT} WHERE ${where.join(' AND ')} ORDER BY e.stage DESC, e.branch DESC, e.sort, t.chapter_no, q.id`)
+    .bind(...args)
+    .all<QuestionRow & { chapter_no: number }>();
+  const exam = results[0]?.exam_subject_id;
+  const byChapter = new Map<number, QuestionRow[]>();
   for (const r of results) {
-    const ch = r.topic_id.split('-')[0]!;
-    byChapter.set(ch, [...(byChapter.get(ch) ?? []), r]);
+    if (r.exam_subject_id !== exam) continue;
+    byChapter.set(r.chapter_no, [...(byChapter.get(r.chapter_no) ?? []), r]);
   }
   const picked = [...byChapter.values()].map((list) => list[seed % list.length]!).map(toSummary);
   const marks = picked.reduce((a, q) => a + q.marks, 0);

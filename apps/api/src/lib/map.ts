@@ -1,7 +1,7 @@
 // The exam map: how often each topic appeared in verified past papers, by year.
 // History only. Computed from approved past-paper questions in the bank, so it is reproducible.
 import type { Env } from '../env';
-import { loadTopics } from './bank';
+import { applyExamFilter, loadTopics, type ExamFilter } from './bank';
 
 export interface TopicHistory {
   topicId: string;
@@ -19,35 +19,51 @@ export interface MapData {
 }
 
 /** Marks per (topic, year) from approved past-paper questions. */
-export async function topicYearMarks(db: D1Database): Promise<{ topic: string; year: number; marks: number }[]> {
+/** SQL predicates for an exam filter on alias `e`, numbered after `first` already-bound args. */
+function examWhere(filter: ExamFilter, first: (string | number)[] = []): { sql: string; args: (string | number)[] } {
+  const where: string[] = [];
+  const args = [...first];
+  applyExamFilter(filter, where, args);
+  return { sql: where.map((w) => ` AND ${w}`).join(''), args };
+}
+
+/** Marks per (topic, year) from approved past-paper questions, optionally for one exam subject. */
+export async function topicYearMarks(db: D1Database, filter: ExamFilter = {}): Promise<{ topic: string; year: number; marks: number }[]> {
+  const ew = examWhere(filter);
   const { results } = await db
     .prepare(
       `SELECT q.topic_id AS topic, p.year AS year, SUM(q.marks) AS marks
-         FROM question q JOIN paper p ON p.id = q.paper_id
-        WHERE q.status = 'approved' AND q.source_kind = 'past-paper'
+         FROM question q JOIN paper p ON p.id = q.paper_id JOIN exam_subject e ON e.id = p.exam_subject_id
+        WHERE q.status = 'approved' AND q.source_kind = 'past-paper'${ew.sql}
         GROUP BY q.topic_id, p.year`,
     )
+    .bind(...ew.args)
     .all<{ topic: string; year: number; marks: number }>();
   return results;
 }
 
-export async function buildMap(env: Env, owner: string, visibleWhere: string): Promise<MapData> {
+export async function buildMap(env: Env, owner: string, visibleWhere: string, filter: ExamFilter = {}): Promise<MapData> {
+  const ew = examWhere(filter);
+  const ewOwner = examWhere(filter, [owner]);
   const [topics, rows, papersRes, bankRes, ownRes] = await Promise.all([
-    loadTopics(env.DB),
-    topicYearMarks(env.DB),
+    loadTopics(env.DB, filter),
+    topicYearMarks(env.DB, filter),
     env.DB.prepare(
-      `SELECT DISTINCT p.year, p.round, p.source_url, p.exam_date FROM paper p
-        WHERE EXISTS (SELECT 1 FROM question q WHERE q.paper_id = p.id AND q.status = 'approved')
+      `SELECT DISTINCT p.year, p.round, p.source_url, p.exam_date FROM paper p JOIN exam_subject e ON e.id = p.exam_subject_id
+        WHERE EXISTS (SELECT 1 FROM question q WHERE q.paper_id = p.id AND q.status = 'approved')${ew.sql}
         ORDER BY p.year, p.round`,
-    ).all<{ year: number; round: number; source_url: string; exam_date: string | null }>(),
-    env.DB.prepare(`SELECT q.topic_id AS t, COUNT(*) AS n FROM question q WHERE ${visibleWhere} GROUP BY q.topic_id`).all<{ t: string; n: number }>(),
+    ).bind(...ew.args).all<{ year: number; round: number; source_url: string; exam_date: string | null }>(),
+    env.DB.prepare(
+      `SELECT q.topic_id AS t, COUNT(*) AS n FROM question q JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id
+        WHERE ${visibleWhere}${ew.sql} GROUP BY q.topic_id`,
+    ).bind(...ew.args).all<{ t: string; n: number }>(),
     // The student's own record: latest attempt per question, summed by topic.
     env.DB.prepare(
       `SELECT q.topic_id AS t, SUM(a.score) AS s, SUM(a.max) AS m
-         FROM attempt a JOIN question q ON q.id = a.question_id
-        WHERE a.owner = ?1 AND a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id)
+         FROM attempt a JOIN question q ON q.id = a.question_id JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id
+        WHERE a.owner = ?1 AND a.id = (SELECT MAX(id) FROM attempt b WHERE b.owner = a.owner AND b.question_id = a.question_id)${ewOwner.sql}
         GROUP BY q.topic_id`,
-    ).bind(owner).all<{ t: string; s: number; m: number }>(),
+    ).bind(...ewOwner.args).all<{ t: string; s: number; m: number }>(),
   ]);
   const years = [...new Set(rows.map((r) => r.year))].sort((a, b) => a - b);
   const total = rows.reduce((a, r) => a + r.marks, 0);

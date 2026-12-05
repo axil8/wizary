@@ -4,6 +4,9 @@
 // follow the grade-9 book as best known and must be confirmed by a teacher.
 // Edit here, then run `npm run seed:build -w apps/api` to regenerate seed.sql.
 
+// Every topic below belongs to this exam subject (migration 0003): grade 9, one track, maths.
+export const examSubjectId = 'g9-math';
+
 export const topics = [
   ['c1-roots', 1, 'العلاقات والمتباينات في الأعداد الحقيقية', 'الجذور وتبسيطها', 1],
   ['c1-ineq', 1, 'العلاقات والمتباينات في الأعداد الحقيقية', 'المتباينات', 2],
