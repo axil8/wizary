@@ -46,11 +46,18 @@ describe('bank', () => {
     expect(byTopic.json.questions.map((q: any) => q.id).sort()).toEqual(['s-015', 's-016']);
   });
 
-  it('returns a question with ordered steps', async () => {
-    const r = await makeClient(env).call('GET', '/api/questions/s-010');
+  it('returns a question with ordered steps once the solution is unlocked', async () => {
+    const c = makeClient(env);
+    const locked = await c.call('GET', '/api/questions/s-010');
+    expect(locked.json.question.steps).toEqual([]);
+    expect(locked.json.question.stepCount).toBe(5);
+    await c.call('POST', '/api/questions/s-010/attempted');
+    const r = await c.call('GET', '/api/questions/s-010');
     expect(r.status).toBe(200);
     expect(r.json.question.steps.map((s: any) => s.order)).toEqual([1, 2, 3, 4, 5]);
     expect(r.json.question.hintMd).toContain('\\sqrt');
+    // The legacy hint is held back with the solution while locked (help.test.ts).
+    expect(locked.json.question.hintMd).toBeNull();
   });
 
   it('never serves drafts, and hides samples when SHOW_SAMPLES is off', async () => {

@@ -4,6 +4,8 @@ export interface Env {
   ASSETS?: Fetcher;
   SHOW_SAMPLES?: string;
   AI_MODE?: string;
+  /** "1" turns the live AI tutor (POST /api/tutor) on. Off by default: the stored hint ladder replaces it. */
+  TUTOR_LIVE?: string;
   /** Public origin Claude can fetch images from (production only). Without it images go inline. */
   PUBLIC_ORIGIN?: string;
   /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */

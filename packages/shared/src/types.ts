@@ -46,6 +46,37 @@ export interface SolutionStep {
   order: number;
   textMd: string;
   marks: number;
+  /** Common errors on this step and why they lose its marks. Sent only once the solution is unlocked. */
+  mistakes?: StepMistake[];
+}
+
+/** A stored "why this step loses marks" note: what students write, and why the marker takes the mark. */
+export interface StepMistake {
+  mistakeMd: string;
+  whyMd: string;
+}
+
+/** 1 'nudge' (where to start), 2 'goal' (what the next step must achieve), 3 'step' (the next step written out). */
+export type HintKind = 'nudge' | 'goal' | 'step';
+
+export interface HintRung {
+  rung: 1 | 2 | 3;
+  kind: HintKind;
+  textMd: string;
+}
+
+/**
+ * Where this caller is on one question's help. Rungs come one at a time and in order; the worked solution
+ * unlocks after an attempt (any marked attempt, or the student saying they tried) or after the last rung.
+ */
+export interface HelpState {
+  /** Rungs this question has (0 when it has no ladder yet). */
+  rungTotal: number;
+  /** Rungs this caller has opened, in order. */
+  rungs: HintRung[];
+  solutionUnlocked: boolean;
+  /** Why it is unlocked: an attempt, or the whole ladder. Null while locked. */
+  unlockedBy: 'attempt' | 'ladder' | null;
 }
 
 export interface QuestionSummary {
@@ -66,8 +97,14 @@ export interface QuestionSummary {
 }
 
 export interface QuestionDetail extends QuestionSummary {
+  /** Legacy single hint. Served only once the solution is unlocked; the ladder replaces it. */
   hintMd: string | null;
+  /** The worked solution. Empty until the solution is unlocked for this caller (see `help`). */
   steps: SolutionStep[];
+  /** Number of solution steps, known even while the solution is locked. */
+  stepCount?: number;
+  /** This caller's hint ladder and lock state. Set on GET /api/questions/:id. */
+  help?: HelpState;
   sourceNote: string | null;
   sourceUrl: string | null;
   /** How this question's subject is marked; photo marking exists only for 'steps'. */
