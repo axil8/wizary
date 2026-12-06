@@ -142,6 +142,17 @@ export function Companion() {
           <span style={{ color: 'var(--icon-secondary)' }}><Icon name="chevron" size={18} /></span>
         </Link>
 
+        {choice.stage === 12 && (
+          <Link to="/qabool" className="card" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', textDecoration: 'none', color: 'inherit' }}>
+            <span style={{ color: 'var(--accent)' }}><Icon name="map" size={24} /></span>
+            <span style={{ flex: 1, display: 'grid', gap: 2 }}>
+              <span className="type-section">قبول: أين قُبل طلاب بمعدّلك؟</span>
+              <span className="type-meta">حدود القبول في السنوات الماضية مع مصدر كل رقم، وخطوات التقديم. مجاني.</span>
+            </span>
+            <span style={{ color: 'var(--icon-secondary)' }}><Icon name="chevron" size={18} /></span>
+          </Link>
+        )}
+
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-section" style={{ margin: 0 }}>موادي</h2>
           <p className="type-meta" style={{ margin: 0 }}>الجاهزية من الحلول التي صحّحتها فقط. لا ترتيب بين الطلاب ولا مقارنة مع أحد.</p>
