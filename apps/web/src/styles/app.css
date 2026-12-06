@@ -115,3 +115,17 @@ html, body { overflow-x: clip; }
 .switch[aria-checked='true']::after { transform: translateX(24px); }
 [dir='rtl'] .switch[aria-checked='true']::after { transform: translateX(-24px); }
 .switch[disabled] { cursor: not-allowed; opacity: .5; }
+
+/* Type size by age (Z23). <html data-band> comes from the student's grade (lib/band.ts). Senior (10-12) and
+   teen (7-9) keep the base scale. Younger readers get larger body text, a looser line and bigger keys, so a
+   child (or a parent reading along) never squints. The 13/12px secondary lines never go below 15px. */
+html[data-band='primary'] { --band-body: var(--text-18); --band-small: var(--text-15); --band-display: var(--text-32); --band-key: 54px; }
+html[data-band='early'] { --band-body: var(--text-20); --band-small: var(--text-16); --band-display: var(--text-32); --band-key: 60px; }
+html[data-band='primary'] body, html[data-band='early'] body { font-size: var(--band-body); }
+html[data-band='primary'] .type-body, html[data-band='early'] .type-body,
+html[data-band='primary'] .type-section, html[data-band='early'] .type-section { font-size: var(--band-body); line-height: 1.7; }
+html[data-band='primary'] .type-label, html[data-band='early'] .type-label,
+html[data-band='primary'] .type-meta, html[data-band='early'] .type-meta { font-size: var(--band-small); }
+html[data-band='primary'] .type-display, html[data-band='early'] .type-display { font-size: var(--band-display); }
+html[data-band='primary'] .mk-key, html[data-band='early'] .mk-key { min-block-size: var(--band-key); font-size: var(--text-20); }
+html[data-band='primary'] .btn, html[data-band='early'] .btn { min-block-size: 52px; font-size: var(--band-body); }

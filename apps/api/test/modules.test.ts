@@ -77,7 +77,8 @@ describe('module registry', () => {
     const plain = makeClient({ ...env, PHOTO_MARKING: undefined, TUTOR_LIVE: undefined });
     const r = await plain.call('GET', '/api/modules');
     expect(r.status).toBe(200);
-    expect(r.json.stages).toEqual({ '6': true, '9': true, '12': true });
+    // Z23: every grade has a switch; only the three ministerial years start on.
+    expect(r.json.stages).toEqual({ '1': false, '2': false, '3': false, '4': false, '5': false, '6': true, '7': false, '8': false, '9': true, '10': false, '11': false, '12': true });
     for (const id of MODULE_IDS) expect(r.json.modules[id], id).toBe(MODULES[id].needsEnv ? false : MODULES[id].defaultOn);
   });
 });
@@ -154,7 +155,7 @@ describe('stage and subject switches', () => {
 
   it('refuses unknown switches and logs nothing for them', async () => {
     const before = (await makeClient(env).call('GET', '/api/admin/switches', undefined, auth)).json.log.length;
-    for (const key of ['module:nope', 'stage:7', 'subject:g9-nope', 'other:x', 'module:']) {
+    for (const key of ['module:nope', 'stage:13', 'stage:x', 'subject:g9-nope', 'other:x', 'module:']) {
       expect((await setSwitch(key, false)).status, key).toBe(404);
     }
     const after = (await makeClient(env).call('GET', '/api/admin/switches', undefined, auth)).json.log;
@@ -175,8 +176,9 @@ describe('admin switches page', () => {
     await setSwitch('module:map', true);
     const r = await makeClient(env).call('GET', '/api/admin/switches', undefined, auth);
     expect(r.json.modules.map((m: any) => m.id)).toEqual([...MODULE_IDS]);
-    expect(r.json.stages.map((s: any) => s.stage)).toEqual([12, 9, 6]);
-    expect(r.json.subjects.length).toBe(28);
+    expect(r.json.stages.map((s: any) => s.stage)).toEqual([12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(r.json.stages.filter((s: any) => s.on).map((s: any) => s.stage)).toEqual([12, 9, 6]);
+    expect(r.json.subjects.length).toBe(98); // 28 ministerial + 70 for the other grades (Z23);
     expect(r.json.log[0]).toMatchObject({ key: 'module:map', on: true, by: 'zaid' });
     expect(r.json.log[1]).toMatchObject({ key: 'module:map', on: false });
   });

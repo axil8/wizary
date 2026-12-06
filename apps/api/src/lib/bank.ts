@@ -1,5 +1,6 @@
 import type { Env } from '../env';
-import type { Branch, Entitlement, ExamSubject, MarkingKind, QuestionDetail, QuestionSummary, Round, SolutionStep, Stage, Topic } from '@wizary/shared';
+import { isGradeNumber } from '@wizary/shared';
+import type { Band, Branch, Entitlement, GradeInfo, GradeLevel, ExamSubject, MarkingKind, QuestionDetail, QuestionSummary, Round, SolutionStep, Stage, Topic } from '@wizary/shared';
 
 /**
  * SQL predicate for what a student may see. Drafts and rejected items are never served, and neither is
@@ -14,12 +15,12 @@ export function visibleWhere(env: Env, alias = 'q'): string {
 }
 
 /**
- * SQL predicate on an exam_subject alias: the subject's own switch (exam_subject.live) is on and its stage
- * has not been switched off (feature_switch 'stage:<n>', ZF). A switched-off subject or stage disappears
- * from the bank, topics, map, practice, the public pages and the passes on sale.
+ * SQL predicate on an exam_subject alias: the subject's own switch (exam_subject.live) is on and so is its
+ * grade's (grade.live, Z23; it replaced the feature_switch 'stage:<n>' rows of ZF). A switched-off subject or
+ * grade disappears from the bank, topics, map, practice, the public pages and the passes on sale.
  */
 export function examOpenWhere(alias = 'e'): string {
-  return `(${alias}.live = 1 AND NOT EXISTS (SELECT 1 FROM feature_switch fs WHERE fs.key = 'stage:' || ${alias}.stage AND fs.is_on = 0))`;
+  return `(${alias}.live = 1 AND EXISTS (SELECT 1 FROM grade gr WHERE gr.stage = ${alias}.stage AND gr.live = 1))`;
 }
 
 export interface QuestionRow {
@@ -75,7 +76,6 @@ export interface ExamFilter {
   examSubjectId?: string;
 }
 
-const STAGES = new Set([6, 9, 12]);
 const BRANCHES = new Set(['general', 'scientific', 'literary']);
 
 /** Reads ?stage, ?branch, ?subject and ?exam from a query string; refuses malformed values. */
@@ -87,7 +87,7 @@ export function parseExamFilter(get: (k: string) => string | undefined): ExamFil
   const exam = get('exam');
   if (stage !== undefined) {
     const n = Number(stage);
-    if (!STAGES.has(n)) return null;
+    if (!isGradeNumber(n)) return null;
     f.stage = n as Stage;
   }
   if (branch !== undefined) {
@@ -111,6 +111,17 @@ export function applyExamFilter(f: ExamFilter, where: string[], args: (string | 
   if (f.branch !== undefined) { args.push(f.branch); where.push(`${alias}.branch = ?${args.length}`); }
   if (f.subject !== undefined) { args.push(f.subject); where.push(`${alias}.subject = ?${args.length}`); }
   if (f.examSubjectId !== undefined) { args.push(f.examSubjectId); where.push(`${alias}.id = ?${args.length}`); }
+}
+
+/** Every school year (Z23), on or off, in the welcome flow's order. */
+export async function loadGrades(db: D1Database): Promise<GradeInfo[]> {
+  const { results } = await db
+    .prepare('SELECT stage, level, branches, ministerial, band, live, sort FROM grade ORDER BY sort, stage DESC')
+    .all<{ stage: number; level: GradeLevel; branches: string; ministerial: number; band: Band; live: number; sort: number }>();
+  return results.map((g) => ({
+    stage: g.stage, level: g.level, branches: JSON.parse(g.branches) as Branch[], ministerial: g.ministerial === 1,
+    band: g.band, live: g.live === 1, sort: g.sort,
+  }));
 }
 
 export async function loadExamSubjects(db: D1Database): Promise<ExamSubject[]> {

@@ -1,18 +1,20 @@
-// Zaid's switches page (ZF): every module, every stage and every exam subject, on or off. Mounted under
+// Zaid's switches page (ZF): every module, every grade 1-12 (Z23) and every exam subject, on or off. Mounted under
 // /api/admin, so Bearer ADMIN_TOKEN is already checked. Each change also writes an append-only switch_log row.
 import { Hono } from 'hono';
 import * as v from 'valibot';
 import { vValidator } from '@hono/valibot-validator';
-import { MODULE_IDS, MODULES, isModuleId, moduleKey, stageKey } from '@wizary/shared';
+import { MODULE_IDS, MODULES, isModuleId, moduleKey } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import { fail } from '../lib/http';
 import { envAllows, loadSwitches } from '../lib/modules';
+import { loadGrades } from '../lib/bank';
 
 export const switches = new Hono<AppEnv>();
 
 switches.get('/switches', async (c) => {
   const sw = await loadSwitches(c.env.DB);
-  const [subjects, log] = await Promise.all([
+  const [grades, subjects, log] = await Promise.all([
+    loadGrades(c.env.DB),
     c.env.DB.prepare(
       `SELECT e.id, e.stage, e.branch, e.name_ar, e.live,
               (SELECT COUNT(*) FROM question q JOIN topic t ON t.id = q.topic_id
@@ -32,7 +34,8 @@ switches.get('/switches', async (c) => {
         needsEnv: m.needsEnv ?? null, envReady, on: envReady && (stored ?? m.defaultOn),
       };
     }),
-    stages: [12, 9, 6].map((n) => ({ stage: n, on: sw.get(stageKey(n)) ?? true })),
+    // Z23: every grade 1-12, top down, each with its own switch (grade.live).
+    stages: [...grades].sort((a, b) => b.stage - a.stage).map((g) => ({ stage: g.stage, on: g.live, ministerial: g.ministerial, branches: g.branches })),
     subjects: subjects.results.map((s) => ({ id: s.id, stage: s.stage, branch: s.branch, nameAr: s.name_ar, on: s.live === 1, questions: s.questions })),
     log: log.results.map((l) => ({ key: l.key, on: l.is_on === 1, at: l.at, by: l.by })),
   });
@@ -50,10 +53,13 @@ switches.post('/switches', vValidator('json', SwitchIn, (r) => { if (!r.success)
   const val = on ? 1 : 0;
   const log = c.env.DB.prepare('INSERT INTO switch_log (key, is_on, at, by) VALUES (?1, ?2, ?3, ?4)').bind(key, val, now, by);
   const [kind, name = ''] = key.split(/:(.*)/s);
-  if (kind === 'module' || kind === 'stage') {
-    if (kind === 'module' && !isModuleId(name)) fail(404, 'unknown_switch');
-    if (kind === 'stage' && !['6', '9', '12'].includes(name)) fail(404, 'unknown_switch');
-    const stored = kind === 'module' ? moduleKey(name as never) : stageKey(Number(name));
+  if (kind === 'stage') {
+    // Z23: a grade's switch is its own row. Check first: the log is append-only.
+    if (!/^\d{1,2}$/.test(name) || !(await c.env.DB.prepare('SELECT 1 FROM grade WHERE stage = ?1').bind(Number(name)).first())) fail(404, 'unknown_switch');
+    await c.env.DB.batch([c.env.DB.prepare('UPDATE grade SET live = ?2 WHERE stage = ?1').bind(Number(name), val), log]);
+  } else if (kind === 'module') {
+    if (!isModuleId(name)) fail(404, 'unknown_switch');
+    const stored = moduleKey(name);
     await c.env.DB.batch([
       c.env.DB.prepare(
         `INSERT INTO feature_switch (key, is_on, updated_at, updated_by) VALUES (?1, ?2, ?3, ?4)

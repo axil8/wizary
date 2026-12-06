@@ -106,10 +106,10 @@ describe('exam dimension', () => {
 
   it('refuses malformed filters', async () => {
     const c = makeClient(env);
-    expect((await c.call('GET', '/api/questions?stage=11')).status).toBe(400);
+    expect((await c.call('GET', '/api/questions?stage=13')).status).toBe(400);
     expect((await c.call('GET', '/api/questions?branch=biology')).status).toBe(400);
     expect((await c.call('GET', '/api/topics?exam=DROP%20TABLE')).status).toBe(400);
-    expect((await c.call('GET', '/api/map?stage=7')).status).toBe(400);
+    expect((await c.call('GET', '/api/map?stage=0')).status).toBe(400);
   });
 
   it('keeps a mock paper and the map inside one exam subject', async () => {
@@ -235,7 +235,7 @@ describe('entitlements', () => {
     const old = await c.call('POST', '/api/admin/papers', { examSubjectId: 'g12-sci-math', year: 2022, round: 1, legacyBranch: 'applied', sourceUrl: 'https://example.org/o.pdf' }, auth);
     expect(old.json.paperId).toBe('g12-sci-math-2022-r1-applied');
     expect((await c.call('POST', '/api/admin/papers', { examSubjectId: 'g9-math', year: 2022, round: 1, legacyBranch: 'applied', sourceUrl: 'https://example.org/o.pdf' }, auth)).status).toBe(400);
-    expect((await c.call('POST', '/api/admin/papers', { examSubjectId: 'g7-math', year: 2022, round: 1, sourceUrl: 'https://example.org/o.pdf' }, auth)).status).toBe(404);
+    expect((await c.call('POST', '/api/admin/papers', { examSubjectId: 'g7-nope', year: 2022, round: 1, sourceUrl: 'https://example.org/o.pdf' }, auth)).status).toBe(404);
     const mixed = await c.call('POST', '/api/admin/questions', {
       paperId: 'g12-sci-math-2026-r4', topicId: 'c1-roots', textMd: 'q', difficulty: 1, steps: [{ textMd: 's', marks: 1 }],
     }, auth);

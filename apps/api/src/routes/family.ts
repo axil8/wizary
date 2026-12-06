@@ -77,7 +77,7 @@ async function mainExam(db: D1Database, owner: string) {
     `SELECT e.stage, e.branch FROM attempt a JOIN question q ON q.id = a.question_id JOIN topic t ON t.id = q.topic_id
        JOIN exam_subject e ON e.id = t.exam_subject_id
       WHERE a.owner = ?1 GROUP BY e.stage, e.branch ORDER BY COUNT(*) DESC, MAX(a.id) DESC LIMIT 1`,
-  ).bind(owner).first<{ stage: 6 | 9 | 12; branch: 'general' | 'scientific' | 'literary' }>();
+  ).bind(owner).first<{ stage: number; branch: 'general' | 'scientific' | 'literary' }>();
 }
 
 family.get('/family/card/:token', async (c) => {

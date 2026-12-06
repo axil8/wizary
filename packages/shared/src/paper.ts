@@ -8,7 +8,7 @@ import * as v from 'valibot';
 import { checkAnswer } from './equiv';
 import type { ChoiceSpec, StepKey } from './stepkey';
 import type {
-  CheckExpect, CheckForm, CheckResult, CheckStepResult, ExamSubject, HintRung, QuestionSummary, SolutionStep, Stage, Topic,
+  CheckExpect, CheckForm, CheckResult, CheckStepResult, ExamStage, ExamSubject, HintRung, QuestionSummary, SolutionStep, Stage, Topic,
 } from './types';
 
 // ---------------------------------------------------------------------------------------------------------
@@ -167,7 +167,10 @@ export function markableOf(q: PackQuestion): Markable {
  * Length of a full paper per stage, at PAPER_TARGET_MARKS. ASSUMED from the usual ministry papers (out of 100;
  * grade 12 three hours); not checked against this year's instructions. One place to change.
  */
-export const PAPER_MINUTES: Record<Stage, number> = { 12: 180, 9: 150, 6: 120 };
+export const PAPER_MINUTES: Record<ExamStage, number> = { 12: 180, 9: 150, 6: 120 };
+/** Grades without a national exam (Z23): a school month-test length, ASSUMED. */
+export const PAPER_MINUTES_OTHER = 60;
+export const paperMinutes = (stage: Stage): number => (PAPER_MINUTES as Partial<Record<number, number>>)[stage] ?? PAPER_MINUTES_OTHER;
 export const PAPER_TARGET_MARKS = 100;
 export const PAPER_MIN_MINUTES = 20;
 
@@ -254,7 +257,7 @@ export function buildWeeklyPaper(candidates: PaperCandidate[], examSubjectId: st
     }
   }
   picked.sort((a, b) => a.chapterNo - b.chapterNo || a.difficulty - b.difficulty || (a.id < b.id ? -1 : 1));
-  const full = PAPER_MINUTES[stage];
+  const full = paperMinutes(stage);
   const minutes = marks === 0 ? 0 : Math.min(full, Math.max(PAPER_MIN_MINUTES, Math.round((full * marks) / PAPER_TARGET_MARKS)));
   return { examSubjectId, week, questionIds: picked.map((p) => p.id), marks, minutes };
 }

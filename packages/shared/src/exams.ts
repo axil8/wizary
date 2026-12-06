@@ -1,5 +1,5 @@
 // Labels for the exam dimension, shared by the API and the web app.
-import type { Branch, Round, Stage } from './types';
+import type { Round } from './types';
 
 /** Arabic name of each exam round. 3 = special round (October), 4 = third round (November). */
 export const ROUND_AR: Record<Round, string> = {
@@ -9,8 +9,4 @@ export const ROUND_AR: Record<Round, string> = {
   4: 'الدور الثالث',
 };
 
-/** How students name their year: «السادس العلمي», «الثالث المتوسط», «السادس الابتدائي». */
-export function stageAr(stage: Stage, branch: Branch): string {
-  if (stage === 12) return branch === 'literary' ? 'السادس الأدبي' : 'السادس العلمي';
-  return stage === 9 ? 'الثالث المتوسط' : 'السادس الابتدائي';
-}
+// stageAr (how students name their year) moved to grades.ts with grades 1-12 (Z23).

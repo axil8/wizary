@@ -1,5 +1,5 @@
 // PIN codes, device binding and the free tier.
-import { LIMITS, SEASON_ENDS_AT, generatePin, isValidPinShape, normalizePin, type Branch, type Entitlement, type Stage } from '@wizary/shared';
+import { LIMITS, SEASON_ENDS_AT, generatePin, isValidPinShape, normalizePin, type Branch, type Entitlement, type ExamStage } from '@wizary/shared';
 import type { Env } from '../env';
 import { secret } from '../env';
 import { encryptText, hmacHex, randomBytes, randomToken, sha256Hex } from './crypto';
@@ -76,7 +76,7 @@ export async function loadEntitlements(db: D1Database, pinId: string): Promise<E
   const { results } = await db
     .prepare('SELECT stage, branch, exam_subject_id FROM pin_entitlement WHERE pin_id = ?1 ORDER BY stage DESC, branch DESC, exam_subject_id')
     .bind(pinId)
-    .all<{ stage: Stage; branch: Branch; exam_subject_id: string | null }>();
+    .all<{ stage: ExamStage; branch: Branch; exam_subject_id: string | null }>();
   return results.map((r) => ({ stage: r.stage, branch: r.branch, examSubjectId: r.exam_subject_id }));
 }
 

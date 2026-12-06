@@ -21,12 +21,14 @@ import { Goal } from './screens/Goal';
 import { Qabool } from './screens/Qabool';
 import { HistoryExam, HistoryIndex } from './screens/History';
 import { screenOn, useModules } from './lib/modules';
+import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
 
 export function App() {
   const { path, search } = useLocation();
   const modules = useModules();
+  useBand(); // Z23: re-render every screen when the age band (type size, wording) changes
   // Z20: with the companion on, the home screen is the exam-year companion; off, the earlier home comes back.
   const companionOn = modules.modules.companion;
   let screen;
