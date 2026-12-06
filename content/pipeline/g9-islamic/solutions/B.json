@@ -1,0 +1,664 @@
+{
+ "schema": "wizary.pipeline.solutions/1",
+ "solver": "B",
+ "model": "claude-sonnet-5-5",
+ "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+ "paper_id": "practice-g9-islamic",
+ "created_at": "2026-12-06",
+ "solutions": {
+  "g9isl-c1-quran-1": {
+   "steps": [
+    {
+     "text_md": "نهى لقمان ابنه عن الشرك بالله تعالى أولاً، لأنه ظلم عظيم؛ {{quran:31:13}}.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c1-quran-2": {
+   "steps": [
+    {
+     "text_md": "أوصى الله الإنسان بالإحسان إلى والديه وبرّهما، وذكر تعب الأم في الحمل والفصال؛ {{quran:31:14}}.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "وأمره بشكر الله تعالى ثم شكر والديه.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الإحسان إلى الوالدين وبرّهما وشكر الله تعالى وشكرهما",
+    "alternates": [
+     "بالوالدين",
+     "برّ الوالدين"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c1-quran-3": {
+   "steps": [
+    {
+     "text_md": "تنهى الآية {{quran:31:18}} عن التكبّر على الناس والتباهي في المشي، وهو الاختيال والفخر.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c1-quran-4": {
+   "steps": [
+    {
+     "text_md": "الآية {{quran:49:11}} تنهى عن السخرية والتنابز بالألقاب، فتدعو إلى تركهما.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c1-quran-5": {
+   "steps": [
+    {
+     "text_md": "النهي عن كثير من الظن (سوء الظن)؛ {{quran:49:12}}.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "النهي عن التجسس.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "النهي عن الغيبة.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "سوء الظن؛ التجسس؛ الغيبة",
+    "alternates": [
+     "الظن؛ التجسس؛ الغيبة"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c1-quran-6": {
+   "steps": [
+    {
+     "text_md": "الميزان في {{quran:49:13}} هو التقوى، لا النسب ولا المال ولا اللون.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c2-hadith-1": {
+   "steps": [
+    {
+     "text_md": "معنى الحديث أن الأعمال بالنيات، فعلى المسلم أن يخلص نيّته لله تعالى.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c2-hadith-2": {
+   "steps": [
+    {
+     "text_md": "المسلم الحق من سلم المسلمون من لسانه، أي لا يؤذيهم بكلامه.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "ومن يده، أي لا يؤذيهم بفعله.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "اللسان واليد",
+    "alternates": [
+     "اليد واللسان"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c2-hadith-3": {
+   "steps": [
+    {
+     "text_md": "شبّه النبي ﷺ المؤمنين بالجسد الواحد إذا اشتكى منه عضو تداعى له سائر الجسد بالسهر والحمى (بالمعنى).",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c2-hadith-4": {
+   "steps": [
+    {
+     "text_md": "المسلم لا يكتمل إيمانه حتى يحب لأخيه المسلم من الخير ما يحبه لنفسه.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "أن يحب لأخيه ما يحب لنفسه من الخير",
+    "alternates": [
+     "ما يحب لنفسه"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c2-hadith-5": {
+   "steps": [
+    {
+     "text_md": "معنى الحديث: على المؤمن أن يتكلم بالخير أو يلزم الصمت.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c3-aqeedah-1": {
+   "steps": [
+    {
+     "text_md": "أركان الإيمان ستة: الإيمان بالله، والإيمان بالملائكة، والإيمان بالكتب السماوية، والإيمان بالرسل، والإيمان باليوم الآخر، والإيمان بالقدر خيره وشره.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c3-aqeedah-2": {
+   "steps": [
+    {
+     "text_md": "التوحيد هو إفراد الله تعالى وحده بالعبادة، والإيمان بأنه واحد لا شريك له في ربوبيته وألوهيته وأسمائه وصفاته.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "إفراد الله تعالى بالعبادة واعتقاد وحدانيته في ربوبيته وألوهيته وأسمائه وصفاته",
+    "alternates": [
+     "الإيمان بأن الله واحد لا شريك له"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c3-aqeedah-3": {
+   "steps": [
+    {
+     "text_md": "جبريل عليه السلام هو أمين الوحي الذي ينزل بالوحي على الأنبياء. ميكائيل موكَّل بالقطر، وإسرافيل بالنفخ في الصور.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c3-aqeedah-4": {
+   "steps": [
+    {
+     "text_md": "الكتاب الذي أنزله الله على داود عليه السلام هو الزبور.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الزبور",
+    "alternates": [
+     "زبور داود"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c3-aqeedah-5": {
+   "steps": [
+    {
+     "text_md": "القرآن الكريم هو الكتاب الخاتم، وقد تكفّل الله بحفظه من التحريف؛ {{quran:15:9}}.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c4-ibadat-1": {
+   "steps": [
+    {
+     "text_md": "الحج يجب على المسلم المستطيع مرة واحدة في العمر؛ أما الصوم والزكاة فيتكرران كل عام، والصلاة كل يوم.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c4-ibadat-2": {
+   "steps": [
+    {
+     "text_md": "الغاية من الصيام التقوى؛ {{quran:2:183}}.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "التقوى"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c4-ibadat-3": {
+   "steps": [
+    {
+     "text_md": "الصلوات المفروضة خمس: الفجر والظهر والعصر والمغرب والعشاء.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c4-ibadat-4": {
+   "steps": [
+    {
+     "text_md": "الزكاة في اللغة النماء والزيادة.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "وتأتي أيضاً بمعنى الطهارة والتطهير.",
+     "marks": 1,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "النماء والزيادة والطهارة",
+    "alternates": [
+     "النمو والطهارة",
+     "الطهارة والنماء"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c4-ibadat-5": {
+   "steps": [
+    {
+     "text_md": "الآية {{quran:29:45}} تبيّن أن الصلاة تمنع صاحبها من القبيح والسيئ من الأفعال؛ والخيارات الأخرى تخالف الآية.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c5-seerah-1": {
+   "steps": [
+    {
+     "text_md": "وُلد النبي ﷺ في عام الفيل، العام الذي جاء فيه أبرهة بجيشه لهدم الكعبة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c5-seerah-2": {
+   "steps": [
+    {
+     "text_md": "نزل الوحي أول مرة في غار حراء قرب مكة المكرمة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "غار حراء",
+    "alternates": [
+     "غار حراء في جبل النور"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c5-seerah-3": {
+   "steps": [
+    {
+     "text_md": "كان اسم المدينة المنورة قبل الهجرة يثرب، وسمّاها النبي ﷺ المدينة وطيبة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c5-seerah-4": {
+   "steps": [
+    {
+     "text_md": "الرابطة هي المؤاخاة بين المهاجرين والأنصار.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "المؤاخاة",
+    "alternates": [
+     "الأخوّة",
+     "المؤاخاة بين المهاجرين والأنصار"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c5-seerah-5": {
+   "steps": [
+    {
+     "text_md": "وقعت غزوة بدر الكبرى في رمضان من السنة الثانية للهجرة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c6-akhlaq-1": {
+   "steps": [
+    {
+     "text_md": "لقّبته قريش بالصادق الأمين لصدقه وحفظه للأمانات.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الصادق الأمين",
+    "alternates": [
+     "الأمين",
+     "الصادق"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9isl-c6-akhlaq-2": {
+   "steps": [
+    {
+     "text_md": "القناعة هي الرضا بما قسمه الله تعالى مع العمل والأخذ بالأسباب، وليست ترك الكسب.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c6-akhlaq-3": {
+   "steps": [
+    {
+     "text_md": "الغيبة ذكرك أخاك بما يكره وهو فيه؛ فإن لم يكن فيه فهو بهتان، والنميمة نقل الكلام للإفساد.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c6-akhlaq-4": {
+   "steps": [
+    {
+     "text_md": "تتبّع أخبار الجار وأسراره تجسس منهيّ عنه، وليس من حقوقه؛ والباقي من حقوق الجار.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g9isl-c6-akhlaq-5": {
+   "steps": [
+    {
+     "text_md": "ضد الكذب الصدق، وهو موافقة القول للواقع والاعتقاد.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الصدق"
+   },
+   "confidence": "high"
+  }
+ },
+ "post_edits": [
+  {
+   "question": "g9isl-c2-hadith-5",
+   "step": 1,
+   "why": "reworded after solving: the step restated verse words by hand (the Quran check flags any 5-word run of a verse); verses only come from their reference (content/quran)"
+  },
+  {
+   "question": "g9isl-c3-aqeedah-1",
+   "step": 1,
+   "why": "reworded after solving: the step restated verse words by hand (the Quran check flags any 5-word run of a verse); verses only come from their reference (content/quran)"
+  },
+  {
+   "question": "g9isl-c4-ibadat-5",
+   "step": 1,
+   "why": "reworded after solving: the step restated verse words by hand (the Quran check flags any 5-word run of a verse); verses only come from their reference (content/quran)"
+  }
+ ]
+}

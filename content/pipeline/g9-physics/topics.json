@@ -1,0 +1,58 @@
+[
+  {
+    "id": "g9phy-c1-static",
+    "chapter_no": 1,
+    "chapter_name": "الكهربائية الساكنة",
+    "name": "الشحنة وقانون كولوم والمجال الكهربائي",
+    "sort": 1
+  },
+  {
+    "id": "g9phy-c2-capacitors",
+    "chapter_no": 2,
+    "chapter_name": "المتسعات",
+    "name": "السعة والشحنة وربط المتسعات والطاقة المختزنة",
+    "sort": 2
+  },
+  {
+    "id": "g9phy-c3-current",
+    "chapter_no": 3,
+    "chapter_name": "الكهربائية المتحركة",
+    "name": "التيار وقانون أوم وربط المقاومات والقدرة",
+    "sort": 3
+  },
+  {
+    "id": "g9phy-c4-magnetism",
+    "chapter_no": 4,
+    "chapter_name": "المغناطيسية والتأثير المغناطيسي للتيار",
+    "name": "القوة المغناطيسية على سلك وعلى شحنة متحركة",
+    "sort": 4
+  },
+  {
+    "id": "g9phy-c5-induction",
+    "chapter_no": 5,
+    "chapter_name": "الحث الكهرومغناطيسي",
+    "name": "القوة الدافعة المحتثة والمحولة",
+    "sort": 5
+  },
+  {
+    "id": "g9phy-c6-waves",
+    "chapter_no": 6,
+    "chapter_name": "الموجات والصوت",
+    "name": "سرعة الموجة والتردد والطول الموجي والصدى",
+    "sort": 6
+  },
+  {
+    "id": "g9phy-c7-reflection",
+    "chapter_no": 7,
+    "chapter_name": "انعكاس الضوء والمرايا",
+    "name": "قانون الانعكاس والمرايا الكروية",
+    "sort": 7
+  },
+  {
+    "id": "g9phy-c8-refraction",
+    "chapter_no": 8,
+    "chapter_name": "انكسار الضوء والعدسات",
+    "name": "معامل الانكسار والعدسات الرقيقة",
+    "sort": 8
+  }
+]

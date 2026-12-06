@@ -1,0 +1,2152 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format.md@df6d60b011",
+  "paper_id": "practice-g9-chemistry",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9chem-c1-mole-1": {
+      "steps": [
+        {
+          "text_md": "$M = \\sum (\\text{عدد الذرات} \\times \\text{الكتلة الذرية})$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$M_{H_2SO_4} = 2\\times1 + 1\\times32 + 4\\times16$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*1+32+4*16",
+              "rhs": "98"
+            }
+          ],
+          "key": "2*1+32+4*16",
+          "accept": "تعويض صحيح لكتل الذرات مع عددها."
+        },
+        {
+          "text_md": "$= 2 + 32 + 64$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "2*1+32+4*16",
+                "2+32+64"
+              ]
+            }
+          ],
+          "key": "2+32+64",
+          "accept": "حساب حاصل الضرب لكل عنصر."
+        },
+        {
+          "text_md": "$M_{H_2SO_4} = 98\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "H2SO4",
+              "result": 98
+            }
+          ],
+          "key": "98",
+          "accept": "الناتج 98 مع الوحدة g/mol.",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "98",
+        "unit": "g/mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان ضرب الكتلة الذرية في عدد الذرات (الرقم السفلي).",
+          "why": "يعطي كتلة مولية أصغر من الصحيحة فتضيع درجة الناتج."
+        }
+      ]
+    },
+    "g9chem-c1-mole-2": {
+      "steps": [
+        {
+          "text_md": "$M_{CO_2} = 12 + 2\\times16 = 44\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CO2",
+              "result": 44
+            }
+          ],
+          "key": "44",
+          "accept": "الكتلة المولية 44 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n = \\dfrac{m}{M}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$n = \\dfrac{88\\,g}{44\\,g/mol} = 2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "88*g/(44*g/mol)",
+              "result": "2*mol"
+            }
+          ],
+          "key": "2",
+          "accept": "عدد المولات 2 mol.",
+          "unit": "mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بحساب الكتلة المولية للغاز.",
+        "عدد المولات يربط الكتلة بالكتلة المولية.",
+        "اقسم الكتلة المعطاة على الكتلة المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ضرب الكتلة في الكتلة المولية بدل القسمة.",
+          "why": "القانون $n=m/M$ والضرب يعطي رقماً بلا معنى ووحدة خاطئة."
+        }
+      ]
+    },
+    "g9chem-c1-mole-3": {
+      "steps": [
+        {
+          "text_md": "$M_{NaOH} = 23 + 16 + 1 = 40\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaOH",
+              "result": 40
+            }
+          ],
+          "key": "40",
+          "accept": "الكتلة المولية 40 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m = n \\times M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$m = 0.5\\,mol \\times 40\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "n*M",
+              "subs": {
+                "n": "0.5",
+                "M": "40"
+              },
+              "result": "20"
+            }
+          ],
+          "key": "0.5*40",
+          "accept": "تعويض صحيح في القانون."
+        },
+        {
+          "text_md": "$m = 20\\,g$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.5*mol*40*g/mol",
+              "result": "20*g"
+            }
+          ],
+          "key": "20",
+          "accept": "الكتلة 20 g.",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "20",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب أولاً الكتلة المولية للمركب.",
+        "الكتلة تساوي عدد المولات مضروباً في شيء ما.",
+        "استعمل $m = n\\times M$."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قسمة عدد المولات على الكتلة المولية.",
+          "why": "القانون الصحيح $m=n\\times M$ والقسمة تعطي ناتجاً خاطئاً."
+        }
+      ]
+    },
+    "g9chem-c1-mole-4": {
+      "steps": [
+        {
+          "text_md": "نوازن الأوكسجين: $2$ أمام $Fe_2O_3$ و $3$ أمام $O_2$ فيصبح عدد ذرات O = 6 في الطرفين",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "(3, 2)",
+          "accept": "وضع 3 أمام $O_2$ و2 أمام $Fe_2O_3$."
+        },
+        {
+          "text_md": "نوازن الحديد: 4 ذرات Fe في الناتج فنضع $4$ أمام $Fe$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "4",
+          "accept": "وضع 4 أمام $Fe$."
+        },
+        {
+          "text_md": "$4Fe + 3O_2 \\rightarrow 2Fe_2O_3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "4Fe + 3O2 -> 2Fe2O3"
+            }
+          ],
+          "key": "(4, 3, 2)",
+          "accept": "المعاملات 4 و3 و2 أو أي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "4Fe + 3O2 -> 2Fe2O3"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات كل عنصر في الطرفين.",
+        "ابدأ بالأوكسجين لأنه 2 في طرف و3 في الآخر.",
+        "المضاعف المشترك الأصغر للعددين 2 و3 هو 6."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية في الصيغة بدل المعاملات.",
+          "why": "تغيير الرقم السفلي يغير المادة نفسها، والموازنة تكون بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c1-mole-5": {
+      "steps": [
+        {
+          "text_md": "$M_{H_2} = 2\\times1 = 2\\,g/mol$ ، $M_{H_2O} = 2\\times1+16 = 18\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "H2",
+              "result": 2
+            },
+            {
+              "type": "molar_mass",
+              "formula": "H2O",
+              "result": 18
+            }
+          ],
+          "key": "18",
+          "accept": "الكتلتان الموليتان 2 و18 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n_{H_2} = \\dfrac{m}{M} = \\dfrac{4\\,g}{2\\,g/mol} = 2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*g/(2*g/mol)",
+              "result": "2*mol"
+            }
+          ],
+          "key": "2",
+          "accept": "مولات الهيدروجين 2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $2\\,mol\\,H_2 \\rightarrow 2\\,mol\\,H_2O$ إذن $n_{H_2O} = 2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2H2 + O2 -> 2H2O",
+              "given": {
+                "H2": "2*mol"
+              },
+              "find": "H2O",
+              "unit": "mol",
+              "result": 2
+            }
+          ],
+          "key": "2",
+          "accept": "استعمال نسبة المولات 2:2 من المعادلة.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m = n \\times M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$m_{H_2O} = 2\\,mol \\times 18\\,g/mol = 36\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2H2 + O2 -> 2H2O",
+              "given": {
+                "H2": "4*g"
+              },
+              "find": "H2O",
+              "unit": "g",
+              "result": 36
+            },
+            {
+              "type": "units",
+              "expr": "2*mol*18*g/mol",
+              "result": "36*g"
+            }
+          ],
+          "key": "36",
+          "accept": "كتلة الماء 36 g، وتقبل طريقة النسبة والتناسب بالكتل (4 g : 36 g).",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "36",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة الهيدروجين إلى مولات.",
+        "استعمل المعاملات في المعادلة لتجد مولات الماء.",
+        "حوّل مولات الماء إلى كتلة بضربها في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار مولات الماء نصف مولات الهيدروجين.",
+          "why": "المعاملان 2 و2 متساويان فالنسبة 1:1."
+        },
+        {
+          "step": 1,
+          "error": "استعمال الكتلة المولية للهيدروجين 1 بدل 2.",
+          "why": "الهيدروجين غاز ثنائي الذرة $H_2$."
+        }
+      ]
+    },
+    "g9chem-c2-solutions-1": {
+      "steps": [
+        {
+          "text_md": "$M_{NaOH} = 23+16+1 = 40\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaOH",
+              "result": 40
+            }
+          ],
+          "key": "40",
+          "accept": "الكتلة المولية 40 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n = \\dfrac{m}{M} = \\dfrac{4\\,g}{40\\,g/mol} = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*g/(40*g/mol)",
+              "result": "0.1*mol"
+            }
+          ],
+          "key": "0.1",
+          "accept": "عدد المولات 0.1 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V = 250\\,mL = \\dfrac{250}{1000} = 0.25\\,L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "250*mL",
+              "result": "0.25*L"
+            }
+          ],
+          "key": "0.25",
+          "accept": "تحويل الحجم إلى لتر.",
+          "unit": "L"
+        },
+        {
+          "text_md": "$M = \\dfrac{n}{V(L)}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$M = \\dfrac{0.1\\,mol}{0.25\\,L} = 0.4\\,M$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.1*mol/(0.25*L)",
+              "result": "0.4*M"
+            }
+          ],
+          "key": "0.4",
+          "accept": "المولارية 0.4 M (mol/L).",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "M"
+      },
+      "confidence": "high",
+      "hints": [
+        "المولارية تحتاج عدد المولات والحجم باللتر.",
+        "حوّل الكتلة إلى مولات والحجم من mL إلى L.",
+        "اقسم عدد المولات على الحجم باللتر."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على 250 بدل 0.25.",
+          "why": "المولارية تعرّف بالحجم باللتر، فيخرج الناتج أصغر 1000 مرة."
+        }
+      ]
+    },
+    "g9chem-c2-solutions-2": {
+      "steps": [
+        {
+          "text_md": "كتلة المحلول $= 10\\,g + 90\\,g = 100\\,g$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "10*g+90*g",
+              "result": "100*g"
+            }
+          ],
+          "key": "100",
+          "accept": "كتلة المحلول = كتلة المذاب + كتلة المذيب = 100 g.",
+          "unit": "g"
+        },
+        {
+          "text_md": "$\\% = \\dfrac{\\text{كتلة المذاب}}{\\text{كتلة المحلول}} \\times 100\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\% = \\dfrac{10}{100}\\times100\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "10/100*100",
+              "rhs": "10"
+            }
+          ],
+          "key": "10/100*100",
+          "accept": "تعويض صحيح بكتلة المحلول لا كتلة الماء."
+        },
+        {
+          "text_md": "$\\% = 10\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "10*100/(10+90)",
+              "rhs": "10"
+            }
+          ],
+          "key": "10",
+          "accept": "النسبة 10%."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "10"
+      },
+      "confidence": "high",
+      "hints": [
+        "النسبة الكتلية تقارن كتلة المذاب بكتلة المحلول كله.",
+        "كتلة المحلول تشمل الملح والماء معاً.",
+        "اقسم كتلة الملح على المجموع واضرب في 100."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على كتلة الماء 90 g فقط.",
+          "why": "النسبة تحسب إلى كتلة المحلول (100 g) فيخرج 11.1% وهو خطأ."
+        }
+      ]
+    },
+    "g9chem-c2-solutions-3": {
+      "steps": [
+        {
+          "text_md": "$V = 500\\,mL = 0.5\\,L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "500*mL",
+              "result": "0.5*L"
+            }
+          ],
+          "key": "0.5",
+          "accept": "تحويل الحجم إلى لتر.",
+          "unit": "L"
+        },
+        {
+          "text_md": "$n = M \\times V(L)$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$n = 0.2\\,M \\times 0.5\\,L = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.2*M*0.5*L",
+              "result": "0.1*mol"
+            }
+          ],
+          "key": "0.1",
+          "accept": "عدد المولات 0.1 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$M_{NaCl} = 23 + 35.5 = 58.5\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaCl",
+              "result": 58.5
+            }
+          ],
+          "key": "58.5",
+          "accept": "الكتلة المولية 58.5 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m = n\\times M = 0.1\\,mol\\times58.5\\,g/mol = 5.85\\,g$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.1*mol*58.5*g/mol",
+              "result": "5.85*g"
+            }
+          ],
+          "key": "5.85",
+          "accept": "الكتلة 5.85 g.",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.85",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب عدد المولات المطلوبة من التركيز والحجم.",
+        "انتبه أن يكون الحجم باللتر.",
+        "حوّل المولات إلى كتلة بضربها في الكتلة المولية لـ NaCl."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ضرب التركيز في 500 مباشرة.",
+          "why": "الحجم يجب أن يكون باللتر فيخرج عدد المولات 100 بدل 0.1."
+        }
+      ]
+    },
+    "g9chem-c2-solutions-4": {
+      "steps": [
+        {
+          "text_md": "$M_1 V_1 = M_2 V_2$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$2\\,M \\times 100\\,mL = 0.5\\,M \\times V_2$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2*100 = 0.5*V2",
+              "var": "V2",
+              "solutions": [
+                "400"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "2*100 = 0.5*V2",
+          "accept": "تعويض صحيح: المركز قبل التخفيف والمخفف بعده."
+        },
+        {
+          "text_md": "$V_2 = \\dfrac{2\\times100}{0.5} = 400\\,mL$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*M*100*mL/(0.5*M)",
+              "result": "400*mL"
+            }
+          ],
+          "key": "400",
+          "accept": "الحجم بعد التخفيف 400 mL.",
+          "unit": "mL"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "400",
+        "unit": "mL"
+      },
+      "confidence": "high",
+      "hints": [
+        "عدد مولات الحامض لا يتغير عند إضافة الماء.",
+        "اكتب قانون التخفيف الذي يربط التركيزين بالحجمين.",
+        "عوّض في $M_1V_1=M_2V_2$ وحلّ للحجم الجديد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تبديل التركيزين بين الطرفين.",
+          "why": "يعطي حجماً 25 mL أصغر من الأصلي، والتخفيف يزيد الحجم."
+        },
+        {
+          "step": 3,
+          "error": "إعطاء حجم الماء المضاف (300 mL) بدل حجم المحلول.",
+          "why": "السؤال يطلب حجم المحلول بعد التخفيف."
+        }
+      ]
+    },
+    "g9chem-c2-solutions-5": {
+      "steps": [
+        {
+          "text_md": "$C = \\dfrac{m(g)}{V(L)}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$C = \\dfrac{20\\,g}{0.5\\,L} = 40\\,g/L$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "20*g/(0.5*L)",
+              "result": "40*g/L"
+            }
+          ],
+          "key": "40",
+          "accept": "التركيز 40 g/L.",
+          "unit": "g/L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "40",
+        "unit": "g/L"
+      },
+      "confidence": "high",
+      "hints": [
+        "التركيز بوحدة g/L يقارن الكتلة بالحجم.",
+        "الحجم معطى باللتر فلا تحتاج تحويلاً.",
+        "اقسم كتلة السكر على حجم المحلول."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب الكتلة في الحجم.",
+          "why": "الوحدة g/L تعني قسمة الغرامات على اللترات."
+        }
+      ]
+    },
+    "g9chem-c3-acids-1": {
+      "steps": [
+        {
+          "text_md": "نوازن الصوديوم: ذرتا Na في $Na_2SO_4$ فنضع $2$ أمام $NaOH$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $NaOH$."
+        },
+        {
+          "text_md": "نوازن الهيدروجين: 4 ذرات H في المتفاعلات فنضع $2$ أمام $H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $H_2O$."
+        },
+        {
+          "text_md": "$2NaOH + H_2SO_4 \\rightarrow Na_2SO_4 + 2H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+            }
+          ],
+          "key": "(2, 1, 1, 2)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الصوديوم في الطرفين أولاً.",
+        "بعد الصوديوم عُدّ ذرات الهيدروجين من القاعدة والحامض معاً.",
+        "مجموعة الكبريتات تبقى كما هي فعاملها كوحدة واحدة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c3-acids-2": {
+      "steps": [
+        {
+          "text_md": "$M_{NaOH} = 23+16+1 = 40\\,g/mol$ ، $M_{NaCl} = 23+35.5 = 58.5\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaOH",
+              "result": 40
+            },
+            {
+              "type": "molar_mass",
+              "formula": "NaCl",
+              "result": 58.5
+            }
+          ],
+          "key": "58.5",
+          "accept": "الكتلتان الموليتان 40 و58.5 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n_{NaOH} = \\dfrac{8\\,g}{40\\,g/mol} = 0.2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "8*g/(40*g/mol)",
+              "result": "0.2*mol"
+            }
+          ],
+          "key": "0.2",
+          "accept": "مولات القاعدة 0.2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{NaCl} = 0.2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "HCl + NaOH -> NaCl + H2O",
+              "given": {
+                "NaOH": "0.2*mol"
+              },
+              "find": "NaCl",
+              "unit": "mol",
+              "result": 0.2
+            }
+          ],
+          "key": "0.2",
+          "accept": "مولات الملح 0.2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m = n \\times M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$m_{NaCl} = 0.2\\,mol \\times 58.5\\,g/mol = 11.7\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "HCl + NaOH -> NaCl + H2O",
+              "given": {
+                "NaOH": "8*g"
+              },
+              "find": "NaCl",
+              "unit": "g",
+              "result": 11.7
+            },
+            {
+              "type": "units",
+              "expr": "0.2*mol*58.5*g/mol",
+              "result": "11.7*g"
+            }
+          ],
+          "key": "11.7",
+          "accept": "كتلة الملح 11.7 g، وتقبل طريقة النسبة بالكتل (40 g : 58.5 g).",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "11.7",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة هيدروكسيد الصوديوم إلى مولات.",
+        "من المعادلة: كم مولاً من الملح ينتج عن كل مول من القاعدة؟",
+        "اضرب مولات الملح في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "إعطاء كتلة الملح مساوية لكتلة القاعدة 8 g.",
+          "why": "الكتل لا تتناسب واحداً لواحد، المولات هي التي تتناسب."
+        }
+      ]
+    },
+    "g9chem-c3-acids-3": {
+      "steps": [
+        {
+          "text_md": "$V = 25\\,mL = 0.025\\,L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "25*mL",
+              "result": "0.025*L"
+            }
+          ],
+          "key": "0.025",
+          "accept": "تحويل الحجم إلى لتر.",
+          "unit": "L"
+        },
+        {
+          "text_md": "$n = M\\times V(L)$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$n_{H_2SO_4} = 0.1\\,M\\times0.025\\,L = 0.0025\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.1*M*0.025*L",
+              "result": "0.0025*mol"
+            }
+          ],
+          "key": "0.0025",
+          "accept": "مولات الحامض 0.0025 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $1\\,mol\\,H_2SO_4 : 2\\,mol\\,NaOH$ إذن $n_{NaOH} = 2\\times0.0025 = 0.005\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+              "given": {
+                "H2SO4": "0.1*M*0.025*L"
+              },
+              "find": "NaOH",
+              "unit": "mol",
+              "result": 0.005
+            }
+          ],
+          "key": "0.005",
+          "accept": "مولات القاعدة 0.005 mol ($5\\times10^{-3}$).",
+          "unit": "mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.005",
+        "unit": "mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب أولاً عدد مولات الحامض من تركيزه وحجمه.",
+        "حوّل الحجم إلى لتر قبل الضرب.",
+        "استعمل نسبة المعاملات 1:2 بين الحامض والقاعدة."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "اعتبار النسبة 1:1 بين الحامض والقاعدة.",
+          "why": "حامض الكبريتيك ثنائي البروتون ويحتاج مولين من القاعدة."
+        }
+      ]
+    },
+    "g9chem-c3-acids-4": {
+      "steps": [
+        {
+          "text_md": "$M_a V_a = M_b V_b$ (لأن النسبة المولية 1:1)",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$0.1\\,M \\times 20\\,mL = 0.2\\,M \\times V_b$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "0.1*20 = 0.2*Vb",
+              "var": "Vb",
+              "solutions": [
+                "10"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "0.1*20 = 0.2*Vb",
+          "accept": "تعويض صحيح، ويقبل حساب مولات الحامض 0.002 mol أولاً."
+        },
+        {
+          "text_md": "$V_b = \\dfrac{0.1\\times20}{0.2} = 10\\,mL$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.1*M*20*mL/(0.2*M)",
+              "result": "10*mL"
+            }
+          ],
+          "key": "10",
+          "accept": "حجم القاعدة 10 mL.",
+          "unit": "mL"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "10",
+        "unit": "mL"
+      },
+      "confidence": "high",
+      "hints": [
+        "عند نقطة التعادل تتساوى مولات الحامض والقاعدة هنا.",
+        "مولات كل منهما = التركيز × الحجم.",
+        "اكتب $M_aV_a = M_bV_b$ وحلّ لحجم القاعدة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تبديل تركيز الحامض بتركيز القاعدة.",
+          "why": "يعطي 40 mL، وكل حجم يضرب في تركيز محلوله نفسه."
+        }
+      ]
+    },
+    "g9chem-c3-acids-5": {
+      "steps": [
+        {
+          "text_md": "نوازن الكلور: ذرتا Cl في $CaCl_2$ فنضع $2$ أمام $HCl$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $HCl$."
+        },
+        {
+          "text_md": "$CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+            }
+          ],
+          "key": "(1, 2, 1, 1, 1)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الكلور في الطرفين.",
+        "الكالسيوم والكاربون موزونان من البداية.",
+        "بعد موازنة الكلور تحقق من الهيدروجين والأوكسجين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c4-alkali-1": {
+      "steps": [
+        {
+          "text_md": "نوازن الهيدروجين: نضع $2$ أمام $NaOH$ و $2$ أمام $H_2O$ فيصبح H = 4 في الطرفين",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "(2, 2)",
+          "accept": "وضع 2 أمام $H_2O$ و $NaOH$."
+        },
+        {
+          "text_md": "نوازن الصوديوم: نضع $2$ أمام $Na$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $Na$."
+        },
+        {
+          "text_md": "$2Na + 2H_2O \\rightarrow 2NaOH + H_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Na + 2H2O -> 2NaOH + H2"
+            }
+          ],
+          "key": "(2, 2, 2, 1)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Na + 2H2O -> 2NaOH + H2"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الهيدروجين في الطرفين، فهي في مادتين بالناتج.",
+        "غاز الهيدروجين ثنائي الذرة فيحتاج عدداً زوجياً من الذرات.",
+        "ضع 2 أمام الماء ثم وازن الصوديوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c4-alkali-2": {
+      "steps": [
+        {
+          "text_md": "$n_{Na} = \\dfrac{m}{M} = \\dfrac{4.6\\,g}{23\\,g/mol} = 0.2\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4.6*g/(23*g/mol)",
+              "result": "0.2*mol"
+            }
+          ],
+          "key": "0.2",
+          "accept": "مولات الصوديوم 0.2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $2\\,mol\\,Na : 1\\,mol\\,H_2$ إذن $n_{H_2} = \\dfrac{0.2}{2} = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2Na + 2H2O -> 2NaOH + H2",
+              "given": {
+                "Na": "0.2*mol"
+              },
+              "find": "H2",
+              "unit": "mol",
+              "result": 0.1
+            }
+          ],
+          "key": "0.1",
+          "accept": "مولات الهيدروجين 0.1 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V = n \\times 22.4\\,L/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$V_{H_2} = 0.1\\,mol \\times 22.4\\,L/mol = 2.24\\,L$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2Na + 2H2O -> 2NaOH + H2",
+              "given": {
+                "Na": "4.6*g"
+              },
+              "find": "H2",
+              "unit": "L",
+              "result": 2.24
+            },
+            {
+              "type": "units",
+              "expr": "0.1*mol*22.4*L/mol",
+              "result": "2.24*L"
+            }
+          ],
+          "key": "2.24",
+          "accept": "الحجم 2.24 L.",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2.24",
+        "unit": "L"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة الصوديوم إلى مولات.",
+        "استعمل المعاملات: كم مول هيدروجين من كل مولين صوديوم؟",
+        "اضرب مولات الغاز في الحجم المولي 22.4 L/mol."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "اعتبار مولات الهيدروجين مساوية لمولات الصوديوم.",
+          "why": "النسبة 2:1 فيخرج الحجم 4.48 L وهو ضعف الصحيح."
+        }
+      ]
+    },
+    "g9chem-c4-alkali-3": {
+      "steps": [
+        {
+          "text_md": "$M_{NaHCO_3} = 23 + 1 + 12 + 3\\times16$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "23+1+12+3*16",
+              "rhs": "84"
+            }
+          ],
+          "key": "23+1+12+3*16",
+          "accept": "تعويض صحيح لكل الذرات."
+        },
+        {
+          "text_md": "$M_{NaHCO_3} = 84\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaHCO3",
+              "result": 84
+            }
+          ],
+          "key": "84",
+          "accept": "الناتج 84 g/mol.",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "84",
+        "unit": "g/mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان ضرب الكتلة الذرية في عدد الذرات (الرقم السفلي).",
+          "why": "يعطي كتلة مولية أصغر من الصحيحة فتضيع درجة الناتج."
+        }
+      ]
+    },
+    "g9chem-c4-alkali-4": {
+      "steps": [
+        {
+          "text_md": "$M_{NaHCO_3} = 23+1+12+48 = 84\\,g/mol$ ، $M_{CO_2} = 12+32 = 44\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaHCO3",
+              "result": 84
+            },
+            {
+              "type": "molar_mass",
+              "formula": "CO2",
+              "result": 44
+            }
+          ],
+          "key": "84",
+          "accept": "الكتلتان الموليتان 84 و44 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n_{NaHCO_3} = \\dfrac{16.8\\,g}{84\\,g/mol} = 0.2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "16.8*g/(84*g/mol)",
+              "result": "0.2*mol"
+            }
+          ],
+          "key": "0.2",
+          "accept": "مولات البيكاربونات 0.2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $2\\,mol\\,NaHCO_3 : 1\\,mol\\,CO_2$ إذن $n_{CO_2} = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+              "given": {
+                "NaHCO3": "0.2*mol"
+              },
+              "find": "CO2",
+              "unit": "mol",
+              "result": 0.1
+            }
+          ],
+          "key": "0.1",
+          "accept": "مولات الغاز 0.1 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m = n\\times M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$m_{CO_2} = 0.1\\,mol\\times44\\,g/mol = 4.4\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+              "given": {
+                "NaHCO3": "16.8*g"
+              },
+              "find": "CO2",
+              "unit": "g",
+              "result": 4.4
+            },
+            {
+              "type": "units",
+              "expr": "0.1*mol*44*g/mol",
+              "result": "4.4*g"
+            }
+          ],
+          "key": "4.4",
+          "accept": "كتلة الغاز 4.4 g، وتقبل طريقة النسبة بالكتل (168 g : 44 g).",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4.4",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة بيكاربونات الصوديوم إلى مولات.",
+        "انتبه إلى المعامل 2 أمام البيكاربونات في المعادلة.",
+        "مولات الغاز نصف مولات البيكاربونات، ثم حوّلها إلى كتلة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "إهمال المعامل 2 واعتبار النسبة 1:1.",
+          "why": "يعطي 8.8 g وهو ضعف الناتج الصحيح."
+        }
+      ]
+    },
+    "g9chem-c4-alkali-5": {
+      "steps": [
+        {
+          "text_md": "$M_{NaCl} = 23 + 35.5 = 58.5\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaCl",
+              "result": 58.5
+            }
+          ],
+          "key": "58.5",
+          "accept": "الكتلة المولية 58.5 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$\\%Na = \\dfrac{\\text{كتلة Na}}{M_{NaCl}}\\times100\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\%Na = \\dfrac{23}{58.5}\\times100\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "23/58.5*100",
+              "result": 39.3
+            }
+          ],
+          "key": "23/58.5*100",
+          "accept": "تعويض صحيح."
+        },
+        {
+          "text_md": "$\\%Na \\approx 39.3\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2300/58.5",
+              "result": 39.3
+            }
+          ],
+          "key": "39.3",
+          "accept": "الناتج 39.3% مقرباً إلى ثلاثة أرقام معنوية."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "39.3"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب الكتلة المولية للمركب أولاً.",
+        "النسبة = كتلة العنصر في مول واحد ÷ الكتلة المولية للمركب.",
+        "اضرب الناتج في 100 وقرّب إلى ثلاثة أرقام معنوية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على كتلة الكلور 35.5 بدل كتلة المركب.",
+          "why": "النسبة تحسب إلى الكتلة الكلية للمركب."
+        }
+      ]
+    },
+    "g9chem-c5-alkaline-earth-1": {
+      "steps": [
+        {
+          "text_md": "نوازن الأوكسجين: نضع $2$ أمام $MgO$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $MgO$."
+        },
+        {
+          "text_md": "نوازن المغنيسيوم: نضع $2$ أمام $Mg$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $Mg$."
+        },
+        {
+          "text_md": "$2Mg + O_2 \\rightarrow 2MgO$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Mg + O2 -> 2MgO"
+            }
+          ],
+          "key": "(2, 1, 2)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Mg + O2 -> 2MgO"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الأوكسجين في الطرفين.",
+        "جزيء الأوكسجين فيه ذرتان والأوكسيد فيه ذرة واحدة.",
+        "بعد موازنة الأوكسجين وازن المغنيسيوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c5-alkaline-earth-2": {
+      "steps": [
+        {
+          "text_md": "$M_{CaCO_3} = 40+12+48 = 100\\,g/mol$ ، $M_{CaO} = 40+16 = 56\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CaCO3",
+              "result": 100
+            },
+            {
+              "type": "molar_mass",
+              "formula": "CaO",
+              "result": 56
+            }
+          ],
+          "key": "56",
+          "accept": "الكتلتان الموليتان 100 و56 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n_{CaCO_3} = \\dfrac{50\\,g}{100\\,g/mol} = 0.5\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "50*g/(100*g/mol)",
+              "result": "0.5*mol"
+            }
+          ],
+          "key": "0.5",
+          "accept": "مولات الكاربونات 0.5 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{CaO} = 0.5\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "CaCO3 -> CaO + CO2",
+              "given": {
+                "CaCO3": "0.5*mol"
+              },
+              "find": "CaO",
+              "unit": "mol",
+              "result": 0.5
+            }
+          ],
+          "key": "0.5",
+          "accept": "مولات الأوكسيد 0.5 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m = n\\times M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$m_{CaO} = 0.5\\,mol\\times56\\,g/mol = 28\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "CaCO3 -> CaO + CO2",
+              "given": {
+                "CaCO3": "50*g"
+              },
+              "find": "CaO",
+              "unit": "g",
+              "result": 28
+            },
+            {
+              "type": "units",
+              "expr": "0.5*mol*56*g/mol",
+              "result": "28*g"
+            }
+          ],
+          "key": "28",
+          "accept": "الكتلة 28 g، وتقبل طريقة النسبة بالكتل (100 g : 56 g).",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "28",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب الكتلة المولية للكاربونات وللأوكسيد.",
+        "حوّل كتلة الكاربونات إلى مولات واستعمل نسبة المعادلة.",
+        "اضرب مولات الأوكسيد في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "حساب $CaCO_3$ بذرة أوكسجين واحدة.",
+          "why": "في الصيغة 3 ذرات أوكسجين فالكتلة المولية 100 g/mol."
+        }
+      ]
+    },
+    "g9chem-c5-alkaline-earth-3": {
+      "steps": [
+        {
+          "text_md": "$n_{Mg} = \\dfrac{6\\,g}{24\\,g/mol} = 0.25\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6*g/(24*g/mol)",
+              "result": "0.25*mol"
+            }
+          ],
+          "key": "0.25",
+          "accept": "مولات المغنيسيوم 0.25 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{H_2} = 0.25\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "Mg + 2HCl -> MgCl2 + H2",
+              "given": {
+                "Mg": "0.25*mol"
+              },
+              "find": "H2",
+              "unit": "mol",
+              "result": 0.25
+            }
+          ],
+          "key": "0.25",
+          "accept": "مولات الهيدروجين 0.25 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V = n\\times22.4\\,L/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$V_{H_2} = 0.25\\,mol\\times22.4\\,L/mol = 5.6\\,L$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "Mg + 2HCl -> MgCl2 + H2",
+              "given": {
+                "Mg": "6*g"
+              },
+              "find": "H2",
+              "unit": "L",
+              "result": 5.6
+            },
+            {
+              "type": "units",
+              "expr": "0.25*mol*22.4*L/mol",
+              "result": "5.6*L"
+            }
+          ],
+          "key": "5.6",
+          "accept": "الحجم 5.6 L.",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.6",
+        "unit": "L"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة المغنيسيوم إلى مولات.",
+        "قارن معامل المغنيسيوم بمعامل الهيدروجين في المعادلة.",
+        "اضرب مولات الغاز في 22.4 L/mol."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "استعمال المعامل 2 لحامض HCl في النسبة بين Mg و$H_2$.",
+          "why": "النسبة المطلوبة بين Mg و$H_2$ وهي 1:1."
+        }
+      ]
+    },
+    "g9chem-c5-alkaline-earth-4": {
+      "steps": [
+        {
+          "text_md": "$M_{Ca(OH)_2} = 40 + 2\\times(16+1)$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "40+2*(16+1)",
+              "rhs": "74"
+            }
+          ],
+          "key": "40+2*(16+1)",
+          "accept": "ضرب مجموعة OH في 2."
+        },
+        {
+          "text_md": "$M_{Ca(OH)_2} = 74\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Ca(OH)2",
+              "result": 74
+            }
+          ],
+          "key": "74",
+          "accept": "الناتج 74 g/mol.",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "74",
+        "unit": "g/mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ضرب الهيدروجين وحده في 2 وترك الأوكسجين.",
+          "why": "الرقم خارج القوس يضاعف كل ما داخله فيخرج 58 بدل 74."
+        }
+      ]
+    },
+    "g9chem-c5-alkaline-earth-5": {
+      "steps": [
+        {
+          "text_md": "في النواتج 4 ذرات H وذرتا O فنضع $2$ أمام $H_2O$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $H_2O$."
+        },
+        {
+          "text_md": "$Ca + 2H_2O \\rightarrow Ca(OH)_2 + H_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Ca + 2H2O -> Ca(OH)2 + H2"
+            }
+          ],
+          "key": "(1, 2, 1, 1)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الهيدروجين في النواتج كلها.",
+        "في $Ca(OH)_2$ ذرتا هيدروجين وفي $H_2$ ذرتان.",
+        "الكالسيوم موزون، فوازن الماء فقط."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c6-aluminium-1": {
+      "steps": [
+        {
+          "text_md": "نوازن الأوكسجين: $3$ أمام $O_2$ و $2$ أمام $Al_2O_3$ فيصبح O = 6",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "(3, 2)",
+          "accept": "وضع 3 أمام $O_2$ و2 أمام $Al_2O_3$."
+        },
+        {
+          "text_md": "نوازن الألمنيوم: نضع $4$ أمام $Al$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "4",
+          "accept": "وضع 4 أمام $Al$."
+        },
+        {
+          "text_md": "$4Al + 3O_2 \\rightarrow 2Al_2O_3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "4Al + 3O2 -> 2Al2O3"
+            }
+          ],
+          "key": "(4, 3, 2)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "4Al + 3O2 -> 2Al2O3"
+      },
+      "confidence": "high",
+      "hints": [
+        "عُدّ ذرات الأوكسجين في الطرفين.",
+        "المضاعف المشترك الأصغر لـ 2 و3 هو 6.",
+        "بعد الأوكسجين وازن الألمنيوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    },
+    "g9chem-c6-aluminium-2": {
+      "steps": [
+        {
+          "text_md": "$n = \\dfrac{m}{M}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$n_{Al} = \\dfrac{5.4\\,g}{27\\,g/mol} = 0.2\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "5.4*g/(27*g/mol)",
+              "result": "0.2*mol"
+            }
+          ],
+          "key": "0.2",
+          "accept": "مولات الألمنيوم 0.2 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $2\\,mol\\,Al : 3\\,mol\\,H_2$ إذن $n_{H_2} = 0.2\\times\\dfrac{3}{2} = 0.3\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+              "given": {
+                "Al": "0.2*mol"
+              },
+              "find": "H2",
+              "unit": "mol",
+              "result": 0.3
+            }
+          ],
+          "key": "0.3",
+          "accept": "مولات الهيدروجين 0.3 mol.",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V = n\\times22.4\\,L/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$V_{H_2} = 0.3\\,mol\\times22.4\\,L/mol = 6.72\\,L$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+              "given": {
+                "Al": "5.4*g"
+              },
+              "find": "H2",
+              "unit": "L",
+              "result": 6.72
+            },
+            {
+              "type": "units",
+              "expr": "0.3*mol*22.4*L/mol",
+              "result": "6.72*L"
+            }
+          ],
+          "key": "6.72",
+          "accept": "الحجم 6.72 L.",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "6.72",
+        "unit": "L"
+      },
+      "confidence": "high",
+      "hints": [
+        "حوّل كتلة الألمنيوم إلى مولات.",
+        "استعمل نسبة المعاملات 2:3 بين الألمنيوم والهيدروجين.",
+        "اضرب مولات الهيدروجين في الحجم المولي."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار النسبة 1:1 بين Al و$H_2$.",
+          "why": "المعاملان 2 و3 فيخرج الحجم 4.48 L بدل 6.72 L."
+        }
+      ]
+    },
+    "g9chem-c6-aluminium-3": {
+      "steps": [
+        {
+          "text_md": "$M_{Al_2(SO_4)_3} = 2\\times27 + 3\\times(32 + 4\\times16)$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*27+3*(32+4*16)",
+              "rhs": "342"
+            }
+          ],
+          "key": "2*27+3*(32+4*16)",
+          "accept": "تعويض صحيح مع ضرب ما داخل القوس في 3."
+        },
+        {
+          "text_md": "$= 54 + 3\\times96 = 54 + 288$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "2*27+3*(32+4*16)",
+                "54+3*96",
+                "54+288"
+              ]
+            }
+          ],
+          "key": "54+288",
+          "accept": "حساب صحيح للأجزاء."
+        },
+        {
+          "text_md": "$M_{Al_2(SO_4)_3} = 342\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Al2(SO4)3",
+              "result": 342
+            }
+          ],
+          "key": "342",
+          "accept": "الناتج 342 g/mol.",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "342",
+        "unit": "g/mol"
+      },
+      "confidence": "high",
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدم ضرب مجموعة الكبريتات في 3.",
+          "why": "الرقم خارج القوس يضاعف الكبريت والأوكسجين معاً."
+        }
+      ]
+    },
+    "g9chem-c6-aluminium-4": {
+      "steps": [
+        {
+          "text_md": "$M_{Al_2O_3} = 2\\times27 + 3\\times16 = 102\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Al2O3",
+              "result": 102
+            }
+          ],
+          "key": "102",
+          "accept": "الكتلة المولية 102 g/mol.",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$\\%Al = \\dfrac{2\\times27}{M_{Al_2O_3}}\\times100\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\%Al = \\dfrac{54}{102}\\times100\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "54/102*100",
+              "result": 52.9
+            }
+          ],
+          "key": "54/102*100",
+          "accept": "تعويض صحيح بكتلة ذرتي الألمنيوم."
+        },
+        {
+          "text_md": "$\\%Al \\approx 52.9\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "5400/102",
+              "result": 52.9
+            }
+          ],
+          "key": "52.9",
+          "accept": "الناتج 52.9% مقرباً إلى ثلاثة أرقام معنوية."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "52.9"
+      },
+      "confidence": "high",
+      "hints": [
+        "احسب الكتلة المولية لأوكسيد الألمنيوم.",
+        "كتلة الألمنيوم في مول واحد تشمل ذرتين.",
+        "اقسم 54 على الكتلة المولية واضرب في 100."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "استعمال 27 بدل 54 للألمنيوم.",
+          "why": "في الصيغة ذرتا ألمنيوم فيخرج 26.5% وهو خطأ."
+        }
+      ]
+    },
+    "g9chem-c6-aluminium-5": {
+      "steps": [
+        {
+          "text_md": "نضع $2$ أمام $Al$ و $NaAlO_2$ و $NaOH$ فيتوازن Al و Na",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "(2, 2, 2)",
+          "accept": "معاملات 2 للألمنيوم والصوديوم."
+        },
+        {
+          "text_md": "الأوكسجين: في النواتج 4 فنضع $2$ أمام $H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2",
+          "accept": "وضع 2 أمام $H_2O$."
+        },
+        {
+          "text_md": "الهيدروجين: في المتفاعلات $2+4 = 6$ فنضع $3$ أمام $H_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "3",
+          "accept": "وضع 3 أمام $H_2$."
+        },
+        {
+          "text_md": "$2Al + 2NaOH + 2H_2O \\rightarrow 2NaAlO_2 + 3H_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+            }
+          ],
+          "key": "(2, 2, 2, 2, 3)",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها."
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بالألمنيوم والصوديوم معاً لأنهما في مادة واحدة بالنواتج.",
+        "بعدها وازن الأوكسجين باستعمال معامل الماء.",
+        "وازن الهيدروجين في الأخير بمعامل $H_2$."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ]
+    }
+  }
+}

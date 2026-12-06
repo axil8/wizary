@@ -1,0 +1,51 @@
+[
+  {
+    "id": "g6en-c1-vocab",
+    "chapter_no": 1,
+    "chapter_name": "Vocabulary / المفردات",
+    "name": "Everyday words: food, jobs, places, opposites, plurals",
+    "sort": 1
+  },
+  {
+    "id": "g6en-c2-present",
+    "chapter_no": 2,
+    "chapter_name": "Present tenses / الزمن الحاضر",
+    "name": "Present simple, present continuous, there is / there are",
+    "sort": 2
+  },
+  {
+    "id": "g6en-c3-past",
+    "chapter_no": 3,
+    "chapter_name": "Past simple / الماضي البسيط",
+    "name": "Regular and irregular past, questions with did",
+    "sort": 3
+  },
+  {
+    "id": "g6en-c4-compare",
+    "chapter_no": 4,
+    "chapter_name": "Comparatives, can and going to / المقارنة والمستقبل",
+    "name": "Comparative and superlative adjectives, can / can't, going to",
+    "sort": 4
+  },
+  {
+    "id": "g6en-c5-spelling",
+    "chapter_no": 5,
+    "chapter_name": "Spelling and punctuation / الإملاء وعلامات الترقيم",
+    "name": "Missing letters, correct spelling, capital letters",
+    "sort": 5
+  },
+  {
+    "id": "g6en-c6-dialogue",
+    "chapter_no": 6,
+    "chapter_name": "Short dialogues / المحادثات القصيرة",
+    "name": "Questions and answers in everyday conversations",
+    "sort": 6
+  },
+  {
+    "id": "g6en-c7-reading",
+    "chapter_no": 7,
+    "chapter_name": "Reading / القراءة",
+    "name": "One short passage with comprehension questions",
+    "sort": 7
+  }
+]

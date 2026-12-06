@@ -1,0 +1,617 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g6-arabic",
+    "kind": "sample",
+    "subject": "arabic",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 arabic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary Arabic language (grammar and spelling) paper, one set per grammar topic plus a spelling (إملاء) set. Not a past paper, no year. No computer proof exists for this subject, so two blind solvers are compared with the writer's key and Zaid reviews every item. The topic list (الفعل، الفاعل، المفعول به، المبتدأ والخبر، كان وأخواتها، إنّ وأخواتها، الأسماء والأفعال الخمسة، المثنى والجموع، النعت، الإملاء) is our best reading of the grade-6 primary Arabic book in use in 2025-2026; a web search did not confirm the exact chapter list or order, so it should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g6ar-c1-fiil-1",
+      "bank_id": "g6ar-c1-fiil-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g6ar-c1-fiil",
+      "difficulty": 1,
+      "text_md": "الفعل «اُكْتُبْ» فعلُ:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ماضٍ",
+          "مضارع",
+          "ليس فعلاً",
+          "أمر"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6ar-c1-fiil-2",
+      "bank_id": "g6ar-c1-fiil-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g6ar-c1-fiil",
+      "difficulty": 2,
+      "text_md": "ما علامة بناء الفعل الماضي «كَتَبُوا»؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الضم",
+        "alternates": [
+          "مبني على الضم",
+          "الضمة",
+          "البناء على الضم"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c1-fiil-3",
+      "bank_id": "g6ar-c1-fiil-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g6ar-c1-fiil",
+      "difficulty": 2,
+      "text_md": "اختر الجملة التي فيها فعل مضارع مرفوع:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "لَمْ يَذْهَبْ سعيدٌ إلى السوق.",
+          "يَذْهَبُ سعيدٌ إلى المدرسةِ.",
+          "لَنْ يَذْهَبَ سعيدٌ إلى الملعب.",
+          "اِذْهَبْ يا سعيدُ إلى البيت."
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6ar-c2-fail-1",
+      "bank_id": "g6ar-c2-fail-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g6ar-c2-fail",
+      "difficulty": 1,
+      "text_md": "الفاعل في جملة «قَرَأَ التلميذُ القِصّةَ» هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التلميذُ",
+          "قَرَأَ",
+          "القِصّةَ",
+          "لا يوجد فاعل"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6ar-c2-fail-2",
+      "bank_id": "g6ar-c2-fail-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g6ar-c2-fail",
+      "difficulty": 2,
+      "text_md": "أعرب كلمة «المعلّمُ» في جملة: «شَرَحَ المعلّمُ الدرسَ».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "فاعل مرفوع وعلامة رفعه الضمة",
+        "alternates": [
+          "فاعل مرفوع",
+          "فاعل مرفوع بالضمة",
+          "فاعل مرفوع وعلامة رفعه الضمة الظاهرة"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c2-fail-3",
+      "bank_id": "g6ar-c2-fail-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g6ar-c2-fail",
+      "difficulty": 3,
+      "text_md": "في جملة «فازَ اللاعبانِ»: ما الفاعل؟ وما علامة رفعه؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "اللاعبان؛ الألف",
+        "alternates": [
+          "اللاعبان؛ الألف لأنه مثنى",
+          "اللاعبان؛ الالف نيابة عن الضمة"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c3-maful-1",
+      "bank_id": "g6ar-c3-maful-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g6ar-c3-maful",
+      "difficulty": 2,
+      "text_md": "ما علامة نصب المفعول به في جملة: «رأيتُ المهندسِينَ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الفتحة",
+          "الألف",
+          "الكسرة",
+          "الياء"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6ar-c3-maful-2",
+      "bank_id": "g6ar-c3-maful-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g6ar-c3-maful",
+      "difficulty": 1,
+      "text_md": "استخرج المفعول به من جملة: «سَقَى الفلّاحُ الزرعَ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الزرع",
+        "alternates": [
+          "الزرعَ"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c3-maful-3",
+      "bank_id": "g6ar-c3-maful-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g6ar-c3-maful",
+      "difficulty": 1,
+      "text_md": "اختر الجملة التي فيها مفعول به:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "نامَ الطفلُ مبكراً.",
+          "الجوُّ جميلٌ.",
+          "حَمَلَ الولدُ الحقيبةَ.",
+          "جلسَ الضيفُ."
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6ar-c4-mubtada-1",
+      "bank_id": "g6ar-c4-mubtada-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g6ar-c4-mubtada",
+      "difficulty": 1,
+      "text_md": "الخبر في جملة «السماءُ صافيةٌ» هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "السماءُ",
+          "صافيةٌ",
+          "لا يوجد خبر",
+          "الجملة كلها"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6ar-c4-mubtada-2",
+      "bank_id": "g6ar-c4-mubtada-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g6ar-c4-mubtada",
+      "difficulty": 1,
+      "text_md": "ما الحكم الإعرابي للمبتدأ والخبر؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مرفوعان",
+        "alternates": [
+          "المبتدأ مرفوع والخبر مرفوع",
+          "الرفع",
+          "كلاهما مرفوع"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c4-mubtada-3",
+      "bank_id": "g6ar-c4-mubtada-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g6ar-c4-mubtada",
+      "difficulty": 2,
+      "text_md": "أعرب كلمة «مجتهدانِ» في جملة: «الطالبانِ مجتهدانِ».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "خبر مرفوع وعلامة رفعه الألف لأنه مثنى",
+        "alternates": [
+          "خبر مرفوع بالألف",
+          "خبر مرفوع وعلامة رفعه الألف",
+          "خبر المبتدأ مرفوع بالألف لأنه مثنى"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c5-kana-1",
+      "bank_id": "g6ar-c5-kana-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g6ar-c5-kana",
+      "difficulty": 1,
+      "text_md": "تدخل «كانَ» على الجملة الاسمية فـ:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ترفع المبتدأ وتنصب الخبر",
+          "تنصب المبتدأ وترفع الخبر",
+          "ترفعهما معاً",
+          "تنصبهما معاً"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6ar-c5-kana-2",
+      "bank_id": "g6ar-c5-kana-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g6ar-c5-kana",
+      "difficulty": 2,
+      "text_md": "أدخلنا «أصبحَ» على جملة «الجوُّ باردٌ». الضبط الصحيح هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أصبحَ الجوَّ باردٌ",
+          "أصبحَ الجوُّ باردٌ",
+          "أصبحَ الجوُّ بارداً",
+          "أصبحَ الجوَّ بارداً"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6ar-c5-kana-3",
+      "bank_id": "g6ar-c5-kana-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g6ar-c5-kana",
+      "difficulty": 2,
+      "text_md": "أعرب كلمة «نشيطاً» في جملة: «كانَ العاملُ نشيطاً».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "خبر كان منصوب وعلامة نصبه الفتحة",
+        "alternates": [
+          "خبر كان منصوب",
+          "خبر كان منصوب بالفتحة",
+          "خبر كان منصوب وعلامة نصبه الفتحة الظاهرة"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c6-inna-1",
+      "bank_id": "g6ar-c6-inna-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g6ar-c6-inna",
+      "difficulty": 1,
+      "text_md": "تدخل «إنَّ» وأخواتها على الجملة الاسمية فـ:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ترفع المبتدأ وتنصب الخبر",
+          "تنصب المبتدأ وترفع الخبر",
+          "تجزم الفعل المضارع",
+          "تجرّ الاسم الذي بعدها"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6ar-c6-inna-2",
+      "bank_id": "g6ar-c6-inna-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g6ar-c6-inna",
+      "difficulty": 2,
+      "text_md": "أدخلنا «لَعَلَّ» على جملة «المطرُ نازلٌ». ما علامة إعراب «المطر» بعدها؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الفتحة",
+        "alternates": [
+          "منصوب بالفتحة",
+          "اسم لعل منصوب وعلامة نصبه الفتحة",
+          "النصب بالفتحة"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c6-inna-3",
+      "bank_id": "g6ar-c6-inna-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g6ar-c6-inna",
+      "difficulty": 2,
+      "text_md": "اختر الجملة المضبوطة ضبطاً صحيحاً:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "إنَّ العلمُ نورٌ",
+          "إنَّ العلمَ نوراً",
+          "إنَّ العلمَ نورٌ",
+          "إنَّ العلمُ نوراً"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6ar-c7-khamsa-1",
+      "bank_id": "g6ar-c7-khamsa-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g6ar-c7-khamsa",
+      "difficulty": 1,
+      "text_md": "ما علامة رفع «أبوكَ» في جملة: «جاءَ أبوكَ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الضمة",
+          "الواو",
+          "الألف",
+          "الياء"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6ar-c7-khamsa-2",
+      "bank_id": "g6ar-c7-khamsa-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g6ar-c7-khamsa",
+      "difficulty": 1,
+      "text_md": "أيّ الأفعال الآتية من الأفعال الخمسة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تكتبينَ",
+          "يكتبُ",
+          "كتبَ",
+          "اُكتبْ"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6ar-c7-khamsa-3",
+      "bank_id": "g6ar-c7-khamsa-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g6ar-c7-khamsa",
+      "difficulty": 3,
+      "text_md": "صحّح الخطأ في جملة: «التلاميذُ لَمْ يَحضرونَ».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التلاميذ لم يحضروا",
+        "alternates": [
+          "لم يحضروا",
+          "يحضروا",
+          "التلاميذُ لَمْ يَحضروا"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c8-muthanna-1",
+      "bank_id": "g6ar-c8-muthanna-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g6ar-c8-muthanna",
+      "difficulty": 1,
+      "text_md": "جمع المذكر السالم لكلمة «مُعلِّم» في حالة الرفع:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مُعلِّمانِ",
+          "مُعلِّمِينَ",
+          "مُعلِّماتٌ",
+          "مُعلِّمونَ"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6ar-c8-muthanna-2",
+      "bank_id": "g6ar-c8-muthanna-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g6ar-c8-muthanna",
+      "difficulty": 2,
+      "text_md": "ثنِّ كلمة «شجرة» في حالة النصب.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "شجرتين",
+        "alternates": [
+          "شجرتَيْنِ"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c8-muthanna-3",
+      "bank_id": "g6ar-c8-muthanna-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g6ar-c8-muthanna",
+      "difficulty": 1,
+      "text_md": "نوع الجمع في كلمة «كُتُب»:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "جمع مذكر سالم",
+          "جمع مؤنث سالم",
+          "جمع تكسير",
+          "مثنى"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6ar-c9-naat-1",
+      "bank_id": "g6ar-c9-naat-1",
+      "number": "ف9 س1",
+      "chapter": 9,
+      "topic": "g6ar-c9-naat",
+      "difficulty": 1,
+      "text_md": "النعت في جملة «زرتُ مدينةً جميلةً» هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "زرتُ",
+          "مدينةً",
+          "جميلةً",
+          "التاء في زرتُ"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6ar-c9-naat-2",
+      "bank_id": "g6ar-c9-naat-2",
+      "number": "ف9 س2",
+      "chapter": 9,
+      "topic": "g6ar-c9-naat",
+      "difficulty": 2,
+      "text_md": "أعرب كلمة «الكريمُ» في جملة: «جاءَ الرجلُ الكريمُ».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "نعت مرفوع وعلامة رفعه الضمة",
+        "alternates": [
+          "صفة مرفوعة وعلامة رفعها الضمة",
+          "نعت مرفوع",
+          "صفة مرفوعة",
+          "نعت مرفوع بالضمة"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c9-naat-3",
+      "bank_id": "g6ar-c9-naat-3",
+      "number": "ف9 س3",
+      "chapter": 9,
+      "topic": "g6ar-c9-naat",
+      "difficulty": 3,
+      "text_md": "اختر النعت المناسب: «شاهدتُ الطالبتَيْنِ ...»",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المجتهدتانِ",
+          "المجتهدتَيْنِ",
+          "المجتهدِينَ",
+          "المجتهداتِ"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6ar-c10-imla-1",
+      "bank_id": "g6ar-c10-imla-1",
+      "number": "ف10 س1",
+      "chapter": 10,
+      "topic": "g6ar-c10-imla",
+      "difficulty": 1,
+      "text_md": "التاء في آخر كلمة «بِنْت» تاء:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مبسوطة (مفتوحة)",
+          "مربوطة",
+          "تُلفظ هاءً عند الوقف",
+          "همزة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6ar-c10-imla-2",
+      "bank_id": "g6ar-c10-imla-2",
+      "number": "ف10 س2",
+      "chapter": 10,
+      "topic": "g6ar-c10-imla",
+      "difficulty": 2,
+      "text_md": "علّل: كُتبت الألف في آخر الفعل «دَعا» ألفاً قائمة.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأن أصلها واو",
+        "alternates": [
+          "أصلها واو",
+          "لأنها منقلبة عن واو",
+          "لأن مضارعه يدعو"
+        ]
+      }
+    },
+    {
+      "id": "g6ar-c10-imla-3",
+      "bank_id": "g6ar-c10-imla-3",
+      "number": "ف10 س3",
+      "chapter": 10,
+      "topic": "g6ar-c10-imla",
+      "difficulty": 2,
+      "text_md": "الهمزة في أول كلمة «اِستخراج» همزة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "قطع",
+          "متوسطة",
+          "متطرفة",
+          "وصل"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6ar-c10-imla-4",
+      "bank_id": "g6ar-c10-imla-4",
+      "number": "ف10 س4",
+      "chapter": 10,
+      "topic": "g6ar-c10-imla",
+      "difficulty": 3,
+      "text_md": "علّل: كُتبت الهمزة على نبرة (ياء) في كلمة «سُئِلَ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها مكسورة",
+        "alternates": [
+          "لأن حركتها الكسرة",
+          "لأن الكسرة أقوى الحركات",
+          "لأن الهمزة مكسورة"
+        ]
+      }
+    }
+  ]
+}

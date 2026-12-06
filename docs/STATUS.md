@@ -54,6 +54,15 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z11 — grade-9 and grade-6 practice for every ministerial subject (2026-12-06)
+
+- 440 practice items of our own, labelled «نموذج تجريبي», no years: **grade 9** (252): maths 28, physics 34, chemistry 30, biology 32, Arabic 33, English 32, Islamic education 31, social studies 32. **Grade 6** (188): maths 33, science 30, Arabic 31, English 32, Islamic education 29, social studies 33. Every chapter of each book is covered; grade-6 wording is written for a 12-year-old.
+- Each item has a model answer split into steps or key points with marks, three hints and "why this loses marks" notes.
+- Two AI solvers answered every set without seeing each other or the writer's answer. Maths, physics and chemistry (125 items): both agree on every final answer, and the computer check confirms all 124 it can compute. Multiple choice (181): all three agree on every item. Short answers (134): 97 match by code; a third model, acting as a marker with labels hidden, found 35 of the other 37 the same; 2 have a writer's answer that leaves out a part (`g9isl-c1-quran-2`, `g6ar-c10-imla-4`).
+- **Waiting for Zaid in the review queue:** grade 9: 174 of 252; grade 6: 156 of 188. Maths and science items the computer proved wait only for "approve the rest". Loaded on the local database only; loading on the live site needs his yes. All 14 subjects stay switched off except grade-9 maths (already on), whose new items still stay hidden until approved.
+- Real past papers (the plan's first wish for Z11) are not in: the 2025 grade-9 and grade-6 papers are only published as photos on sites this cloud cannot open, same as grade 12. When Zaid uploads photos, the same pipeline turns them into past-paper items with a year and source.
+- To confirm: chapter lists are our reading of the current books (mostly unconfirmed online; the grade-9 social studies book's opening pages were checked). Pipeline: `social` and grade-6 `science` join the key-point subjects; 8 solver lines were reworded after solving because they restated verse words (the Quran check caught them), logged as `post_edits`.
+
 ## Z10 — grade-12 biology, Arabic, English and Islamic education self-check items (2026-12-06)
 
 - 150 practice items of our own, labelled «نموذج تجريبي»: biology 40 (5 chapters), Arabic grammar 35 (the 7 scientific-branch topics), English 40 (by skill: tenses, passive, conditionals, reported speech, relative clauses, modals, word building, functions and linking words), Islamic education 35 (Quran and its meaning, belief, the Prophet's life, worship and dealings, character). 87 multiple choice, 63 short answers. No essays.

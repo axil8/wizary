@@ -1,0 +1,1630 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g6-science",
+    "kind": "sample",
+    "subject": "science",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 science practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary science (العلوم للصف السادس الابتدائي) ministerial paper, three per chapter. Not a past paper, no year. No computer proof exists for this subject: two blind solvers are compared with the writer's key and Zaid reviews every item before anything is shown. The chapter list is our best reading of the current Iraqi book (the web search we ran did not confirm the 2025-2026 edition's table of contents) and must be checked against the current edition; chapters may need merging, splitting or renaming."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g6sci-c1-living-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخلية هي أصغر وحدة حية يتكون منها جسم المخلوق الحي. النسيج يتكون من خلايا كثيرة، فهو أكبر منها.",
+          "accept": "اختيار الخلية (B).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: مِمّ يتكون النسيج؟",
+        "النسيج والعضو والجهاز كلها تتكون من وحدات أصغر.",
+        "ابحث عن أصغر شيء حي نراه بالمجهر ويُبنى منه الجسم كله."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار النسيج.",
+          "why": "النسيج مجموعة خلايا متشابهة، فهو ليس الأصغر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "النسيج",
+          "الخلية",
+          "العضو",
+          "الجهاز"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c1-living-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجدار الخلوي يوجد في الخلية النباتية فقط، ويعطيها شكلًا ثابتًا وقويًا. أما الغشاء الخلوي والنواة والسايتوبلازم فتوجد في الخليتين.",
+          "accept": "اختيار الجدار الخلوي (C).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الأجزاء الموجودة في كل الخلايا.",
+        "الغشاء والنواة والسايتوبلازم موجودة في الخليتين.",
+        "ابحث عن الجزء الصلب الذي يحيط بالخلية النباتية من الخارج."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الغشاء الخلوي.",
+          "why": "الغشاء الخلوي موجود في الخلية الحيوانية أيضًا، والجدار هو الخاص بالنبات."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الغشاء الخلوي",
+          "النواة",
+          "الجدار الخلوي",
+          "السايتوبلازم"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c1-living-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "النواة",
+          "alternates": [
+            "نواة الخلية",
+            "Nucleus"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النواة هي الجزء الذي يتحكم في جميع أنشطة الخلية.",
+          "accept": "ذكر النواة، أو «مركز التحكم في الخلية هو النواة».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الجزء الذي يعمل مثل «المدير» في الخلية.",
+        "هذا الجزء يكون عادةً في وسط الخلية ويظهر كدائرة داكنة.",
+        "اسمه يبدأ بحرف النون."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة السايتوبلازم.",
+          "why": "السايتوبلازم مادة تحدث فيها الأنشطة، لكنها لا تتحكم بها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c2-plants-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجذر يمتص الماء والأملاح من التربة ويثبّت النبات فيها. الساق تنقل الماء إلى الأعلى لكنها لا تمتصه من التربة.",
+          "accept": "اختيار الجذر (A).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أي جزء من النبات يكون داخل التربة؟",
+        "هذا الجزء له شعيرات دقيقة.",
+        "هو الجزء الذي يثبت النبات في الأرض أيضًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الساق.",
+          "why": "الساق تنقل الماء فقط، ولا تمتصه من التربة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الجذر",
+          "الساق",
+          "الورقة",
+          "الزهرة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c2-plants-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحتاج النبات في البناء الضوئي إلى الماء وضوء الشمس وغاز ثنائي أوكسيد الكربون، ويُخرج غاز الأوكسجين.",
+          "accept": "اختيار ثنائي أوكسيد الكربون (D).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: ما الغاز الذي يأخذه النبات من الهواء؟",
+        "النبات يأخذ غازًا ويُطلق غازًا آخر في البناء الضوئي.",
+        "الغاز الذي نُطلقه نحن في الزفير هو ما يأخذه النبات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأوكسجين.",
+          "why": "الأوكسجين يخرج من النبات في البناء الضوئي، ولا يحتاجه فيه."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الأوكسجين",
+          "النتروجين",
+          "الهيدروجين",
+          "ثنائي أوكسيد الكربون"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c2-plants-3",
+      "number": "ف2 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لاحتوائها على الكلوروفيل (اليخضور)",
+          "alternates": [
+            "الكلوروفيل",
+            "اليخضور",
+            "المادة الخضراء"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لأن خلايا الأوراق تحتوي على مادة الكلوروفيل (اليخضور).",
+          "accept": "ذكر الكلوروفيل أو اليخضور أو المادة الخضراء في الأوراق.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "الكلوروفيل مادة خضراء تمتص ضوء الشمس ليصنع النبات غذاءه.",
+          "accept": "ذكر أن الكلوروفيل يمتص ضوء الشمس، أو أنه يساعد في البناء الضوئي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في مادة داخل الورقة لها لون.",
+        "هذه المادة تساعد النبات في صنع غذائه.",
+        "اسمها العربي «اليخضور»… ما اسمها العلمي؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «لأنها تمتص الماء».",
+          "why": "امتصاص الماء لا يعطي اللون الأخضر؛ السبب مادة الكلوروفيل."
+        },
+        {
+          "step": 2,
+          "error": "نسيان ذكر وظيفة الكلوروفيل.",
+          "why": "التعليل الكامل يذكر المادة ودورها في امتصاص الضوء."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c3-body-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "القلب عضو عضلي يضخ الدم إلى جميع أجزاء الجسم. الرئة تأخذ الأوكسجين لكنها لا تضخ الدم.",
+          "accept": "اختيار القلب (B).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ضع يدك على صدرك واشعر بالنبض.",
+        "هذا العضو عضلة تنقبض وتنبسط باستمرار.",
+        "هو العضو الرئيسي في جهاز الدوران."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الرئة.",
+          "why": "الرئة لتبادل الغازات، أما ضخ الدم فعمل القلب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الرئة",
+          "القلب",
+          "المعدة",
+          "الكلية"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c3-body-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحدث تبادل الغازات في الحويصلات الهوائية داخل الرئتين، فيدخل الأوكسجين إلى الدم ويخرج ثنائي أوكسيد الكربون. القصبة الهوائية تمرر الهواء فقط.",
+          "accept": "اختيار الحويصلات الهوائية في الرئتين (A).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أين ينتهي الهواء الذي نتنفسه؟",
+        "القصبة الهوائية ممر فقط للهواء.",
+        "ابحث عن أكياس صغيرة جدًا في نهاية الممرات الهوائية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار القصبة الهوائية.",
+          "why": "القصبة توصل الهواء فقط، ولا يحدث فيها تبادل الغازات."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الحويصلات الهوائية في الرئتين",
+          "المريء",
+          "الأمعاء الغليظة",
+          "القصبة الهوائية"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c3-body-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الجهاز الهضمي",
+          "alternates": [
+            "جهاز الهضم"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجهاز الهضمي يحوّل الطعام إلى مواد بسيطة يستفيد منها الجسم.",
+          "accept": "ذكر الجهاز الهضمي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الرحلة التي يقطعها الطعام بعد الفم.",
+        "هذا الجهاز يضم المعدة والأمعاء.",
+        "اسم العملية هو «الهضم»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «المعدة».",
+          "why": "المعدة عضو واحد، والسؤال عن الجهاز كله."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c4-ecosystems-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المنتجات مثل النباتات الخضراء تصنع غذاءها بنفسها بالبناء الضوئي. المستهلكات تأكل غيرها.",
+          "accept": "اختيار المنتجات (C).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أي المخلوقات لا تأكل غيرها؟",
+        "النباتات الخضراء مثال عليها.",
+        "هي التي «تُنتج» الغذاء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المستهلكات.",
+          "why": "المستهلكات تحصل على غذائها من غيرها، ولا تصنعه."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المستهلكات",
+          "المحللات",
+          "المنتجات",
+          "المفترسات"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c4-ecosystems-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المستهلك الأول هو الذي يأكل المنتج مباشرة. الجرادة تأكل العشب، فهي المستهلك الأول. العشب منتج وليس مستهلكًا.",
+          "accept": "اختيار الجرادة (D).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ من بداية السلسلة: ما المنتج فيها؟",
+        "المستهلك الأول يأكل المنتج مباشرة.",
+        "من الذي يأكل العشب؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العشب.",
+          "why": "العشب منتج، والمستهلك الأول هو أول من يأكله."
+        }
+      ],
+      "choice": {
+        "options": [
+          "العشب",
+          "الأفعى",
+          "الضفدع",
+          "الجرادة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c4-ecosystems-3",
+      "number": "ف4 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تحلل بقايا المخلوقات الميتة وتعيد المواد إلى التربة",
+          "alternates": [
+            "تحليل المخلوقات الميتة؛ إعادة الأملاح إلى التربة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تحلّل المحللات بقايا المخلوقات الحية الميتة وفضلاتها.",
+          "accept": "ذكر أنها تحلل بقايا النباتات والحيوانات الميتة أو فضلاتها.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وتعيد المواد (الأملاح المعدنية) إلى التربة فتستفيد منها النباتات مرة أخرى.",
+          "accept": "ذكر إعادة المواد أو الأملاح إلى التربة، أو أنها تجعل التربة خصبة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ماذا يحدث لورقة شجرة سقطت على الأرض بعد مدة؟",
+        "المحللات تأكل شيئًا لا يأكله غيرها.",
+        "فكّر أين تذهب المواد بعد التحلل، ومن يستفيد منها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «تصنع غذاءها بنفسها».",
+          "why": "هذا عمل المنتجات، أما المحللات فتحلل البقايا."
+        },
+        {
+          "step": 2,
+          "error": "نسيان فائدة التحلل للتربة.",
+          "why": "النقطة الثانية تُعطى على إعادة المواد إلى التربة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c5-earth-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التجوية هي تفتت الصخور إلى قطع صغيرة بفعل الماء والرياح وتغيّر درجات الحرارة. الترسيب هو تجمع الفتات في مكان جديد.",
+          "accept": "اختيار التجوية (A).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "السؤال عن «تفتت» الصخور، لا عن نقلها.",
+        "هذه العملية تحدث في مكان الصخرة نفسه.",
+        "اسمها مأخوذ من «الجو» لأن عوامل الجو تسببها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الترسيب.",
+          "why": "الترسيب هو تجمع الفتات بعد نقله، وليس تفتت الصخور."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التجوية",
+          "الترسيب",
+          "الانصهار",
+          "التبخر"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c5-earth-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصخور النارية تتكون من تبرد الصهارة وتصلبها. الرسوبية تتكون من تراكم الرواسب.",
+          "accept": "اختيار النارية (B).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الصهارة مادة حارة جدًا تخرج من باطن الأرض.",
+        "أي اسم يذكّرك بالحرارة والنار؟",
+        "هي الصخور التي تخرج من البراكين ثم تبرد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الرسوبية.",
+          "why": "الرسوبية تتكون من الرواسب المتراكمة، لا من الصهارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الرسوبية",
+          "النارية",
+          "المتحولة",
+          "الكلسية"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c5-earth-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "التجوية تفتيت الصخور؛ التعرية نقل الفتات",
+          "alternates": [
+            "التجوية تكسير الصخور؛ التعرية نقل الصخور المفتتة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "التجوية: تفتت الصخور إلى قطع صغيرة في مكانها.",
+          "accept": "ذكر أن التجوية تفتيت أو تكسير للصخور.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "التعرية: نقل فتات الصخور من مكان إلى آخر بالماء أو الرياح.",
+          "accept": "ذكر أن التعرية نقل أو حمل الفتات إلى مكان آخر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في واحدة تتكسر الصخرة، وفي الأخرى يحدث شيء آخر للقطع.",
+        "فكّر: هل تبقى القطع في مكانها دائمًا؟",
+        "واحدة تُفتّت، والأخرى تَنقل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عكس المعنيين بين التجوية والتعرية.",
+          "why": "كل مصطلح له معنى محدد، والعكس يُفقد الدرجتين."
+        },
+        {
+          "step": 2,
+          "error": "تعريف واحد فقط دون الآخر.",
+          "why": "السؤال عن الفرق، فلكل مصطلح درجة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c6-weather-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المحرار يقيس درجة حرارة الهواء. البارومتر يقيس ضغط الهواء.",
+          "accept": "اختيار المحرار (C).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الأداة نفسها نستعملها عندما نمرض.",
+        "اسمها من كلمة «حرارة».",
+        "البارومتر يقيس شيئًا آخر غير الحرارة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البارومتر.",
+          "why": "البارومتر يقيس الضغط الجوي لا درجة الحرارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البارومتر",
+          "مقياس المطر",
+          "المحرار",
+          "دوارة الرياح"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c6-weather-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التكاثف هو تحوّل بخار الماء إلى قطرات ماء صغيرة عندما يبرد، ومنه تتكون الغيوم. التبخر عكسه.",
+          "accept": "اختيار التكاثف (D).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الماء هنا يتحول من غاز إلى سائل.",
+        "هذا يحدث عندما يبرد البخار.",
+        "التبخر عكس هذه العملية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التبخر.",
+          "why": "التبخر تحوّل السائل إلى غاز، والسؤال عن العكس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التبخر",
+          "الانصهار",
+          "التجمد",
+          "التكاثف"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c6-weather-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الغلاف الجوي",
+          "alternates": [
+            "الغلاف الغازي",
+            "الهواء الجوي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الغلاف الجوي هو الطبقة الغازية التي تحيط بالأرض.",
+          "accept": "ذكر الغلاف الجوي أو الغلاف الغازي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الهواء الذي يلف الأرض من كل جهة.",
+        "هذه الطبقة مثل «غلاف» يغطي الأرض.",
+        "اسمها كلمتان: الأولى «الغلاف»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الأوزون».",
+          "why": "الأوزون جزء صغير من هذه الطبقة، وليس اسمها كلها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c7-space-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحدث الليل والنهار بسبب دوران الأرض حول محورها؛ الجهة المقابلة للشمس نهار والأخرى ليل. دوران الأرض حول الشمس يسبب الفصول.",
+          "accept": "اختيار دوران الأرض حول محورها (A).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الليل والنهار يتكرران كل يوم.",
+        "ما الحركة التي تأخذ 24 ساعة؟",
+        "فكّر في الأرض وهي تدور حول نفسها مثل الدوامة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار دوران الأرض حول الشمس.",
+          "why": "هذه الحركة تسبب الفصول الأربعة وتأخذ سنة كاملة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "دوران الأرض حول محورها",
+          "دوران القمر حول الأرض",
+          "دوران الأرض حول الشمس",
+          "دوران الشمس حول الأرض"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c7-space-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عطارد هو أقرب كوكب إلى الشمس. الزهرة هو الكوكب الثاني.",
+          "accept": "اختيار عطارد (B).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر ترتيب الكواكب من الشمس.",
+        "هو أصغر كواكب المجموعة الشمسية.",
+        "الزهرة يأتي بعده مباشرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الزهرة.",
+          "why": "الزهرة ثاني كوكب، وعطارد أقرب منه."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الزهرة",
+          "عطارد",
+          "المريخ",
+          "الأرض"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c7-space-3",
+      "number": "ف7 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لدوران القمر حول الأرض فنرى أجزاء مختلفة من جزئه المضيء بضوء الشمس",
+          "alternates": [
+            "أطوار القمر"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القمر لا يضيء بنفسه، بل يعكس ضوء الشمس.",
+          "accept": "ذكر أن القمر يعكس ضوء الشمس أو أنه ليس مضيئًا بذاته.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "القمر يدور حول الأرض فيتغير موقعه بالنسبة للأرض والشمس.",
+          "accept": "ذكر دوران القمر حول الأرض.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "فنرى من الأرض جزءًا مختلفًا من نصفه المضيء كل ليلة، وتسمى أطوار القمر.",
+          "accept": "ذكر أننا نرى أجزاء مختلفة من الجزء المضيء، أو ذكر أطوار القمر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل القمر يصنع ضوءه بنفسه؟",
+        "القمر يتحرك حول الأرض خلال الشهر.",
+        "فكّر كم نرى من الجزء المضيء من القمر وهو يتحرك."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة أن القمر يضيء بنفسه.",
+          "why": "القمر جسم معتم يعكس ضوء الشمس فقط."
+        },
+        {
+          "step": 2,
+          "error": "كتابة «بسبب دوران الأرض حول محورها».",
+          "why": "دوران الأرض يسبب الليل والنهار، أما الأطوار فسببها دوران القمر حول الأرض."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c8-matter-1",
+      "number": "ف8 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "صدأ الحديد تغير كيميائي لأنه تتكون مادة جديدة (الصدأ). أما ذوبان السكر وانصهار الجليد وتكسير الزجاج فتغيرات فيزيائية لا تتكون فيها مادة جديدة.",
+          "accept": "اختيار صدأ الحديد (C).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في التغير الكيميائي تظهر مادة جديدة.",
+        "هل الجليد بعد انصهاره مادة جديدة؟",
+        "أي خيار يتحول فيه الشيء إلى مادة لونها وصفاتها مختلفة؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار ذوبان السكر في الماء.",
+          "why": "السكر لا يتحول إلى مادة جديدة، فهو تغير فيزيائي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ذوبان السكر في الماء",
+          "انصهار الجليد",
+          "صدأ الحديد",
+          "تكسير الزجاج"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c8-matter-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "العنصر",
+          "alternates": [
+            "العنصر الكيميائي",
+            "Element"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "العنصر مادة تتكون من نوع واحد من الذرات ولا يمكن تجزئتها إلى مواد أبسط.",
+          "accept": "ذكر العنصر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الحديد والذهب والأوكسجين: ماذا نسميها؟",
+        "هذه المادة ليست مركبًا ولا مخلوطًا.",
+        "يوجد جدول كبير يرتّب كل أنواعها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «المركب».",
+          "why": "المركب يتكون من أكثر من نوع من الذرات، ويمكن تجزئته."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c8-matter-3",
+      "number": "ف8 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "صلبة؛ سائلة؛ غازية",
+          "alternates": [
+            "الصلب؛ السائل؛ الغاز"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الحالة الصلبة.",
+          "accept": "ذكر الصلبة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "الحالة السائلة.",
+          "accept": "ذكر السائلة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "الحالة الغازية.",
+          "accept": "ذكر الغازية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الماء: كيف يمكن أن يكون؟",
+        "الثلج والماء والبخار حالات مختلفة لشيء واحد.",
+        "سمِّ حالة الثلج، وحالة الماء، وحالة البخار."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «ثلج، ماء، بخار».",
+          "why": "هذه أمثلة لمادة واحدة، والمطلوب أسماء الحالات."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c9-force-1",
+      "number": "ف9 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الاحتكاك قوة تقاوم حركة جسم ينزلق على سطح آخر. الجاذبية تسحب الأجسام نحو الأرض.",
+          "accept": "اختيار الاحتكاك (B).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر لماذا تتوقف كرة تتدحرج على العشب.",
+        "هذه القوة تحدث بين سطحين متلامسين.",
+        "كلما كان السطح خشنًا كانت هذه القوة أكبر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الجاذبية.",
+          "why": "الجاذبية تسحب نحو الأرض، ولا تقاوم الانزلاق."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الجاذبية",
+          "الاحتكاك",
+          "القوة المغناطيسية",
+          "الدفع"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c9-force-2",
+      "number": "ف9 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الجاذبية الأرضية",
+          "alternates": [
+            "الجاذبية",
+            "قوة الجذب",
+            "Gravity"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجاذبية الأرضية هي القوة التي تسحب الأجسام نحو مركز الأرض.",
+          "accept": "ذكر الجاذبية أو الجاذبية الأرضية أو قوة الجذب الأرضي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لماذا تسقط التفاحة من الشجرة إلى الأسفل؟",
+        "هذه القوة تجعل الأشياء تقع على الأرض.",
+        "اسمها من الفعل «جذب»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الاحتكاك».",
+          "why": "الاحتكاك يقاوم الحركة بين سطحين، ولا يسحب نحو الأرض."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c9-force-3",
+      "number": "ف9 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "60 كم/ساعة",
+          "alternates": [
+            "60 كيلومتر في الساعة",
+            "60 km/h"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: السرعة = المسافة ÷ الزمن",
+          "accept": "كتابة قانون السرعة: المسافة مقسومة على الزمن.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "التعويض: السرعة = 120 كم ÷ 2 ساعة",
+          "accept": "تعويض المسافة 120 كم والزمن 2 ساعة في القانون بشكل صحيح.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "السرعة = 60 كم/ساعة",
+          "accept": "الناتج 60 مع الوحدة كم/ساعة (أو كيلومتر في الساعة).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "السرعة تخبرنا كم كيلومترًا تقطع السيارة في ساعة واحدة.",
+        "اكتب قانون السرعة أولًا بدلالة المسافة والزمن.",
+        "اقسم المسافة على عدد الساعات."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب المسافة في الزمن بدل القسمة.",
+          "why": "السرعة = المسافة ÷ الزمن، والضرب يعطي رقمًا خاطئًا."
+        },
+        {
+          "step": 3,
+          "error": "كتابة 60 بلا وحدة.",
+          "why": "الرقم بدون وحدة (كم/ساعة) لا يكتمل الجواب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c10-energy-1",
+      "number": "ف10 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النحاس فلز، والفلزات موصلة جيدة للكهرباء، لذلك تُصنع منه الأسلاك. الخشب والبلاستيك والمطاط عوازل.",
+          "accept": "اختيار النحاس (D).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "مِمّ تُصنع الأسلاك الكهربائية من الداخل؟",
+        "الفلزات توصل الكهرباء جيدًا.",
+        "ثلاثة خيارات هي مواد عازلة، وواحد فقط فلز."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البلاستيك.",
+          "why": "البلاستيك عازل يغلف الأسلاك ليحمينا من الكهرباء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخشب",
+          "البلاستيك",
+          "المطاط",
+          "النحاس"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c10-energy-2",
+      "number": "ف10 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "المغلقة يمر فيها التيار؛ المفتوحة لا يمر فيها التيار",
+          "alternates": [
+            "المغلقة يضيء فيها المصباح؛ المفتوحة لا يضيء"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الدائرة المغلقة: يمر فيها التيار الكهربائي (فيضيء المصباح).",
+          "accept": "ذكر أن التيار يمر في الدائرة المغلقة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "الدائرة المفتوحة: لا يمر فيها التيار لأنها منقطعة (فلا يضيء المصباح).",
+          "accept": "ذكر أن التيار لا يمر في الدائرة المفتوحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في المفتاح: ماذا يحدث عند تشغيله وإطفائه؟",
+        "التيار يحتاج طريقًا كاملًا غير مقطوع.",
+        "في واحدة يكون الطريق كاملًا، وفي الأخرى مقطوعًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عكس المعنى: «المفتوحة يمر فيها التيار».",
+          "why": "كلمة «مفتوحة» تعني أن الطريق مقطوع، فلا يمر التيار."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6sci-c10-energy-3",
+      "number": "ف10 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for science: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "يتنافران",
+          "alternates": [
+            "تنافر",
+            "يبتعدان"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "يتنافران (يبتعد أحدهما عن الآخر).",
+          "accept": "ذكر التنافر أو أن المغناطيسين يدفع أحدهما الآخر.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "لأن الأقطاب المتشابهة تتنافر.",
+          "accept": "ذكر القاعدة: الأقطاب المتشابهة تتنافر والمختلفة تتجاذب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "القطبان هنا من النوع نفسه.",
+        "تذكّر قاعدة الأقطاب: المتشابهة والمختلفة.",
+        "هل سيقتربان أم يبتعدان؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «يتجاذبان».",
+          "why": "التجاذب يحدث بين القطبين المختلفين فقط (شمالي وجنوبي)."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

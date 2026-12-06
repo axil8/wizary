@@ -1,0 +1,1699 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g6-social",
+    "kind": "sample",
+    "subject": "social",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 social studies practice items, by part",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary social studies (الاجتماعيات) ministerial paper, 11 per part (geography, history, national education). Not a past paper, no year. Book facts only, no current politics. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The part and topic list follows our best reading of the current book (web search did not return its contents) and should be checked against the 2025-2026 edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g6soc-c1-arabworld-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ب) آسيا وأفريقيا. جزء من الوطن العربي في غرب آسيا، وجزء في شمال أفريقيا. لا يقع أي جزء منه في أوروبا.",
+          "accept": "اختيار (ب) آسيا وأفريقيا.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر أين يقع العراق، وأين تقع مصر.",
+        "العراق في قارة، ومصر في قارة أخرى.",
+        "العراق والسعودية في آسيا، ومصر والجزائر في قارة أخرى جنوب البحر المتوسط."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار أوروبا وآسيا.",
+          "why": "الوطن العربي يطل على أوروبا عبر البحر المتوسط، لكنه لا يقع فيها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "أوروبا وآسيا",
+          "آسيا وأفريقيا",
+          "أفريقيا وأوروبا",
+          "آسيا وأستراليا"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid",
+        "a solver marked its own confidence low"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (د) الجزائر. هي أكبر دولة عربية مساحة. السودان كان الأكبر قبل انفصال جنوب السودان، فصار بعده أصغر من الجزائر.",
+          "accept": "اختيار (د) الجزائر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في دول شمال أفريقيا الكبيرة.",
+        "كان السودان الأكبر قديمًا، لكن تغيّر ذلك بعد انفصال جنوبه.",
+        "الدولة الأكبر تقع في المغرب العربي، وفيها جزء كبير من الصحراء الكبرى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار السودان أو السعودية.",
+          "why": "السودان صار أصغر بعد انفصال جنوبه، والسعودية أكبر دولة في آسيا العربية فقط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "السعودية",
+          "مصر",
+          "السودان",
+          "الجزائر"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (أ) نهر النيل. هو أطول نهر في الوطن العربي وفي أفريقيا، ويجري في السودان ومصر. دجلة والفرات أقصر منه.",
+          "accept": "اختيار (أ) نهر النيل.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في النهر الذي يجري في مصر.",
+        "هذا النهر يجري من الجنوب إلى الشمال ويصب في البحر المتوسط.",
+        "هو نهر يمر في السودان ثم مصر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار نهر الفرات.",
+          "why": "الفرات أطول نهر في العراق، لكنه أقصر بكثير من النيل."
+        }
+      ],
+      "choice": {
+        "options": [
+          "نهر النيل",
+          "نهر الفرات",
+          "نهر دجلة",
+          "نهر الأردن"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) الصحراء الكبرى. هي أكبر صحراء، وتقع في شمال أفريقيا. أما الربع الخالي والنفود ففي شبه الجزيرة العربية في آسيا.",
+          "accept": "اختيار (ج) الصحراء الكبرى.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انتبه إلى كلمة «الأفريقي» في السؤال.",
+        "استبعد الصحارى التي تقع في شبه الجزيرة العربية.",
+        "اسمها يدل على أنها كبيرة جدًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار صحراء الربع الخالي.",
+          "why": "الربع الخالي كبير، لكنه في آسيا وليس في شمال أفريقيا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "صحراء الربع الخالي",
+          "صحراء النفود",
+          "الصحراء الكبرى",
+          "بادية الشام"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-5",
+      "number": "ف1 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (أ) الصحراوي الحار الجاف. معظم أرض الوطن العربي صحراء، فالصيف حار والمطر قليل.",
+          "accept": "اختيار (أ) المناخ الصحراوي الحار الجاف.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر أن معظم أرض الوطن العربي صحراء.",
+        "ما صفة الجو في الصحراء: حار أم بارد؟ ممطر أم جاف؟",
+        "هو مناخ حرارته عالية وأمطاره قليلة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المناخ الاستوائي الممطر.",
+          "why": "المناخ الاستوائي يوجد في جزء صغير جدًا في جنوب السودان والصومال، وليس في معظم الأرض."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الصحراوي الحار الجاف",
+          "القطبي البارد",
+          "الاستوائي الممطر",
+          "الجبلي البارد"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-6",
+      "number": "ف1 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) النفط. العراق ودول الخليج العربي من أكبر منتجي النفط ومصدّريه في العالم.",
+          "accept": "اختيار (ج) النفط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الثروة التي يعتمد عليها دخل العراق.",
+        "تستخرج من باطن الأرض وتصدّر بالأنابيب والناقلات.",
+        "يسمى أيضًا «الذهب الأسود»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الذهب.",
+          "why": "يُسمّى النفط «الذهب الأسود»، فيخلط بعض الطلاب بينه وبين الذهب الحقيقي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الذهب",
+          "الفحم",
+          "النفط",
+          "النحاس"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-7",
+      "number": "ف1 س7",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "دجلة؛ الفرات",
+          "alternates": [
+            "نهر دجلة؛ نهر الفرات"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نهر دجلة.",
+          "accept": "ذكر نهر دجلة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نهر الفرات.",
+          "accept": "ذكر نهر الفرات.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "العراق يسمى «بلاد الرافدين».",
+        "الرافدان هما نهران يجريان من الشمال إلى الجنوب.",
+        "أحدهما يمر في بغداد والموصل، والآخر في الأنبار وكربلاء والناصرية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر شط العرب على أنه نهر ثالث بدل أحدهما.",
+          "why": "شط العرب يتكوّن من التقاء النهرين، وليس واحدًا من النهرين الكبيرين."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-8",
+      "number": "ف1 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مضيق جبل طارق",
+          "alternates": [
+            "جبل طارق"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مضيق جبل طارق.",
+          "accept": "كتابة مضيق جبل طارق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المضيق يقع بين المغرب وإسبانيا.",
+        "سُمّي باسم قائد مسلم عبر منه.",
+        "القائد الذي فتح الأندلس اسمه طارق بن زياد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة قناة السويس.",
+          "why": "قناة السويس تصل البحر المتوسط بالبحر الأحمر، وليس بالمحيط الأطلسي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-9",
+      "number": "ف1 س9",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "البحر الأحمر",
+          "alternates": [
+            "الأحمر"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "البحر الأحمر.",
+          "accept": "كتابة البحر الأحمر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الخريطة غرب السعودية.",
+        "هو بحر طويل وضيق بين آسيا وأفريقيا.",
+        "اسمه لون من الألوان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الخليج العربي.",
+          "why": "الخليج العربي يقع شرق شبه الجزيرة العربية، ولا يفصلها عن أفريقيا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-10",
+      "number": "ف1 س10",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "توفر المياه؛ خصوبة التربة؛ اعتدال المناخ وسهولة النقل",
+          "alternates": [
+            "وفرة الماء؛ التربة الخصبة؛ المناخ المعتدل",
+            "توفر المياه؛ خصوبة التربة؛ التجارة والموانئ"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لتوفر المياه العذبة للشرب والزراعة.",
+          "accept": "ذكر توفر الماء أو الأنهار أو مياه الري.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "لخصوبة التربة وصلاحها للزراعة.",
+          "accept": "ذكر خصوبة التربة أو صلاح الأرض للزراعة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "لاعتدال المناخ وسهولة الأرض والنقل والتجارة (وفي السواحل صيد الأسماك والموانئ).",
+          "accept": "ذكر اعتدال المناخ، أو سهولة الأرض والتنقل، أو التجارة والموانئ وصيد الأسماك.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: ماذا يحتاج الإنسان ليعيش ويزرع؟",
+        "الأنهار تعطي شيئًا مهمًا، والأرض حولها لها صفة خاصة.",
+        "اذكر الماء، وحال التربة، وحال الجو والأرض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «لأنها جميلة» أو «لأن فيها مدنًا كثيرة».",
+          "why": "هذا ليس سببًا جغرافيًا، والمطلوب أسباب مثل الماء والتربة والمناخ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c1-arabworld-11",
+      "number": "ف1 س11",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الخليج العربي",
+          "alternates": [
+            "الخليج"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخليج العربي.",
+          "accept": "كتابة الخليج العربي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى جنوب العراق قرب البصرة.",
+        "يصب فيه شط العرب.",
+        "هو مسطح مائي تطل عليه أيضًا الكويت والسعودية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة البحر الأحمر أو بحر العرب.",
+          "why": "العراق لا يطل على هذين البحرين، بل على الخليج العربي فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ب) دمشق. اتخذ معاوية بن أبي سفيان دمشق عاصمة للدولة الأموية. أما بغداد فكانت عاصمة العباسيين.",
+          "accept": "اختيار (ب) دمشق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الدولة الأموية بدأت في بلاد الشام.",
+        "عاصمتها اليوم عاصمة سوريا.",
+        "ليست بغداد، فبغداد عاصمة الدولة التي جاءت بعدها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار بغداد.",
+          "why": "بغداد عاصمة الدولة العباسية، وليست عاصمة الأمويين."
+        }
+      ],
+      "choice": {
+        "options": [
+          "بغداد",
+          "دمشق",
+          "القاهرة",
+          "الكوفة"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) أبو جعفر المنصور. هو الخليفة العباسي الثاني، وبنى بغداد سنة 145هـ (762م) تقريبًا.",
+          "accept": "اختيار (ج) أبو جعفر المنصور.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الذي بنى بغداد جاء في أول الدولة العباسية.",
+        "هو الخليفة العباسي الثاني.",
+        "لقبه يعني «المنتصر»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار هارون الرشيد.",
+          "why": "هارون الرشيد اشتهر في بغداد وزمنه زمن ازدهار، لكنه لم يبنِها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "هارون الرشيد",
+          "المأمون",
+          "أبو جعفر المنصور",
+          "المعتصم"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (أ) عبد الملك بن مروان. جعل لغة الدواوين العربية بدل اللغات الأخرى، وضرب نقودًا عربية إسلامية.",
+          "accept": "اختيار (أ) عبد الملك بن مروان.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو خليفة أموي مشهور بالإصلاحات الإدارية.",
+        "هو والد الوليد وهشام.",
+        "اسمه يبدأ بـ«عبد الملك»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الوليد بن عبد الملك.",
+          "why": "الوليد ابنه، واشتهر بالفتوحات والعمران، لا بتعريب الدواوين."
+        }
+      ],
+      "choice": {
+        "options": [
+          "عبد الملك بن مروان",
+          "عمر بن عبد العزيز",
+          "الوليد بن عبد الملك",
+          "هشام بن عبد الملك"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (د) طارق بن زياد. عبر المضيق سنة 92هـ (711م) وفتح الأندلس، فسُمّي المضيق باسمه.",
+          "accept": "اختيار (د) طارق بن زياد.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المضيق يحمل اسم هذا القائد.",
+        "اسم المضيق «جبل ...».",
+        "خالد وسعد وصلاح الدين قادوا معارك في المشرق، لا في الأندلس."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار خالد بن الوليد.",
+          "why": "خالد قائد مشهور، لكنه قاد الفتوح في العراق والشام، لا في الأندلس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "خالد بن الوليد",
+          "صلاح الدين الأيوبي",
+          "سعد بن أبي وقاص",
+          "طارق بن زياد"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ب) ابن سينا. ألّف كتاب «القانون في الطب»، وظل يُدرَّس في أوروبا مدة طويلة. أما الرازي فألّف «الحاوي».",
+          "accept": "اختيار (ب) ابن سينا.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الرازي وابن سينا طبيبان، فميّز بين كتابيهما.",
+        "كتاب الرازي المشهور اسمه «الحاوي».",
+        "صاحب «القانون» يُلقّب بالشيخ الرئيس."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الرازي.",
+          "why": "الرازي طبيب كبير، لكن كتابه هو «الحاوي» وليس «القانون»."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الرازي",
+          "ابن سينا",
+          "الكندي",
+          "ابن رشد"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-6",
+      "number": "ف2 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (أ) 1258م. احتل المغول بقيادة هولاكو بغداد سنة 656هـ، أي 1258م، فانتهت الدولة العباسية فيها.",
+          "accept": "اختيار (أ) 1258م.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "القائد المغولي هو هولاكو.",
+        "حدث ذلك في القرن الثالث عشر الميلادي.",
+        "السنة 750م هي قيام الدولة العباسية، فالجواب بعدها بكثير."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 750م.",
+          "why": "سنة 750م هي سنة قيام الدولة العباسية، لا سقوط بغداد."
+        }
+      ],
+      "choice": {
+        "options": [
+          "1258م",
+          "1492م",
+          "750م",
+          "1917م"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-7",
+      "number": "ف2 س7",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مدينة السلام",
+          "alternates": [
+            "دار السلام",
+            "المدينة المدوّرة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مدينة السلام (دار السلام).",
+          "accept": "كتابة مدينة السلام أو دار السلام.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الاسم يدل على الأمن والطمأنينة.",
+        "فيه كلمة معناها عكس الحرب.",
+        "الاسم «مدينة ...» والكلمة عكس الحرب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الزوراء» أو «المدينة المدورة».",
+          "why": "هذه أوصاف أو ألقاب لبغداد، والاسم الذي أطلقه المنصور هو مدينة السلام."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-8",
+      "number": "ف2 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "بيت الحكمة",
+          "alternates": [
+            "دار الحكمة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "بيت الحكمة.",
+          "accept": "كتابة بيت الحكمة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ازدهرت في زمن هارون الرشيد والمأمون.",
+        "اسمها مكوّن من كلمتين، الأولى تعني المنزل.",
+        "الكلمة الثانية تعني العلم والمعرفة العميقة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «المدرسة المستنصرية».",
+          "why": "المستنصرية مدرسة بنيت لاحقًا، أما مكان الترجمة المشهور فهو بيت الحكمة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-9",
+      "number": "ف2 س9",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الخوارزمي",
+          "alternates": [
+            "محمد بن موسى الخوارزمي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "محمد بن موسى الخوارزمي.",
+          "accept": "كتابة الخوارزمي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو عالم رياضيات عاش في بغداد زمن المأمون.",
+        "كلمة «اللوغاريتم» جاءت من اسمه.",
+        "اسمه منسوب إلى إقليم خوارزم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة ابن الهيثم أو ابن سينا.",
+          "why": "ابن الهيثم عالم بصريات، وابن سينا طبيب، أما مؤسس الجبر فهو الخوارزمي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-10",
+      "number": "ف2 س10",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "ابن الهيثم",
+          "alternates": [
+            "الحسن بن الهيثم"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الحسن بن الهيثم.",
+          "accept": "كتابة ابن الهيثم أو الحسن بن الهيثم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو عالم ولد في البصرة.",
+        "ألّف كتاب «المناظر» عن الضوء والرؤية.",
+        "اسمه يبدأ بـ«ابن ...»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الخوارزمي.",
+          "why": "الخوارزمي اشتهر بالجبر والرياضيات، لا بالبصريات."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c2-civilisation-11",
+      "number": "ف2 س11",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) الأموية. قامت الدولة العباسية سنة 132هـ (750م) بعد سقوط الدولة الأموية.",
+          "accept": "اختيار (ج) الأموية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "رتّب الدول الإسلامية حسب الزمن.",
+        "الدولة التي قبل العباسيين كانت عاصمتها دمشق.",
+        "العثمانية والأيوبية جاءتا بعد العباسيين بزمن طويل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العثمانية.",
+          "why": "الدولة العثمانية جاءت بعد العباسية بقرون، لا قبلها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الفاطمية",
+          "العثمانية",
+          "الأموية",
+          "الأيوبية"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (أ) الدستور. هو القانون الأعلى في الدولة، ينظّم شؤونها ويحدّد حقوق المواطنين وواجباتهم.",
+          "accept": "اختيار (أ) الدستور.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي أهم وثيقة في الدولة.",
+        "كل القوانين يجب أن توافقها.",
+        "يُستفتى عليها الشعب، وكُتبت في العراق سنة 2005."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العقد.",
+          "why": "العقد اتفاق بين شخصين أو جهتين، ولا ينظّم شؤون الدولة كلها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الدستور",
+          "العقد",
+          "الشهادة",
+          "الوصية"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) التشريعية. هي التي تضع القوانين، ويمثلها في العراق مجلس النواب. التنفيذية تنفّذ القوانين، والقضائية تحكم بها.",
+          "accept": "اختيار (ج) السلطة التشريعية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في معنى كلمة «تشريع».",
+        "مجلس النواب هو من يصوّت على القوانين.",
+        "التنفيذية تطبّق، والقضائية تحكم، فمن يضع القوانين؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار السلطة التنفيذية.",
+          "why": "التنفيذية (الحكومة) تطبّق القوانين، ولا تضعها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التنفيذية",
+          "القضائية",
+          "التشريعية",
+          "الإعلامية"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ب) منظمة الأمم المتحدة. تأسست سنة 1945 بعد الحرب العالمية الثانية للحفاظ على السلم والأمن الدوليين.",
+          "accept": "اختيار (ب) منظمة الأمم المتحدة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المنظمة تضم أغلب دول العالم.",
+        "تأسست بعد الحرب العالمية الثانية.",
+        "جامعة الدول العربية للعرب فقط، والمطلوب منظمة للعالم كله."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار جامعة الدول العربية.",
+          "why": "الجامعة العربية تأسست أيضًا سنة 1945، لكنها للدول العربية فقط، لا للعالم كله."
+        }
+      ],
+      "choice": {
+        "options": [
+          "جامعة الدول العربية",
+          "منظمة الأمم المتحدة",
+          "منظمة الصحة العالمية",
+          "الصليب الأحمر"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (د) القاهرة. المقر الدائم لجامعة الدول العربية في القاهرة عاصمة مصر.",
+          "accept": "اختيار (د) القاهرة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المقر في عاصمة دولة عربية كبيرة في أفريقيا.",
+        "هذه الدولة يجري فيها نهر النيل.",
+        "هي عاصمة مصر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار بغداد.",
+          "why": "بغداد عاصمة العراق، والعراق من مؤسسي الجامعة، لكن المقر ليس فيها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "بغداد",
+          "الرياض",
+          "بيروت",
+          "القاهرة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-5",
+      "number": "ف3 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ب) الانتخابات. يختار الشعب ممثليه في مجلس النواب بالتصويت. أما الاستفتاء فهو تصويت بنعم أو لا على أمر مثل الدستور.",
+          "accept": "اختيار (ب) الانتخابات.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في يوم يذهب فيه الناس إلى صناديق الاقتراع.",
+        "المواطن يختار مرشحًا من المرشحين.",
+        "الكلمة مشتقة من «انتخب» أي اختار."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الاستفتاء على الدستور.",
+          "why": "الاستفتاء قبول أو رفض لأمر واحد، ولا يُختار فيه أشخاص."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الإحصاء",
+          "الانتخابات",
+          "التعداد",
+          "الاستفتاء على الدستور"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-6",
+      "number": "ف3 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الجواب (ج) التعليم. من حق كل طفل أن يتعلم. أما العمل في المصانع وحمل السلاح فيضرّان الطفل، وترك المدرسة ليس حقًا.",
+          "accept": "اختيار (ج) التعليم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الحق شيء ينفع الطفل ويحميه.",
+        "أي خيار يساعد الطفل أن يكبر سليمًا ومتعلمًا؟",
+        "فكّر في المكان الذي تذهب إليه كل صباح."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار ترك المدرسة.",
+          "why": "ترك المدرسة يحرم الطفل من حقه في التعليم، فهو ليس حقًا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "العمل في المصانع",
+          "ترك المدرسة",
+          "التعليم",
+          "حمل السلاح"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-7",
+      "number": "ف3 س7",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "التشريعية؛ التنفيذية؛ القضائية",
+          "alternates": [
+            "السلطة التشريعية؛ السلطة التنفيذية؛ السلطة القضائية"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "السلطة التشريعية.",
+          "accept": "ذكر السلطة التشريعية أو مجلس النواب.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "السلطة التنفيذية.",
+          "accept": "ذكر السلطة التنفيذية أو الحكومة ومجلس الوزراء.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "السلطة القضائية.",
+          "accept": "ذكر السلطة القضائية أو المحاكم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: من يضع القانون؟ ومن ينفّذه؟ ومن يحكم به؟",
+        "كل سلطة لها عمل واحد مع القانون.",
+        "أسماؤها من: التشريع، والتنفيذ، والقضاء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «السلطة الإعلامية» على أنها من السلطات الثلاث.",
+          "why": "الإعلام يسمى أحيانًا «السلطة الرابعة»، لكنه ليس من سلطات الدولة الثلاث."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-8",
+      "number": "ف3 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "اليونيسف",
+          "alternates": [
+            "UNICEF",
+            "منظمة الأمم المتحدة للطفولة",
+            "يونيسيف"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "منظمة الأمم المتحدة للطفولة (اليونيسف).",
+          "accept": "كتابة اليونيسف أو UNICEF أو منظمة الأمم المتحدة للطفولة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي منظمة تهتم بصحة الأطفال وتعليمهم.",
+        "اسمها بالإنجليزية يبدأ بالحروف UN.",
+        "اسمها يشبه «اليونسكو» لكنه ينتهي بحرف الفاء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة اليونسكو.",
+          "why": "اليونسكو للتربية والعلم والثقافة، أما منظمة الطفولة فهي اليونيسف."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-9",
+      "number": "ف3 س9",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "اليونسكو",
+          "alternates": [
+            "UNESCO",
+            "منظمة الأمم المتحدة للتربية والعلم والثقافة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "منظمة الأمم المتحدة للتربية والعلم والثقافة (اليونسكو).",
+          "accept": "كتابة اليونسكو أو UNESCO.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي منظمة تحمي الآثار والتراث وتهتم بالتعليم.",
+        "اسمها بالإنجليزية يبدأ بالحروف UN.",
+        "اسمها يشبه «اليونيسف» لكنه ينتهي بـ«كو»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة اليونيسف.",
+          "why": "اليونيسف للطفولة، أما التربية والعلم والثقافة فهي اليونسكو."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-10",
+      "number": "ف3 س10",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الأحمر؛ الأبيض؛ الأسود",
+          "alternates": [
+            "أحمر؛ أبيض؛ أسود"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الأحمر والأبيض والأسود.",
+          "accept": "ذكر الألوان الثلاثة: الأحمر والأبيض والأسود، بأي ترتيب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر علم العراق في ساحة المدرسة.",
+        "عبارة «الله أكبر» مكتوبة باللون الأخضر على الشريط الأوسط.",
+        "الشريط الأعلى لون الدم، والأوسط لون الثلج، والأسفل لون الليل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر الأخضر لونًا من ألوان الأشرطة.",
+          "why": "الأخضر لون عبارة «الله أكبر» فقط، وليس لون شريط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6soc-c3-civics-11",
+      "number": "ف3 س11",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1945م",
+          "alternates": [
+            "1945",
+            "سنة 1945"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تأسست جامعة الدول العربية سنة 1945م.",
+          "accept": "كتابة سنة 1945م.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تأسست في السنة نفسها التي تأسست فيها الأمم المتحدة.",
+        "كان ذلك في نهاية الحرب العالمية الثانية.",
+        "السنة بين 1940 و1950."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1948 أو 1958.",
+          "why": "هذه سنوات أحداث أخرى، وسنة تأسيس الجامعة هي 1945."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+ "schema": "wizary.pipeline.questions/1",
+ "paper": {
+  "id": "practice-g9-biology",
+  "kind": "sample",
+  "subject": "biology",
+  "stage": 9,
+  "branch": "general",
+  "title": "Our own grade-9 biology practice items, by chapter",
+  "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 (third intermediate) biology paper, four per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Chapter list (human body systems, eight chapters) follows our best reading of the current Iraqi book علم الأحياء للصف الثالث المتوسط; web search could not confirm it, so it should be checked against the current edition."
+ },
+ "questions": [
+  {
+   "id": "g9bio-c1-skel-1",
+   "bank_id": "g9bio-c1-skel-1",
+   "number": "ف1 س1",
+   "chapter": 1,
+   "topic": "g9bio-c1-skel",
+   "difficulty": 1,
+   "text_md": "عدد العظام في هيكل الإنسان البالغ تقريباً:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "300",
+     "206",
+     "106",
+     "250"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9bio-c1-skel-2",
+   "bank_id": "g9bio-c1-skel-2",
+   "number": "ف1 س2",
+   "chapter": 1,
+   "topic": "g9bio-c1-skel",
+   "difficulty": 2,
+   "text_md": "النسيج الذي يربط العضلة بالعظم هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الرباط",
+     "الغضروف",
+     "الوتر",
+     "النخاع"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9bio-c1-skel-3",
+   "bank_id": "g9bio-c1-skel-3",
+   "number": "ف1 س3",
+   "chapter": 1,
+   "topic": "g9bio-c1-skel",
+   "difficulty": 1,
+   "text_md": "العضلات التي تعمل بإرادة الإنسان هي العضلات:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الهيكلية (المخططة)",
+     "الملساء",
+     "القلبية",
+     "المبطنة للمعدة"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c1-skel-4",
+   "bank_id": "g9bio-c1-skel-4",
+   "number": "ف1 س4",
+   "chapter": 1,
+   "topic": "g9bio-c1-skel",
+   "difficulty": 3,
+   "text_md": "علّل: تعمل العضلات الهيكلية على شكل أزواج متعاكسة.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأن العضلة تسحب فقط عند انقباضها ولا تدفع، فتحتاج عضلة أخرى معاكسة لإعادة العضو إلى وضعه",
+    "alternates": [
+     "لأن العضلة تنقبض فتسحب ولا تستطيع الدفع، فتعيد العضلة المقابلة العضو إلى مكانه"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c2-digest-1",
+   "bank_id": "g9bio-c2-digest-1",
+   "number": "ف2 س1",
+   "chapter": 2,
+   "topic": "g9bio-c2-digest",
+   "difficulty": 1,
+   "text_md": "يبدأ هضم النشا كيميائياً في:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "المعدة",
+     "الأمعاء الغليظة",
+     "الفم",
+     "المريء"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9bio-c2-digest-2",
+   "bank_id": "g9bio-c2-digest-2",
+   "number": "ف2 س2",
+   "chapter": 2,
+   "topic": "g9bio-c2-digest",
+   "difficulty": 1,
+   "text_md": "ما اسم الحركة الموجية للقناة الهضمية التي تدفع الطعام إلى الأمام؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الحركة الدودية",
+    "alternates": [
+     "التمعج",
+     "الحركة التمعجية"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c2-digest-3",
+   "bank_id": "g9bio-c2-digest-3",
+   "number": "ف2 س3",
+   "chapter": 2,
+   "topic": "g9bio-c2-digest",
+   "difficulty": 2,
+   "text_md": "التراكيب التي تزيد مساحة سطح الامتصاص في الأمعاء الدقيقة هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الخملات",
+     "الأسناخ",
+     "النفرونات",
+     "الصمامات"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c2-digest-4",
+   "bank_id": "g9bio-c2-digest-4",
+   "number": "ف2 س4",
+   "chapter": 2,
+   "topic": "g9bio-c2-digest",
+   "difficulty": 2,
+   "text_md": "ما الفرق بين الهضم الميكانيكي والهضم الكيميائي؟",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الميكانيكي تقطيع الطعام وطحنه إلى قطع صغيرة دون تغيير تركيبه؛ الكيميائي تحليل الطعام بالإنزيمات إلى جزيئات بسيطة",
+    "alternates": [
+     "الهضم الميكانيكي بالأسنان وحركة المعدة دون إنزيمات؛ الهضم الكيميائي بالإنزيمات يغيّر تركيب الطعام"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c3-circ-1",
+   "bank_id": "g9bio-c3-circ-1",
+   "number": "ف3 س1",
+   "chapter": 3,
+   "topic": "g9bio-c3-circ",
+   "difficulty": 1,
+   "text_md": "عدد حجرات قلب الإنسان:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "اثنتان",
+     "ثلاث",
+     "خمس",
+     "أربع"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g9bio-c3-circ-2",
+   "bank_id": "g9bio-c3-circ-2",
+   "number": "ف3 س2",
+   "chapter": 3,
+   "topic": "g9bio-c3-circ",
+   "difficulty": 1,
+   "text_md": "خلايا الدم التي تدافع عن الجسم ضد الجراثيم هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "خلايا الدم الحمر",
+     "خلايا الدم البيض",
+     "الصفيحات الدموية",
+     "البلازما"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9bio-c3-circ-3",
+   "bank_id": "g9bio-c3-circ-3",
+   "number": "ف3 س3",
+   "chapter": 3,
+   "topic": "g9bio-c3-circ",
+   "difficulty": 1,
+   "text_md": "ما اسم الأوعية الدموية الدقيقة التي يحدث خلال جدرانها تبادل المواد بين الدم والخلايا؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الشعيرات الدموية",
+    "alternates": [
+     "الأوعية الشعرية"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c3-circ-4",
+   "bank_id": "g9bio-c3-circ-4",
+   "number": "ف3 س4",
+   "chapter": 3,
+   "topic": "g9bio-c3-circ",
+   "difficulty": 3,
+   "text_md": "علّل: جدار البطين الأيسر أسمك من جدار البطين الأيمن.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأن البطين الأيسر يضخ الدم إلى جميع أجزاء الجسم فيحتاج قوة أكبر",
+    "alternates": [
+     "لأنه يدفع الدم في الدورة الدموية الكبرى إلى كل الجسم"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c4-resp-1",
+   "bank_id": "g9bio-c4-resp-1",
+   "number": "ف4 س1",
+   "chapter": 4,
+   "topic": "g9bio-c4-resp",
+   "difficulty": 1,
+   "text_md": "يحدث تبادل الأكسجين وثنائي أوكسيد الكربون في الرئتين داخل:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "القصبة الهوائية",
+     "الحنجرة",
+     "الحويصلات الهوائية",
+     "القصيبات"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9bio-c4-resp-2",
+   "bank_id": "g9bio-c4-resp-2",
+   "number": "ف4 س2",
+   "chapter": 4,
+   "topic": "g9bio-c4-resp",
+   "difficulty": 2,
+   "text_md": "عند الشهيق يحدث للحجاب الحاجز:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "ينقبض وينخفض",
+     "ينبسط ويرتفع",
+     "لا يتغير",
+     "ينقبض ويرتفع"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c4-resp-3",
+   "bank_id": "g9bio-c4-resp-3",
+   "number": "ف4 س3",
+   "chapter": 4,
+   "topic": "g9bio-c4-resp",
+   "difficulty": 1,
+   "text_md": "ما اسم الغطاء الغضروفي الذي يغلق فتحة الحنجرة عند البلع؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لسان المزمار",
+    "alternates": [
+     "الغلصمة"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c4-resp-4",
+   "bank_id": "g9bio-c4-resp-4",
+   "number": "ف4 س4",
+   "chapter": 4,
+   "topic": "g9bio-c4-resp",
+   "difficulty": 2,
+   "text_md": "علّل: يُفضَّل التنفس من الأنف على التنفس من الفم.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأن الأنف يدفّئ الهواء ويرطّبه وينقّيه من الغبار بالشعيرات والمخاط",
+    "alternates": [
+     "لأن الهواء يُنقّى ويُدفأ ويُرطّب في التجويف الأنفي"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c5-excr-1",
+   "bank_id": "g9bio-c5-excr-1",
+   "number": "ف5 س1",
+   "chapter": 5,
+   "topic": "g9bio-c5-excr",
+   "difficulty": 1,
+   "text_md": "الوحدة التركيبية والوظيفية في الكلية هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الحويصلة",
+     "النفرون",
+     "الخملة",
+     "العصبون"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9bio-c5-excr-2",
+   "bank_id": "g9bio-c5-excr-2",
+   "number": "ف5 س2",
+   "chapter": 5,
+   "topic": "g9bio-c5-excr",
+   "difficulty": 1,
+   "text_md": "ينقل البول من الكلية إلى المثانة بواسطة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الحالب",
+     "الإحليل",
+     "الوريد الكلوي",
+     "الشريان الكلوي"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c5-excr-3",
+   "bank_id": "g9bio-c5-excr-3",
+   "number": "ف5 س3",
+   "chapter": 5,
+   "topic": "g9bio-c5-excr",
+   "difficulty": 2,
+   "text_md": "أي مما يأتي لا يُعد من أعضاء الإخراج في الإنسان؟",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الجلد",
+     "الرئتان",
+     "الكليتان",
+     "المعدة"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g9bio-c5-excr-4",
+   "bank_id": "g9bio-c5-excr-4",
+   "number": "ف5 س4",
+   "chapter": 5,
+   "topic": "g9bio-c5-excr",
+   "difficulty": 2,
+   "text_md": "اذكر مرحلتين من مراحل تكوين البول في النفرون.",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الترشيح؛ إعادة الامتصاص",
+    "alternates": [
+     "الترشيح؛ الإفراز",
+     "إعادة الامتصاص؛ الإفراز"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c6-nerv-1",
+   "bank_id": "g9bio-c6-nerv-1",
+   "number": "ف6 س1",
+   "chapter": 6,
+   "topic": "g9bio-c6-nerv",
+   "difficulty": 1,
+   "text_md": "الوحدة التركيبية للجهاز العصبي هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "النفرون",
+     "الخلية العصبية (العصبون)",
+     "الليف العضلي",
+     "الحويصلة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9bio-c6-nerv-2",
+   "bank_id": "g9bio-c6-nerv-2",
+   "number": "ف6 س2",
+   "chapter": 6,
+   "topic": "g9bio-c6-nerv",
+   "difficulty": 2,
+   "text_md": "الجزء من الدماغ المسؤول عن حفظ توازن الجسم وتنسيق حركاته هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "المخ",
+     "النخاع المستطيل",
+     "المخيخ",
+     "الحبل الشوكي"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9bio-c6-nerv-3",
+   "bank_id": "g9bio-c6-nerv-3",
+   "number": "ف6 س3",
+   "chapter": 6,
+   "topic": "g9bio-c6-nerv",
+   "difficulty": 1,
+   "text_md": "ما اسم الاستجابة السريعة اللاإرادية لمنبه ما، مثل سحب اليد عند لمس جسم ساخن؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الفعل المنعكس",
+    "alternates": [
+     "الفعل الانعكاسي",
+     "المنعكس"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c6-nerv-4",
+   "bank_id": "g9bio-c6-nerv-4",
+   "number": "ف6 س4",
+   "chapter": 6,
+   "topic": "g9bio-c6-nerv",
+   "difficulty": 3,
+   "text_md": "علّل: لا نرى الأشياء بوضوح في الظلام الشديد.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأن الضوء ضروري لتنبيه خلايا الشبكية المستقبلة للضوء، فإذا انعدم لا تُنبَّه فلا نرى",
+    "alternates": [
+     "لأن خلايا الشبكية لا تتنبه دون ضوء ينعكس من الأجسام"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c7-endo-1",
+   "bank_id": "g9bio-c7-endo-1",
+   "number": "ف7 س1",
+   "chapter": 7,
+   "topic": "g9bio-c7-endo",
+   "difficulty": 1,
+   "text_md": "الغدة التي تسمى سيدة الغدد لأنها تنظم عمل معظم الغدد الأخرى:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الدرقية",
+     "النخامية",
+     "الكظرية",
+     "البنكرياس"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9bio-c7-endo-2",
+   "bank_id": "g9bio-c7-endo-2",
+   "number": "ف7 س2",
+   "chapter": 7,
+   "topic": "g9bio-c7-endo",
+   "difficulty": 1,
+   "text_md": "الهرمون الذي يخفض مستوى السكر في الدم:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الأنسولين",
+     "الأدرينالين",
+     "الثايروكسين",
+     "هرمون النمو"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c7-endo-3",
+   "bank_id": "g9bio-c7-endo-3",
+   "number": "ف7 س3",
+   "chapter": 7,
+   "topic": "g9bio-c7-endo",
+   "difficulty": 2,
+   "text_md": "ما الفرق بين الغدد الصم والغدد القنوية من حيث طريقة إيصال إفرازاتها؟",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الصم ليس لها قنوات وتفرز هرموناتها في الدم مباشرة؛ القنوية تنقل إفرازاتها عبر قنوات",
+    "alternates": [
+     "الغدد الصم تصب إفرازها في الدم؛ الغدد القنوية لها قنوات"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c7-endo-4",
+   "bank_id": "g9bio-c7-endo-4",
+   "number": "ف7 س4",
+   "chapter": 7,
+   "topic": "g9bio-c7-endo",
+   "difficulty": 1,
+   "text_md": "ما اسم الهرمون الذي تفرزه الغدة الكظرية عند الخوف أو الخطر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الأدرينالين",
+    "alternates": [
+     "الإبينفرين"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c8-repro-1",
+   "bank_id": "g9bio-c8-repro-1",
+   "number": "ف8 س1",
+   "chapter": 8,
+   "topic": "g9bio-c8-repro",
+   "difficulty": 2,
+   "text_md": "يحدث الإخصاب في الأنثى عادةً في:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الرحم",
+     "المبيض",
+     "قناة البيض (قناة فالوب)",
+     "المهبل"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9bio-c8-repro-2",
+   "bank_id": "g9bio-c8-repro-2",
+   "number": "ف8 س2",
+   "chapter": 8,
+   "topic": "g9bio-c8-repro",
+   "difficulty": 1,
+   "text_md": "الغدد التناسلية الذكرية التي تنتج النطف هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الخصيتان",
+     "البروستاتا",
+     "الحويصلتان المنويتان",
+     "المثانة"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9bio-c8-repro-3",
+   "bank_id": "g9bio-c8-repro-3",
+   "number": "ف8 س3",
+   "chapter": 8,
+   "topic": "g9bio-c8-repro",
+   "difficulty": 1,
+   "text_md": "ما اسم الخلية الناتجة من اتحاد النطفة بالبيضة؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "البيضة المخصبة (الزيجوت)",
+    "alternates": [
+     "الزيجوت",
+     "اللاقحة",
+     "البيضة الملقحة"
+    ]
+   }
+  },
+  {
+   "id": "g9bio-c8-repro-4",
+   "bank_id": "g9bio-c8-repro-4",
+   "number": "ف8 س4",
+   "chapter": 8,
+   "topic": "g9bio-c8-repro",
+   "difficulty": 2,
+   "text_md": "علّل: يتغذى الجنين وهو داخل الرحم دون أن يأكل.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأنه يحصل على الغذاء والأكسجين من دم الأم عبر المشيمة والحبل السري",
+    "alternates": [
+     "عن طريق المشيمة التي تنقل الغذاء من دم الأم إلى الجنين"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1082 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format_text.md@8c474b4de7",
+  "paper_id": "practice-g6-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g6en-c1-vocab-1": {
+      "steps": [
+        {
+          "text_md": "B: carrot. A carrot is a vegetable. Apple, banana and orange are fruits.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (carrot)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "فكّر: أيّ كلمة نأكلها مع الطبخ والسلطة، لا كفاكهة؟",
+        "ثلاث كلمات من هذه الكلمات هي فواكه حلوة.",
+        "ابحث عن الكلمة البرتقالية الطويلة التي تنمو تحت الأرض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (orange) because a carrot is orange in colour.",
+          "why": "البرتقال فاكهة وليس خضارًا، فاللون لا يجعل الكلمة خضارًا."
+        }
+      ]
+    },
+    "g6en-c1-vocab-2": {
+      "steps": [
+        {
+          "text_md": "C: nurse. A nurse works in a hospital and helps sick people. A farmer works on a farm, a pilot flies a plane, a baker makes bread.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (nurse)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "اقرأ الجملة: أين يعمل هذا الشخص؟",
+        "الشخص يعمل في المستشفى ويساعد المرضى.",
+        "ليس الطيار ولا الخباز ولا الفلاح، بل من يساعد الطبيب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (pilot).",
+          "why": "الطيار يقود الطائرة ولا يعمل في المستشفى."
+        }
+      ]
+    },
+    "g6en-c1-vocab-3": {
+      "steps": [
+        {
+          "text_md": "A: cold. Cold is the opposite of hot. Big, tall and fast are not about temperature.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (cold)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الكلمة hot تعني حار.",
+        "ابحث عن كلمة تتكلم عن الحرارة أيضًا.",
+        "ما الكلمة التي تعني بارد؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (fast).",
+          "why": "fast تعني سريع، وعكسها slow، وليس لها علاقة بالحرارة."
+        }
+      ]
+    },
+    "g6en-c1-vocab-4": {
+      "steps": [
+        {
+          "text_md": "library: We borrow and read books in the library.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing library (spelling: l-i-b-r-a-r-y)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "library",
+        "alternates": [
+          "the library"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "أين نجد الكتب في المدرسة؟",
+        "هي غرفة هادئة فيها كتب كثيرة نستعيرها.",
+        "الكلمة بالعربية: مكتبة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'liberary' or 'libray'.",
+          "why": "الإملاء الخطأ يضيّع الدرجة، والصحيح library."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'bookshop'.",
+          "why": "bookshop مكان نشتري منه الكتب، لا نستعيرها."
+        }
+      ]
+    },
+    "g6en-c1-vocab-5": {
+      "steps": [
+        {
+          "text_md": "children: The plural of child is children (an irregular plural).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing children."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "children",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "هذه الكلمة لا نضيف لها s في الجمع.",
+        "هي جمع غير قياسي (شاذ).",
+        "تبدأ مثل child ثم نضيف لها حروفًا في آخرها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'childs'.",
+          "why": "child جمعه شاذ، فلا نضيف s."
+        }
+      ]
+    },
+    "g6en-c2-present-1": {
+      "steps": [
+        {
+          "text_md": "B: walks. 'My sister' is he/she/it, and 'every day' shows the present simple, so we add -s to the verb.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (walks)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "كلمة every day تدل على عادة يومية، أي المضارع البسيط.",
+        "My sister تساوي she.",
+        "مع she نضيف حرفًا إلى آخر الفعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (walk).",
+          "why": "مع she/he/it في المضارع البسيط نضيف s للفعل."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (is walk).",
+          "why": "لا نضع is قبل الفعل المجرد."
+        }
+      ]
+    },
+    "g6en-c2-present-2": {
+      "steps": [
+        {
+          "text_md": "C: are playing. 'Look!' and 'now' show the present continuous: are + verb-ing with 'the boys'.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (are playing)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "كلمة now تعني الآن.",
+        "الحدث يحدث الآن، فنستخدم المضارع المستمر.",
+        "المضارع المستمر = am/is/are + فعل ينتهي بـ ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (play).",
+          "why": "play للعادة، لكن now تحتاج المضارع المستمر."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (played).",
+          "why": "played للماضي، والجملة عن الآن."
+        }
+      ]
+    },
+    "g6en-c2-present-3": {
+      "steps": [
+        {
+          "text_md": "Ali doesn't like fish. With he/she (Ali) we use does not + the base verb.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing doesn't like or does not like."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "doesn't like",
+        "alternates": [
+          "does not like"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "Ali يساوي he.",
+        "في النفي مع he نستخدم does not.",
+        "بعد doesn't يأتي الفعل بدون s."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'don't like'.",
+          "why": "don't مع I/you/we/they، أما Ali فهو he فنستخدم doesn't."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'doesn't likes'.",
+          "why": "بعد doesn't يكون الفعل بدون s."
+        }
+      ]
+    },
+    "g6en-c2-present-4": {
+      "steps": [
+        {
+          "text_md": "D: are. 'Three cats' is plural, so we say There are.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (are)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "هل three cats مفرد أم جمع؟",
+        "مع الجمع نستخدم There ... ",
+        "مع المفرد There is، ومع الجمع كلمة أخرى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (is).",
+          "why": "is للمفرد، وthree cats جمع."
+        }
+      ]
+    },
+    "g6en-c3-past-1": {
+      "steps": [
+        {
+          "text_md": "C: went. 'Yesterday' shows the past simple. The past of go is went (irregular).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (went)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "كلمة Yesterday تعني أمس.",
+        "نحتاج فعلًا في الماضي.",
+        "go فعل شاذ، ماضيه لا ينتهي بـ ed."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (go).",
+          "why": "Yesterday تحتاج الماضي، وgo للمضارع."
+        }
+      ]
+    },
+    "g6en-c3-past-2": {
+      "steps": [
+        {
+          "text_md": "bought: The past simple of buy is bought (irregular verb).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing bought."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "bought",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "buy فعل شاذ.",
+        "ماضيه لا ينتهي بـ ed.",
+        "ماضيه يشبه في نهايته كلمة thought."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'buyed'.",
+          "why": "buy فعل شاذ فلا نضيف ed."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'brought'.",
+          "why": "brought ماضي bring وليس buy."
+        }
+      ]
+    },
+    "g6en-c3-past-3": {
+      "steps": [
+        {
+          "text_md": "visited: Last summer my family visited Basra. 'Last summer' shows the past simple, so we add -ed.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing visited."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "visited",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "Last summer يعني الصيف الماضي.",
+        "نحتاج الماضي البسيط.",
+        "visit فعل قياسي، نضيف له نهاية الماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'visits'.",
+          "why": "visits للمضارع، وLast summer تحتاج الماضي."
+        }
+      ]
+    },
+    "g6en-c3-past-4": {
+      "steps": [
+        {
+          "text_md": "B: Did. 'Last night' is past, so the question uses Did + base verb (watch).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (Did)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "last night تعني ليلة أمس.",
+        "السؤال عن الماضي.",
+        "في سؤال الماضي البسيط نبدأ بفعل مساعد للماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (Do).",
+          "why": "Do للمضارع، وlast night تحتاج Did."
+        }
+      ]
+    },
+    "g6en-c4-compare-1": {
+      "steps": [
+        {
+          "text_md": "D: bigger. We compare two things with 'than', so we use the comparative: big → bigger (double g + er).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (bigger)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "كلمة than تعني أكثر من / مقارنة بين شيئين.",
+        "نحتاج صيغة المقارنة.",
+        "الصفة القصيرة نضيف لها er في المقارنة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (more big).",
+          "why": "big صفة قصيرة، فنقول bigger لا more big."
+        },
+        {
+          "step": 1,
+          "error": "Choosing C (biggest).",
+          "why": "biggest للتفضيل بين أكثر من شيئين مع the."
+        }
+      ]
+    },
+    "g6en-c4-compare-2": {
+      "steps": [
+        {
+          "text_md": "highest: 'the ... in the world' needs the superlative: high → the highest.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing highest (the highest)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "highest",
+        "alternates": [
+          "the highest"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "كلمة the و in the world تدل على الأفضل بين الجميع.",
+        "نحتاج صيغة التفضيل العليا.",
+        "الصفة القصيرة نضيف لها est."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'higher'.",
+          "why": "higher للمقارنة بين شيئين مع than، وهنا نحتاج highest."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'most high'.",
+          "why": "high صفة قصيرة فنضيف est."
+        }
+      ]
+    },
+    "g6en-c4-compare-3": {
+      "steps": [
+        {
+          "text_md": "A: am going to. For a plan in the future (Tomorrow) with I, we use am going to + verb.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (am going to)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "Tomorrow تعني غدًا، أي المستقبل.",
+        "نستخدم be going to للخطة في المستقبل.",
+        "مع I نستخدم am."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (going to).",
+          "why": "لا يصح بدون am مع I."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (went to).",
+          "why": "went للماضي، وTomorrow للمستقبل."
+        }
+      ]
+    },
+    "g6en-c4-compare-4": {
+      "steps": [
+        {
+          "text_md": "C: can. Fish are able to swim, so we say can. The 'but they can't walk' shows the opposite.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (can)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "هل السمك يستطيع السباحة؟",
+        "الجملة الثانية فيها can't، وكلمة but تعني لكن (عكس).",
+        "نحتاج كلمة تعني يستطيع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (can't).",
+          "why": "السمك يسبح، وbut تدل على أن الجزء الأول عكس can't."
+        }
+      ]
+    },
+    "g6en-c5-spelling-1": {
+      "steps": [
+        {
+          "text_md": "B: Wednesday. It has a silent 'd' after 'We': W-e-d-n-e-s-d-a-y.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (Wednesday)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "هذا اسم يوم الأربعاء.",
+        "فيه حرف لا يُلفظ.",
+        "بعد We يأتي حرف d ثم n."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (Wensday).",
+          "why": "نكتبها كما نلفظها وننسى حرف d الصامت."
+        }
+      ]
+    },
+    "g6en-c5-spelling-2": {
+      "steps": [
+        {
+          "text_md": "i: bird.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing the letter i (bird)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "i",
+        "alternates": [
+          "bird"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الكلمة تعني طائر.",
+        "الحرف الناقص حرف علة.",
+        "الكلمة تُلفظ بيرد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'e' (berd) or 'u' (burd).",
+          "why": "الصوت متشابه لكن الإملاء الصحيح bird."
+        }
+      ]
+    },
+    "g6en-c5-spelling-3": {
+      "steps": [
+        {
+          "text_md": "u, l: July.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing the letters u and l (July)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ul",
+        "alternates": [
+          "July",
+          "u l",
+          "u, l"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الشهر السابع هو تموز.",
+        "اسمه يبدأ بـ J وينتهي بـ y.",
+        "بعد J يأتي حرف علة ثم حرف l."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'un' (June).",
+          "why": "June هو الشهر السادس، والسابع July."
+        }
+      ]
+    },
+    "g6en-c5-spelling-4": {
+      "steps": [
+        {
+          "text_md": "C: My name is Sara. A sentence starts with a capital letter, and a name (Sara) always starts with a capital letter.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى الحروف الكبيرة.",
+        "أول الجملة يبدأ بحرف كبير.",
+        "أسماء الناس تبدأ بحرف كبير أيضًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (My name is sara.).",
+          "why": "اسم الشخص يجب أن يبدأ بحرف كبير."
+        }
+      ]
+    },
+    "g6en-c6-dialogue-1": {
+      "steps": [
+        {
+          "text_md": "D: I'm twelve years old. 'How old' asks about age.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "How old يسأل عن العمر.",
+        "ابحث عن جواب فيه رقم وسنوات.",
+        "years old تعني سنة من العمر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (I'm fine, thank you.).",
+          "why": "هذا جواب How are you? وليس How old are you?"
+        }
+      ]
+    },
+    "g6en-c6-dialogue-2": {
+      "steps": [
+        {
+          "text_md": "A: When is your English lesson? 'On Monday' is a day, so the question uses When.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجواب On Monday يعني يوم الاثنين.",
+        "الجواب عن الوقت أو اليوم.",
+        "أي كلمة سؤال تعني متى؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (Where ...?).",
+          "why": "Where يسأل عن المكان، والجواب هنا يوم."
+        }
+      ]
+    },
+    "g6en-c6-dialogue-3": {
+      "steps": [
+        {
+          "text_md": "How much: How much is this pen? We ask about price with How much.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing How much."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "How much",
+        "alternates": [
+          "how much"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الجواب سعر بالدينار.",
+        "نسأل عن السعر.",
+        "السؤال عن السعر يبدأ بـ How ثم كلمة أخرى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'How many'.",
+          "why": "How many للعدد، أما السعر فنقول How much."
+        }
+      ]
+    },
+    "g6en-c6-dialogue-4": {
+      "steps": [
+        {
+          "text_md": "B: You're welcome. This is the polite reply to Thank you.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "ماذا نقول عندما يشكرنا أحد؟",
+        "الجواب يعني: عفوًا.",
+        "ليس اعتذارًا ولا وداعًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (I'm sorry.).",
+          "why": "I'm sorry للاعتذار، وليس ردًا على الشكر."
+        }
+      ]
+    },
+    "g6en-c6-dialogue-5": {
+      "steps": [
+        {
+          "text_md": "Where: Where do you live? The answer 'in Mosul' is a place.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing Where."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Where",
+        "alternates": [
+          "where"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الجواب in Mosul هو مكان.",
+        "نسأل عن المكان.",
+        "أي كلمة سؤال تعني أين؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'What'.",
+          "why": "What لا يسأل عن المكان، والجواب مدينة فنقول Where."
+        }
+      ]
+    },
+    "g6en-c7-reading-1": {
+      "steps": [
+        {
+          "text_md": "Hassan has two sisters (Zainab and Huda).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing two / 2 / He has two sisters."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "two",
+        "alternates": [
+          "2",
+          "two sisters",
+          "He has two sisters."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث في السطر الثاني من النص.",
+        "النص يذكر أسماء أخواته.",
+        "عدّ الأسماء: Zainab و Huda."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'three' (counting Hassan).",
+          "why": "السؤال عن الأخوات فقط، وهما اثنتان."
+        }
+      ]
+    },
+    "g6en-c7-reading-2": {
+      "steps": [
+        {
+          "text_md": "C: by bus. The text says: He goes to school by bus.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (by bus)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة school في النص.",
+        "اقرأ الجملة He goes to school ...",
+        "الجواب وسيلة نقل كبيرة فيها ركاب كثيرون."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (by car).",
+          "why": "النص لا يذكر السيارة، بل الباص."
+        }
+      ]
+    },
+    "g6en-c7-reading-3": {
+      "steps": [
+        {
+          "text_md": "His favourite subject is science.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing science."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "science",
+        "alternates": [
+          "Science",
+          "His favourite subject is science."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة favourite في النص.",
+        "المادة التي يحبها فيها تجارب.",
+        "اكتب اسم المادة كما في النص."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'football'.",
+          "why": "كرة القدم لعبة بعد المدرسة وليست مادة دراسية."
+        }
+      ]
+    },
+    "g6en-c7-reading-4": {
+      "steps": [
+        {
+          "text_md": "A: On Fridays. The text says: On Fridays, the family visits their grandparents in Karbala.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (On Fridays)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة grandparents في النص.",
+        "انظر إلى الكلمات قبلها في الجملة.",
+        "الجواب يوم من أيام الأسبوع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing C (Every morning).",
+          "why": "every morning وقت الفطور، لا وقت زيارة الأجداد."
+        }
+      ]
+    },
+    "g6en-c7-reading-5": {
+      "steps": [
+        {
+          "text_md": "B: False. Hassan lives in Najaf. His grandparents live in Karbala.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (False)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة lives في النص.",
+        "في أي مدينة يعيش حسن؟",
+        "Karbala مذكورة في النص لكن لمن؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (True) because Karbala is in the text.",
+          "why": "كربلاء مدينة الأجداد، أما حسن فيعيش في النجف."
+        }
+      ]
+    },
+    "g6en-c7-reading-6": {
+      "steps": [
+        {
+          "text_md": "Because he likes doing experiments.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing that he likes doing experiments (or: because he likes experiments)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "because he likes doing experiments",
+        "alternates": [
+          "he likes doing experiments",
+          "he likes experiments",
+          "doing experiments"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة because في النص.",
+        "السبب يأتي بعد because في جملة المادة المفضلة.",
+        "السبب له علاقة بالتجارب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'because he wants to be a doctor'.",
+          "why": "النص يقول إن سبب حبه للعلوم هو التجارب، لا حلم الطب."
+        }
+      ]
+    }
+  }
+}

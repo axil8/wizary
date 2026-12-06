@@ -1,0 +1,645 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g6-social",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g6soc-c1-arabworld-1": {
+      "steps": [
+        {
+          "text_md": "الوطن العربي يقع في آسيا (الجزء الغربي) وأفريقيا (الجزء الشمالي).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-2": {
+      "steps": [
+        {
+          "text_md": "الجزائر هي أكبر دولة عربية بالمساحة بعد انفصال جنوب السودان. السودان كان الأكبر قبل ذلك.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "low"
+    },
+    "g6soc-c1-arabworld-3": {
+      "steps": [
+        {
+          "text_md": "نهر النيل أطول نهر في الوطن العربي، ويجري في مصر والسودان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-4": {
+      "steps": [
+        {
+          "text_md": "الصحراء الكبرى أكبر صحراء، وتمتد في شمال أفريقيا.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-5": {
+      "steps": [
+        {
+          "text_md": "أغلب أراضي الوطن العربي صحراء، فمناخها حار وجاف.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-6": {
+      "steps": [
+        {
+          "text_md": "النفط أهم ثروة معدنية يصدّرها العراق ودول الخليج العربي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-7": {
+      "steps": [
+        {
+          "text_md": "النهران الكبيران في العراق هما دجلة والفرات.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "دجلة والفرات",
+        "alternates": [
+          "نهر دجلة ونهر الفرات"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-8": {
+      "steps": [
+        {
+          "text_md": "هو المضيق الذي يصل البحر المتوسط بالمحيط الأطلسي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مضيق جبل طارق",
+        "alternates": [
+          "جبل طارق"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-9": {
+      "steps": [
+        {
+          "text_md": "البحر الأحمر يفصل شبه الجزيرة العربية عن أفريقيا.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "البحر الأحمر"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-10": {
+      "steps": [
+        {
+          "text_md": "لأن الأنهار توفر الماء العذب للشرب والزراعة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "ولأن أراضي الوديان والسهول الساحلية خصبة ومستوية، وفيها فرص عمل (زراعة وصيد وتجارة).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لتوفر الماء والتربة الخصبة والأرض المستوية وفرص العمل فيها"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c1-arabworld-11": {
+      "steps": [
+        {
+          "text_md": "سواحل العراق الجنوبية تطل على الخليج العربي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الخليج العربي",
+        "alternates": [
+          "الخليج العربي (الفارسي)"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-1": {
+      "steps": [
+        {
+          "text_md": "دمشق كانت عاصمة الدولة الأموية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-2": {
+      "steps": [
+        {
+          "text_md": "أبو جعفر المنصور بنى بغداد سنة 762م.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-3": {
+      "steps": [
+        {
+          "text_md": "عبد الملك بن مروان عرّب الدواوين وضرب النقود العربية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-4": {
+      "steps": [
+        {
+          "text_md": "طارق بن زياد عبر المضيق (الذي سُمّي باسمه) وفتح الأندلس.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-5": {
+      "steps": [
+        {
+          "text_md": "ابن سينا ألّف كتاب القانون في الطب. الرازي ألّف الحاوي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-6": {
+      "steps": [
+        {
+          "text_md": "سقطت بغداد بيد المغول سنة 1258م بقيادة هولاكو.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-7": {
+      "steps": [
+        {
+          "text_md": "سمّاها المنصور مدينة السلام، وتُسمّى أيضاً المدينة المدورة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مدينة السلام",
+        "alternates": [
+          "دار السلام",
+          "المدينة المدورة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-8": {
+      "steps": [
+        {
+          "text_md": "بيت الحكمة مؤسسة علمية في بغداد للترجمة والتأليف.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "بيت الحكمة"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-9": {
+      "steps": [
+        {
+          "text_md": "الخوارزمي مؤسس علم الجبر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الخوارزمي",
+        "alternates": [
+          "محمد بن موسى الخوارزمي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-10": {
+      "steps": [
+        {
+          "text_md": "ابن الهيثم اشتهر بالبصريات وكتابه المناظر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ابن الهيثم",
+        "alternates": [
+          "الحسن بن الهيثم"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c2-civilisation-11": {
+      "steps": [
+        {
+          "text_md": "الدولة العباسية قامت سنة 750م بعد سقوط الدولة الأموية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-1": {
+      "steps": [
+        {
+          "text_md": "الدستور هو القانون الأعلى الذي ينظّم شؤون الدولة ويحدد الحقوق والواجبات.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-2": {
+      "steps": [
+        {
+          "text_md": "السلطة التشريعية (مجلس النواب) تضع القوانين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-3": {
+      "steps": [
+        {
+          "text_md": "الأمم المتحدة تأسست سنة 1945 للحفاظ على السلم والأمن الدوليين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-4": {
+      "steps": [
+        {
+          "text_md": "مقر جامعة الدول العربية الدائم في القاهرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-5": {
+      "steps": [
+        {
+          "text_md": "الانتخابات هي اختيار الشعب لممثليه بالتصويت.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-6": {
+      "steps": [
+        {
+          "text_md": "التعليم حق من حقوق الطفل، أما العمل وحمل السلاح فيضرّان به.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-7": {
+      "steps": [
+        {
+          "text_md": "سلطات الدولة الثلاث: التشريعية والتنفيذية والقضائية.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "السلطة التشريعية؛ السلطة التنفيذية؛ السلطة القضائية"
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-8": {
+      "steps": [
+        {
+          "text_md": "اليونيسف منظمة الأمم المتحدة لرعاية الطفولة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اليونيسف",
+        "alternates": [
+          "UNICEF",
+          "منظمة الأمم المتحدة للطفولة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-9": {
+      "steps": [
+        {
+          "text_md": "اليونسكو منظمة الأمم المتحدة للتربية والعلم والثقافة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اليونسكو",
+        "alternates": [
+          "UNESCO"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-10": {
+      "steps": [
+        {
+          "text_md": "ألوان الأشرطة: الأحمر والأبيض والأسود، وعليها عبارة الله أكبر باللون الأخضر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الأحمر؛ الأبيض؛ الأسود",
+        "alternates": [
+          "الأحمر والأبيض والأسود"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6soc-c3-civics-11": {
+      "steps": [
+        {
+          "text_md": "تأسست جامعة الدول العربية سنة 1945م.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1945",
+        "alternates": [
+          "1945م"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

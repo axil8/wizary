@@ -23,6 +23,10 @@ python3 -m unittest discover -s scripts/pipeline/tests      # the CAS layer's ow
 
 Exit code 1 only on a schema error. A low G1 never fails the run; it shows in the report.
 
+## Writing a new bank
+
+`prompts/writer.md` is the brief for the model that writes a subject's questions (samples only, every chapter, the writer's hidden key). Solvers then get only `run.py prompt` output, never the folder.
+
 ## Getting solutions at $0 (default)
 
 Solutions are drafted in Claude Code, not through the paid API:
@@ -55,7 +59,7 @@ The format is the same for every subject. What the computer can prove differs:
 | Maths | every algebraic step and the final answer (SymPy) |
 | Physics | the maths, plus units and dimensions (`units`, `dimensions` checks; `quantity` answers in a stated unit) |
 | Chemistry | the maths, plus balanced equations with charges, molar mass, stoichiometry and limiting reagent (`balanced`, `molar_mass`, `stoich`, `approx`; `chem_equation` answers) |
-| Biology, Arabic, English, Islamic education | none: `choice` and `text` answers only; both solvers and the writer's hidden key (`choice.correct`, `expected`) must agree, short answers compared after normalising spelling or by a third model's `solutions/judge.json`; every item goes to Zaid (`humanities.py`, `prompts/format_text.md`) |
+| Biology, Arabic, English, Islamic education, social studies, grade-6 science | none: `choice` and `text` answers only; both solvers and the writer's hidden key (`choice.correct`, `expected`) must agree, short answers compared after normalising spelling or by a third model's `solutions/judge.json`; every item goes to Zaid (`humanities.py`, `prompts/format_text.md`) |
 
 Science answers are rounded in the books, so number comparisons allow 0.5% in the pipeline and 2% in the student's self-check. Long sets can be split: `run.py prompt <paper> --solver A --chapters 1,2,3`, then `run.py wrap <paper> --solver A --model <model> part1.json part2.json`.
 

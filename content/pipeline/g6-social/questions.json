@@ -1,0 +1,635 @@
+{
+ "schema": "wizary.pipeline.questions/1",
+ "paper": {
+  "id": "practice-g6-social",
+  "kind": "sample",
+  "subject": "social",
+  "stage": 6,
+  "branch": "general",
+  "title": "Our own grade-6 social studies practice items, by part",
+  "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary social studies (الاجتماعيات) ministerial paper, 11 per part (geography, history, national education). Not a past paper, no year. Book facts only, no current politics. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The part and topic list follows our best reading of the current book (web search did not return its contents) and should be checked against the 2025-2026 edition."
+ },
+ "questions": [
+  {
+   "id": "g6soc-c1-arabworld-1",
+   "bank_id": "g6soc-c1-arabworld-1",
+   "number": "ف1 س1",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 1,
+   "text_md": "يقع الوطن العربي في قارتين، هما:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "أوروبا وآسيا",
+     "آسيا وأفريقيا",
+     "أفريقيا وأوروبا",
+     "آسيا وأستراليا"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-2",
+   "bank_id": "g6soc-c1-arabworld-2",
+   "number": "ف1 س2",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 1,
+   "text_md": "أكبر دولة عربية من حيث المساحة هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "السعودية",
+     "مصر",
+     "السودان",
+     "الجزائر"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-3",
+   "bank_id": "g6soc-c1-arabworld-3",
+   "number": "ف1 س3",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 1,
+   "text_md": "أطول نهر في الوطن العربي هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "نهر النيل",
+     "نهر الفرات",
+     "نهر دجلة",
+     "نهر الأردن"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-4",
+   "bank_id": "g6soc-c1-arabworld-4",
+   "number": "ف1 س4",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 2,
+   "text_md": "أكبر صحراء في الوطن العربي، وتقع في شماله الأفريقي، هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "صحراء الربع الخالي",
+     "صحراء النفود",
+     "الصحراء الكبرى",
+     "بادية الشام"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-5",
+   "bank_id": "g6soc-c1-arabworld-5",
+   "number": "ف1 س5",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 2,
+   "text_md": "المناخ الذي يسود معظم أراضي الوطن العربي هو المناخ:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الصحراوي الحار الجاف",
+     "القطبي البارد",
+     "الاستوائي الممطر",
+     "الجبلي البارد"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-6",
+   "bank_id": "g6soc-c1-arabworld-6",
+   "number": "ف1 س6",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 1,
+   "text_md": "أهم ثروة معدنية يصدّرها العراق ودول الخليج العربي هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الذهب",
+     "الفحم",
+     "النفط",
+     "النحاس"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-7",
+   "bank_id": "g6soc-c1-arabworld-7",
+   "number": "ف1 س7",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 1,
+   "text_md": "اذكر النهرين الكبيرين اللذين يجريان في العراق.",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "دجلة؛ الفرات",
+    "alternates": [
+     "نهر دجلة؛ نهر الفرات"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-8",
+   "bank_id": "g6soc-c1-arabworld-8",
+   "number": "ف1 س8",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 2,
+   "text_md": "ما اسم المضيق الذي يصل البحر المتوسط بالمحيط الأطلسي؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مضيق جبل طارق",
+    "alternates": [
+     "جبل طارق"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-9",
+   "bank_id": "g6soc-c1-arabworld-9",
+   "number": "ف1 س9",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 2,
+   "text_md": "ما اسم البحر الذي يفصل شبه الجزيرة العربية عن قارة أفريقيا؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "البحر الأحمر",
+    "alternates": [
+     "الأحمر"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-10",
+   "bank_id": "g6soc-c1-arabworld-10",
+   "number": "ف1 س10",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 3,
+   "text_md": "علّل: يتركز معظم سكان الوطن العربي في وديان الأنهار والسهول الساحلية.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لتوفر المياه والتربة الخصبة والمناخ الملائم",
+    "alternates": [
+     "لوفرة الماء وخصوبة التربة واعتدال المناخ"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c1-arabworld-11",
+   "bank_id": "g6soc-c1-arabworld-11",
+   "number": "ف1 س11",
+   "chapter": 1,
+   "topic": "g6soc-c1-arabworld",
+   "difficulty": 2,
+   "text_md": "ما اسم المسطح المائي الذي تطل عليه سواحل العراق في الجنوب؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الخليج العربي",
+    "alternates": [
+     "الخليج"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-1",
+   "bank_id": "g6soc-c2-civilisation-1",
+   "number": "ف2 س1",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 1,
+   "text_md": "كانت عاصمة الدولة الأموية مدينة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "بغداد",
+     "دمشق",
+     "القاهرة",
+     "الكوفة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-2",
+   "bank_id": "g6soc-c2-civilisation-2",
+   "number": "ف2 س2",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 1,
+   "text_md": "الخليفة العباسي الذي بنى مدينة بغداد هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "هارون الرشيد",
+     "المأمون",
+     "أبو جعفر المنصور",
+     "المعتصم"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-3",
+   "bank_id": "g6soc-c2-civilisation-3",
+   "number": "ف2 س3",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 3,
+   "text_md": "الخليفة الأموي الذي عرّب الدواوين وضرب النقود العربية هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "عبد الملك بن مروان",
+     "عمر بن عبد العزيز",
+     "الوليد بن عبد الملك",
+     "هشام بن عبد الملك"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-4",
+   "bank_id": "g6soc-c2-civilisation-4",
+   "number": "ف2 س4",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "القائد الذي عبر المضيق وفتح بلاد الأندلس هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "خالد بن الوليد",
+     "صلاح الدين الأيوبي",
+     "سعد بن أبي وقاص",
+     "طارق بن زياد"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-5",
+   "bank_id": "g6soc-c2-civilisation-5",
+   "number": "ف2 س5",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "الطبيب العربي المسلم الذي ألّف كتاب «القانون في الطب» هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الرازي",
+     "ابن سينا",
+     "الكندي",
+     "ابن رشد"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-6",
+   "bank_id": "g6soc-c2-civilisation-6",
+   "number": "ف2 س6",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "سقطت بغداد بيد المغول في سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1258م",
+     "1492م",
+     "750م",
+     "1917م"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-7",
+   "bank_id": "g6soc-c2-civilisation-7",
+   "number": "ف2 س7",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "ما الاسم الذي أطلقه أبو جعفر المنصور على مدينة بغداد؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مدينة السلام",
+    "alternates": [
+     "دار السلام",
+     "السلام"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-8",
+   "bank_id": "g6soc-c2-civilisation-8",
+   "number": "ف2 س8",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "ما اسم المؤسسة العلمية في بغداد التي اهتمت بالترجمة والتأليف في العصر العباسي؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "بيت الحكمة",
+    "alternates": [
+     "دار الحكمة"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-9",
+   "bank_id": "g6soc-c2-civilisation-9",
+   "number": "ف2 س9",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 2,
+   "text_md": "مَن العالم العربي المسلم الذي يُعدّ مؤسس علم الجبر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الخوارزمي",
+    "alternates": [
+     "محمد بن موسى الخوارزمي"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-10",
+   "bank_id": "g6soc-c2-civilisation-10",
+   "number": "ف2 س10",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 3,
+   "text_md": "مَن العالم العربي المسلم الذي اشتهر بأبحاثه في علم البصريات (الضوء)؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "ابن الهيثم",
+    "alternates": [
+     "الحسن بن الهيثم"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c2-civilisation-11",
+   "bank_id": "g6soc-c2-civilisation-11",
+   "number": "ف2 س11",
+   "chapter": 2,
+   "topic": "g6soc-c2-civilisation",
+   "difficulty": 1,
+   "text_md": "قامت الدولة العباسية بعد سقوط الدولة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الفاطمية",
+     "العثمانية",
+     "الأموية",
+     "الأيوبية"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-1",
+   "bank_id": "g6soc-c3-civics-1",
+   "number": "ف3 س1",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 1,
+   "text_md": "الوثيقة التي تنظّم شؤون الدولة وتحدّد حقوق المواطنين وواجباتهم تُسمّى:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الدستور",
+     "العقد",
+     "الشهادة",
+     "الوصية"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-2",
+   "bank_id": "g6soc-c3-civics-2",
+   "number": "ف3 س2",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "السلطة التي تضع القوانين وتُشرّعها في الدولة هي السلطة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "التنفيذية",
+     "القضائية",
+     "التشريعية",
+     "الإعلامية"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-3",
+   "bank_id": "g6soc-c3-civics-3",
+   "number": "ف3 س3",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "المنظمة الدولية التي تأسست سنة 1945 للحفاظ على السلم والأمن في العالم هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "جامعة الدول العربية",
+     "منظمة الأمم المتحدة",
+     "منظمة الصحة العالمية",
+     "الصليب الأحمر"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-4",
+   "bank_id": "g6soc-c3-civics-4",
+   "number": "ف3 س4",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 1,
+   "text_md": "يقع المقر الدائم لجامعة الدول العربية في مدينة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "بغداد",
+     "الرياض",
+     "بيروت",
+     "القاهرة"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-5",
+   "bank_id": "g6soc-c3-civics-5",
+   "number": "ف3 س5",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 1,
+   "text_md": "اختيار الشعب لممثليه في مجلس النواب بالتصويت يُسمّى:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الإحصاء",
+     "الانتخابات",
+     "التعداد",
+     "الاستفتاء على الدستور"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-6",
+   "bank_id": "g6soc-c3-civics-6",
+   "number": "ف3 س6",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 1,
+   "text_md": "واحد مما يأتي من حقوق الطفل:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "العمل في المصانع",
+     "ترك المدرسة",
+     "التعليم",
+     "حمل السلاح"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-7",
+   "bank_id": "g6soc-c3-civics-7",
+   "number": "ف3 س7",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "اذكر سلطات الدولة الثلاث.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "التشريعية؛ التنفيذية؛ القضائية",
+    "alternates": [
+     "السلطة التشريعية؛ السلطة التنفيذية؛ السلطة القضائية"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-8",
+   "bank_id": "g6soc-c3-civics-8",
+   "number": "ف3 س8",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "ما اسم منظمة الأمم المتحدة التي تُعنى بالطفولة؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "اليونيسف",
+    "alternates": [
+     "منظمة الأمم المتحدة للطفولة",
+     "يونيسف"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-9",
+   "bank_id": "g6soc-c3-civics-9",
+   "number": "ف3 س9",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "ما اسم منظمة الأمم المتحدة التي تُعنى بالتربية والعلم والثقافة؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "اليونسكو",
+    "alternates": [
+     "منظمة الأمم المتحدة للتربية والعلم والثقافة",
+     "يونسكو"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-10",
+   "bank_id": "g6soc-c3-civics-10",
+   "number": "ف3 س10",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 1,
+   "text_md": "ما ألوان الأشرطة الثلاثة في علم جمهورية العراق؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الأحمر؛ الأبيض؛ الأسود",
+    "alternates": [
+     "أحمر؛ أبيض؛ أسود"
+    ]
+   }
+  },
+  {
+   "id": "g6soc-c3-civics-11",
+   "bank_id": "g6soc-c3-civics-11",
+   "number": "ف3 س11",
+   "chapter": 3,
+   "topic": "g6soc-c3-civics",
+   "difficulty": 2,
+   "text_md": "في أي سنة تأسست جامعة الدول العربية؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1945",
+    "alternates": [
+     "1945م"
+    ]
+   }
+  }
+ ]
+}
