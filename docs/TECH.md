@@ -122,6 +122,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | GET | `/api/map?exam` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
+| GET | `/api/history` | anyone | every open exam subject with its approved past papers: count, questions, first and last year (Z16, module `exam_history`) |
+| GET | `/api/history/:exam` | anyone | papers newest first (year, round, exam date, source, questions, marks); chapters → topics → each time asked (year, round, printed number, marks) |
 | POST | `/api/attempts` | anyone | self-check `{questionId, score, source, lostSteps?}` (score ≤ marks; `lostSteps` = step numbers, feeds the notebook) |
 | GET | `/api/similar/:id?limit` | anyone | 1–10 similar questions: untried first; variants of the same question (or its parent and siblings) before others of the same topic; then closest difficulty. Each with `reason` (`variant`/`topic`) and `tried` |
 | GET | `/api/progress?exam` | anyone | chapter progress with `readiness` (% of marks at the latest marked attempt of each question, null until something is marked), today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
@@ -151,7 +153,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (17 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (18 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`, `exam_history`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
@@ -218,6 +220,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Free tier**: 3 markings per anonymous device per UTC day, and 10 per IP hash per day (cookie clearing). PIN: 20 per day, 400 per season. Counters are incremented first and checked after (atomic upserts), with refunds, so parallel requests cannot slip past a limit (tested).
 - **Global cap**: `ai:global` counter, 3,000 AI calls per UTC day.
 - **CSRF in dev**: the Vite dev server's origin is allowed only through `DEV_ORIGINS` in `apps/api/.dev.vars` (never set in production).
+
+### Exam history by year and round (Z16)
+
+- **What:** `/history` lists every open exam subject (the student's own stage first); `/history/:exam` shows its approved papers (year, round, exam date, source link) and, per chapter and topic, every time it was asked as a chip (year, round, printed question number) that opens the question. A year filter narrows the chips. Linked from the map screen. Code: `apps/api/src/routes/history.ts`, `apps/web/src/screens/History.tsx`, types in `packages/shared/src/history.ts`.
+- **Only approved past papers:** uses the public pages' `PUBLIC_WHERE` (approved, past-paper, a paper row, no unreleased `pipeline_item`, subject and stage open), whatever `SHOW_SAMPLES` says. A subject with none shows its empty state. Labelled as history only; the banned wording is tested against both responses (`test/history.test.ts`).
+- **Module `exam_history`, off by default** until Zaid has approved real past papers. No migration, no model call.
 
 ### Exam map (M4)
 

@@ -35,6 +35,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   family: [['GET', '/api/family/link'], ['POST', '/api/family/link'], ['DELETE', '/api/family/link'], ['GET', '/api/family/card/abc'], ['GET', '/api/family/review/abc'], ['POST', '/api/family/review/abc/later', { questionId: 's-001' }]],
   companion: [['GET', '/api/companion']],
   admission: [['GET', '/api/admission']],
+  exam_history: [['GET', '/api/history'], ['GET', '/api/history/g9-math']],
 };
 
 const setSwitch = (key: string, on: boolean) => makeClient(env).call('POST', '/api/admin/switches', { key, on }, auth);
@@ -66,6 +67,8 @@ describe('module registry', () => {
     expect(moduleForScreen('/pass/tok')).toBe('passes');
     expect(moduleForScreen('/goal')).toBe('companion');
     expect(moduleForScreen('/qabool')).toBe('admission');
+    expect(moduleForScreen('/history')).toBe('exam_history');
+    expect(moduleForScreen('/history/g12-sci-math')).toBe('exam_history');
     expect(moduleForScreen('/home')).toBe('progress');
     for (const core of ['/', '/about', '/start', '/pin', '/settings', '/review', '/switches']) expect(moduleForScreen(core), core).toBeNull();
   });
