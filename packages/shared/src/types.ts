@@ -207,6 +207,18 @@ export interface CheckStepResult {
   solutionMd: string;
 }
 
+/** A guiding question (Z28): asked after a wrong step, before the worked step is shown. Stored, checked by code. */
+export interface StepProbe {
+  step: number;
+  /** 1 = first question; 2 = a narrower one after a wrong pick. */
+  sort: 1 | 2;
+  askMd: string;
+  options: string[];
+  correct: number;
+  /** Why the right option is right. Never the step's result. */
+  afterMd: string;
+}
+
 export interface CheckResult {
   questionId: string;
   score: number;

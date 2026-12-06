@@ -1,6 +1,6 @@
 // Generates seed.sql from content.mjs. Run: npm run seed:build -w apps/api
 import { writeFileSync } from 'node:fs';
-import { examSubjectId, topics, questions, checks, help } from './content.mjs';
+import { examSubjectId, topics, questions, checks, help, probes } from './content.mjs';
 // Node runs the TypeScript checker directly (type stripping), so seed keys use the same code as the Worker.
 import { keyFrom } from '../../../packages/shared/src/equiv.ts';
 
@@ -36,6 +36,15 @@ for (const [id, topic, diff, text, hint, steps] of questions) {
     if (ord < 1 || ord > steps.length) throw new Error(`${id}: mistake on step ${ord}, which does not exist`);
     sorts[ord] = (sorts[ord] ?? 0) + 1;
     out.push(`INSERT INTO step_mistake (question_id, step_ord, sort, mistake_md, why_md) VALUES (${q(id)}, ${ord}, ${sorts[ord]}, ${q(mistake)}, ${q(why)});`);
+  }
+  // Guiding questions (Z28, migration 0015): at most two per step, options 2 to 4, a valid right option.
+  const ps = {};
+  for (const [ord, ask, options, correct, after] of probes[id] ?? []) {
+    if (ord < 1 || ord > steps.length) throw new Error(`${id}: guiding question on step ${ord}, which does not exist`);
+    ps[ord] = (ps[ord] ?? 0) + 1;
+    if (ps[ord] > 2) throw new Error(`${id}: more than two guiding questions on step ${ord}`);
+    if (options.length < 2 || options.length > 4 || correct < 0 || correct >= options.length) throw new Error(`${id}: bad options on step ${ord}`);
+    out.push(`INSERT INTO step_probe (question_id, step_ord, sort, ask_md, options_json, correct, after_md) VALUES (${q(id)}, ${ord}, ${ps[ord]}, ${q(ask)}, ${q(JSON.stringify(options))}, ${correct}, ${q(after)});`);
   }
 }
 writeFileSync(new URL('./seed.sql', import.meta.url), out.join('\n') + '\n');

@@ -69,6 +69,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `pipeline_item` | one row per question loaded from the content pipeline (migration 0007): run, content hash, verdict, why it is queued (`unproven` / `spot-check` / `none`), `review_json` (both solvers' finals and steps, CAS answer, step-by-step proof state, reasons in English and Arabic), `released_at` | never served while `released_at IS NULL` (`visibleWhere`); trigger `pipeline_item_approve_gate`: a loaded question cannot become `approved` before it is released; `ON DELETE CASCADE` from `question` |
 | `hint_rung` | three-rung hint ladder per question (migration 0004) | PK `(question_id, rung)`; rung 1 = `nudge`, 2 = `goal`, 3 = `step` (CHECK ties kind to number) |
 | `step_mistake` | "why this step loses marks": common error + reason, per solution step (0004) | FK `(question_id, step_ord)` → `solution_step`, `ON DELETE CASCADE` (replacing a question's steps in review drops its notes) |
+| `step_probe` | guiding question per solution step (0015, Z28): `ask_md`, `options_json` (2–4), `correct`, `after_md` (why, never the step's result) | PK `(question_id, step_ord, sort)`, `sort ∈ {1, 2}` (2 = narrower, after a wrong pick); CHECKs on JSON, option count and `correct`; FK → `solution_step` `ON DELETE CASCADE` |
 | `help_state` | where a caller is on a question's ladder (0004) | PK `(owner, question_id)`; `rungs_seen` 0–3, only ever +1; `attempted_at` set by "I solved it on paper" |
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
@@ -110,6 +111,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/questions/:id/hints` | anyone | `{rung}` opens the next rung; 409 `hint_out_of_order` for any other rung; 404 for a non-bank question or `no_hints` |
 | POST | `/api/questions/:id/attempted` | anyone | "I solved it on paper": counts as an attempt and unlocks the solution |
 | GET | `/api/check/:id` | anyone | the self-check form: `mode` (steps/short/choice), per step `input` (type/tick), `expect` (value/equation/set/tuple/interval), `tickMd` for ticked steps; never the typed answers |
+| GET | `/api/probes/:id` | anyone (module `guided`, off) | the question's guiding questions (`StepProbe[]`, step order); stored, the app checks the pick itself |
 | POST | `/api/check` | anyone, no limit | `{questionId, answers:[{order, value?, ticked?}], choice?}` → `CheckResult`; marked by code, recorded as a `self` attempt; 422 `answer_unreadable` (message `step N`) records nothing |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
@@ -370,6 +372,15 @@ Zaid asked to bring Jane Street's `socratic-tutor` skill (github.com/janestreet/
 - **Quality bar before switch-on** (not run yet; needs Workers AI from a temporary runner as in X1): real bank questions in maths and two text subjects with scripted students (stuck, wrong, pushy, off-topic); 0 answers past the guard; ≥ 95% of replies end in one question (`asks`); no wrong maths; 10 conversations read by Zaid. If no cheap model clears it, the tutor stays off.
 - **App**: `apps/web/src/modules/tutor/` («فكّر مع المعلّم» card under the hint ladder on `/q/:id`, only while the module is on; free devices see a subscribers line). Browser walk: `scripts/e2e/tutor.cjs` (mock engine).
 - **Tests**: `apps/api/test/socratic.test.ts` (guard, rules, lock text, parsing, engine, cost) and the two Z28 cases in `marking.test.ts` (lock from the server, guard, own daily cap).
+
+### 7c. Guiding questions «سؤال يقرّبك» (Z28, migration 0015)
+
+The Socratic rule in the free self-check, with no AI per use: when marking stops at a wrong step and that step has guiding questions, the result screen asks one short multiple-choice question about the idea behind the step before any worked step is shown (later not-reached steps are hidden too, since they would give the answer away). A wrong pick opens the narrower second question, or greys that option out when there is none. The right pick shows why (`after_md`) and offers «ارجع جرّب الخطوة» (back to the form). «أرني الخطوة الصحيحة» is always there, and an error or no question for that step shows everything as before.
+
+- **Off**: module `guided` (`defaultOn: false`) until Zaid has reviewed a sample. Path `/api/probes/:id` (`routes/check.ts`); web `apps/web/src/modules/guided/`, used in `screens/Mark.tsx`.
+- **Content format** (pipeline and seed): per step at most two rows `(question_id, step_ord, sort 1|2, ask_md, options_json, correct, after_md)`, same `$…$` maths and English digits. Seed: `probes` in `seed/content.mjs` (8 grade-9 samples, 18 questions); `seed/build.mjs` refuses a third question, a missing step, or a bad option. `test/guided.test.ts` also runs the tutor's answer guard over every seed question and its "why" line, so none states the step it leads to. The content factory (§8c) writes them next, for approved banks.
+- **Not yet**: the offline pack does not carry them (offline, the step shows as before).
+- Browser walk: `scripts/e2e/guided.cjs`.
 
 ## 8. Free-tier limits that matter
 

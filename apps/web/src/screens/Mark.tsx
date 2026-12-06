@@ -10,6 +10,7 @@ import { Icon } from '../components/Icon';
 import { MathKeypad } from '../components/MathKeypad';
 import { SimilarQuestions } from '../components/Similar';
 import { useModuleOn } from '../lib/modules';
+import { GuidedStep, useProbes } from '../modules/guided';
 import { AppBar, ErrorState, EmptyState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 const PROMPT: Record<CheckExpect, string> = {
@@ -226,6 +227,13 @@ const STATUS_TEXT = {
 function Result({ form, result, again }: { form: CheckForm; result: CheckResult; again: () => void }) {
   const similarOn = useModuleOn('similar');
   const reportOn = useModuleOn('report');
+  const guidedOn = useModuleOn('guided');
+  // Z28: while the guiding question for the stopped step is open, no worked step is shown (a later step would
+  // give the answer away too). Module off, no question for that step, or "show me": everything as before.
+  const probes = useProbes(form.questionId, guidedOn && result.stoppedAt !== null);
+  const [shown, setShown] = useState(false);
+  const guideList = probes.state === 'ready' ? probes.data.probes.filter((p) => p.step === result.stoppedAt) : [];
+  const guiding = guidedOn && result.stoppedAt !== null && !shown && (probes.state === 'loading' || guideList.length > 0);
   const [reported, setReported] = useState(false);
   return (
     <>
@@ -279,7 +287,10 @@ function Result({ form, result, again }: { form: CheckForm; result: CheckResult;
                     كتبت: <span dir="ltr" className="num" style={{ unicodeBidi: 'isolate' }}>{s.typed}</span>
                   </p>
                 )}
-                {!ok && (
+                {!ok && guiding && s.order === result.stoppedAt && (probes.state === 'ready'
+                  ? <GuidedStep list={guideList} again={again} onShow={() => setShown(true)} />
+                  : <div className="skeleton" style={{ blockSize: 72, borderRadius: 'var(--radius-md)' }} />)}
+                {!ok && !guiding && (
                   <div className="tint">
                     <span className="type-meta" style={{ display: 'block', marginBlockEnd: 'var(--space-1)' }}>{result.mode === 'short' ? 'النقطة المطلوبة' : 'الخطوة الصحيحة'}</span>
                     <MathText src={s.solutionMd} className="type-body" />
