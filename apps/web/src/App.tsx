@@ -19,6 +19,7 @@ import { ModuleOff } from './screens/ModuleOff';
 import { Companion } from './screens/Companion';
 import { Goal } from './screens/Goal';
 import { screenOn, useModules } from './lib/modules';
+import { WeeklyPaper } from './modules/paper';
 
 export function App() {
   const { path, search } = useLocation();
@@ -43,6 +44,7 @@ export function App() {
   else if (path === '/goal') screen = <Goal />;
   else if (path === '/mistakes') screen = <Mistakes />;
   else if (path === '/mock') screen = <MockExam />;
+  else if (path === '/paper') screen = <WeeklyPaper search={search} />;
   else if (path === '/map') screen = <MapScreen />;
   else if (path === '/map/backtest') screen = <BacktestScreen />;
   else if (path === '/pin') screen = <Pin />;

@@ -35,6 +35,7 @@ export function Companion() {
   const now = Date.now();
   const s = useSession();
   const mockOn = useModuleOn('mock');
+  const paperOn = useModuleOn('weekly_paper');
   const [prefs, setPrefs] = usePrefs();
   const q = useApi<CompanionData>(choice ? companionPath(choice, now) : null);
   const today = baghdadDay(now);
@@ -153,6 +154,9 @@ export function Companion() {
           )}
         </section>
 
+        {paperOn && (
+          <Link to="/paper" className="btn btn-primary btn-block"><Icon name="book" size={20} /> ورقة الأسبوع: كاملة وبوقت الامتحان</Link>
+        )}
         {mockOn && (
           <Link to="/mock" className="btn btn-secondary btn-block"><Icon name="clock" size={20} /> امتحان تجريبي بوقت</Link>
         )}

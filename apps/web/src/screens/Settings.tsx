@@ -6,6 +6,7 @@ import { refreshSession, useSession } from '../lib/session';
 import { AppBar, Footer, Num } from '../components/ui';
 import { S } from '../lib/strings';
 import { StudyChoiceRow } from './Welcome';
+import { OfflineCard, clearLocalPractice } from '../modules/paper';
 import { isoDate } from '@wizary/shared';
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
@@ -24,6 +25,8 @@ export function Settings() {
 
   async function run(kind: 'release' | 'delete') {
     await api(kind === 'release' ? '/api/device/release' : '/api/data/delete', { method: 'POST' });
+    // Practice kept on the phone for airplane mode goes too, so nothing is sent back after the delete.
+    if (kind === 'delete') clearLocalPractice();
     if (kind === 'delete') clearPrefs();
     setConfirm(null);
     setDone(kind === 'release' ? 'حرّرنا هذا الجهاز. تقدر تستعمل الرمز على جهاز آخر.' : 'حذفنا سجل تدريبك من هذا الجهاز.');
@@ -74,6 +77,8 @@ export function Settings() {
             {done && <p className="type-label" role="status" style={{ margin: 0, color: 'var(--success)' }}>{done}</p>}
           </div>
         </section>
+
+        <OfflineCard />
 
         <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-section" style={{ margin: 0 }}>عن {S.appName}</h2>

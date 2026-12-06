@@ -31,6 +31,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   passes: [['GET', '/api/passes'], ['GET', '/api/pass/abc']],
   photo_marking: [['POST', '/api/uploads', { contentType: 'image/jpeg', bytes: 1000 }], ['POST', '/api/mark', { questionId: 's-001', imageKey: 'x' }], ['GET', '/api/img/abc']],
   tutor: [['POST', '/api/tutor', { questionId: 's-001', message: 'ليش؟', history: [] }]],
+  weekly_paper: [['GET', '/api/offline/pack'], ['GET', '/api/paper/weekly'], ['POST', '/api/paper/submit', {}]],
   companion: [['GET', '/api/companion']],
 };
 
