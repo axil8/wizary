@@ -154,3 +154,8 @@ input[type='checkbox'] { accent-color: var(--accent); }
 .options > .card { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease); }
 .options > .card:active { transform: scale(.985); }
 .options > .card[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--accent), var(--lift-2); }
+:root[data-theme='dark'] .hero::after { opacity: .12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .hero::after { opacity: .12; } }
+
+/* empty states: the icon sits in a soft gradient tile, so an empty list still looks cared for */
+.empty-icon { display: grid; place-items: center; inline-size: 56px; block-size: 56px; margin: 0 auto var(--space-3); border-radius: 18px; color: var(--accent); background: linear-gradient(135deg, rgb(86 99 224 / .14), rgb(255 168 120 / .18)); border: 1px solid rgb(255 255 255 / .8); box-shadow: var(--lift-1); }
