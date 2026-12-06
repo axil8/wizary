@@ -1,0 +1,687 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-arabic",
+    "kind": "sample",
+    "subject": "arabic",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 arabic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific Arabic language (grammar) paper, one set per grammar topic. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The seven topics (الاستفهام، النفي، التوكيد، التقديم والتأخير، المدح والذم، التعجب، النداء) follow the ministry's scientific-branch grammar list as reported for 2022-23; it is not confirmed for 2027 and should be checked against the current book and ministry statement. Quranic verses are inserted by reference from the Tanzil text."
+  },
+  "questions": [
+    {
+      "id": "g12ara-c1-istifham-1",
+      "bank_id": "g12ara-c1-istifham-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12ara-c1-istifham",
+      "difficulty": 1,
+      "text_md": "تُستعمل «هل» في الاستفهام لطلب:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التصديق فقط",
+          "التصوّر فقط",
+          "التصوّر والتصديق معاً",
+          "تعيين أحد الأمرين"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c1-istifham-2",
+      "bank_id": "g12ara-c1-istifham-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12ara-c1-istifham",
+      "difficulty": 2,
+      "text_md": "ما إعراب «كَيْفَ» في قولنا: «كَيْفَ حالُكَ؟»",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "اسم استفهام مبني في محل رفع مبتدأ",
+          "اسم استفهام مبني في محل رفع خبر مقدم",
+          "اسم استفهام مبني في محل نصب حال",
+          "ظرف زمان مبني في محل نصب"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12ara-c1-istifham-3",
+      "bank_id": "g12ara-c1-istifham-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12ara-c1-istifham",
+      "difficulty": 2,
+      "text_md": "في الآية الكريمة: {{quran:21:62}}\nالاستفهام بالهمزة هنا يُطلب به:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التصديق، والمسؤول عنه هو الفعل",
+          "التصوّر، والمسؤول عنه هو المفعول",
+          "التصوّر، والمسؤول عنه هو الفاعل",
+          "التصديق، والمسؤول عنه هو النسبة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12ara-c1-istifham-4",
+      "bank_id": "g12ara-c1-istifham-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12ara-c1-istifham",
+      "difficulty": 2,
+      "text_md": "أعرب «مَنْ» في الجملة: «مَنْ كَتَبَ الرسالةَ؟»",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "اسم استفهام مبني على السكون في محل رفع مبتدأ",
+        "alternates": [
+          "مبتدأ",
+          "في محل رفع مبتدأ",
+          "اسم استفهام في محل رفع مبتدأ"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c1-istifham-5",
+      "bank_id": "g12ara-c1-istifham-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12ara-c1-istifham",
+      "difficulty": 3,
+      "text_md": "أعرب الكلمتين «كَمْ» و«كتاباً» في: «كَمْ كتاباً قرأتَ؟»",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "كم: اسم استفهام مبني في محل نصب مفعول به مقدم؛ كتاباً: تمييز منصوب",
+        "alternates": [
+          "كم: في محل نصب مفعول به؛ كتاباً: تمييز منصوب",
+          "كم: مفعول به مقدم؛ كتاباً: تمييز كم منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c2-nafy-1",
+      "bank_id": "g12ara-c2-nafy-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12ara-c2-nafy",
+      "difficulty": 1,
+      "text_md": "«لَمْ» حرف:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "نفي ونصب واستقبال",
+          "نفي غير عامل",
+          "نفي يعمل عمل ليس",
+          "نفي وجزم وقلب"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12ara-c2-nafy-2",
+      "bank_id": "g12ara-c2-nafy-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12ara-c2-nafy",
+      "difficulty": 2,
+      "text_md": "ما نوع «لا» في الآية الكريمة: {{quran:2:2}}",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النافية للجنس",
+          "النافية غير العاملة",
+          "الناهية الجازمة",
+          "النافية العاملة عمل ليس"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c2-nafy-3",
+      "bank_id": "g12ara-c2-nafy-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12ara-c2-nafy",
+      "difficulty": 2,
+      "text_md": "اختر الجملة الصحيحة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "لم يَدْعو الطالبُ زميلَه",
+          "لم يَدْعُ الطالبُ زميلَه",
+          "لم يَدْعوا الطالبُ زميلَه",
+          "لم يَدْعى الطالبُ زميلَه"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12ara-c2-nafy-4",
+      "bank_id": "g12ara-c2-nafy-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12ara-c2-nafy",
+      "difficulty": 2,
+      "text_md": "أعرب «طالبَ» في: «لا طالبَ غائبٌ اليومَ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "اسم لا النافية للجنس مبني على الفتح في محل نصب",
+        "alternates": [
+          "اسم لا مبني على الفتح في محل نصب",
+          "اسم لا النافية للجنس مبني على الفتح"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c2-nafy-5",
+      "bank_id": "g12ara-c2-nafy-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12ara-c2-nafy",
+      "difficulty": 2,
+      "text_md": "أعرب «محموداً» في: «ما الكسلُ محموداً».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "خبر ما العاملة عمل ليس منصوب",
+        "alternates": [
+          "خبر ما الحجازية منصوب",
+          "خبر ما منصوب",
+          "خبر ما المشبهة بليس منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c3-tawkid-1",
+      "bank_id": "g12ara-c3-tawkid-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12ara-c3-tawkid",
+      "difficulty": 1,
+      "text_md": "ما نوع التوكيد في الآية الكريمة: {{quran:15:30}}",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "توكيد لفظي",
+          "توكيد بالقسم",
+          "توكيد معنوي",
+          "توكيد بنون التوكيد"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12ara-c3-tawkid-2",
+      "bank_id": "g12ara-c3-tawkid-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12ara-c3-tawkid",
+      "difficulty": 2,
+      "text_md": "في أيّ جملة جاءت كلمة «نفس» توكيداً معنوياً؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "جاء نفسُ المديرِ",
+          "نفسُ المديرِ طيبةٌ",
+          "حفظتُ نفسَ القصيدةِ",
+          "قابلتُ المديرَ نفسَه"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12ara-c3-tawkid-3",
+      "bank_id": "g12ara-c3-tawkid-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12ara-c3-tawkid",
+      "difficulty": 2,
+      "text_md": "اختر الجملة الصحيحة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "حضرَ الطالبانِ كلاهما",
+          "حضرَ الطالبانِ كليهما",
+          "حضرَ الطالبانِ كلُّهم",
+          "حضرَ الطالبانِ كلتاهما"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c3-tawkid-4",
+      "bank_id": "g12ara-c3-tawkid-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12ara-c3-tawkid",
+      "difficulty": 2,
+      "text_md": "أعرب «كلَّهم» في: «رأيتُ الطلابَ كلَّهم».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "توكيد معنوي منصوب",
+        "alternates": [
+          "توكيد معنوي منصوب وهو مضاف",
+          "توكيد منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c3-tawkid-5",
+      "bank_id": "g12ara-c3-tawkid-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12ara-c3-tawkid",
+      "difficulty": 2,
+      "text_md": "استخرج ثلاث أدوات توكيد من الجملة: «واللهِ إنَّ العلمَ لَنورٌ».",
+      "marks": 6,
+      "answer_kind": "text",
+      "expected": {
+        "value": "القسم (والله)؛ إنّ؛ اللام في «لَنورٌ»",
+        "alternates": [
+          "واو القسم؛ إنّ؛ اللام المزحلقة",
+          "القسم؛ إنّ؛ لام الابتداء"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c4-taqdim-1",
+      "bank_id": "g12ara-c4-taqdim-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12ara-c4-taqdim",
+      "difficulty": 2,
+      "text_md": "في الآية الكريمة: {{quran:1:5}}\nما الذي قُدِّم؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخبر على المبتدأ",
+          "المفعول به على الفعل والفاعل",
+          "الفاعل على الفعل",
+          "الحال على صاحبها"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12ara-c4-taqdim-2",
+      "bank_id": "g12ara-c4-taqdim-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12ara-c4-taqdim",
+      "difficulty": 2,
+      "text_md": "قُدِّم الخبر وجوباً في: «في البيتِ رجلٌ» لأنّ:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخبر اسم له الصدارة",
+          "المبتدأ اتصل به ضمير يعود على الخبر",
+          "المبتدأ نكرة والخبر شبه جملة",
+          "المبتدأ محصور بإنّما"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12ara-c4-taqdim-3",
+      "bank_id": "g12ara-c4-taqdim-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12ara-c4-taqdim",
+      "difficulty": 3,
+      "text_md": "في أيّ جملة قُدِّم المفعول به على الفاعل وجوباً؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "قرأ الطالبُ الكتابَ",
+          "الكتابَ قرأ الطالبُ",
+          "قرأ الكتابَ الطالبُ",
+          "قرأ الكتابَ صاحبُه"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12ara-c4-taqdim-4",
+      "bank_id": "g12ara-c4-taqdim-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12ara-c4-taqdim",
+      "difficulty": 2,
+      "text_md": "أعرب «صاحبُها» في: «في الدارِ صاحبُها».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مبتدأ مؤخر مرفوع",
+        "alternates": [
+          "مبتدأ مؤخر مرفوع وعلامة رفعه الضمة",
+          "مبتدأ مؤخر"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c4-taqdim-5",
+      "bank_id": "g12ara-c4-taqdim-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12ara-c4-taqdim",
+      "difficulty": 2,
+      "text_md": "علّل تقديم الخبر وجوباً في: «أينَ كتابُكَ؟»",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأن الخبر اسم استفهام له الصدارة",
+        "alternates": [
+          "الخبر اسم استفهام",
+          "لأن لأسماء الاستفهام الصدارة في الكلام"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c5-madh-1",
+      "bank_id": "g12ara-c5-madh-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12ara-c5-madh",
+      "difficulty": 1,
+      "text_md": "أيّ الأفعال الآتية من أفعال الذم؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "بئسَ",
+          "نِعْمَ",
+          "حبّذا",
+          "عسى"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c5-madh-2",
+      "bank_id": "g12ara-c5-madh-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12ara-c5-madh",
+      "difficulty": 2,
+      "text_md": "ما المخصوص بالمدح في: «نِعْمَ الخُلُقُ الصدقُ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخلق",
+          "الصدق",
+          "نِعْمَ",
+          "ليس في الجملة مخصوص"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12ara-c5-madh-3",
+      "bank_id": "g12ara-c5-madh-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12ara-c5-madh",
+      "difficulty": 2,
+      "text_md": "في أيّ جملة جاء فاعل «نِعْمَ» صحيحاً؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "نِعْمَ طالبٌ مجتهدٌ",
+          "نِعْمَ هذا الطالبُ",
+          "نِعْمَ طالبُ العلمِ المجتهدُ",
+          "نِعْمَ طالبُنا المجتهدُ"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12ara-c5-madh-4",
+      "bank_id": "g12ara-c5-madh-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12ara-c5-madh",
+      "difficulty": 2,
+      "text_md": "أعرب «خُلُقاً» في: «نِعْمَ خُلُقاً الوفاءُ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تمييز منصوب",
+        "alternates": [
+          "تمييز منصوب وعلامة نصبه الفتحة",
+          "تمييز"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c5-madh-5",
+      "bank_id": "g12ara-c5-madh-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12ara-c5-madh",
+      "difficulty": 3,
+      "text_md": "أعرب «حبّذا» في: «حبّذا العملُ».",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "حبَّ: فعل ماضٍ مبني على الفتح؛ ذا: اسم إشارة مبني على السكون في محل رفع فاعل",
+        "alternates": [
+          "حب: فعل ماض؛ ذا: اسم إشارة في محل رفع فاعل",
+          "حبّ فعل ماض جامد للمدح؛ ذا فاعله"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c6-taajjub-1",
+      "bank_id": "g12ara-c6-taajjub-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g12ara-c6-taajjub",
+      "difficulty": 1,
+      "text_md": "ما صيغة التعجب في الآية الكريمة: {{quran:19:38}}",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ما أفْعَلَه",
+          "صيغة سماعية",
+          "المدح بنِعْمَ",
+          "أفْعِلْ به"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12ara-c6-taajjub-2",
+      "bank_id": "g12ara-c6-taajjub-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g12ara-c6-taajjub",
+      "difficulty": 2,
+      "text_md": "اختر التعجب الصحيح من الفعل «احمرَّ»:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ما أشدَّ احمرارَ الوردِ!",
+          "ما أحمرَ الوردَ!",
+          "ما أحمرَ احمرارَ الوردِ!",
+          "أحمِرْ بالوردِ!"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c6-taajjub-3",
+      "bank_id": "g12ara-c6-taajjub-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g12ara-c6-taajjub",
+      "difficulty": 2,
+      "text_md": "ما إعراب «ما» في: «ما أجملَ الربيعَ!»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "حرف نفي مبني على السكون",
+          "اسم تعجب نكرة تامة مبني في محل رفع مبتدأ",
+          "اسم استفهام مبني في محل رفع مبتدأ",
+          "اسم موصول مبني في محل رفع مبتدأ"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12ara-c6-taajjub-4",
+      "bank_id": "g12ara-c6-taajjub-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g12ara-c6-taajjub",
+      "difficulty": 1,
+      "text_md": "صُغْ من الفعل «صَدَقَ» تعجباً على وزن «ما أفْعَلَه» في جملة عن «الصديق».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ما أصدقَ الصديقَ!",
+        "alternates": [
+          "ما أصدق الصديق"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c6-taajjub-5",
+      "bank_id": "g12ara-c6-taajjub-5",
+      "number": "ف6 س5",
+      "chapter": 6,
+      "topic": "g12ara-c6-taajjub",
+      "difficulty": 2,
+      "text_md": "أعرب «البحرَ» في: «ما أوسعَ البحرَ!»",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مفعول به منصوب",
+        "alternates": [
+          "مفعول به منصوب وعلامة نصبه الفتحة",
+          "مفعول به"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c7-nida-1",
+      "bank_id": "g12ara-c7-nida-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g12ara-c7-nida",
+      "difficulty": 1,
+      "text_md": "أيّ أدوات النداء الآتية لنداء القريب؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أيا",
+          "هيا",
+          "الهمزة",
+          "وا"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12ara-c7-nida-2",
+      "bank_id": "g12ara-c7-nida-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g12ara-c7-nida",
+      "difficulty": 2,
+      "text_md": "في الآية الكريمة: {{quran:2:21}}\nما إعراب «أيّ» في «يا أيُّها»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "منادى مضاف منصوب",
+          "اسم موصول مبني في محل رفع",
+          "منادى علم منصوب",
+          "منادى نكرة مقصودة مبني على الضم في محل نصب"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12ara-c7-nida-3",
+      "bank_id": "g12ara-c7-nida-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g12ara-c7-nida",
+      "difficulty": 2,
+      "text_md": "ما نوع المنادى في: «يا طالبَ العلمِ اجتهدْ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مضاف",
+          "مفرد علم",
+          "نكرة مقصودة",
+          "شبيه بالمضاف"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12ara-c7-nida-4",
+      "bank_id": "g12ara-c7-nida-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g12ara-c7-nida",
+      "difficulty": 2,
+      "text_md": "أعرب «عليُّ» في: «يا عليُّ أقبِلْ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "منادى مفرد علم مبني على الضم في محل نصب",
+        "alternates": [
+          "منادى علم مبني على الضم في محل نصب",
+          "منادى مبني على الضم في محل نصب"
+        ]
+      }
+    },
+    {
+      "id": "g12ara-c7-nida-5",
+      "bank_id": "g12ara-c7-nida-5",
+      "number": "ف7 س5",
+      "chapter": 7,
+      "topic": "g12ara-c7-nida",
+      "difficulty": 3,
+      "text_md": "صحّح الخطأ وعلّل: «يا محمدَيْنِ أقبِلا».",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "يا محمدانِ؛ لأنه منادى علم مثنى مبني على الألف في محل نصب",
+        "alternates": [
+          "يا محمدان، منادى مثنى مبني على الألف",
+          "يا محمدانِ لأن المنادى العلم المثنى يُبنى على الألف"
+        ]
+      }
+    }
+  ]
+}

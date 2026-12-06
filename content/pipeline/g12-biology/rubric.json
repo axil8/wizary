@@ -1,0 +1,2104 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-biology",
+    "kind": "sample",
+    "subject": "biology",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 biology practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific biology paper, eight per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Chapter list follows our reading of the current book and should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12bio-c1-cell-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "صاغ نظرية الخلية العالمان شلايدن (عالم نبات) وشوان (عالم حيوان). أما واطسن وكريك فقد وضعا نموذج DNA.",
+          "accept": "اختيار شلايدن وشوان.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في العلماء الذين درسوا تركيب النبات والحيوان في القرن التاسع عشر.",
+        "أحد العالمين درس الأنسجة النباتية والآخر الأنسجة الحيوانية وتوصلا إلى أن كل الكائنات تتكون من خلايا.",
+        "استبعد من اشتهروا بالوراثة أو بتركيب DNA أو باختراع المجهر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار هوك وليفنهوك.",
+          "why": "هوك أول من شاهد الخلايا وليفنهوك طوّر المجهر، لكنهما لم يصوغا نظرية الخلية."
+        }
+      ],
+      "choice": {
+        "options": [
+          "شلايدن وشوان",
+          "واطسن وكريك",
+          "هوك وليفنهوك",
+          "مندل ومورغان"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخلية بدائية النواة لا تحتوي على غشاء نووي، فمادتها الوراثية حرة في السايتوبلازم، بينما تحتوي على رايبوسومات وغشاء بلازمي ومادة وراثية.",
+          "accept": "اختيار الغشاء النووي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر معنى كلمة بدائية النواة.",
+        "المادة الوراثية موجودة في كل خلية، فما الذي يحيط بها في الخلية حقيقية النواة؟",
+        "ابحث عن التركيب الذي يحدد نواة حقيقية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المادة الوراثية أو الرايبوسومات.",
+          "why": "بدائيات النواة تحتوي على مادة وراثية ورايبوسومات، والذي ينقصها هو الغشاء النووي فقط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "رايبوسومات",
+          "غشاء نووي",
+          "غشاء بلازمي",
+          "مادة وراثية"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عند زيادة حجم الخلية يزداد الحجم بنسبة أكبر من زيادة مساحة السطح، فتقل نسبة مساحة السطح إلى الحجم.",
+          "accept": "اختيار تقل.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "قارن كيف تتغير المساحة والحجم عند تكبير مكعب.",
+        "المساحة تتناسب مع مربع الطول والحجم مع مكعبه.",
+        "أيهما ينمو أسرع: البسط أم المقام؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار تزداد.",
+          "why": "زيادة المساحة المطلقة لا تعني زيادة النسبة، لأن الحجم يزداد أسرع."
+        }
+      ],
+      "choice": {
+        "options": [
+          "تزداد",
+          "تبقى ثابتة",
+          "تقل",
+          "تتضاعف"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في الطور الاستوائي تصطف الكروموسومات على خط استواء الخلية وترتبط بخيوط المغزل.",
+          "accept": "اختيار الطور الاستوائي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم الطور مأخوذ من مكان اصطفاف الكروموسومات.",
+        "يأتي هذا الطور بعد التمهيدي وقبل الانفصالي.",
+        "ابحث عن اسم يشبه كلمة خط الاستواء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الطور الانفصالي.",
+          "why": "في الانفصالي تتحرك الكروماتيدات نحو القطبين ولا تصطف في الوسط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التمهيدي",
+          "الانفصالي",
+          "النهائي",
+          "الاستوائي"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-5",
+      "number": "ف1 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحدث العبور في الطور التمهيدي الأول عند تزاوج الكروموسومات المتماثلة وتكوين الرباعيات.",
+          "accept": "اختيار الطور التمهيدي الأول.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "العبور يحتاج إلى تقارب الكروموسومات المتماثلة.",
+        "التزاوج وتكوين الرباعيات يحدث في الانقسام الأول.",
+        "فكّر في أول طور من الانقسام الاختزالي الأول."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الانفصالي الأول.",
+          "why": "في الانفصالي الأول تنفصل المتماثلات بعد أن يكون العبور قد حدث."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التمهيدي الأول",
+          "الاستوائي الثاني",
+          "الانفصالي الأول",
+          "النهائي الثاني"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-6",
+      "number": "ف1 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "23",
+          "alternates": [
+            "23 كروموسوماً",
+            "n = 23"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الانقسام الاختزالي يختزل عدد الكروموسومات إلى النصف (من 2n إلى n).",
+          "accept": "ذكر أن العدد يصبح نصف العدد الأصلي أو أحادي المجموعة (n).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "عدد الكروموسومات في كل خلية ناتجة = 46 ÷ 2 = 23 كروموسوماً.",
+          "accept": "كتابة 23 كروموسوماً.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ماذا يعني اسم الانقسام الاختزالي؟",
+        "الخلايا الناتجة أحادية المجموعة الكروموسومية.",
+        "اقسم العدد الأصلي على عدد المجموعات."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة 46 كروموسوماً.",
+          "why": "هذا ناتج الانقسام الخيطي وليس الاختزالي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-7",
+      "number": "ف1 س7",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الانتشار البسيط لا يحتاج طاقة؛ النقل الفعال يحتاج طاقة ATP",
+          "alternates": [
+            "الانتشار نقل سلبي بلا طاقة؛ النقل الفعال يستهلك ATP"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الانتشار البسيط لا يحتاج إلى طاقة، إذ تنتقل المواد من التركيز العالي إلى التركيز الواطئ.",
+          "accept": "ذكر أن الانتشار البسيط لا يحتاج طاقة (نقل سلبي) مع الحركة مع منحدر التركيز.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "النقل الفعال يحتاج إلى طاقة (ATP)، إذ تنتقل المواد من التركيز الواطئ إلى التركيز العالي.",
+          "accept": "ذكر أن النقل الفعال يحتاج طاقة ATP مع الحركة عكس منحدر التركيز.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في اتجاه حركة المواد بالنسبة للتركيز في كل نوع.",
+        "الحركة مع منحدر التركيز تحدث تلقائياً.",
+        "الحركة عكس منحدر التركيز تحتاج مصدراً للطاقة من الخلية."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عكس الاتجاهات: النقل الفعال من التركيز العالي إلى الواطئ.",
+          "why": "النقل الفعال يكون عكس منحدر التركيز، ولهذا يحتاج طاقة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c1-cell-8",
+      "number": "ف1 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنها موقع التنفس الخلوي وإنتاج ATP",
+          "alternates": [
+            "تنتج معظم ATP الخلية بالتنفس الهوائي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لأنها مكان حدوث التنفس الخلوي (الهوائي) الذي تتحرر فيه الطاقة من المواد الغذائية وتُخزن بشكل ATP.",
+          "accept": "ذكر أنها موقع التنفس الخلوي وإنتاج الطاقة بشكل ATP.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما العملية التي تحرر الطاقة من الغلوكوز؟",
+        "في أي عضية تكتمل هذه العملية بوجود الأوكسجين؟",
+        "اذكر شكل الطاقة الذي تنتجه هذه العضية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إنها تصنع الغذاء أو تقوم بالبناء الضوئي.",
+          "why": "البناء الضوئي يحدث في البلاستيدات الخضراء لا في المايتوكوندريا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخشب ينقل الماء والأملاح من الجذر إلى الأوراق، أما اللحاء فينقل الغذاء المصنع.",
+          "accept": "اختيار الخشب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هناك نسيجان وعائيان في النبات.",
+        "أحدهما ينقل الغذاء والآخر ينقل الماء.",
+        "النسيج المقصود يتكون من القصيبات والأوعية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار اللحاء.",
+          "why": "اللحاء ينقل المواد الغذائية المصنعة في الأوراق لا الماء والأملاح."
+        }
+      ],
+      "choice": {
+        "options": [
+          "اللحاء",
+          "الخشب",
+          "البشرة",
+          "الكولنكيمي"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المرستيمات القمية في قمم الساق والجذر تسبب النمو الطولي، أما الجانبية فتسبب النمو في السمك.",
+          "accept": "اختيار المرستيمية القمية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "النمو يحدث بالأنسجة القادرة على الانقسام.",
+        "حدد موقع هذه الأنسجة التي تطيل النبات.",
+        "النمو الطولي يحدث عند قمم الساق والجذر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المرستيمية الجانبية.",
+          "why": "الجانبية تزيد سمك النبات (نمو ثانوي) لا طوله."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المرستيمية الجانبية",
+          "البرنكيمية",
+          "المرستيمية القمية",
+          "السكلرنكيمية"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "العضلة القلبية مخططة ولا إرادية، أما الهيكلية فمخططة إرادية والملساء (الحشوية) غير مخططة لا إرادية.",
+          "accept": "اختيار النسيج العضلي القلبي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "صنّف العضلات حسب التخطط وحسب الإرادة.",
+        "العضلة الملساء غير مخططة.",
+        "ابحث عن العضلة التي تعمل باستمرار دون إرادتنا ولها تخطط."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأملس أو الحشوي.",
+          "why": "هما لا إراديان لكنهما غير مخططين."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الهيكلي",
+          "الأملس",
+          "الحشوي",
+          "القلبي"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الدم نسيج ضام (وعائي) لأن خلاياه منتشرة في مادة بينية سائلة هي البلازما.",
+          "accept": "اختيار الأنسجة الضامة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في تركيب الدم: خلايا ومادة بينية.",
+        "أي نوع من الأنسجة تكون خلاياه متباعدة داخل مادة بينية؟",
+        "العظم والغضروف من النوع نفسه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الطلائية.",
+          "why": "النسيج الطلائي خلاياه متراصة بلا مادة بينية، عكس الدم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الضامة",
+          "الطلائية",
+          "العصبية",
+          "العضلية"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخلايا المرافقة تقع بجانب عناصر الأنابيب الغربالية وتساعدها في أداء وظيفتها لأن الأنابيب الغربالية تفقد نواتها.",
+          "accept": "اختيار الخلايا المرافقة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "السؤال عن مكونات اللحاء.",
+        "عناصر الأنابيب الغربالية بلا نواة فتحتاج خلية مساعدة.",
+        "اسم هذه الخلية يدل على أنها ترافقها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار القصيبات.",
+          "why": "القصيبات من مكونات الخشب لا اللحاء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخلايا الحارسة",
+          "الخلايا المرافقة",
+          "ألياف اللحاء",
+          "القصيبات"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-6",
+      "number": "ف2 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تنظيم فتح الثغور وغلقها",
+          "alternates": [
+            "التحكم في فتحة الثغر",
+            "تنظيم تبادل الغازات والنتح"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تنظّم فتح الثغور وغلقها، وبذلك تتحكم في تبادل الغازات وفقدان الماء بالنتح.",
+          "accept": "ذكر تنظيم فتح وغلق الثغور، أو التحكم في تبادل الغازات والنتح.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الخلايا الحارسة تحيط بفتحة صغيرة في بشرة الورقة.",
+        "ما اسم هذه الفتحة؟",
+        "فكّر في ما يحدث للفتحة عند امتلاء الخلايا الحارسة بالماء أو فقدانه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إنها تحمي الورقة فقط أو تقوم بالبناء الضوئي.",
+          "why": "الوظيفة المطلوبة هي تنظيم فتح الثغور وغلقها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-7",
+      "number": "ف2 س7",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "بسيط؛ مطبق",
+          "alternates": [
+            "بسيط؛ مركب",
+            "بسيط؛ طبقي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "نسيج طلائي بسيط: يتكون من طبقة واحدة من الخلايا.",
+          "accept": "ذكر النسيج الطلائي البسيط (طبقة واحدة).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "نسيج طلائي مطبق (مركب): يتكون من أكثر من طبقة من الخلايا.",
+          "accept": "ذكر النسيج الطلائي المطبق أو المركب أو الطبقي (عدة طبقات).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "التصنيف هنا حسب عدد طبقات الخلايا لا شكلها.",
+        "إما طبقة واحدة أو أكثر من طبقة.",
+        "سمِّ النوع ذا الطبقة الواحدة ثم النوع ذا الطبقات المتعددة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر حرشفي ومكعب وعمودي.",
+          "why": "هذا تصنيف حسب شكل الخلايا لا حسب عدد الطبقات."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c2-tissues-8",
+      "number": "ف2 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "العصبون",
+          "alternates": [
+            "الخلية العصبية",
+            "النيورون",
+            "neuron"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخلية العصبية (العصبون) هي الوحدة التركيبية والوظيفية للنسيج العصبي.",
+          "accept": "كتابة الخلية العصبية أو العصبون أو النيورون.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "النسيج العصبي يتكون من نوعين من الخلايا.",
+        "أحدهما يدعم والآخر ينقل السيالات العصبية.",
+        "المطلوب الخلية التي تنقل السيال العصبي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الخلايا الدبقية.",
+          "why": "الدبقية خلايا ساندة ولا تنقل السيالات العصبية."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تتكاثر البكتيريا لاجنسياً بالانشطار الثنائي، إذ تنقسم الخلية إلى خليتين متماثلتين.",
+          "accept": "اختيار الانشطار الثنائي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "البكتيريا كائن وحيد الخلية.",
+        "أبسط طريقة أن تنقسم الخلية نفسها.",
+        "كم خلية تنتج من هذا الانقسام؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التبرعم.",
+          "why": "التبرعم طريقة الخميرة والهايدرا، لا البكتيريا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التبرعم",
+          "التجدد",
+          "الانشطار الثنائي",
+          "التكاثر العذري"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في الحزازيات يكون الطور المشيجي (1n) هو السائد، والطور البوغي يعيش متطفلاً عليه.",
+          "accept": "اختيار الطور المشيجي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في دورة حياة النبات طوران متعاقبان.",
+        "في السرخسيات والبذريات يسود أحدهما، وفي الحزازيات يسود الآخر.",
+        "النبات الأخضر الذي نراه في الحزاز أحادي المجموعة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البوغي.",
+          "why": "البوغي يسود في السرخسيات والنباتات البذرية، أما في الحزازيات فيعتمد على المشيجي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البوغي",
+          "الجنيني",
+          "اليرقي",
+          "المشيجي"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "السويداء ثلاثية المجموعة (3n) لأنها تنتج من اتحاد نواة ذكرية (n) مع النواتين القطبيتين (n + n).",
+          "accept": "اختيار ثلاثي المجموعة 3n.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر الإخصاب المضاعف.",
+        "إحدى النواتين الذكريتين تتحد مع أكثر من نواة أنثوية.",
+        "اجمع المجموعات: نواة ذكرية مع نواتين قطبيتين."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 2n.",
+          "why": "2n هو الزايكوت (الجنين) لا السويداء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ثلاثي المجموعة (3n)",
+          "أحادي المجموعة (1n)",
+          "ثنائي المجموعة (2n)",
+          "رباعي المجموعة (4n)"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "نمو البيضة غير المخصبة إلى فرد جديد يسمى التكاثر العذري، كما في ذكور نحل العسل.",
+          "accept": "اختيار التكاثر العذري.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "البيضة هنا لم تُخصب.",
+        "التكاثر يحدث من الأنثى وحدها.",
+        "اسمه مرتبط بعدم اللقاء بالذكر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الخنوثة.",
+          "why": "الخنوثة وجود الجهازين في فرد واحد، ولا علاقة لها بنمو بيضة غير مخصبة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخنوثة",
+          "التكاثر العذري",
+          "الانشطار",
+          "التبرعم"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-5",
+      "number": "ف3 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "بعد الإخصاب تتحول البويضة إلى بذرة، ويتحول المبيض إلى ثمرة.",
+          "accept": "اختيار البويضة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "بعد الإخصاب يتحول جزءان من الزهرة إلى البذرة والثمرة.",
+        "الثمرة تتكون من الجزء الذي يحيط بالبذور.",
+        "البذرة تتكون من التركيب الذي حدث فيه الإخصاب داخل المبيض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المبيض.",
+          "why": "المبيض يتحول إلى ثمرة، أما البذرة فمن البويضة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المبيض",
+          "الميسم",
+          "البويضة",
+          "الكأس"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-6",
+      "number": "ف3 س6",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "نواة ذكرية + بيضة ← زايكوت 2n؛ نواة ذكرية + نواتان قطبيتان ← سويداء 3n",
+          "alternates": [
+            "حدوث إخصابين: الأول يكوّن الجنين والثاني يكوّن السويداء"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "اتحاد إحدى النواتين الذكريتين (n) مع البيضة (n) لتكوين البيضة المخصبة (الزايكوت) 2n التي تنمو إلى الجنين.",
+          "accept": "ذكر اتحاد نواة ذكرية مع البيضة لتكوين الزايكوت أو الجنين 2n.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "اتحاد النواة الذكرية الثانية (n) مع النواتين القطبيتين (أو النواة الثانوية) لتكوين نواة السويداء 3n.",
+          "accept": "ذكر اتحاد النواة الذكرية الثانية مع النواتين القطبيتين أو النواة الثانوية لتكوين السويداء 3n.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أنبوب اللقاح يحمل نواتين ذكريتين.",
+        "كل نواة منهما تتحد مع تركيب مختلف في الكيس الجنيني.",
+        "فكّر في ما ينتج الجنين وما ينتج النسيج المغذي للبذرة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "القول إن الإخصاب الثاني ينتج نسيجاً 2n.",
+          "why": "اتحاد نواة ذكرية مع نواتين قطبيتين ينتج 3n لا 2n."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-7",
+      "number": "ف3 س7",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تعاقب جيل بوغي 2n مع جيل مشيجي 1n",
+          "alternates": [
+            "تناوب الطور البوغي والطور المشيجي في دورة الحياة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تعاقب جيلين في دورة حياة النبات: جيل بوغي (2n) ينتج الأبواغ بالانقسام الاختزالي.",
+          "accept": "ذكر الجيل البوغي 2n الذي ينتج الأبواغ.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "وجيل مشيجي (1n) ينتج الأمشاج التي يتكون من اتحادها الزايكوت فيعود الجيل البوغي.",
+          "accept": "ذكر الجيل المشيجي 1n الذي ينتج الأمشاج، وتعاقبه مع البوغي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "دورة حياة النبات تمر بطورين يختلفان في عدد الكروموسومات.",
+        "أحدهما ينتج الأبواغ والآخر ينتج الأمشاج.",
+        "اذكر اسم كل طور وعدد مجموعاته الكروموسومية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عكس عدد المجموعات: البوغي 1n والمشيجي 2n.",
+          "why": "البوغي ثنائي المجموعة 2n والمشيجي أحادي المجموعة 1n."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c3-repro-8",
+      "number": "ف3 س8",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "وجود الجهازين الذكري والأنثوي في فرد واحد؛ دودة الأرض",
+          "alternates": [
+            "الحيوان الخنثى يحمل الخصى والمبايض معاً؛ الدودة الشريطية"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخنوثة: وجود أعضاء التكاثر الذكرية والأنثوية (الخصى والمبايض) في الفرد نفسه.",
+          "accept": "ذكر احتواء الفرد الواحد على الجهازين التكاثريين الذكري والأنثوي.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "مثال: دودة الأرض.",
+          "accept": "ذكر دودة الأرض أو الدودة الشريطية أو العلق أو الهايدرا.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة تصف فرداً لا يمكن تصنيفه ذكراً فقط أو أنثى فقط.",
+        "فكّر في أعضاء التكاثر التي يحملها هذا الفرد.",
+        "من الديدان الحلقية مثال مشهور على ذلك."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ذكر نحل العسل مثالاً.",
+          "why": "نحل العسل مثال على التكاثر العذري لا الخنوثة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التوأمان المتماثلان ينتجان من لاقحة واحدة (بيضة واحدة مخصبة بنطفة واحدة) تنقسم إلى جنينين، فلهما التركيب الوراثي نفسه.",
+          "accept": "اختيار لاقحة واحدة تنقسم إلى جنينين.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "التماثل يعني نفس التركيب الوراثي.",
+        "التركيب الوراثي نفسه يأتي من لاقحة واحدة.",
+        "ما الذي يحدث لهذه اللاقحة لتعطي فردين؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار بيضتين مخصبتين بنطفتين.",
+          "why": "هذا ينتج توأمين غير متماثلين."
+        }
+      ],
+      "choice": {
+        "options": [
+          "بيضتين مخصبتين بنطفتين",
+          "بيضة واحدة مخصبة بنطفتين",
+          "بيضتين مخصبتين بنطفة واحدة",
+          "لاقحة واحدة تنقسم إلى جنينين"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يتكوّن الجهاز العصبي (الدماغ والحبل الشوكي) والجلد من الأديم الخارجي.",
+          "accept": "اختيار الأديم الخارجي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هناك ثلاث طبقات جرثومية.",
+        "الأنبوب العصبي يتكون من طي الطبقة الخارجية للجنين.",
+        "الطبقة نفسها تكوّن البشرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأديم المتوسط.",
+          "why": "المتوسط يكوّن العضلات والعظام والدم، لا الجهاز العصبي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الأديم الخارجي",
+          "الأديم المتوسط",
+          "الأديم الداخلي",
+          "الكيس المحي"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "البلاستولا (الأريمة) كرة مجوفة من الخلايا فيها تجويف يسمى البلاستوسيل، أما المورولا فكرة مصمتة.",
+          "accept": "اختيار البلاستولا (الأريمة).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "رتّب المراحل: لاقحة ثم تويتة ثم ... ثم معيدة.",
+        "التويتة كرة مصمتة.",
+        "المرحلة التالية لها يظهر فيها تجويف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المورولا.",
+          "why": "المورولا كرة مصمتة لا مجوفة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المورولا (التويتة)",
+          "البلاستولا (الأريمة)",
+          "الكاسترولا (المعيدة)",
+          "اللاقحة (الزايكوت)"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أطفال الأنابيب: إخصاب البيضة بالنطفة خارج الجسم في المختبر ثم إعادة الجنين إلى رحم الأم.",
+          "accept": "اختيار أطفال الأنابيب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الإخصاب هنا يحدث خارج الجسم.",
+        "يجري في وعاء مختبري.",
+        "التسمية الشائعة مرتبطة بالأداة المختبرية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التلقيح داخل الرحم.",
+          "why": "في التلقيح داخل الرحم يحدث الإخصاب داخل الجسم لا في المختبر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التلقيح داخل الرحم",
+          "الاستنساخ",
+          "أطفال الأنابيب",
+          "التكاثر العذري"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-5",
+      "number": "ف4 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أُنتجت دوللي بنقل نواة خلية جسمية (من ضرع نعجة) إلى بيضة منزوعة النواة ثم زرعها في رحم نعجة أخرى.",
+          "accept": "اختيار نقل نواة خلية جسمية إلى بيضة منزوعة النواة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الاستنساخ لا يحتاج إلى نطفة.",
+        "المادة الوراثية تؤخذ من خلية جسمية.",
+        "تحتاج هذه المادة الوراثية إلى بيضة لا تحمل نواتها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار انقسام لاقحة إلى جنينين.",
+          "why": "هذا تكوين توأم متماثل لا استنساخ بنقل النواة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "إخصاب بيضة واحدة بنطفتين مختلفتين",
+          "انقسام لاقحة واحدة إلى جنينين منفصلين",
+          "تحفيز بيضة غير مخصبة على الانقسام عذرياً",
+          "نقل نواة خلية جسمية إلى بيضة منزوعة النواة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-6",
+      "number": "ف4 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تخصص الخلايا تركيبياً ووظيفياً",
+          "alternates": [
+            "تحول الخلايا المتشابهة إلى خلايا متخصصة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تمايز الخلايا: تخصص الخلايا الجنينية المتشابهة تركيبياً ووظيفياً لتكوين أنواع مختلفة من الخلايا والأنسجة.",
+          "accept": "ذكر تحول الخلايا المتشابهة إلى خلايا متخصصة تختلف في التركيب والوظيفة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الخلايا الجنينية في البداية متشابهة.",
+        "لاحقاً تصبح خلايا عضلية وعصبية وغيرها.",
+        "عبّر عن هذا التغير بكلمة تخصص في التركيب والوظيفة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "الخلط بين التمايز والانقسام.",
+          "why": "الانقسام يزيد عدد الخلايا، أما التمايز فيغيّر تخصصها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-7",
+      "number": "ف4 س7",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الأدوية؛ الإشعاعات",
+          "alternates": [
+            "العقاقير؛ الحصبة الألمانية",
+            "الكحول؛ الأشعة السينية",
+            "التدخين؛ العوامل الوراثية"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الأدوية والعقاقير التي تتناولها الأم الحامل دون استشارة طبية.",
+          "accept": "ذكر الأدوية أو العقاقير أو المخدرات أو الكحول أو التدخين.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "الإشعاعات (مثل الأشعة السينية) أو الإصابة بالأمراض الفيروسية كالحصبة الألمانية.",
+          "accept": "ذكر الإشعاعات أو الإصابة الفيروسية (الحصبة الألمانية) أو سوء التغذية أو العوامل الوراثية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في ما قد تتعرض له الأم أثناء الحمل.",
+        "بعض ما يدخل جسمها عن طريق الفم يصل إلى الجنين.",
+        "وبعض العوامل فيزيائية أو مرضية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر سبب عام مثل التعب أو الحزن.",
+          "why": "المطلوب مسبب معروف علمياً للتشوه مثل العقاقير أو الإشعاع."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c4-development-8",
+      "number": "ف4 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 1 gives only the two-egg origin and never links it to the sex chromosomes, and answer 3 gives no sex-specific reason.)",
+        "A's final answer does not match the question writer's key (Answer 1 gives only the two-egg origin and never links it to the sex chromosomes, and answer 3 gives no sex-specific reason.)",
+        "B's final answer does not match the question writer's key (لأنهما من بيضتين ونطفتين مختلفتين فقد يختلف كروموسوم الجنس vs لأنهما ينتجان من إخصاب بيضتين مختلفتين بنطفتين مختلفتين فيختلف تركيبهما الوراثي)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "من بيضتين مخصبتين بنطفتين مختلفتين",
+          "alternates": [
+            "قد تحمل إحدى النطفتين X والأخرى Y"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لأنهما ينتجان من بيضتين مختلفتين تخصب كل منهما بنطفة مختلفة، فقد تحمل إحدى النطفتين الكروموسوم X والأخرى Y.",
+          "accept": "ذكر أنهما من بيضتين مخصبتين بنطفتين مختلفتين، أو أن النطفتين قد تختلفان في كروموسوم الجنس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كيف ينشأ التوأم غير المتماثل؟",
+        "كم نطفة تشترك في تكوينه؟",
+        "ما الذي تحدده النطفة بخصوص الجنس؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إنهما من بيضة واحدة.",
+          "why": "التوأم من بيضة واحدة متماثل ولا يختلف في الجنس."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$Tt \\times Tt$ يعطي $TT : Tt : tt = 1 : 2 : 1$، والطويل سائد، فالنسبة المظهرية 3 طويلة : 1 قصيرة.",
+          "accept": "اختيار 3 طويلة : 1 قصيرة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ارسم مربع بانيت للأمشاج T و t من كل أب.",
+        "احسب التراكيب الوراثية الأربعة.",
+        "كل تركيب يحوي T يظهر طويلاً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 1 : 1.",
+          "why": "نسبة 1 : 1 تنتج من التضريب الاختباري Tt × tt."
+        }
+      ],
+      "choice": {
+        "options": [
+          "3 طويلة : 1 قصيرة",
+          "1 طويلة : 1 قصيرة",
+          "جميعها طويلة",
+          "1 طويلة : 3 قصيرة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في السيادة غير التامة يكون الجيل الأول ورديًا $Rr$، وتضريبه ينتج $RR : Rr : rr$ أي 1 أحمر : 2 وردي : 1 أبيض.",
+          "accept": "اختيار 1 أحمر : 2 وردي : 1 أبيض.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في السيادة غير التامة يظهر الهجين بصفة وسطية.",
+        "الجيل الأول كله وردي.",
+        "في الجيل الثاني تتطابق النسبة المظهرية مع النسبة الوراثية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 3 أحمر : 1 أبيض.",
+          "why": "هذه نسبة السيادة التامة، أما هنا فالهجين يظهر وردياً."
+        }
+      ],
+      "choice": {
+        "options": [
+          "3 أحمر : 1 أبيض",
+          "1 أحمر : 2 وردي : 1 أبيض",
+          "جميعها وردية",
+          "1 أحمر : 1 أبيض"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الأبناء الذكور يأخذون Y من الأب وأحد كروموسومي X من الأم: $X^C Y$ سليم و $X^c Y$ مصاب، فاحتمال إصابة الابن الذكر 50%.",
+          "accept": "اختيار 50%.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الابن الذكر يأخذ كروموسوم X من أمه فقط.",
+        "الأم تعطي $X^C$ أو $X^c$ باحتمالين متساويين.",
+        "السؤال عن الأبناء الذكور فقط لا عن كل الأبناء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 25%.",
+          "why": "25% هي النسبة من مجموع الأبناء، والسؤال عن الذكور فقط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "25%",
+          "صفر",
+          "50%",
+          "100%"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-4",
+      "number": "ف5 س4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "9 : 3 : 3 : 1؛ 1/16",
+          "alternates": [
+            "9 أصفر أملس : 3 أصفر مجعد : 3 أخضر أملس : 1 أخضر مجعد؛ 6.25%"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "أمشاج كل أب: $YR, Yr, yR, yr$، ومربع بانيت يعطي 16 تركيباً.",
+          "accept": "كتابة الأمشاج الأربعة لكل أب أو رسم مربع بانيت 4 × 4.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "النسبة المظهرية: 9 أصفر أملس : 3 أصفر مجعد : 3 أخضر أملس : 1 أخضر مجعد.",
+          "accept": "كتابة النسبة 9 : 3 : 3 : 1 مع الطرز المظهرية الصحيحة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "نسبة الأبناء الخضراء المجعدة $yyrr$ = 1/16.",
+          "accept": "كتابة 1/16 أو 6.25%.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اكتب الأمشاج الممكنة لكل أب ثنائي الهجين.",
+        "ارسم مربع بانيت أو اضرب نسبتي الصفتين 3:1 × 3:1.",
+        "الأخضر المجعد يجب أن يكون متنحياً في الصفتين."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة 1/4 للأخضر المجعد.",
+          "why": "1/4 احتمال صفة واحدة متنحية، والمطلوب الصفتان معاً: 1/4 × 1/4 = 1/16."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-5",
+      "number": "ف5 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1/4",
+          "alternates": [
+            "25%",
+            "0.25"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "أمشاج الرجل: $I^A$ و $i$، وأمشاج المرأة: $I^B$ و $i$.",
+          "accept": "كتابة أمشاج الأبوين بشكل صحيح.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "الأبناء: $I^A I^B$ (AB) : $I^A i$ (A) : $I^B i$ (B) : $ii$ (O) بنسبة 1 : 1 : 1 : 1.",
+          "accept": "كتابة التراكيب الأربعة وفصائلها، أو مربع بانيت صحيح.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "احتمال الطفل بفصيلة O ($ii$) = 1/4 = 25%.",
+          "accept": "كتابة 1/4 أو 25%.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اكتب الأمشاج التي يكوّنها كل من الأبوين.",
+        "فصيلة O تحتاج جين i من كل أب.",
+        "احسب احتمال اجتماع i من الأب مع i من الأم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة صفر لأن الأبوين ليسا من فصيلة O.",
+          "why": "كلاهما يحمل الجين المتنحي i، فقد يجتمعان في الطفل."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-6",
+      "number": "ف5 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "Tt",
+          "alternates": [
+            "طويل غير متماثل الجينات",
+            "هجين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "ظهور أبناء قصار $tt$ يعني أن الأب الطويل أعطى الجين $t$، ونسبة 1 : 1 نتيجة التضريب الاختباري، فالأب الطويل غير متماثل الجينات $Tt$.",
+          "accept": "كتابة Tt (طويل غير متماثل الجينات).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الأب القصير لا يعطي إلا t.",
+        "الأبناء القصار يحتاجون t من الأب الآخر أيضاً.",
+        "ما التركيب الطويل الذي يحمل t؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة TT.",
+          "why": "TT × tt يعطي أبناء طوالاً جميعاً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-7",
+      "number": "ف5 س7",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "TACGGT",
+          "alternates": [
+            "T A C G G T"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قاعدة التزاوج: A مع T و G مع C، فالشريط المكمل لـ ATGCCA هو TACGGT.",
+          "accept": "كتابة TACGGT.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في DNA تتزاوج القواعد بشكل ثابت.",
+        "الأدنين يقابل الثايمين.",
+        "الكوانين يقابل السايتوسين."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة U بدل T (UACGGU).",
+          "why": "اليوراسيل موجود في RNA فقط، والمطلوب شريط DNA."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12bio-c5-genetics-8",
+      "number": "ف5 س8",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "جين متنحٍ على X والذكر له X واحد",
+          "alternates": [
+            "صفة متنحية مرتبطة بالجنس تظهر في الذكر بجين واحد"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لأن جين نزف الدم متنحٍ ومحمول على الكروموسوم X، والذكر يملك X واحداً ($X^h Y$) فيكفي جين واحد لإصابته، بينما تحتاج الأنثى إلى جينين متنحيين ($X^h X^h$).",
+          "accept": "ذكر أن الجين متنحٍ مرتبط بالكروموسوم X، وأن الذكر له X واحد فيصاب بجين واحد بينما الأنثى تحتاج جينين.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "على أي كروموسوم يقع جين نزف الدم؟",
+        "كم كروموسوم X عند الذكر وعند الأنثى؟",
+        "كم نسخة من الجين المتنحي تحتاج الأنثى لتظهر الصفة؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إن الجين محمول على Y.",
+          "why": "الجين محمول على X، ولو كان على Y لما أصيبت الإناث أبداً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 english practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific English paper (grammar, vocabulary and language functions). Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Organised by skill, not by book unit, because the units of the current English for Iraq 6th preparatory edition were not confirmed; the skill list should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g12eng-c1-tenses-1",
+      "bank_id": "g12eng-c1-tenses-1",
+      "number": "U1 Q1",
+      "chapter": 1,
+      "topic": "g12eng-c1-tenses",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nI couldn't answer the phone because I ___ a shower when it rang.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "was having",
+          "have had",
+          "am having",
+          "had had"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c1-tenses-2",
+      "bank_id": "g12eng-c1-tenses-2",
+      "number": "U1 Q2",
+      "chapter": 1,
+      "topic": "g12eng-c1-tenses",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nBy the time we arrived at the station, the train ___.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "has already left",
+          "had already left",
+          "already leaves",
+          "is already leaving"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c1-tenses-3",
+      "bank_id": "g12eng-c1-tenses-3",
+      "number": "U1 Q3",
+      "chapter": 1,
+      "topic": "g12eng-c1-tenses",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nMy grandfather ___ fish in the river every Friday when he was young, but he doesn't any more.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "is used to catching",
+          "use to catch",
+          "used to catch",
+          "was used to catch"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c1-tenses-4",
+      "bank_id": "g12eng-c1-tenses-4",
+      "number": "U1 Q4",
+      "chapter": 1,
+      "topic": "g12eng-c1-tenses",
+      "difficulty": 1,
+      "text_md": "Correct the verb in brackets:\n\nI ___ (know) Ali since we were children.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "have known",
+        "alternates": [
+          "'ve known"
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c1-tenses-5",
+      "bank_id": "g12eng-c1-tenses-5",
+      "number": "U1 Q5",
+      "chapter": 1,
+      "topic": "g12eng-c1-tenses",
+      "difficulty": 2,
+      "text_md": "Correct the verbs in brackets:\n\nWhen the teacher (come) in, the students (talk) loudly.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "came; were talking",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eng-c2-passive-1",
+      "bank_id": "g12eng-c2-passive-1",
+      "number": "U2 Q1",
+      "chapter": 2,
+      "topic": "g12eng-c2-passive",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThis bridge ___ in 1950.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "built",
+          "has been built",
+          "is built",
+          "was built"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eng-c2-passive-2",
+      "bank_id": "g12eng-c2-passive-2",
+      "number": "U2 Q2",
+      "chapter": 2,
+      "topic": "g12eng-c2-passive",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nThe exam results ___ next week.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "will be announced",
+          "will announce",
+          "will been announced",
+          "will be announce"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c2-passive-3",
+      "bank_id": "g12eng-c2-passive-3",
+      "number": "U2 Q3",
+      "chapter": 2,
+      "topic": "g12eng-c2-passive",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nThe windows ___ at the moment, so please don't touch them.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "are painting",
+          "are being painted",
+          "have painted",
+          "were painted"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c2-passive-4",
+      "bank_id": "g12eng-c2-passive-4",
+      "number": "U2 Q4",
+      "chapter": 2,
+      "topic": "g12eng-c2-passive",
+      "difficulty": 2,
+      "text_md": "Rewrite in the passive, starting with \"The letters\":\n\nThe secretary has typed the letters.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "The letters have been typed by the secretary.",
+        "alternates": [
+          "The letters have been typed.",
+          "The letters've been typed by the secretary."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c2-passive-5",
+      "bank_id": "g12eng-c2-passive-5",
+      "number": "U2 Q5",
+      "chapter": 2,
+      "topic": "g12eng-c2-passive",
+      "difficulty": 1,
+      "text_md": "Rewrite in the passive, starting with \"English\":\n\nPeople speak English all over the world.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "English is spoken all over the world.",
+        "alternates": [
+          "English is spoken all over the world by people."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c3-conditionals-1",
+      "bank_id": "g12eng-c3-conditionals-1",
+      "number": "U3 Q1",
+      "chapter": 3,
+      "topic": "g12eng-c3-conditionals",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nIf it rains tomorrow, we ___ the match.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "would cancel",
+          "would have cancelled",
+          "will cancel",
+          "cancelled"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c3-conditionals-2",
+      "bank_id": "g12eng-c3-conditionals-2",
+      "number": "U3 Q2",
+      "chapter": 3,
+      "topic": "g12eng-c3-conditionals",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nIf I ___ you, I would study harder for the exam.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "am",
+          "will be",
+          "had been",
+          "were"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eng-c3-conditionals-3",
+      "bank_id": "g12eng-c3-conditionals-3",
+      "number": "U3 Q3",
+      "chapter": 3,
+      "topic": "g12eng-c3-conditionals",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nIf she had left home earlier yesterday, she ___ the bus.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "would have caught",
+          "would catch",
+          "will catch",
+          "had caught"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c3-conditionals-4",
+      "bank_id": "g12eng-c3-conditionals-4",
+      "number": "U3 Q4",
+      "chapter": 3,
+      "topic": "g12eng-c3-conditionals",
+      "difficulty": 2,
+      "text_md": "Correct the verb in brackets:\n\nIf he ___ (not / miss) the train last week, he would have been at the meeting.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "hadn't missed",
+        "alternates": [
+          "had not missed"
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c3-conditionals-5",
+      "bank_id": "g12eng-c3-conditionals-5",
+      "number": "U3 Q5",
+      "chapter": 3,
+      "topic": "g12eng-c3-conditionals",
+      "difficulty": 3,
+      "text_md": "Join the two sentences with \"If\":\n\nI don't have a car. I can't drive you to the airport.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "If I had a car, I could drive you to the airport.",
+        "alternates": [
+          "If I had a car, I would drive you to the airport.",
+          "I could drive you to the airport if I had a car.",
+          "I would drive you to the airport if I had a car."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c4-reported-1",
+      "bank_id": "g12eng-c4-reported-1",
+      "number": "U4 Q1",
+      "chapter": 4,
+      "topic": "g12eng-c4-reported",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nYesterday Ali said, \"I am tired.\"\nYesterday Ali said that he ___ tired.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "is",
+          "was",
+          "has been",
+          "will be"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c4-reported-2",
+      "bank_id": "g12eng-c4-reported-2",
+      "number": "U4 Q2",
+      "chapter": 4,
+      "topic": "g12eng-c4-reported",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nShe asked me, \"Where do you live?\"\nShe asked me ___.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "where did I live",
+          "where do I live",
+          "where I lived",
+          "where lived I"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c4-reported-3",
+      "bank_id": "g12eng-c4-reported-3",
+      "number": "U4 Q3",
+      "chapter": 4,
+      "topic": "g12eng-c4-reported",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nThe teacher said to us, \"Don't open your books.\"\nThe teacher told us ___ our books.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "to not opening",
+          "don't open",
+          "not opening",
+          "not to open"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eng-c4-reported-4",
+      "bank_id": "g12eng-c4-reported-4",
+      "number": "U4 Q4",
+      "chapter": 4,
+      "topic": "g12eng-c4-reported",
+      "difficulty": 2,
+      "text_md": "Rewrite in reported speech, starting with \"Huda asked me\":\n\n\"Have you finished your homework?\"",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Huda asked me if I had finished my homework.",
+        "alternates": [
+          "Huda asked me whether I had finished my homework."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c4-reported-5",
+      "bank_id": "g12eng-c4-reported-5",
+      "number": "U4 Q5",
+      "chapter": 4,
+      "topic": "g12eng-c4-reported",
+      "difficulty": 3,
+      "text_md": "Rewrite in reported speech, starting with \"Omar said that\":\n\nOmar said, \"I will visit my uncle tomorrow.\"",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Omar said that he would visit his uncle the next day.",
+        "alternates": [
+          "Omar said that he would visit his uncle the following day.",
+          "Omar said that he'd visit his uncle the next day.",
+          "Omar said that he'd visit his uncle the following day."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c5-relative-1",
+      "bank_id": "g12eng-c5-relative-1",
+      "number": "U5 Q1",
+      "chapter": 5,
+      "topic": "g12eng-c5-relative",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nThe man ___ car was stolen went to the police station.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "whose",
+          "who",
+          "which",
+          "whom"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c5-relative-2",
+      "bank_id": "g12eng-c5-relative-2",
+      "number": "U5 Q2",
+      "chapter": 5,
+      "topic": "g12eng-c5-relative",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThis is the village ___ my father was born.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "which",
+          "where",
+          "who",
+          "whose"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c5-relative-3",
+      "bank_id": "g12eng-c5-relative-3",
+      "number": "U5 Q3",
+      "chapter": 5,
+      "topic": "g12eng-c5-relative",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThe book ___ I borrowed from the library is very interesting.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "who",
+          "where",
+          "which",
+          "whose"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c5-relative-4",
+      "bank_id": "g12eng-c5-relative-4",
+      "number": "U5 Q4",
+      "chapter": 5,
+      "topic": "g12eng-c5-relative",
+      "difficulty": 2,
+      "text_md": "Fill the gap with one relative pronoun:\n\nDr Karim, ___ teaches chemistry, lives near our school.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "who",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eng-c5-relative-5",
+      "bank_id": "g12eng-c5-relative-5",
+      "number": "U5 Q5",
+      "chapter": 5,
+      "topic": "g12eng-c5-relative",
+      "difficulty": 2,
+      "text_md": "Join the two sentences with a relative pronoun:\n\nI met a girl. Her brother is a famous footballer.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "I met a girl whose brother is a famous footballer.",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eng-c6-modals-1",
+      "bank_id": "g12eng-c6-modals-1",
+      "number": "U6 Q1",
+      "chapter": 6,
+      "topic": "g12eng-c6-modals",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nYou ___ bring your dictionary. I've got one you can use.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "mustn't",
+          "must",
+          "have to",
+          "needn't"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eng-c6-modals-2",
+      "bank_id": "g12eng-c6-modals-2",
+      "number": "U6 Q2",
+      "chapter": 6,
+      "topic": "g12eng-c6-modals",
+      "difficulty": 3,
+      "text_md": "Choose the correct answer:\n\nThe lights are off and nobody answers the door. They ___ be at home.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "can't",
+          "must",
+          "needn't",
+          "should"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c6-modals-3",
+      "bank_id": "g12eng-c6-modals-3",
+      "number": "U6 Q3",
+      "chapter": 6,
+      "topic": "g12eng-c6-modals",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nHe's got a high fever. He ___ see a doctor.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "needn't",
+          "should",
+          "can't",
+          "mustn't"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c6-modals-4",
+      "bank_id": "g12eng-c6-modals-4",
+      "number": "U6 Q4",
+      "chapter": 6,
+      "topic": "g12eng-c6-modals",
+      "difficulty": 3,
+      "text_md": "Rewrite using \"have something done\", starting with \"I\":\n\nA mechanic repaired my car yesterday.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "I had my car repaired yesterday.",
+        "alternates": [
+          "I had my car repaired by a mechanic yesterday.",
+          "I had my car repaired by the mechanic yesterday."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c6-modals-5",
+      "bank_id": "g12eng-c6-modals-5",
+      "number": "U6 Q5",
+      "chapter": 6,
+      "topic": "g12eng-c6-modals",
+      "difficulty": 1,
+      "text_md": "Choose the right word:\n\nStudents (mustn't / don't have to) use mobile phones during the exam. It is against the rules.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "mustn't",
+        "alternates": [
+          "must not"
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c7-vocab-1",
+      "bank_id": "g12eng-c7-vocab-1",
+      "number": "U7 Q1",
+      "chapter": 7,
+      "topic": "g12eng-c7-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the word that means \"not legal\":",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "unlegal",
+          "inlegal",
+          "illegal",
+          "imlegal"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c7-vocab-2",
+      "bank_id": "g12eng-c7-vocab-2",
+      "number": "U7 Q2",
+      "chapter": 7,
+      "topic": "g12eng-c7-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThe film was so ___ that I fell asleep.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "bored",
+          "bore",
+          "boredom",
+          "boring"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eng-c7-vocab-3",
+      "bank_id": "g12eng-c7-vocab-3",
+      "number": "U7 Q3",
+      "chapter": 7,
+      "topic": "g12eng-c7-vocab",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nPlease ___ this form and give it back to me.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "fill in",
+          "fill up",
+          "fill off",
+          "fill down"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eng-c7-vocab-4",
+      "bank_id": "g12eng-c7-vocab-4",
+      "number": "U7 Q4",
+      "chapter": 7,
+      "topic": "g12eng-c7-vocab",
+      "difficulty": 2,
+      "text_md": "Write the correct form of the word in brackets:\n\nThe nurse treated the injured child very gently. She was very ___ (care).",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "careful",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eng-c7-vocab-5",
+      "bank_id": "g12eng-c7-vocab-5",
+      "number": "U7 Q5",
+      "chapter": 7,
+      "topic": "g12eng-c7-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the right word:\n\nThere isn't (much / many) milk left in the fridge.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "much",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eng-c8-functions-1",
+      "bank_id": "g12eng-c8-functions-1",
+      "number": "U8 Q1",
+      "chapter": 8,
+      "topic": "g12eng-c8-functions",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\n___ it was raining heavily, they went out for a walk.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Despite",
+          "Although",
+          "However",
+          "Because"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eng-c8-functions-2",
+      "bank_id": "g12eng-c8-functions-2",
+      "number": "U8 Q2",
+      "chapter": 8,
+      "topic": "g12eng-c8-functions",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nShe was very tired. ___, she finished all her homework.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Although",
+          "Despite",
+          "However",
+          "Because"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eng-c8-functions-3",
+      "bank_id": "g12eng-c8-functions-3",
+      "number": "U8 Q3",
+      "chapter": 8,
+      "topic": "g12eng-c8-functions",
+      "difficulty": 1,
+      "text_md": "Fill the gap with one word:\n\nHe failed the exam ___ he didn't study.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "because",
+        "alternates": [
+          "as",
+          "since"
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c8-functions-4",
+      "bank_id": "g12eng-c8-functions-4",
+      "number": "U8 Q4",
+      "chapter": 8,
+      "topic": "g12eng-c8-functions",
+      "difficulty": 3,
+      "text_md": "Rewrite using \"despite\", starting with \"Despite\":\n\nAlthough he was ill, he went to work.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Despite being ill, he went to work.",
+        "alternates": [
+          "Despite his illness, he went to work.",
+          "Despite the fact that he was ill, he went to work."
+        ]
+      }
+    },
+    {
+      "id": "g12eng-c8-functions-5",
+      "bank_id": "g12eng-c8-functions-5",
+      "number": "U8 Q5",
+      "chapter": 8,
+      "topic": "g12eng-c8-functions",
+      "difficulty": 1,
+      "text_md": "Which language function does this sentence express: a request, a suggestion or an offer?\n\n\"Why don't we go to the park this afternoon?\"",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "a suggestion",
+        "alternates": [
+          "suggestion",
+          "suggesting"
+        ]
+      }
+    }
+  ]
+}

@@ -7,6 +7,11 @@ Verdict per question:
   needs-review  anything else; the reasons are listed. These go to Zaid's review queue.
 Independently, a deterministic 10% of questions is sampled for Zaid's spot check.
 
+Biology, Arabic, English and Islamic education (humanities.py): there is no computer proof, so every item is
+needs-review and goes to Zaid. The checks still run and are shown to him: both blind solvers and the question
+writer's hidden key name the same option (multiple choice), or say the same short answer after normalising
+spelling (short answers); A's key-point marks add up to the question.
+
 Generated sets (paper.generator == "variants.py", always samples) have no second solver: the steps come from
 code, not a model. They are held to a different bar instead: the question must have a cas_task, the CAS's own
 answer must equal A's, and every marked step must carry a machine check that passes (no note-only steps).
@@ -17,7 +22,7 @@ import hashlib
 from datetime import date
 from typing import Any
 
-from . import checks, science
+from . import checks, humanities, science
 from .cas import Result
 
 SAMPLE_RATE = 10  # percent
@@ -63,7 +68,8 @@ def _step_summary(steps: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, Any] | None, paper_id: str,
-                      generated: bool = False, paper_subject: str | None = None) -> dict[str, Any]:
+                      generated: bool = False, paper_subject: str | None = None,
+                      judged: dict[str, Any] | None = None) -> dict[str, Any]:
     reasons: list[str] = []
     sci = (paper_subject or "") in ("physics", "chemistry")
     a_steps, b_steps = _run_steps(a, sci), _run_steps(b, sci)
@@ -101,12 +107,31 @@ def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, 
 
     ab: Result | None = None
     is_proof = q.get("answer_kind") == "proof"
+    hum = humanities.is_humanities(paper_subject)
+    key_final = humanities.writer_final(q) if hum else None
+    key_a = key_b = None
+    if hum:
+        reasons.append(f"no machine check for {paper_subject}: every item is reviewed by Zaid")
+        if key_final:
+            key_a = humanities.compare((a or {}).get("final"), key_final) if a else None
+            key_b = humanities.compare((b or {}).get("final"), key_final) if b else None
+            if judged and key_a is not None and key_final.get("kind") == "text":
+                key_a = humanities.judged(key_a, judged.get("1v3"), judged.get("note"))
     if a and b:
-        ab = checks.compare_finals(a.get("final"), b.get("final"), q.get("ode"))
+        ab = humanities.compare(a.get("final"), b.get("final")) if hum else checks.compare_finals(a.get("final"), b.get("final"), q.get("ode"))
+        if hum and judged and (a.get("final") or {}).get("kind") == "text":
+            ab = humanities.judged(ab, judged.get("1v2"), judged.get("note"))
+            if key_b is not None and key_b.ok is not True and ab.ok and key_a is not None and key_a.ok:
+                key_b = Result(True, "judge", "B = A and A = the writer's key, as judged")
         if not is_proof and ab.ok is not True:
             reasons.append(f"A and B disagree on the final answer ({ab.note or ab.method})")
+    if key_a is not None and key_a.ok is not True:
+        reasons.append(f"A's final answer does not match the question writer's key ({key_a.note or key_a.method})")
+    if key_b is not None and key_b.ok is not True:
+        reasons.append(f"B's final answer does not match the question writer's key ({key_b.note or key_b.method})")
 
-    unkeyed = [n for n, st in enumerate((a or {}).get("steps") or [], 1) if st.get("marks", 0) > 0 and st.get("key") is None]
+    # In the humanities a step is a key point the student ticks; it has no computable result by design.
+    unkeyed = [] if hum else [n for n, st in enumerate((a or {}).get("steps") or [], 1) if st.get("marks", 0) > 0 and st.get("key") is None]
     if unkeyed:
         reasons.append(f"A's marked steps {unkeyed} have no key, so the self-check can't mark them")
     if a_sum["failed"]:
@@ -130,11 +155,12 @@ def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, 
         "reasons": reasons,
         "sampled_for_review": sampled(paper_id, q["id"]),
         "generated": generated,
-        "finals": {"A": (a or {}).get("final"), "B": (b or {}).get("final"), "CAS": cas_final},
+        "finals": {"A": (a or {}).get("final"), "B": (b or {}).get("final"), "CAS": cas_final, **({"KEY": key_final} if hum else {})},
         "agreement": {
             "A_vs_B": ab.as_dict() if ab else None,
             "A_vs_CAS": cas_a.as_dict() if cas_a else None,
             "B_vs_CAS": cas_b.as_dict() if cas_b else None,
+            **({"A_vs_KEY": key_a.as_dict() if key_a else None, "B_vs_KEY": key_b.as_dict() if key_b else None} if hum else {}),
         },
         "steps": {"A": a_sum, "B": b_sum},
         "step_detail": {"A": a_steps, "B": b_steps},
@@ -150,6 +176,11 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
 
     def confirmed(i: dict[str, Any]) -> bool:
         cas_r = i["agreement"]["A_vs_CAS"]
+        key_r = i["agreement"].get("A_vs_KEY")
+        if key_r is not None:
+            # humanities: A must match the writer's hidden key and solver B
+            ab_r = i["agreement"]["A_vs_B"]
+            return key_r["ok"] is True and bool(ab_r and ab_r["ok"] is True)
         if i.get("generated") and cas_r is None:
             # A generated equation or pair: proven by its own marked steps (the point checks), all of which passed.
             return i["verdict"] == "verified"
@@ -159,6 +190,9 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
         return bool(ab_r and ab_r["ok"] is True and i["steps"]["A"]["failed"] == 0)
 
     g1_ok = [i for i in finals if confirmed(i)]
+    with_key = [i for i in finals if i["agreement"].get("A_vs_KEY") is not None]
+    key_ok = [i for i in with_key if i["agreement"]["A_vs_KEY"]["ok"] is True]
+    three = [i for i in key_ok if (i["agreement"]["A_vs_B"] or {}).get("ok") is True]
     steps_checked = sum(i["steps"]["A"]["checked"] for i in items)
     steps_total = sum(i["steps"]["A"]["steps"] for i in items)
     steps_failed = sum(i["steps"]["A"]["failed"] for i in items)
@@ -181,6 +215,10 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
         },
         "a_vs_cas": {"agree": len(cas_ok), "of": len(with_cas), "percent": pct(len(cas_ok), len(with_cas))},
         "a_vs_b": {"agree": len(ab_ok), "of": len(with_ab), "percent": pct(len(ab_ok), len(with_ab))},
+        "a_vs_key": {"agree": len(key_ok), "of": len(with_key), "percent": pct(len(key_ok), len(with_key)),
+                     "meaning": "humanities: solver A vs the question writer's hidden answer"},
+        "all_three": {"agree": len(three), "of": len(with_key), "percent": pct(len(three), len(with_key)),
+                      "meaning": "humanities: writer, solver A and solver B all give the same answer"},
         "steps_A": {"total": steps_total, "machine_checked": steps_checked, "failed": steps_failed,
                     "coverage_percent": pct(steps_checked, steps_total)},
         "rubric_A": {"marked_steps": len(marked), "with_key": len(keyed), "percent": pct(len(keyed), len(marked)),
@@ -188,19 +226,22 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[str, Any] | None) -> dict[str, Any]:
+def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[str, Any] | None,
+          judge: dict[str, Any] | None = None) -> dict[str, Any]:
     pid = questions["paper"]["id"]
     sa = (sol_a or {}).get("solutions") or {}
     sb = (sol_b or {}).get("solutions") or {}
     generated = questions["paper"].get("generator") == "variants.py" and questions["paper"].get("kind") == "sample"
     subj = questions["paper"].get("subject")
-    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj) for q in questions["questions"]]
+    jd = (judge or {}).get("items") or {}
+    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj, jd.get(q["id"])) for q in questions["questions"]]
     return {
         "schema": "wizary.pipeline.report/1",
         "paper": questions["paper"],
         "solvers": {
             "A": {k: (sol_a or {}).get(k) for k in ("model", "prompt", "created_at")},
             "B": {k: (sol_b or {}).get(k) for k in ("model", "prompt", "created_at")},
+            **({"judge": {k: judge.get(k) for k in ("model", "created_at", "question")}} if judge else {}),
         },
         "generated_on": date.today().isoformat(),
         "metrics": metrics(items),
@@ -237,6 +278,7 @@ def to_markdown(rep: dict[str, Any]) -> str:
         f"- **G1 (target ≥ 98%): {m['g1']['percent']}%**, {m['g1']['confirmed']} of {m['g1']['of']} final answers confirmed ({'passes' if m['g1']['passes'] else 'below target'}).",
         f"- Solver A vs the CAS's own answer: {m['a_vs_cas']['agree']} of {m['a_vs_cas']['of']} ({m['a_vs_cas']['percent']}%).",
         f"- Solver A vs solver B: {m['a_vs_b']['agree']} of {m['a_vs_b']['of']} ({m['a_vs_b']['percent']}%).",
+        *([f"- Solver A vs the question writer's hidden answer: {m['a_vs_key']['agree']} of {m['a_vs_key']['of']} ({m['a_vs_key']['percent']}%); all three the same: {m['all_three']['agree']} of {m['all_three']['of']}. No computer proof in this subject, so every item goes to Zaid."] if m['a_vs_key']['of'] else []),
         f"- Solver A's steps: {m['steps_A']['machine_checked']} of {m['steps_A']['total']} machine-checked ({m['steps_A']['coverage_percent']}%), {m['steps_A']['failed']} failed.",
         f"- Cheap-marking rubric: {m['rubric_A']['with_key']} of {m['rubric_A']['marked_steps']} marked steps have a CAS key ({m['rubric_A']['percent']}%).",
         f"- Verdicts: {m['verified']} verified, {m['needs_review']} need review; {m['sampled_for_review']} sampled at random (10%). Zaid's queue: **{m['review_queue']}**.",
@@ -253,7 +295,8 @@ def to_markdown(rep: dict[str, Any]) -> str:
             f"### {i['number']} (`{i['id']}`, {i['marks']} marks): {i['verdict']}",
             "",
             f"- Why: {why}",
-            f"- A: `{_fmt_final(i['finals']['A'])}` · B: `{_fmt_final(i['finals']['B'])}` · CAS: `{_fmt_final(i['finals']['CAS'])}`",
+            f"- A: `{_fmt_final(i['finals']['A'])}` · B: `{_fmt_final(i['finals']['B'])}` · CAS: `{_fmt_final(i['finals']['CAS'])}`"
+            + (f" · writer: `{_fmt_final(i['finals']['KEY'])}`" if i["finals"].get("KEY") else ""),
         ]
         for who in ("A", "B"):
             for st in i["step_detail"][who]:
