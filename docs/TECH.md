@@ -53,13 +53,14 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0010_feature_switches.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0012_all_grades.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 | Table | Purpose | Key rules |
 |---|---|---|
-| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = the subject's switch (ZF): its questions are served and its passes sold only while on. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
+| `grade` | one school year 1–12 (migration 0012, Z23): `level` (primary/intermediate/preparatory), `branches` (JSON array of tracks), `ministerial` (6, 9, 12), `band` (early 1–3, primary 4–6, teen 7–9, senior 10–12), `live` = the grade's switch, `sort` (welcome order) | `stage BETWEEN 1 AND 12`; only 6, 9, 12 seeded on. Replaced the `feature_switch` `stage:<n>` rows (carried over, then deleted) |
+| `exam_subject` | one examined subject of one grade and branch (migration 0003, rebuilt in 0012), e.g. `g12-sci-math`, `g4-science` | `stage` → `grade(stage)`; `branch ∈ general/scientific/literary` and one of the grade's `branches` (triggers `exam_subject_branch_*`); `subject` any lowercase key (no fixed list since 0012); `marking_kind ∈ steps/short/choice/essay`; `live` = the subject's switch (ZF). 28 ministerial subjects (0003) + 70 for grades 1–5, 7, 8, 10, 11 (0012, all off, lists UNCONFIRMED); live: `g9-math`, `g12-sci-math` |
 | `topic` | chapter + topic tree, per exam subject | `exam_subject_id NOT NULL` (FK); chapter numbers repeat across subjects |
 | `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
 | `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
@@ -81,7 +82,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
 | `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
-| `feature_switch` | switches Zaid changed (migration 0010): `module:<id>` and `stage:<6\|9\|12>` | only overrides are stored; a missing row = the module's default in code (`packages/shared/src/modules.ts`), a stage defaults on |
+| `feature_switch` | module switches Zaid changed (migration 0010): `module:<id>` | only overrides are stored; a missing row = the module's default in code (`packages/shared/src/modules.ts`). Grade switches moved to `grade.live` in 0012 |
 | `switch_log` | every switch change (module, stage, `subject:<id>`), who and when (0010) | append-only (triggers) |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
@@ -99,8 +100,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | Method | Path | Who | What |
 |---|---|---|---|
 | GET | `/api/health` | anyone | liveness |
-| GET | `/api/modules` | anyone | effective state of every module and stage switch (the web app hides screens from it) |
-| GET | `/api/admin/switches` | admin | every module (switch, default, server setting), stage and subject (with question count), last 20 changes |
+| GET | `/api/modules` | anyone | effective state of every module and every grade's switch (`stages`: `'1'`…`'12'`); the web app hides screens from it |
+| GET | `/api/admin/switches` | admin | every module (switch, default, server setting), every grade 1–12 (on, ministerial, tracks) and subject (with question count), last 20 changes |
 | POST | `/api/admin/switches` | admin | `{key: 'module:<id>' \| 'stage:<n>' \| 'subject:<exam id>', on}`; 404 `unknown_switch`; writes `switch_log` |
 | GET | `/api/exams` | anyone | every exam subject (stage, branch, subject, Arabic name, marking kind, live) with its visible question count |
 | GET | `/api/topics?stage&branch&subject&exam` | anyone | topics with visible question counts |
@@ -154,9 +155,19 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (15 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `companion`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
-- **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
+- **Grades and subjects:** `examOpenWhere(alias)` = `live = 1` and the grade's `grade.live = 1` (Z23; was the `stage:<n>` feature switch); it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
 - **Web:** `lib/modules.ts` loads `/api/modules` once per page load (defaults until it answers). `Link` renders nothing for a switched-off screen, so tabs and buttons disappear by themselves; `App` shows `ModuleOff` for a direct visit; sections that call a module's API inline (similar questions, report, the mock card, the self-check button) check `useModuleOn`. `/switches` is Zaid's phone page (admin token in `sessionStorage`, shared with `/review`).
 - **Tests:** `apps/api/test/modules.test.ts`: for each module, every path family answers while on, 404 while off, and again when back on; the registry test fails if a module path has no probe.
+
+### All grades 1 to 12 (Z23, migration 0012)
+
+- **A grade or subject is data.** `grade` rows (level, tracks, ministerial, age band, switch) and `exam_subject` rows (any lowercase subject key) are all it takes: once both switches are on, the catalogue, welcome flow, landing cards, bank, topics, exams, companion and `/switches` carry it. Proof: `apps/api/test/grades.test.ts` adds a subject in grade 4 and re-adds grade 7 by SQL alone, and a static check fails if a screen or route hard-codes a grade list or name.
+- **Names** are derived from the number (`packages/shared/src/grades.ts`: `gradeLabel` «الرابع الابتدائي», `stageAr` «الخامس الأدبي»). `Stage` is now any number; `ExamStage = 6 | 9 | 12` types what exists only for the national exams: passes and entitlements (CHECKs unchanged), `PASS_PRICES_IQD`, `SEASON_ENDS_AT`, `EXAM_DATES` (other grades: no countdown card), `PAPER_MINUTES` (other grades: `PAPER_MINUTES_OTHER` = 60, assumed). Nothing is sold for other grades (`passPrice` → null; POST /api/passes 400).
+- **Switches:** `examOpenWhere` = `exam_subject.live` and `grade.live`. `/switches` lists 12 grades; a grade that is off folds its subjects away. New grades start off. `switch_log` still logs `stage:<n>`.
+- **Age band** (`lib/band.ts`): picking a grade stores its `band` (`wz.band`, on the device) and sets `<html data-band>`. `app.css`: primary = 18px body, 15px small, 54px keypad keys, 52px buttons; early = 20/16/60px. Teen and senior keep the base. Wording: `BAND_WORDS` in `lib/strings.ts` swaps the hint, solution and self-check lines for early and primary (`applyBandWords`); `App` re-renders on a band change.
+- **Reading level (absorbs Z18):** every word of the young lines must be in `content/wordlists/young-ar.txt` (clitics و ف ب ل ك ال and endings stripped), early sentences ≤ 8 words, primary ≤ 12, never longer than the line they replace (`apps/web/test/wording.test.ts`). The list is our own desk judgement, no expert review.
+- **Browser walk:** `scripts/e2e/grades.cjs` (against `wrangler dev`): grade 6 at 390 px → band primary, 18px text, plain wording, 54px keys, no sideways scroll; grade 2 (when on) → early; grade 12 → back to base.
+- **Loader:** `scripts/pipeline/load.mjs` names subjects of grades 10–12 with their branch (`g11-sci-physics`).
 
 ### Exam-year companion (Z20, no migration)
 
@@ -264,9 +275,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 ### Landing, welcome flow and product name (Z12)
 
 - **Product name** is one constant, `PRODUCT_NAME` in `packages/shared/src/brand.ts` (now وزاري; خطوة is the open proposal). The web strings (`S.appName`), `index.html` (`%PRODUCT_NAME%`, replaced by a small Vite plugin), the public pages' titles and header all read it. The word «الوزاري» for the exam itself stays in copy.
-- **`GET /api/catalog`** (`routes/catalog.ts`): every exam subject with `approved` (approved and released), `published` (has a public `/papers` page, same rule as `PUBLIC_WHERE`) and `samples` (0 when `SHOW_SAMPLES` is off). Counts only; cached 5 minutes.
+- **`GET /api/catalog`** (`routes/catalog.ts`): `grades` (every grade 1–12, on or off, `GradeInfo`) and every exam subject with `approved` (approved and released), `published` (has a public `/papers` page, same rule as `PUBLIC_WHERE`) and `samples` (0 when `SHOW_SAMPLES` is off). Counts only; cached 5 minutes.
 - **Landing `/`**: all three stages; per stage the subjects with approved questions (linking to `/papers/<exam>` when published), samples labelled «نموذج تجريبي», and the rest as «قيد التحضير». Promises the free self-check only, never photo marking. Links to `/papers` with a plain `<a>` (server-rendered, not the SPA router). Teacher packs are no longer advertised there.
-- **Welcome `/start`**: one question per screen: stage, branch (grade 12 only), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
+- **Welcome `/start`**: one question per screen: grade (every switched-on grade, ministerial first, then «صفوف أخرى»), branch (grades with two tracks), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
 
 ### Weekly paper and offline mode (Z13)
 

@@ -22,9 +22,11 @@ async function catalog(e: Env = env) {
 const find = (list: CatalogEntry[], id: string) => list.find((e) => e.id === id)!;
 
 describe('GET /api/catalog', () => {
-  it('lists every subject of all three stages, samples apart from approved', async () => {
+  it('lists every subject of every grade 1-12, samples apart from approved', async () => {
     const list = await catalog();
-    expect(new Set(list.map((e) => e.stage))).toEqual(new Set([6, 9, 12]));
+    expect(new Set(list.map((e) => e.stage))).toEqual(new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
+    // Grades without a national exam start switched off (Z23): their subjects are listed, never live.
+    expect(list.filter((e) => ![6, 9, 12].includes(e.stage)).every((e) => !e.live)).toBe(true);
     const g9 = find(list, 'g9-math');
     expect(g9.samples).toBeGreaterThan(0); // the 22 grade-9 samples
     expect(g9.approved).toBe(0); // a sample is never counted as approved

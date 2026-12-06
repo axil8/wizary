@@ -1,5 +1,6 @@
 // The subject catalogue as the landing page and the welcome flow see it, and the student's study choice.
 import type { Branch, ExamSubject, Stage } from './types';
+import { FALLBACK_GRADES, type GradeInfo } from './grades';
 
 /** One exam subject with how much content it has, by kind. */
 export interface CatalogEntry extends ExamSubject {
@@ -11,14 +12,11 @@ export interface CatalogEntry extends ExamSubject {
   samples: number;
 }
 
-/** The three stages in the order students see them, with the branches each one has. */
-export const STAGE_CHOICES: { stage: Stage; label: string; note: string; branches: Branch[] }[] = [
-  { stage: 12, label: 'السادس الإعدادي', note: 'البكالوريا: العلمي أو الأدبي', branches: ['scientific', 'literary'] },
-  { stage: 9, label: 'الثالث المتوسط', note: 'امتحان الثالث المتوسط الوزاري', branches: ['general'] },
-  { stage: 6, label: 'السادس الابتدائي', note: 'امتحان السادس الابتدائي الوزاري', branches: ['general'] },
-];
-
-export const BRANCH_AR: Record<Branch, string> = { scientific: 'العلمي', literary: 'الأدبي', general: '' };
+/** What GET /api/catalog returns: every school year (on or off) and every exam subject with its counts. */
+export interface CatalogResponse {
+  grades: GradeInfo[];
+  subjects: CatalogEntry[];
+}
 
 /** What the student told the welcome flow. Kept on the device only: no name, no school, nothing personal. */
 export interface StudyChoice {
@@ -40,10 +38,14 @@ export const hasContent = (e: Pick<CatalogEntry, 'approved' | 'samples'>) => e.a
  * Checks a stored choice against the catalogue and drops anything that no longer fits (a subject that
  * was renamed, a branch that does not exist for the stage). Null when nothing usable is left.
  */
-export function cleanChoice(raw: unknown, all: Pick<ExamSubject, 'id' | 'stage' | 'branch'>[]): StudyChoice | null {
+export function cleanChoice(
+  raw: unknown,
+  all: Pick<ExamSubject, 'id' | 'stage' | 'branch'>[],
+  grades: Pick<GradeInfo, 'stage' | 'branches'>[] = FALLBACK_GRADES,
+): StudyChoice | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
-  const st = STAGE_CHOICES.find((s) => s.stage === r.stage);
+  const st = grades.find((s) => s.stage === r.stage);
   if (!st || typeof r.branch !== 'string' || !st.branches.includes(r.branch as Branch)) return null;
   const branch = r.branch as Branch;
   const ids = new Set(all.filter((e) => e.stage === st.stage && e.branch === branch).map((e) => e.id));

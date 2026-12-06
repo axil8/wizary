@@ -7,6 +7,7 @@ export * from './exams';
 export * from './stepkey';
 export * from './equiv';
 export * from './brand';
+export * from './grades';
 export * from './catalog';
 export * from './paper';
 export * from './modules';

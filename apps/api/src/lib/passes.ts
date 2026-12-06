@@ -1,6 +1,6 @@
 // Student passes: one exam subject or a whole stage-and-branch set, paid by a wayl link.
 // Payment turns the pass into pin_entitlement rows (source 'pass') on a PIN.
-import { LIMITS, PASS_PRICES_IQD, generatePin, type Branch, type Entitlement, type PassKind, type Stage } from '@wizary/shared';
+import { LIMITS, PASS_PRICES_IQD, generatePin, isExamStage, type Branch, type Entitlement, type ExamStage, type PassKind, type Stage } from '@wizary/shared';
 import type { Env } from '../env';
 import { secret } from '../env';
 import { encryptText, randomBytes, randomToken, sha256Hex } from './crypto';
@@ -16,7 +16,7 @@ export function passesOpen(env: Env): boolean {
 
 export interface PassTarget {
   kind: PassKind;
-  stage: Stage;
+  stage: ExamStage;
   branch: Branch;
   /** Set for a subject pass, null for the branch set. */
   examSubjectId: string | null;
@@ -28,7 +28,8 @@ export function passEntitlement(t: PassTarget): Entitlement {
 
 /** Our price for this pass, or null when that kind is not sold for the stage. */
 export function passPrice(stage: Stage, kind: PassKind): number | null {
-  return PASS_PRICES_IQD[stage][kind];
+  // Z23: only the three ministerial years are sold; every other grade is free practice.
+  return isExamStage(stage) ? PASS_PRICES_IQD[stage][kind] : null;
 }
 
 /**
@@ -72,7 +73,7 @@ export async function insertPendingPass(
 export interface PassRow {
   id: string;
   kind: PassKind;
-  stage: Stage;
+  stage: ExamStage;
   branch: Branch;
   exam_subject_id: string | null;
   price_iqd: number;

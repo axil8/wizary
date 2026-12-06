@@ -2,7 +2,7 @@
 // today's short plan, the target average, and every subject's readiness. Built from stored data only; the
 // target, expected marks and the plan stay on this device (lib/companion.ts).
 import { useEffect, useMemo } from 'react';
-import { DAILY_MINUTES, EXAM_DATES, average, baghdadDay, baghdadDayStart, buildPlan, daysUntilExam, marksToTarget, stageAr, type QuestionSummary, type StudyChoice } from '@wizary/shared';
+import { DAILY_MINUTES, EXAM_DATES, average, baghdadDay, baghdadDayStart, buildPlan, daysUntilExam, isExamStage, marksToTarget, stageAr, type QuestionSummary, type StudyChoice } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSession } from '../lib/session';
@@ -70,7 +70,8 @@ export function Companion() {
   }
 
   const days = daysUntilExam(choice.stage, now);
-  const confirmed = EXAM_DATES[choice.stage].confirmed;
+  // Z23: a grade without a national exam has no countdown; the card is left out.
+  const confirmed = isExamStage(choice.stage) ? EXAM_DATES[choice.stage].confirmed : false;
   const plan = !fresh ? prefs.plan : null;
   const done = new Set(q.state === 'ready' ? q.data.doneSince : []);
   const doneCount = plan ? plan.tasks.filter((t) => done.has(t.questionId)).length : 0;
@@ -87,7 +88,7 @@ export function Companion() {
           {s && s.session.kind === 'free' && (<> · <Link to="/pin" style={{ color: 'var(--accent)' }}>أدخل الرمز</Link></>)}
         </p>
 
-        <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
+        {days !== null && <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
           {days > 0 ? (
             <>
               <span className="type-label">باقي على الدور الأول{confirmed ? '' : ' نحو'}</span>
@@ -100,7 +101,7 @@ export function Companion() {
           ) : (
             <span className="type-section">{days === 0 ? 'اليوم أول أيام الامتحان. بالتوفيق.' : 'بدأ الدور الأول. استمر في المراجعة للمواد الباقية.'}</span>
           )}
-        </section>
+        </section>}
 
         <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--space-2)' }}>

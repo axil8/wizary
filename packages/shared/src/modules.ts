@@ -70,12 +70,14 @@ export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly 
 
 /** Switch keys as stored in `feature_switch.key`. */
 export const moduleKey = (id: ModuleId) => `module:${id}`;
+/** The switch_log key of a grade's switch. Since Z23 the switch itself is `grade.live`, not a feature_switch row. */
 export const stageKey = (stage: number) => `stage:${stage}`;
 
 /** What GET /api/modules returns: the effective state of every switch a student-facing screen needs. */
 export interface ModuleState {
   modules: Record<ModuleId, boolean>;
-  stages: Record<'6' | '9' | '12', boolean>;
+  /** Every grade 1-12 by number ('1' … '12'): its switch (grade.live). A grade with no row reads as off. */
+  stages: Record<string, boolean>;
 }
 
 export const DEFAULT_MODULE_STATE: ModuleState = {

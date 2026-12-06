@@ -1,6 +1,6 @@
 import {
-  BRANCH_AR, PASS_PRICES_IQD, STAGE_CHOICES, formatNumber, hasContent, subjectsFor,
-  type CatalogEntry, type MarkingResult, type QuestionDetail,
+  BRANCH_AR, FALLBACK_GRADES, PASS_PRICES_IQD, formatNumber, gradeLabel, sortGrades, hasContent, subjectsFor,
+  type CatalogEntry, type CatalogResponse, type GradeInfo, type MarkingResult, type QuestionDetail,
 } from '@wizary/shared';
 import { Link } from '../lib/router';
 import { useApi } from '../lib/api';
@@ -41,7 +41,7 @@ const FAQ: [string, string][] = [
 
 export function Landing() {
   const demo = useApi<{ question: QuestionDetail }>('/api/questions/s-003');
-  const catalog = useApi<{ subjects: CatalogEntry[] }>('/api/catalog');
+  const catalog = useApi<CatalogResponse>('/api/catalog');
   const startTo = readChoice() ? '/home' : '/start';
   return (
     <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-8)', paddingBlockStart: 'var(--space-8)' }}>
@@ -62,7 +62,7 @@ export function Landing() {
         <p className="type-label" style={{ margin: 0 }}>نعرض المادة هنا حين تُراجع أسئلتها. لا ننشر سؤالاً قبل مراجعته.</p>
         {catalog.state === 'loading' && <SkeletonRows rows={3} />}
         {catalog.state === 'error' && <ErrorState error={catalog.error} onRetry={catalog.reload} />}
-        {catalog.state === 'ready' && <StageCards subjects={catalog.data.subjects} />}
+        {catalog.state === 'ready' && <StageCards subjects={catalog.data.subjects} grades={catalog.data.grades} />}
         <a href="/papers" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>
           حلول الأسئلة الوزارية السابقة <Icon name="chevron" size={16} />
         </a>
@@ -118,17 +118,19 @@ export function Landing() {
 }
 
 /** One card per stage: subjects with approved questions first, then what is being prepared. */
-function StageCards({ subjects }: { subjects: CatalogEntry[] }) {
+function StageCards({ subjects, grades }: { subjects: CatalogEntry[]; grades?: GradeInfo[] }) {
+  // Z23: one card per switched-on grade; the three ministerial years until the catalogue answers.
+  const shown = sortGrades((grades ?? FALLBACK_GRADES).filter((g) => g.live));
   return (
     <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
-      {STAGE_CHOICES.map((st) => {
+      {shown.map((st) => {
         const all = st.branches.flatMap((b) => subjectsFor(subjects, st.stage, b));
         const ready = all.filter((e) => e.approved > 0);
         const samples = all.filter((e) => e.approved === 0 && e.samples > 0);
         const later = [...new Set(all.filter((e) => !hasContent(e)).map((e) => e.nameAr))];
         return (
           <div key={st.stage} className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
-            <span className="type-section">{st.label}</span>
+            <span className="type-section">{gradeLabel(st.stage)}</span>
             {ready.length > 0 ? (
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--space-1_5)' }}>
                 {ready.map((e) => (

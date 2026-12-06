@@ -4,8 +4,11 @@ export type QuestionStatus = 'draft' | 'draft-sample' | 'approved' | 'rejected';
 export type SourceKind = 'sample' | 'past-paper';
 /** 1 = الدور الأول, 2 = الدور الثاني, 3 = special round (التكميلي, Oct), 4 = third round (الدور الثالث, Nov). */
 export type Round = 1 | 2 | 3 | 4;
-export type Stage = 6 | 9 | 12;
-/** Grades 6 and 9 have one track; grade 12 is علمي or أدبي (the احيائي/تطبيقي split ended in 2023-24). */
+/** A school year, 1 to 12 (Z23). Which grades exist, their tracks and their switch are data (D1 `grade`). */
+export type Stage = number;
+/** The three years with a national (وزاري) exam. Passes, entitlements, exam dates and the paper timer exist only for these. */
+export type ExamStage = 6 | 9 | 12;
+/** Grades 1-9 have one track; grades 10-12 are علمي or أدبي (the احيائي/تطبيقي split ended in 2023-24). */
 export type Branch = 'general' | 'scientific' | 'literary';
 /** How a subject is marked: worked steps, short answers (keyword rubric), multiple choice (no AI), essay (not in 2027). */
 export type MarkingKind = 'steps' | 'short' | 'choice' | 'essay';
@@ -28,7 +31,7 @@ export interface ExamSubject {
  * including subjects that go live later.
  */
 export interface Entitlement {
-  stage: Stage;
+  stage: ExamStage;
   branch: Branch;
   examSubjectId: string | null;
 }
