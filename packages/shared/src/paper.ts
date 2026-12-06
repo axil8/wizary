@@ -11,9 +11,6 @@ import type {
   CheckExpect, CheckForm, CheckResult, CheckStepResult, ExamSubject, HintRung, QuestionSummary, SolutionStep, Stage, Topic,
 } from './types';
 
-/** The module's switch. The Worker reads `MODULE_WEEKLY_PAPER`: "0" turns it off; anything else leaves it on. */
-export const WEEKLY_PAPER_MODULE = { id: 'weekly-paper', env: 'MODULE_WEEKLY_PAPER', defaultOn: true } as const;
-
 // ---------------------------------------------------------------------------------------------------------
 // Marking (no AI): typed step results by maths equivalence, ticks for prose steps and key points, choices.
 

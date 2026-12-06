@@ -132,11 +132,11 @@ describe('handing in', () => {
   });
 });
 
-describe('the switch', () => {
-  it('MODULE_WEEKLY_PAPER=0 hides the whole module', async () => {
-    const off = { ...env, MODULE_WEEKLY_PAPER: '0' } as Env;
-    expect((await client(off).call('GET', '/api/offline/pack?exam=g9-math')).status).toBe(404);
-    expect((await client(off).call('POST', '/api/paper/submit', {})).status).toBe(404);
-    expect((await client(off).call('GET', '/api/questions?exam=g9-math')).status).toBe(200);
+describe('switches', () => {
+  it('a subject switched off leaves no pack to download', async () => {
+    await env.DB.prepare("UPDATE exam_subject SET live = 0 WHERE id = 'g9-math'").run();
+    expect((await client().call('GET', '/api/offline/pack?exam=g9-math')).status).toBe(404);
+    await env.DB.prepare("UPDATE exam_subject SET live = 1 WHERE id = 'g9-math'").run();
+    expect((await client().call('GET', '/api/offline/pack?exam=g9-math')).status).toBe(200);
   });
 });

@@ -18,6 +18,7 @@ const firstLine = (md: string) => (md.length > 90 ? md.slice(0, md.lastIndexOf('
 
 export function Home() {
   const mockOn = useModuleOn('mock');
+  const paperOn = useModuleOn('weekly_paper');
   const p = useApi<Progress>('/api/progress');
   const s = useSession();
   return (
@@ -91,7 +92,7 @@ export function Home() {
           )}
         </section>
 
-        {mockOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+        {paperOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
             <span style={{ color: 'var(--accent)' }}><Icon name="book" size={24} /></span>
             <div style={{ flex: 1 }}>
@@ -100,9 +101,9 @@ export function Home() {
             </div>
           </div>
           <Link to="/paper" className="btn btn-primary btn-block">افتح ورقة هذا الأسبوع</Link>
-        </section>
+        </section>}
 
-        <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+        {mockOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
             <span style={{ color: 'var(--accent)' }}><Icon name="clock" size={24} /></span>
             <div style={{ flex: 1 }}>

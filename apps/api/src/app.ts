@@ -86,7 +86,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', teacher);
   app.route('/api', passes);
   app.route('/api', catalog);
-  // Weekly paper and offline pack (Z13), behind MODULE_WEEKLY_PAPER.
+  // Weekly paper and offline pack (Z13), module weekly_paper.
   app.route('/api', paper);
   app.route('/api/admin', admin);
   // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).

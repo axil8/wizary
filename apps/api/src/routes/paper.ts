@@ -1,4 +1,4 @@
-// Weekly paper and offline pack (Z13). A module behind one switch (MODULE_WEEKLY_PAPER, on unless "0").
+// Weekly paper and offline pack (Z13). Module `weekly_paper` (ZF switches, apps/api/src/lib/modules.ts).
 //
 // GET  /api/offline/pack?exam=<id>  one exam subject's whole visible bank, with worked solutions, check keys,
 //                                   why notes and hints, so the app works in airplane mode. ETag = content hash.
@@ -10,7 +10,7 @@
 import { Hono } from 'hono';
 import { vValidator } from '@hono/valibot-validator';
 import {
-  PACK_FORMAT, PaperSubmitSchema, WEEKLY_PAPER_MODULE, buildWeeklyPaper, isCheckable, markSelfCheck, paperWeek, parseChoice, parseStepKey,
+  PACK_FORMAT, PaperSubmitSchema, buildWeeklyPaper, isCheckable, markSelfCheck, paperWeek, parseChoice, parseStepKey,
   type CheckResult, type HintKind, type OfflinePack, type PackQuestion, type PaperSubmitResult, type StepMistake,
 } from '@wizary/shared';
 import type { AppEnv } from '../app';
@@ -22,13 +22,6 @@ import { loadMarkable } from '../lib/selfcheck';
 import { QUESTION_SELECT, loadExamSubjects, loadTopics, toSummary, visibleWhere, type QuestionRow } from '../lib/bank';
 
 export const paper = new Hono<AppEnv>();
-
-export const weeklyPaperOn = (env: Env) => env[WEEKLY_PAPER_MODULE.env] !== '0';
-
-paper.use('*', async (c, next) => {
-  if (!weeklyPaperOn(c.env)) return c.json({ error: 'not found', code: 'not_found' }, 404);
-  await next();
-});
 
 const bad = (r: { success: boolean }) => {
   if (!r.success) fail(400, 'bad_request');

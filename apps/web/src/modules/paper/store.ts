@@ -107,6 +107,8 @@ export async function savePack(exam: string): Promise<OfflinePack> {
     }
     return savePackFresh(exam);
   }
+  // 404: the subject was switched off or has no questions any more, so it leaves the phone too.
+  if (res.status === 404) await removePack(exam);
   if (!res.ok) throw new Error(`pack ${res.status}`);
   const pack = (await res.json()) as OfflinePack;
   await putPack(pack);

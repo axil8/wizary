@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ExamSubject } from '@wizary/shared';
 import { useApi } from '../../lib/api';
+import { useModuleOn } from '../../lib/modules';
 import { Icon } from '../../components/Icon';
 import { Num, Questions } from '../../components/ui';
 import { flushOutbox, listPacks, onPacksChange, outbox, removePack, savePack } from './store';
@@ -10,6 +11,10 @@ import { flushOutbox, listPacks, onPacksChange, outbox, removePack, savePack } f
 const when = (ms: number) => new Date(ms).toLocaleString('ar-IQ-u-nu-latn', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Baghdad' });
 
 export function OfflineCard() {
+  return useModuleOn('weekly_paper') ? <OfflineCardBody /> : null;
+}
+
+function OfflineCardBody() {
   const exams = useApi<{ exams: (ExamSubject & { questionCount: number })[] }>('/api/exams');
   const [, bump] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);

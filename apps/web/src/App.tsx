@@ -14,13 +14,10 @@ import { Landing } from './screens/Landing';
 import { TeacherPack, Teachers } from './screens/Teachers';
 import { Review } from './screens/Review';
 import { PassPage, Passes } from './screens/Passes';
-<<<<<<< HEAD
-import { WeeklyPaper } from './modules/paper';
-=======
 import { Switches } from './screens/Switches';
 import { ModuleOff } from './screens/ModuleOff';
 import { screenOn, useModules } from './lib/modules';
->>>>>>> origin/main
+import { WeeklyPaper } from './modules/paper';
 
 export function App() {
   const { path, search } = useLocation();
