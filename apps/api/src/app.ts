@@ -24,6 +24,7 @@ import { admission } from './routes/admission';
 import { family } from './routes/family';
 import { history } from './routes/history';
 import { share } from './routes/share';
+import { season } from './routes/season';
 import { noWayl, type WaylClient } from './lib/wayl';
 import { moduleGate, moduleState } from './lib/modules';
 
@@ -101,6 +102,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', history);
   // Share cards and referral codes (Z26), modules share_cards and referral.
   app.route('/api', share);
+  app.route('/api', season);
   app.route('/api/admin', admin);
   // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
   app.route('/', publicPages);
