@@ -7,9 +7,16 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import 'katex/dist/katex.min.css';
 import './styles/app.css';
 import { App } from './App';
+import { registerServiceWorker, startOfflineSync } from './modules/paper';
+import { refreshModules } from './lib/modules';
+
+void refreshModules();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
+
+registerServiceWorker();
+startOfflineSync();

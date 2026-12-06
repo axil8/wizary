@@ -46,18 +46,20 @@ apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, sr
 apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
   public/concepts/   static product-concept prototypes (not the app): index.html, a/, b/, c/, assets/, shots/
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
+apps/web/src/modules/ one folder per switchable module (paper/: weekly paper + offline mode)
+apps/web/sw.template.js  service worker source; vite.config.ts fills in the file list at build
 scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0009_similar_notebook.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0010_feature_switches.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 | Table | Purpose | Key rules |
 |---|---|---|
-| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = open to students. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
+| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = the subject's switch (ZF): its questions are served and its passes sold only while on. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
 | `topic` | chapter + topic tree, per exam subject | `exam_subject_id NOT NULL` (FK); chapter numbers repeat across subjects |
 | `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
 | `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
@@ -79,6 +81,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
 | `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
+| `feature_switch` | switches Zaid changed (migration 0010): `module:<id>` and `stage:<6\|9\|12>` | only overrides are stored; a missing row = the module's default in code (`packages/shared/src/modules.ts`), a stage defaults on |
+| `switch_log` | every switch change (module, stage, `subject:<id>`), who and when (0010) | append-only (triggers) |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
 | `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
@@ -95,6 +99,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | Method | Path | Who | What |
 |---|---|---|---|
 | GET | `/api/health` | anyone | liveness |
+| GET | `/api/modules` | anyone | effective state of every module and stage switch (the web app hides screens from it) |
+| GET | `/api/admin/switches` | admin | every module (switch, default, server setting), stage and subject (with question count), last 20 changes |
+| POST | `/api/admin/switches` | admin | `{key: 'module:<id>' \| 'stage:<n>' \| 'subject:<exam id>', on}`; 404 `unknown_switch`; writes `switch_log` |
 | GET | `/api/exams` | anyone | every exam subject (stage, branch, subject, Arabic name, marking kind, live) with its visible question count |
 | GET | `/api/topics?stage&branch&subject&exam` | anyone | topics with visible question counts |
 | GET | `/api/questions?stage&branch&subject&exam&topic&chapter&year&round&difficulty` | anyone | visible questions; each carries `examSubjectId`, `stage`, `branch`, `subject` |
@@ -121,6 +128,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/mistakes` | anyone | notebook: cards with box of `boxes` (3), due date, last score, `lostSteps` (step number + first stored why note) |
 | GET | `/api/mock?exam` | anyone | one exam subject (the given one, else the first with questions), one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
+| GET | `/api/offline/pack?exam` | anyone (module `weekly_paper`) | one exam subject's whole visible bank (not variants): questions, worked steps with check keys and key points, why notes, hint ladder, choices, topics; `ETag` = SHA-256 of the content, `If-None-Match` → 304; 404 `no_questions` |
+| GET | `/api/paper/weekly?exam` | anyone (same module) | this week's paper as the server builds it (same function as the device): `week`, `questionIds`, `marks`, `minutes`, `questions` |
+| POST | `/api/paper/submit` | anyone (same module) | `{examSubjectId, week, finishedAt, questions:[{questionId, answers, choice?}]}` → re-marked from our keys (unreadable = 0 once time is over), recorded as `mock` attempts at `finishedAt` (clamped to the last 30 days); a resend of the same paper records nothing (`recorded: 0`); 400 for a future or 6+ weeks old `week` |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
 | GET | `/api/passes` | anyone | `{open, prices}` (per stage, `null` = not sold): `open` only when `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` are both set |
@@ -138,6 +148,24 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/papers/:exam` | anyone (HTML) | that subject's papers, newest first, each with its questions; 404 when none is public |
 | GET | `/solution/:id` | anyone (HTML) | one approved past-paper question: text, hint ladder, worked solution with marks and why notes, link to the free self-check (`/q/:id`), source link, disclaimer; 404 otherwise |
 | GET | `/sitemap.xml`, `/robots.txt` | crawlers | the public pages only; robots keeps `/api/`, `/review`, `/teacher/` out |
+
+### Module switches (ZF, migration 0010)
+
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (15 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `companion`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
+- **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
+- **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
+- **Web:** `lib/modules.ts` loads `/api/modules` once per page load (defaults until it answers). `Link` renders nothing for a switched-off screen, so tabs and buttons disappear by themselves; `App` shows `ModuleOff` for a direct visit; sections that call a module's API inline (similar questions, report, the mock card, the self-check button) check `useModuleOn`. `/switches` is Zaid's phone page (admin token in `sessionStorage`, shared with `/review`).
+- **Tests:** `apps/api/test/modules.test.ts`: for each module, every path family answers while on, 404 while off, and again when back on; the registry test fails if a module path has no probe.
+
+### Exam-year companion (Z20, no migration)
+
+- **Module `companion`, default off** (waits for Zaid, and for him to accept the assumed 2027 exam dates). On: `/home` renders `screens/Companion.tsx` instead of `Home.tsx`; off: the earlier home comes back. It also owns `/goal` (`screens/Goal.tsx`). `/home` itself still belongs to `progress`, so switching `progress` off closes both.
+- **API:** `GET /api/companion?stage&branch&since` (`routes/companion.ts`): every exam subject of the stage and branch (open or not), with questions available, marked, latest-attempt score/max, readiness, last attempt time and the next two unattempted questions (weakest topic, then easiest); due mistakes (up to 5); question ids marked since `since` (at most 2 days back; the app sends Baghdad midnight). Stored data only, `visibleWhere` + `NOT_VARIANT` on every question query.
+- **Pure logic** in `packages/shared/src/season.ts`: `EXAM_DATES` (round 1 per stage, ASSUMED 2027 until the ministry announces: change the date and set `confirmed`), Baghdad-day helpers (UTC+3, no DST), `average` / `marksToTarget` (every subject out of 100), `buildPlan` (up to two due mistakes, then new questions one per subject per round, subjects ordered: untouched for 7 days, lowest readiness, most room to the expected mark; inside the daily minutes but never empty when work exists; ties rotate by day).
+- **On the device only** (`lib/companion.ts`, key `wz.companion`): target average, expected mark per subject, daily minutes (15/25/40/60), and today's plan frozen per Baghdad day so it does not reshuffle. Ticks come from the server (`doneSince`). "Delete my data" in settings clears it.
+- **Not here:** admission minimums (Z22 قبول, dated history only), and no live AI.
+- **Tests:** `packages/shared/test/season.test.ts` (dates, average, plan order and budget), `apps/api/test/companion.test.ts` (off by default, per-subject counts, today's ticks, due mistakes, other device sees nothing, stage/subject switches, bad filters), plus the `companion` row in `modules.test.ts`.
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -240,6 +268,16 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Landing `/`**: all three stages; per stage the subjects with approved questions (linking to `/papers/<exam>` when published), samples labelled «نموذج تجريبي», and the rest as «قيد التحضير». Promises the free self-check only, never photo marking. Links to `/papers` with a plain `<a>` (server-rendered, not the SPA router). Teacher packs are no longer advertised there.
 - **Welcome `/start`**: one question per screen: stage, branch (grade 12 only), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
 
+### Weekly paper and offline mode (Z13)
+
+- **One module, one switch.** Module `weekly_paper` in the ZF registry (default on; screen `/paper`; API `/api/offline/pack`, `/api/paper/*`). Worker: `apps/api/src/routes/paper.ts`. App: `apps/web/src/modules/paper/` (`index.ts` exports the screen, the Settings card, start-up sync and the service worker). Shared rules: `packages/shared/src/paper.ts`. Stage and subject switches apply too: the pack uses `visibleWhere`, and a pack whose subject was switched off is deleted from the phone at its next refresh.
+- **Same marks everywhere.** The free self-check's rules moved from `routes/check.ts` into `markSelfCheck` (shared, unchanged behaviour; `/api/check` uses it via `lib/selfcheck.ts`), so the phone marks offline exactly as the server would. A test compares the two.
+- **The paper** (`buildWeeklyPaper`): seeded by subject and week, so everyone gets the same paper that week and a new one each Sunday 00:00 Baghdad. Questions are taken chapter by chapter in turn (each chapter shuffled by the seed) until 100 marks or the bank runs out, then ordered by chapter and difficulty. Time = full paper time × marks / 100, between 20 minutes and the full time. **Assumed** full times (`PAPER_MINUTES`): grade 12 180, grade 9 150, grade 6 120 minutes; not checked against this year's ministry instructions. It uses whatever the bank shows (`visibleWhere`): approved questions, plus samples labelled «نموذج تجريبي» while `SHOW_SAMPLES=1`.
+- **Taking it** (`/paper`): typed step results and choices while the timer runs (nothing stored is shown); after the time, prose steps and short-answer key points are ticked against the stored solution; then marks per question, step by step. Progress is saved in `localStorage` (`wz.paper.<exam>.<week>`), so closing the app loses nothing. The result is sent to `/api/paper/submit`; offline it waits in the outbox.
+- **Airplane mode.** (1) `public/sw.js` is generated at build (`vite.config.ts`, from `apps/web/sw.template.js`) with every built file except `.woff`/`.ttf` fallbacks (about 1.2 MB, once); it never touches `/api/*` or the Worker's own pages. (2) Packs live in the Cache API (`wz-packs-v1`), listed in `localStorage` `wz.packs`; saved from Settings «بدون نت» or automatically when the paper opens; refreshed at start-up when older than 12 hours (304 when unchanged; g9 sample pack ≈ 50 KB). (3) `lib/api.ts`: when `fetch` fails for lack of network, `modules/paper/answer.ts` answers from the packs in the Worker's own shapes: `/api/exams` (only saved subjects), `/api/topics`, `/api/questions`, `/api/questions/:id` (locked until an attempt, as online), hints, «حليته على الورقة», `/api/check/:id`, `POST /api/check`, `/api/attempts`, `/api/similar/:id`. Writes go to an outbox (`wz.outbox`, max 200) sent in order when the phone is back online; the server re-marks every one.
+- **Not offline:** home progress, the map, the notebook, passes and PIN entry still need the network and show their usual "no internet" state.
+- **Privacy:** the pack holds bank content only. "Delete my practice" in Settings also clears the outbox, hint state and any paper in progress on the phone. The solutions sit on the phone in the pack; the app still hides them until an attempt, but a determined student could read them from storage (the same solutions are public on `/solution/<id>` for past papers).
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -314,6 +352,11 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Practice questions and variants from code templates, not a model | $0, deterministic, and every step is proven by the CAS; a second solver adds nothing when the steps are computed |
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
+| 2026-12-06 | Module registry in code, only overrides in D1; subject switch = `exam_subject.live` | A new module needs no migration; one switch per subject instead of two that can disagree |
+| 2026-12-06 | Companion's target and expected marks stay on the device; the plan is built in the browser from one API read | Students have no accounts; nothing personal leaves the phone, and the server stays one cheap read |
+| 2026-12-06 | Countdown uses the earliest assumed 2027 date (grade 12: 2 June) until the timetable is announced | A countdown that is a little short is safer than one that is too long |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
 | 2026-12-06 | Science keys carry a 2% rounding allowance and a unit label | Physics and chemistry answers are rounded in the books; a wrong formula or power of ten is far outside 2% |
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
+| 2026-12-06 | Weekly paper built on the device from the offline pack, not served by the API | One code path online and in airplane mode; the server re-marks every hand-in from its own keys, so a tampered device gains nothing on the server |
+| 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |

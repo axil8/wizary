@@ -1,5 +1,9 @@
 # Status
 
+**Exam-year companion (Z20, 2026-12-06):** the home screen can now become the student's companion for the exam year: days left to the first round, a short plan for today (mistakes that are due, then new questions from the subjects they have not touched or are weakest in, inside 15 to 60 minutes a day they choose), every subject of their year with how much they have solved and their readiness, and a target-average page where they set the mark they expect in each subject and see their average and how far it is from their goal. Their target and estimates stay on their phone. Missing a day costs nothing. **For Zaid:** it is switched off until you turn on «رفيق السنة الوزارية» on `/switches`. The exam dates are guesses from the 2026 pattern (grade 6: 12 May, grade 9: 20 May, grade 12: 2 June 2027) and the screen says «موعد تقديري»; they change in one place when the ministry announces. Details: `docs/TECH.md` "Exam-year companion".
+
+**Weekly paper and offline mode (Z13, 2026-12-06):** a new «ورقة الأسبوع» on the home screen: a full paper from every chapter, up to 100 marks, with the exam's time, the same for every student that week and new each Sunday. The student types each step's result while the clock runs, ticks the explained steps after, and gets marks question by question, all with no AI. Each subject can be saved on the phone (Settings, «بدون نت»): then the bank, the worked solutions, the self-check and the weekly paper all work in airplane mode, and the marks are sent when the phone is back online. Switch: «ورقة الأسبوع وبدون نت» on the switches page (on). Assumed: paper times of 3 hours (grade 12), 2.5 (grade 9), 2 (grade 6). Details: `docs/TECH.md` "Weekly paper and offline mode".
+
 **Landing and welcome (Z12, 2026-12-05):** the front page now covers all three years (السادس الإعدادي، الثالث المتوسط، السادس الابتدائي), shows which subjects have reviewed questions (none yet, so each year says so and lists what is being prepared), promises the free self-check and links to the solved past papers. A new student is asked their year, branch and subjects, one question per screen; the answer stays on their phone. The product name is one setting (still وزاري). Details: `docs/TECH.md` "Landing, welcome flow and product name".
 
 **Public question pages (Z6, 2026-12-05):** every approved past-paper question gets its own public page at `/solution/<id>` with the question, three hints, the worked solution with marks, and a button to the free self-check; `/papers` lists them by subject and paper, and `sitemap.xml` tells search engines. Samples and anything not approved never appear. Nothing shows yet, because no real paper is approved yet. Details: `docs/TECH.md` "Public question pages".
@@ -52,6 +56,14 @@
 - No computer can prove these subjects, so all 150 are in Zaid's review queue (loaded on the local database only; loading on the live site needs his yes). The four subjects stay switched off.
 - Quran: verse text is never typed by us or the AI. It is copied word for word from the Tanzil Project text (free licence, credited with a link to tanzil.net on every verse), checked against a second independent copy (0 differences). The pipeline refuses any verse words that don't come from that file.
 - To confirm: the chapter and lesson lists are our reading of the books (biology from an Iraqi course site; Arabic from the ministry's 2022-23 statement; English and Islamic education by area, because the current lesson lists could not be found online).
+
+## ZF — module switches (2026-12-06)
+
+- **What Zaid can do now:** open `/switches` on his phone (same code as `/review`) and switch any of 13 parts of the app on or off: question bank, free self-check, similar questions, home and progress, mistakes notebook, mock exam, question history map, report a mistake, public solution pages, teacher packs, student passes, and the two paid AI parts (photo marking, AI tutor). Also each stage (6, 9, 12) and each of the 28 subjects. A part switched off disappears from the app (its links and tab go, its screen says «غير متاح حالياً») and its API answers "not found". Every change is logged.
+- Everything already built is on, as before. The two paid AI parts stay locked unless their server setting is on as well.
+- **Changed behaviour:** a subject's questions now show only while that subject is on (before, `live` only decided what passes were sold). Today only grade-9 maths and grade-12 scientific maths are on, so physics and chemistry practice (Z8) stays hidden until Zaid switches those subjects on.
+- **For Zaid:** the page needs the admin code (`ADMIN_TOKEN`), which is not set on the live site yet, same as `/review`.
+- Tests: `apps/api/test/modules.test.ts`, one per module (on → works, off → 404 on every path, back on → works), plus stages, subjects, the paid lock, the token and the append-only log.
 
 ## Z8 — grade-12 physics and chemistry practice sets (2026-12-06)
 

@@ -6,6 +6,7 @@ import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Footer, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
+import { useModuleOn } from '../lib/modules';
 
 interface Progress {
   chapters: { exam: string; no: number; name: string; total: number; done: number; score: number; max: number; readiness: number | null }[];
@@ -16,6 +17,8 @@ interface Progress {
 const firstLine = (md: string) => (md.length > 90 ? md.slice(0, md.lastIndexOf(' ', 90)) + '…' : md);
 
 export function Home() {
+  const mockOn = useModuleOn('mock');
+  const paperOn = useModuleOn('weekly_paper');
   const p = useApi<Progress>('/api/progress');
   const s = useSession();
   return (
@@ -89,7 +92,18 @@ export function Home() {
           )}
         </section>
 
-        <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+        {paperOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+          <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
+            <span style={{ color: 'var(--accent)' }}><Icon name="book" size={24} /></span>
+            <div style={{ flex: 1 }}>
+              <h2 className="type-section" style={{ margin: 0 }}>ورقة الأسبوع</h2>
+              <p className="type-meta" style={{ margin: 0 }}>ورقة كاملة من كل الفصول بوقت الامتحان، تتصحّح سؤالاً سؤالاً، وتشتغل بدون نت.</p>
+            </div>
+          </div>
+          <Link to="/paper" className="btn btn-primary btn-block">افتح ورقة هذا الأسبوع</Link>
+        </section>}
+
+        {mockOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
             <span style={{ color: 'var(--accent)' }}><Icon name="clock" size={24} /></span>
             <div style={{ flex: 1 }}>
@@ -98,7 +112,7 @@ export function Home() {
             </div>
           </div>
           <Link to="/mock" className="btn btn-secondary btn-block">ابدأ</Link>
-        </section>
+        </section>}
         <Footer />
       </div>
     </>

@@ -9,7 +9,17 @@ export function visibleWhere(env: Env, alias = 'q'): string {
   const status = env.SHOW_SAMPLES === '1'
     ? `${alias}.status IN ('approved', 'draft-sample')`
     : `${alias}.status = 'approved'`;
-  return `(${status} AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = ${alias}.id AND pi.released_at IS NULL))`;
+  return `(${status} AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = ${alias}.id AND pi.released_at IS NULL)
+    AND EXISTS (SELECT 1 FROM topic vt JOIN exam_subject ve ON ve.id = vt.exam_subject_id WHERE vt.id = ${alias}.topic_id AND ${examOpenWhere('ve')}))`;
+}
+
+/**
+ * SQL predicate on an exam_subject alias: the subject's own switch (exam_subject.live) is on and its stage
+ * has not been switched off (feature_switch 'stage:<n>', ZF). A switched-off subject or stage disappears
+ * from the bank, topics, map, practice, the public pages and the passes on sale.
+ */
+export function examOpenWhere(alias = 'e'): string {
+  return `(${alias}.live = 1 AND NOT EXISTS (SELECT 1 FROM feature_switch fs WHERE fs.key = 'stage:' || ${alias}.stage AND fs.is_on = 0))`;
 }
 
 export interface QuestionRow {
@@ -105,13 +115,13 @@ export function applyExamFilter(f: ExamFilter, where: string[], args: (string | 
 
 export async function loadExamSubjects(db: D1Database): Promise<ExamSubject[]> {
   const { results } = await db
-    .prepare('SELECT id, stage, branch, subject, name_ar, marking_kind, live, sort FROM exam_subject ORDER BY stage DESC, branch DESC, sort')
+    .prepare(`SELECT id, stage, branch, subject, name_ar, marking_kind, ${examOpenWhere('exam_subject')} AS live, sort FROM exam_subject ORDER BY stage DESC, branch DESC, sort`)
     .all<{ id: string; stage: Stage; branch: Branch; subject: string; name_ar: string; marking_kind: MarkingKind; live: number; sort: number }>();
   return results.map((e) => ({ id: e.id, stage: e.stage, branch: e.branch, subject: e.subject, nameAr: e.name_ar, markingKind: e.marking_kind, live: e.live === 1, sort: e.sort }));
 }
 
 export async function loadTopics(db: D1Database, filter: ExamFilter = {}): Promise<Topic[]> {
-  const where: string[] = ['1 = 1'];
+  const where: string[] = [examOpenWhere('e')];
   const args: (string | number)[] = [];
   applyExamFilter(filter, where, args);
   const { results } = await db

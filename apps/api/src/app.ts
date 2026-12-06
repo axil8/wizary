@@ -14,11 +14,14 @@ import { admin } from './routes/admin';
 import { marking } from './routes/marking';
 import { map } from './routes/map';
 import { practice } from './routes/practice';
+import { companion } from './routes/companion';
 import { teacher } from './routes/teacher';
 import { publicPages } from './routes/public';
 import { passes } from './routes/passes';
 import { catalog } from './routes/catalog';
+import { paper } from './routes/paper';
 import { noWayl, type WaylClient } from './lib/wayl';
+import { moduleGate, moduleState } from './lib/modules';
 
 export interface AppDeps {
   /** Clock, injectable for tests. */
@@ -66,14 +69,14 @@ export function createApp(deps: AppDeps = {}) {
     await next();
   });
 
-  // The live AI tutor is off unless TUTOR_LIVE is "1": students get the stored hint ladder and
-  // "why this step loses marks" notes instead, with no model call. Nothing in the web app links to it.
-  app.all('/api/tutor', async (c, next) => {
-    if (c.env.TUTOR_LIVE !== '1') return c.json({ error: 'not found', code: 'not_found' }, 404);
-    await next();
-  });
+  // Module switches (ZF): a path owned by a switched-off module answers 404 here, before its route.
+  // The live AI tutor and photo marking are modules that also need TUTOR_LIVE / PHOTO_MARKING = "1".
+  app.use('*', moduleGate);
 
   app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
+  // What the web app may show: every module's effective state and the stage switches. No caching, so a
+  // switch shows on the next screen load.
+  app.get('/api/modules', async (c) => c.json(await moduleState(c.env)));
 
   app.route('/api', bank);
   app.route('/api', access);
@@ -81,9 +84,12 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', marking);
   app.route('/api', map);
   app.route('/api', practice);
+  app.route('/api', companion);
   app.route('/api', teacher);
   app.route('/api', passes);
   app.route('/api', catalog);
+  // Weekly paper and offline pack (Z13), module weekly_paper.
+  app.route('/api', paper);
   app.route('/api/admin', admin);
   // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
   app.route('/', publicPages);

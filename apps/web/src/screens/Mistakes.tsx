@@ -7,6 +7,7 @@ import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { SimilarQuestions } from '../components/Similar';
+import { useModuleOn } from '../lib/modules';
 import { AppBar, EmptyState, ErrorState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 interface Item {
@@ -61,6 +62,7 @@ export function Mistakes() {
 
 function NotebookCard({ i }: { i: Item }) {
   const [similar, setSimilar] = useState(false);
+  const similarOn = useModuleOn('similar');
   return (
     <li className="card" style={{ padding: 0, overflow: 'hidden' }}>
       <Link to={`/q/${i.question.id}`} className="list-row">
@@ -86,9 +88,9 @@ function NotebookCard({ i }: { i: Item }) {
             ))}
           </ul>
         )}
-        <button className="btn btn-ghost" style={{ justifySelf: 'start', minBlockSize: 44, paddingInline: 0 }} aria-expanded={similar} onClick={() => setSimilar((o) => !o)}>
+        {similarOn && <button className="btn btn-ghost" style={{ justifySelf: 'start', minBlockSize: 44, paddingInline: 0 }} aria-expanded={similar} onClick={() => setSimilar((o) => !o)}>
           <Icon name="list" size={16} /> {similar ? 'إخفاء السؤال المشابه' : 'تمرّن على سؤال مشابه'}
-        </button>
+        </button>}
         {similar && <SimilarQuestions questionId={i.question.id} limit={1} />}
       </div>
     </li>

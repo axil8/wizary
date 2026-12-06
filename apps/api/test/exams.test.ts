@@ -17,6 +17,8 @@ const auth = { authorization: 'Bearer admin-token-for-tests-only-0001' };
 /** A grade-12 scientific maths topic and one sample question, plus a short-answer biology one. */
 async function addGrade12() {
   await env.DB.batch([
+    // A subject's questions are served only while its switch (exam_subject.live, ZF) is on.
+    env.DB.prepare("UPDATE exam_subject SET live = 1 WHERE id = 'g12-sci-biology'"),
     env.DB.prepare("INSERT OR IGNORE INTO topic (id, exam_subject_id, chapter_no, chapter_name, name, sort) VALUES ('g12-c1-complex', 'g12-sci-math', 1, 'الأعداد المركبة', 'العمليات على الأعداد المركبة', 1)"),
     env.DB.prepare("INSERT OR IGNORE INTO topic (id, exam_subject_id, chapter_no, chapter_name, name, sort) VALUES ('g12-bio-c1', 'g12-sci-biology', 1, 'التكاثر', 'التكاثر في النبات', 1)"),
     env.DB.prepare(
