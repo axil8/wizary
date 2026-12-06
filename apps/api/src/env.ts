@@ -1,6 +1,10 @@
 export interface Env {
   DB: D1Database;
   UPLOADS: R2Bucket;
+  /** Workers AI (free tier: 10,000 neurons a day, then it stops; never billed on the free plan). Used only by photo reading. */
+  AI?: import('./ai/workers').WorkersAi;
+  /** Photo reading engine: unset = the cheap Workers AI model (Z25); "claude" = Claude Sonnet (about 50× the price). */
+  PHOTO_ENGINE?: string;
   ASSETS?: Fetcher;
   SHOW_SAMPLES?: string;
   AI_MODE?: string;

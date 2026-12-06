@@ -64,7 +64,8 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   public_pages: { id: 'public_pages', nameAr: 'صفحات الحلول العامة', descAr: 'صفحات حلول الأسئلة الوزارية لمحرّكات البحث.', defaultOn: true, screens: [] },
   teacher_packs: { id: 'teacher_packs', nameAr: 'حزم المدرّسين', descAr: 'المدرّس يشتري رموزاً لطلابه.', defaultOn: true, screens: ['/teachers', '/teacher/:token'] },
   passes: { id: 'passes', nameAr: 'اشتراك الطالب', descAr: 'الطالب يشترك بنفسه بمادة أو بالسنة كاملة.', defaultOn: true, screens: ['/passes', '/pass/:token'] },
-  photo_marking: { id: 'photo_marking', nameAr: 'تصحيح بالصورة (مدفوع)', descAr: 'يصوّر الطالب حلّه ويصحّحه ذكاء اصطناعي. له كلفة لكل صورة.', defaultOn: true, needsEnv: 'PHOTO_MARKING', screens: [] },
+  // Z25. Off until Zaid has seen real per-photo prices and a test on real handwriting. Needs PHOTO_MARKING=1 too.
+  photo_marking: { id: 'photo_marking', nameAr: 'قراءة الحل بالصورة (مدفوع)', descAr: 'يصوّر الطالب حلّه، ويقرأه ذكاء اصطناعي رخيص ويقارن كل خطوة بالحل المحفوظ. نحو 0.0001 دولار للصورة.', defaultOn: false, needsEnv: 'PHOTO_MARKING', screens: ['/q/:id/photo'] },
   weekly_paper: { id: 'weekly_paper', nameAr: 'ورقة الأسبوع وبدون نت', descAr: 'ورقة كاملة بوقت الامتحان كل أسبوع، وحفظ المادة والحلول على الجهاز لوضع الطيران.', defaultOn: true, screens: ['/paper'] },
   family: { id: 'family', nameAr: 'بطاقة الأهل', descAr: 'الطالب يشارك رابطاً مع أهله يعرض جهد الأسبوع ومراجعة معاً للصغار. بلا حساب وبلا أسماء.', defaultOn: false, screens: ['/family/:token'] },
   tutor: { id: 'tutor', nameAr: 'المعلّم الذكي (مدفوع)', descAr: 'محادثة ذكاء اصطناعي حول السؤال. له كلفة لكل رسالة.', defaultOn: true, needsEnv: 'TUTOR_LIVE', screens: [] },

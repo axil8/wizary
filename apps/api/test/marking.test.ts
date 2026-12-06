@@ -16,6 +16,9 @@ const ip = () => `192.0.2.${++ipSeq}`;
 beforeAll(async () => {
   ({ env, dispose } = await bootEnv({ seed: true }));
   env = { ...env, PHOTO_MARKING: '1' }; // the paid photo path is off by default (check.test.ts)
+
+  // Z25: photo reading is off by default (switch and server setting); these tests need it on.
+  await env.DB.prepare("INSERT INTO feature_switch (key, is_on, updated_at, updated_by) VALUES ('module:photo_marking', 1, 0, 'test') ON CONFLICT (key) DO UPDATE SET is_on = 1").run();
 });
 afterAll(() => dispose());
 beforeEach(async () => {
@@ -72,6 +75,9 @@ describe('photo marking', () => {
   it('serves the same photo + question from cache: one AI call, no extra quota', async () => {
     const { ai, calls } = counting();
     const c = makeClient(env, { now: () => NOW, ai: () => ai }, ip());
+    // A PIN holder, so a second upload is allowed after the first reading (the free tier has one a day).
+    const { pins } = await createPack(env, { teacherRef: 't', size: 25, priceIqd: 1, paid: true, now: NOW });
+    await c.call('POST', '/api/pin/redeem', { pin: pins[0] });
     const first = await upload(c, jpeg(3));
     const r1 = await c.call('POST', '/api/mark', { questionId: 's-005', imageKey: first.json.imageKey });
     const again = await upload(c, jpeg(3));
@@ -79,12 +85,12 @@ describe('photo marking', () => {
     expect(calls()).toBe(1);
     expect(r2.json.result.cached).toBe(true);
     expect(r2.json.result.score).toBe(r1.json.result.score);
-    expect((await c.call('GET', '/api/session')).json.session.markingsLeftToday).toBe(LIMITS.freeMarkingsPerDay - 1);
+    expect((await c.call('GET', '/api/session')).json.session.markingsLeftToday).toBe(LIMITS.pinMarkingsPerDay - 1);
   });
 
-  it('stops a free device after 3 markings, before upload', async () => {
+  it('stops a free device after its free readings, before upload', async () => {
     const c = makeClient(env, { now: () => NOW }, ip());
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < LIMITS.freeMarkingsPerDay; i++) {
       const up = await upload(c, jpeg(10 + i));
       expect((await c.call('POST', '/api/mark', { questionId: 's-001', imageKey: up.json.imageKey })).status).toBe(200);
     }
@@ -104,6 +110,18 @@ describe('photo marking', () => {
     // The mock treats a lone 0xFF byte as unreadable; the sniffer would refuse it, so call the mock directly.
     const res = await new MockAiClient().mark({ questionId: 'q', questionMd: '', marks: 4, steps: [], image: { bytes: new Uint8Array([0xff]), mediaType: 'image/jpeg', sha256: '0'.repeat(64) } });
     expect(res.result.unreadable).toBe(true);
+  });
+
+  it('stops Workers AI photo readings at the daily free-plan line and refunds the student (Z25)', async () => {
+    const inner = new MockAiClient();
+    const cf: AiClient = { engine: '@cf/google/gemma-4-26b-a4b-it', mark: (i) => inner.mark(i), tutor: (i) => inner.tutor(i) };
+    const c = makeClient(env, { now: () => NOW, ai: () => cf }, ip());
+    await env.DB.prepare('INSERT INTO rate_limit (key, window_start, count) VALUES (?1, ?2, ?3)').bind('ai:photo', NOW - (NOW % 86_400_000), LIMITS.photoReadsPerDay).run();
+    const up = await upload(c, jpeg(40));
+    const r = await c.call('POST', '/api/mark', { questionId: 's-001', imageKey: up.json.imageKey });
+    expect(r.status).toBe(503);
+    expect(r.json.code).toBe('service_busy');
+    expect((await c.call('GET', '/api/session')).json.session.markingsLeftToday).toBe(LIMITS.freeMarkingsPerDay);
   });
 
   it('never lets the model award more than a step is worth', () => {

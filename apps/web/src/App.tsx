@@ -25,6 +25,7 @@ import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
 import { InviteScreen, RedeemScreen, ShareScreen } from './modules/share';
+import { PhotoScreen } from './modules/photo';
 import { SeasonHome, SeasonResults } from './modules/season';
 import { Dates } from './screens/Dates';
 
@@ -38,6 +39,7 @@ export function App() {
   let m: Record<string, string> | null;
   if (!screenOn(modules, path)) screen = <ModuleOff />;
   else if ((m = match('/q/:id/mark', path))) screen = <MarkScreen id={m.id!} />;
+  else if ((m = match('/q/:id/photo', path))) screen = <PhotoScreen id={m.id!} />;
   else if ((m = match('/q/:id', path))) screen = <QuestionScreen id={m.id!} />;
   else if (path.startsWith('/bank')) screen = <Bank search={search} />;
   else if ((m = match('/teacher/:token', path))) screen = <TeacherPack token={m.token!} />;

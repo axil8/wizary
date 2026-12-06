@@ -127,6 +127,10 @@ function Checker({ form }: { form: CheckForm }) {
               ? 'حلّ السؤال على ورقتك أولاً، ثم اكتب ناتج كل خطوة كما وصلت إليه. أي طريقة صحيحة تصل للناتج نفسه تأخذ الدرجة. التصحيح يتوقف عند أول خطوة خاطئة، مثل سلّم الوزاري.'
               : 'حلّ السؤال على ورقتك أولاً، ثم أشّر على كل نقطة ذكرتها في جوابك. كل نقطة لها درجتها.'}
           </p>
+          {form.mode === 'steps' && (
+            // Z25: the paid photo reading. `Link` renders nothing while photo_marking is off.
+            <Link to={`/q/${form.questionId}/photo`} className="btn btn-secondary btn-block"><Icon name="camera" /> أو صوّر حلّك ونقرأه لك</Link>
+          )}
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--space-3)' }}>
             {form.steps.map((s) => {
               const a = answers[s.order];
