@@ -53,8 +53,10 @@ The format is the same for every subject. What the computer can prove differs:
 | Subject | Automatic check |
 |---|---|
 | Maths | every algebraic step and the final answer (SymPy) |
-| Physics | the maths, plus units and dimensions (`units` check, `quantity` answers) |
-| Chemistry | the maths, plus balanced equations (`balanced` check) |
+| Physics | the maths, plus units and dimensions (`units`, `dimensions` checks; `quantity` answers in a stated unit) |
+| Chemistry | the maths, plus balanced equations with charges, molar mass, stoichiometry and limiting reagent (`balanced`, `molar_mass`, `stoich`, `approx`; `chem_equation` answers) |
+
+Science answers are rounded in the books, so number comparisons allow 0.5% in the pipeline and 2% in the student's self-check. Long sets can be split: `run.py prompt <paper> --solver A --chapters 1,2,3`, then `run.py wrap <paper> --solver A --model <model> part1.json part2.json`.
 | Biology, languages, Islamic studies | none: two solvers must agree (`text`/`choice` answers), and all of these go to Zaid's queue until a better check exists |
 
 ## Files
@@ -62,7 +64,7 @@ The format is the same for every subject. What the computer can prove differs:
 - `run.py`: the command line.
 - `wz_pipeline/cas.py`: parsing and equivalence (symbolic first, numeric sampling as a labelled fallback).
 - `wz_pipeline/checks.py`: step checks, the CAS's own answer (`cas_task`), final-answer comparison.
-- `wz_pipeline/science.py`: units and balanced equations.
+- `wz_pipeline/science.py`: units, dimensions, balancing, molar mass, stoichiometry, rounded numbers.
 - `wz_pipeline/report.py`, `rubric.py`, `schema.py`, `providers.py`, `text.py` (digits and banned words).
 - `wz_pipeline/prompts/`: extraction, solver A, solver B, the shared output format.
 

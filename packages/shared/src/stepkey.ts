@@ -21,6 +21,10 @@ export interface ExprKey {
   points: Record<string, number>[];
   values: KeyValue[];
   sympy?: string;
+  /** Science: the relative difference allowed, because the books round answers (e.g. 0.01 = 1%). */
+  tol?: number;
+  /** Science: the unit the student writes the number in (e.g. "uF"); shown, not parsed. */
+  unit?: string;
 }
 
 export type IntervalEnd = number | 'inf' | '-inf';
@@ -36,6 +40,7 @@ export interface ListKey {
   kind: 'set' | 'tuple';
   items: StepKey[];
   sympy?: string;
+  unit?: string;
 }
 
 /** Prose only: the student ticks the step against the stored solution. */
@@ -58,6 +63,8 @@ export const StepKeySchema: v.GenericSchema<StepKey> = v.variant('kind', [
     points: v.array(v.record(v.string(), num)),
     values: v.pipe(v.array(value), v.minLength(1)),
     sympy: v.optional(v.string()),
+    tol: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(0.05))),
+    unit: v.optional(v.string()),
   }),
   v.object({
     kind: v.literal('interval'),
@@ -68,6 +75,7 @@ export const StepKeySchema: v.GenericSchema<StepKey> = v.variant('kind', [
     kind: v.picklist(['set', 'tuple']),
     items: v.pipe(v.array(v.lazy(() => StepKeySchema)), v.minLength(1)),
     sympy: v.optional(v.string()),
+    unit: v.optional(v.string()),
   }),
   v.object({ kind: v.literal('none'), sympy: v.optional(v.string()), error: v.optional(v.string()) }),
 ]) as v.GenericSchema<StepKey>;

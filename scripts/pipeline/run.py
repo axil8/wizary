@@ -4,6 +4,9 @@
   python3 scripts/pipeline/run.py content/pipeline/g12-math          check every paper under a folder
   python3 scripts/pipeline/run.py content/pipeline/g12-math/2025-r1  check one paper
   python3 scripts/pipeline/run.py prompt <paper dir> --solver A      print the prompt for a $0 Claude Code run
+  python3 scripts/pipeline/run.py prompt <paper dir> --solver B --chapters 1,2   only some chapters (split a long set)
+  python3 scripts/pipeline/run.py wrap <paper dir> --solver A --model M part1.json part2.json
+                                                                     join a solver's answers into solutions/A.json
   python3 scripts/pipeline/run.py solve <paper dir> --solver B --yes-spend   (API; needs Zaid's yes)
 
 A paper folder holds questions.json and solutions/A.json, solutions/B.json. Checking writes
@@ -84,17 +87,38 @@ def summarise(folder: Path, reps: list[dict]) -> None:
 
 
 def main(argv: list[str]) -> int:
-    if argv and argv[0] in ("prompt", "solve"):
+    if argv and argv[0] in ("prompt", "solve", "wrap"):
         ap = argparse.ArgumentParser(prog=f"run.py {argv[0]}")
         ap.add_argument("folder", type=Path)
         ap.add_argument("--solver", choices=["A", "B"], required=True)
         ap.add_argument("--model")
+        ap.add_argument("--chapters", help="prompt: only these chapters, e.g. 1,2,3")
         ap.add_argument("--yes-spend", action="store_true")
+        ap.add_argument("parts", nargs="*", type=Path, help="wrap: JSON answers {\"solutions\": {...}} to join")
         a = ap.parse_args(argv[1:])
         q = load(a.folder / "questions.json")
         if q is None:
             print("no questions.json", file=sys.stderr)
             return 1
+        if a.chapters:
+            keep = {int(c) for c in a.chapters.split(",")}
+            q = {**q, "questions": [x for x in q["questions"] if x.get("chapter") in keep]}
+        if argv[0] == "wrap":
+            if not a.model or not a.parts:
+                print("wrap needs --model and at least one part", file=sys.stderr)
+                return 1
+            sols: dict = {}
+            for part in a.parts:
+                doc = load(part) or {}
+                sols.update(doc.get("solutions", doc))
+            order = [x["id"] for x in q["questions"]]
+            missing = [i for i in order if i not in sols]
+            if missing:
+                print(f"missing answers: {', '.join(missing)}", file=sys.stderr)
+            (a.folder / "solutions").mkdir(exist_ok=True)
+            dump(a.folder / "solutions" / f"{a.solver}.json",
+                 providers.wrap({i: sols[i] for i in order if i in sols}, q, a.solver, a.model))
+            return 1 if missing else 0
         if argv[0] == "prompt":
             print(providers.system_prompt(a.solver))
             print("---\n" + providers.user_prompt(q))

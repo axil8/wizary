@@ -44,6 +44,14 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z8 — grade-12 physics and chemistry practice sets (2026-12-06)
+
+- 41 physics questions (8 chapters) and 42 chemistry questions (7 chapters), our own, labelled «نموذج تجريبي». Each has worked steps with a mark split, a checkable result per step, three hints and "why" notes.
+- Two AI solvers answered each set without seeing each other: their final answers agree on 41 of 41 (physics) and 42 of 42 (chemistry), and the computer check agrees with 40 of 40 computable answers in each.
+- New computer checks: units and dimensions (physics), balanced equations with charges, molar mass, amounts through the equation and the limiting reagent (chemistry). Rounded answers are accepted within 2% in the student's self-check.
+- Loaded into the local review queue only, nothing published: physics 4 spot checks, chemistry 5 flagged (a step with no checkable result) + 7 spot checks. The rest wait for "approve the rest". Loading on the live site needs Zaid's yes.
+- Limits: the questions and the computer's formulas are both ours, so the check proves arithmetic and units, not that the physics was set up right; the two solvers agreeing is the independent part. The chapter lists follow our reading of the books and should be checked against the current edition.
+
 ## Z7 — similar questions and the mistakes notebook (2026-12-05)
 
 - When a student loses marks, they can say which step went wrong, and the app offers a similar question straight away: first the same question with other numbers, then another from the same topic.

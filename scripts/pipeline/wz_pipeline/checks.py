@@ -16,6 +16,10 @@ A step check is a claim a solver makes inside a step, written so SymPy can test 
   {"type": "equation_equiv", "lhs": "y - 3 = 2*(x - 2)", "rhs": "y = 2*x - 1"}
   {"type": "units", "expr": "2*kg * 3*m/s**2", "result": "6*N"}              (physics, science.py)
   {"type": "balanced", "equation": "2H2 + O2 -> 2H2O"}                      (chemistry, science.py)
+  {"type": "dimensions", "formula": "Q = C*V", "units": {"Q": "C", "C": "F", "V": "V"}}   (physics)
+  {"type": "molar_mass", "formula": "H2SO4", "result": "98"}                (chemistry)
+  {"type": "stoich", "equation": "...", "given": {"H2": "4*g"}, "find": "H2O", "unit": "g", "result": "36*g"}
+  {"type": "approx", "expr": "-log(2*10**-3, 10)", "result": "2.70"}       (a rounded number)
 
 A cas_task is the same shape without the answer: the CAS computes it from the question alone.
 """
@@ -25,7 +29,7 @@ from typing import Any
 
 import sympy as sp
 
-from . import cas
+from . import cas, science
 from .cas import P, Result, local_names
 
 
@@ -34,8 +38,9 @@ def _var(name: str | None, names: dict[str, Any]) -> sp.Symbol:
 
 
 def _solve_set(equation: str, var: str | None, domain: str, names: dict[str, Any]) -> list[sp.Basic]:
-    expr = cas.parse_equation(equation, names)
     v = _var(var, names)
+    names = {**names, v.name: v}  # an unknown named A or Z is the same symbol in the equation
+    expr = cas.parse_equation(equation, names)
     dom = sp.S.Complexes if domain == "complex" else sp.S.Reals
     if domain == "complex":
         v = sp.Symbol(v.name)
@@ -112,11 +117,19 @@ def run_check(check: dict[str, Any]) -> Result:
         if t == "ode":
             return _check_ode(check["ode"], check["solution"], names)
         if t == "units":
-            from .science import quantities_equal
-            return quantities_equal(check["expr"], check["result"])
+            return science.quantities_equal(str(check["expr"]), str(check["result"]), check.get("tol", science.TOL))
+        if t == "dimensions":
+            return science.dimensions(check["formula"], check["units"])
         if t == "balanced":
-            from .science import balanced
-            return balanced(check["equation"])
+            return science.balanced(check["equation"])
+        if t == "molar_mass":
+            return science.check_molar_mass(check)
+        if t == "stoich":
+            return science.check_stoich(check)
+        if t == "approx":
+            return science.approx(str(check["expr"]), str(check["result"]), check.get("tol", science.TOL))
+        if t == "approx_chain":
+            return science.approx_chain([str(e) for e in check["exprs"]], check.get("tol", science.TOL))
         if t == "note":
             return Result(None, "skipped", "prose step, nothing to compute")
         return Result(None, "skipped", f"unknown check type {t!r}")
@@ -142,6 +155,9 @@ def _check_ode(ode: str, solution: str, names: dict[str, Any]) -> Result:
 
 def solve_task(task: dict[str, Any]) -> dict[str, Any]:
     """Compute the answer to a question from its cas_task alone. Returns a `final` object."""
+    sci = science.solve_task(task)
+    if sci is not None:
+        return sci
     names = local_names()
     t = task["type"]
     if t == "solve":
@@ -212,6 +228,8 @@ def compare_finals(a: dict[str, Any] | None, b: dict[str, Any] | None, ode: str 
         va = a if ka == "set" else {"kind": "set", "values": [a["value"]]}
         vb = b if kb == "set" else {"kind": "set", "values": [b["value"]]}
         return cas.sets_equal(va["values"], vb["values"], names)
+    if {ka, kb} == {"value", "quantity"}:  # a pure number written either way
+        return science.quantities_equal(science.qvalue(a), science.qvalue(b))
     if ka != kb:
         if {ka, kb} <= {"interval", "set"}:
             pass
@@ -244,8 +262,9 @@ def compare_finals(a: dict[str, Any] | None, b: dict[str, Any] | None, ode: str 
             return Result(True, "ode", "both satisfy the ODE")
         return Result(False, "ode", f"A: {ra.note or 'ok'}; B: {rb.note or 'ok'}")
     if ka == "quantity":
-        from .science import quantities_equal
-        return quantities_equal(a["value"], b["value"])
+        return science.quantities_equal(science.qvalue(a), science.qvalue(b))
+    if ka == "chem_equation":
+        return science.same_reaction(a["value"], b["value"])
     if ka in ("choice", "text"):
         same = str(a.get("value", "")).strip() == str(b.get("value", "")).strip()
         return Result(same, "text", "" if same else f"{a.get('value')} vs {b.get('value')}")
