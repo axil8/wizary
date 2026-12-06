@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ApiError } from '@wizary/shared';
+import { OfflineHttpError, offlineAnswer, remember } from '../modules/paper/answer';
 
 export class ApiErr extends Error {
   constructor(public status: number, public code: string, public retryAfterSec?: number, public detail?: string) {
@@ -18,10 +19,19 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   try {
     res = await fetch(path, { method: init.method ?? (body ? 'POST' : 'GET'), headers, body, credentials: 'same-origin' });
   } catch {
+    // No network: answer from the subjects saved on this phone when we can (airplane mode, Z13).
+    let local: unknown;
+    try {
+      local = await offlineAnswer(path, init);
+    } catch (e) {
+      if (e instanceof OfflineHttpError) throw new ApiErr(e.status, e.code, undefined, e.detail);
+    }
+    if (local !== undefined) return local as T;
     throw new ApiErr(0, 'network');
   }
   const json = (await res.json().catch(() => null)) as (T & Partial<ApiError>) | null;
   if (!res.ok) throw new ApiErr(res.status, json?.code ?? 'http_' + res.status, json?.retryAfterSec, json?.error);
+  remember(path, json, init.body);
   return json as T;
 }
 
