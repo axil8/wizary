@@ -9,6 +9,7 @@ import { secret } from '../env';
 import { fail } from '../lib/http';
 import { decryptText, randomToken, sha256Hex } from '../lib/crypto';
 import { isEntitled } from '../lib/access';
+import { examOpenWhere } from '../lib/bank';
 import { getCaller, ipHash } from '../lib/caller';
 import { bump, windowStart } from '../lib/ratelimit';
 import { PaymentsNotConfigured } from '../lib/wayl';
@@ -33,14 +34,14 @@ passes.post('/passes', vValidator('json', BuySchema, (r) => { if (!r.success) fa
   let target: PassTarget;
   let label: string;
   if (body.kind === 'subject') {
-    const e = await c.env.DB.prepare('SELECT id, stage, branch, name_ar, live FROM exam_subject WHERE id = ?1')
+    const e = await c.env.DB.prepare(`SELECT id, stage, branch, name_ar, ${examOpenWhere('exam_subject')} AS live FROM exam_subject WHERE id = ?1`)
       .bind(body.examSubjectId)
       .first<{ id: string; stage: 6 | 9 | 12; branch: 'general' | 'scientific' | 'literary'; name_ar: string; live: number }>();
     if (!e || !e.live) fail(404, 'subject_not_found');
     target = { kind: 'subject', stage: e.stage, branch: e.branch, examSubjectId: e.id };
     label = e.id;
   } else {
-    const live = await c.env.DB.prepare('SELECT COUNT(*) AS n FROM exam_subject WHERE stage = ?1 AND branch = ?2 AND live = 1')
+    const live = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM exam_subject e WHERE e.stage = ?1 AND e.branch = ?2 AND ${examOpenWhere('e')}`)
       .bind(body.stage, body.branch)
       .first<{ n: number }>();
     if (!live?.n) fail(404, 'subject_not_found');

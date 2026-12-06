@@ -23,6 +23,7 @@ beforeAll(async () => {
   // A short-answer subject and a multiple-choice question, so every mode is covered.
   const now = Date.UTC(2026, 11, 5);
   await env.DB.batch([
+    env.DB.prepare("UPDATE exam_subject SET live = 1 WHERE id = 'g9-biology'"), // subject switch on (ZF)
     env.DB.prepare("INSERT INTO topic (id, exam_subject_id, chapter_no, chapter_name, name, sort) VALUES ('t-bio', 'g9-biology', 1, 'الخلية', 'الخلية', 1)"),
     env.DB.prepare(`INSERT INTO question (id, topic_id, text_md, marks, difficulty, status, source_kind, created_at, updated_at) VALUES ('bio-1', 't-bio', 'علّل: تُسمّى الميتوكوندريا بيت الطاقة.', 3, 1, 'draft-sample', 'sample', ${now}, ${now})`),
     env.DB.prepare("INSERT INTO solution_step (question_id, ord, text_md, marks, accept_md) VALUES ('bio-1', 1, 'لأنها تنتج الطاقة', 1, 'ذكر إنتاج الطاقة'), ('bio-1', 2, 'على شكل ATP', 1, NULL), ('bio-1', 3, 'بالتنفس الخلوي', 1, NULL)"),

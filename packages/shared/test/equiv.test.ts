@@ -147,3 +147,20 @@ describe('labels students add', () => {
     expect(checkAnswer('11 سم', keyFrom('10'))).toBe('wrong');
   });
 });
+
+describe('science keys: rounded answers and units', () => {
+  // What the pipeline stores for "C = 10/3 μF" (rubric.py: tol 2%, unit uF).
+  const key: StepKey = { kind: 'expr', vars: [], points: [{}], values: [[10 / 3, 0]], tol: 0.02, unit: 'uF' };
+  it.each(['3.33', '3.3', '10/3', '3.33 μF', '3.33 uF', '3.333μF'])('%s is right', (s) => {
+    expect(checkAnswer(s, key)).toBe('match');
+  });
+  it.each(['3.0', '33.3', '3.33 × 10^-6', '0.3'])('%s is wrong', (s) => {
+    expect(checkAnswer(s, key)).toBe('wrong');
+  });
+  it('a maths key with no tol still needs the exact value', () => {
+    expect(checkAnswer('3.33', keyFrom('10/3'))).toBe('wrong');
+  });
+  it('the schema keeps tol and unit', () => {
+    expect(parseStepKey(JSON.stringify(key))).toMatchObject({ tol: 0.02, unit: 'uF' });
+  });
+});

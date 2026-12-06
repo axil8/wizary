@@ -1,0 +1,58 @@
+[
+  {
+    "id": "g12phy-c1-capacitors",
+    "chapter_no": 1,
+    "chapter_name": "المتسعات",
+    "name": "السعة والشحنة وربط المتسعات والطاقة المختزنة",
+    "sort": 1
+  },
+  {
+    "id": "g12phy-c2-induction",
+    "chapter_no": 2,
+    "chapter_name": "الحث الكهرومغناطيسي",
+    "name": "القوة الدافعة المحتثة والحث الذاتي",
+    "sort": 2
+  },
+  {
+    "id": "g12phy-c3-ac",
+    "chapter_no": 3,
+    "chapter_name": "التيار المتناوب",
+    "name": "الرادة والممانعة والرنين",
+    "sort": 3
+  },
+  {
+    "id": "g12phy-c4-emwaves",
+    "chapter_no": 4,
+    "chapter_name": "الموجات الكهرومغناطيسية",
+    "name": "التردد والطول الموجي ودائرة الاهتزاز",
+    "sort": 4
+  },
+  {
+    "id": "g12phy-c5-optics",
+    "chapter_no": 5,
+    "chapter_name": "البصريات الفيزيائية",
+    "name": "التداخل والحيود والاستقطاب",
+    "sort": 5
+  },
+  {
+    "id": "g12phy-c6-modern",
+    "chapter_no": 6,
+    "chapter_name": "الفيزياء الحديثة",
+    "name": "الفوتون والظاهرة الكهروضوئية وموجات دي برولي",
+    "sort": 6
+  },
+  {
+    "id": "g12phy-c7-electronics",
+    "chapter_no": 7,
+    "chapter_name": "الالكترونيات",
+    "name": "الترانزستور والتكبير",
+    "sort": 7
+  },
+  {
+    "id": "g12phy-c8-nuclear",
+    "chapter_no": 8,
+    "chapter_name": "الفيزياء النووية",
+    "name": "عمر النصف وطاقة الربط",
+    "sort": 8
+  }
+]

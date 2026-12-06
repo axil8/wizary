@@ -1,0 +1,6443 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-chemistry",
+    "kind": "sample",
+    "subject": "chemistry",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 chemistry practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-12 scientific chemistry paper, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for balancing, stoichiometry, units and arithmetic; Zaid reviews before anything is shown. Chapter list follows our reading of the grade-12 scientific chemistry book and should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12chem-c1-thermo-1",
+      "number": "ف1 س1",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "5225*J",
+          "unit": "J"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5225.0,
+              0.0
+            ]
+          ],
+          "sympy": "5225*J",
+          "tol": 0.02,
+          "unit": "J"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $q = m \\times c \\times \\Delta T$",
+          "accept": "كتابة قانون كمية الحرارة بأي صيغة مكافئة.",
+          "key": {
+            "kind": "none",
+            "sympy": "q = m*c*DeltaT"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\Delta T = 45 - 20 = 25\\,^\\circ C$",
+          "accept": "حساب فرق درجات الحرارة 25 درجة سيليزية (أو 25 كلفن).",
+          "key": {
+            "sympy": "25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                25.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "K"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$q = 50\\,g \\times 4.18\\,J/(g\\cdot ^\\circ C) \\times 25\\,^\\circ C = 5225\\,J$",
+          "accept": "التعويض الصحيح والناتج 5225 J (أو 5.225 kJ).",
+          "key": {
+            "sympy": "5225",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5225.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J"
+          }
+        }
+      ],
+      "hints": [
+        "ما القانون الذي يربط كمية الحرارة بالكتلة والحرارة النوعية وتغير درجة الحرارة؟",
+        "احسب أولاً التغير في درجة الحرارة من الدرجة الابتدائية والنهائية.",
+        "اضرب الكتلة في الحرارة النوعية في فرق درجات الحرارة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "استعمال درجة الحرارة النهائية 45 بدل الفرق 25.",
+          "why": "القانون يحتاج التغير في درجة الحرارة لا قيمتها النهائية، فيخرج الناتج خاطئاً."
+        },
+        {
+          "step": 3,
+          "error": "تحويل الدرجات إلى كلفن ثم استعمال 318 بدل الفرق.",
+          "why": "الفرق بالكلفن يساوي الفرق بالسيليزي (25)، أما قيمة 318 نفسها فليست تغيراً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c1-thermo-2",
+      "number": "ف1 س2",
+      "marks": 5,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "A's marked steps [3] have no key, so the self-check can't mark them"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "-110.5*kJ",
+          "unit": "kJ"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              -110.5,
+              0.0
+            ]
+          ],
+          "sympy": "-110.5*kJ",
+          "tol": 0.02,
+          "unit": "kJ"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نترك المعادلة الأولى كما هي: $C(s) + O_2(g) \\rightarrow CO_2(g) \\quad \\Delta H_1 = -393.5\\,kJ$",
+          "accept": "إبقاء المعادلة الأولى كما هي مع قيمتها.",
+          "key": {
+            "sympy": "-393.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -393.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "نعكس المعادلة الثانية فتتغير إشارة $\\Delta H$: $CO_2(g) \\rightarrow CO(g) + \\tfrac{1}{2}O_2(g) \\quad \\Delta H_2 = +283\\,kJ$",
+          "accept": "عكس المعادلة الثانية مع تغيير إشارة ΔH إلى +283 kJ.",
+          "key": {
+            "sympy": "283",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                283.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "بالجمع (يحذف $CO_2$ ويبقى $\\tfrac{1}{2}O_2$): $C(s) + \\tfrac{1}{2}O_2(g) \\rightarrow CO(g)$",
+          "accept": "جمع المعادلتين والحصول على معادلة التفاعل المطلوب.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\Delta H = \\Delta H_1 + \\Delta H_2 = -393.5 + 283 = -110.5\\,kJ$",
+          "accept": "الناتج -110.5 kJ.",
+          "key": {
+            "sympy": "-110.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -110.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        }
+      ],
+      "hints": [
+        "قارن موقع CO في المعادلة المطلوبة بموقعه في المعادلة الثانية.",
+        "CO ناتج في المطلوب ومتفاعل في الثانية، فماذا تفعل بالمعادلة الثانية؟",
+        "اعكس المعادلة الثانية مع تغيير إشارة ΔH ثم اجمعها مع الأولى."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عكس المعادلة دون تغيير إشارة ΔH.",
+          "why": "عكس التفاعل يعكس إشارة التغير في المحتوى الحراري، فيخرج الجواب -676.5 بدل -110.5."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c1-thermo-3",
+      "number": "ف1 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "-890.3*kJ",
+          "unit": "kJ"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              -890.3,
+              0.0
+            ]
+          ],
+          "sympy": "-890.3*kJ",
+          "tol": 0.02,
+          "unit": "kJ"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\Delta H^\\circ_r = \\sum n\\Delta H^\\circ_f(\\text{النواتج}) - \\sum n\\Delta H^\\circ_f(\\text{المتفاعلات})$",
+          "accept": "كتابة قانون حرارة التفاعل من حرارات التكوين.",
+          "key": {
+            "kind": "none",
+            "sympy": "DeltaH = Sum_products - Sum_reactants"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\sum \\Delta H^\\circ_f(\\text{النواتج}) = (-393.5) + 2(-285.8) = -965.1\\,kJ$",
+          "accept": "مجموع حرارات تكوين النواتج -965.1 kJ مع ضرب الماء في 2.",
+          "key": {
+            "sympy": "-965.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -965.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\sum \\Delta H^\\circ_f(\\text{المتفاعلات}) = (-74.8) + 2(0) = -74.8\\,kJ$ (حرارة تكوين $O_2$ تساوي صفراً)",
+          "accept": "مجموع المتفاعلات -74.8 kJ مع اعتبار حرارة تكوين O2 صفراً.",
+          "key": {
+            "sympy": "-74.8",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -74.8,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$\\Delta H^\\circ_r = -965.1 - (-74.8) = -890.3\\,kJ$",
+          "accept": "الناتج -890.3 kJ.",
+          "key": {
+            "sympy": "-890.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -890.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر القانون الذي يحسب حرارة التفاعل من حرارات التكوين القياسية.",
+        "لا تنسَ معاملات المعادلة، وما حرارة تكوين العنصر في حالته القياسية؟",
+        "اطرح مجموع حرارات تكوين المتفاعلات من مجموع حرارات تكوين النواتج بعد ضرب كل منها بمعامله."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عدم ضرب حرارة تكوين الماء في المعامل 2.",
+          "why": "حرارة التكوين لكل مول، والمعادلة تنتج 2 مول ماء، فيخرج الجواب -604.5 خطأً."
+        },
+        {
+          "step": 4,
+          "error": "طرح النواتج من المتفاعلات (عكس القانون).",
+          "why": "تنعكس إشارة الناتج فيظهر التفاعل ماصاً للحرارة وهو باعث."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c1-thermo-4",
+      "number": "ف1 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "-32.7*kJ",
+          "unit": "kJ"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              -32.7,
+              0.0
+            ]
+          ],
+          "sympy": "-32.7*kJ",
+          "tol": 0.02,
+          "unit": "kJ"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $\\Delta G = \\Delta H - T\\Delta S$",
+          "accept": "كتابة معادلة كبس.",
+          "key": {
+            "kind": "none",
+            "sympy": "DeltaG = DeltaH - T*DeltaS"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "تحويل $\\Delta S$ إلى kJ: $\\Delta S = -199\\,J/K = -0.199\\,kJ/K$",
+          "accept": "تحويل الإنتروبي إلى -0.199 kJ/K (أو تحويل ΔH إلى -92000 J).",
+          "key": {
+            "sympy": "-0.199",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -0.199,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ/K"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$\\Delta G = -92 - 298 \\times (-0.199) = -92 + 59.302 = -32.7\\,kJ$",
+          "accept": "الناتج -32.7 kJ تقريباً (أو -32698 J).",
+          "key": {
+            "sympy": "-32.7",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -32.7,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        }
+      ],
+      "hints": [
+        "ما المعادلة التي تربط الطاقة الحرة بالمحتوى الحراري والإنتروبي ودرجة الحرارة؟",
+        "انتبه إلى أن وحدة ΔS بالجول ووحدة ΔH بالكيلوجول.",
+        "حوّل ΔS إلى kJ/K ثم عوّض في ΔG = ΔH − TΔS."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "التعويض بـ -199 مباشرة دون تحويل إلى kJ.",
+          "why": "اختلاف الوحدات يعطي ΔG = 59210 وهو خطأ كبير."
+        },
+        {
+          "step": 3,
+          "error": "إهمال إشارة ΔS السالبة.",
+          "why": "سالب في سالب يصبح موجباً، وإهمال ذلك يعطي -151.3 kJ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c1-thermo-5",
+      "number": "ف1 س5",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "1106*K",
+          "unit": "K"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              1106.0,
+              0.0
+            ]
+          ],
+          "sympy": "1106*K",
+          "tol": 0.02,
+          "unit": "K"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "عند بدء التلقائية: $\\Delta G = 0 \\Rightarrow \\Delta H = T\\Delta S \\Rightarrow T = \\dfrac{\\Delta H}{\\Delta S}$",
+          "accept": "جعل ΔG = 0 واشتقاق T = ΔH/ΔS.",
+          "key": {
+            "kind": "none",
+            "sympy": "T = DeltaH/DeltaS"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\Delta H = 178\\,kJ = 178000\\,J$",
+          "accept": "توحيد الوحدات بتحويل ΔH إلى 178000 J (أو ΔS إلى 0.161 kJ/K).",
+          "key": {
+            "sympy": "178000",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                178000.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$T = \\dfrac{178000\\,J}{161\\,J/K} = 1106\\,K$",
+          "accept": "الناتج 1106 K تقريباً (1105.6 K)، وفوقها يصبح التفاعل تلقائياً.",
+          "key": {
+            "sympy": "1106",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1106.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "K"
+          }
+        }
+      ],
+      "hints": [
+        "ماذا تساوي ΔG عند الحد الفاصل بين التلقائي وغير التلقائي؟",
+        "ضع ΔG = 0 في معادلة كبس واستخرج T.",
+        "وحّد وحدتي ΔH و ΔS ثم اقسم ΔH على ΔS."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة 178 على 161 دون تحويل الوحدات.",
+          "why": "ينتج 1.1 K وهو غير منطقي لأن ΔH بالكيلوجول و ΔS بالجول لكل كلفن."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c1-thermo-6",
+      "number": "ف1 س6",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "-198.3*J/K",
+          "unit": "J/K"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              -198.3,
+              0.0
+            ]
+          ],
+          "sympy": "-198.3*J/K",
+          "tol": 0.02,
+          "unit": "J/K"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\Delta S^\\circ_r = \\sum nS^\\circ(\\text{النواتج}) - \\sum nS^\\circ(\\text{المتفاعلات})$",
+          "accept": "كتابة قانون التغير في الإنتروبي القياسي.",
+          "key": {
+            "kind": "none",
+            "sympy": "DeltaS = Sum_products - Sum_reactants"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\sum nS^\\circ(\\text{النواتج}) = 2 \\times 192.5 = 385\\,J/K$",
+          "accept": "مجموع إنتروبي النواتج 385 J/K.",
+          "key": {
+            "sympy": "385",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                385.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J/K"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\sum nS^\\circ(\\text{المتفاعلات}) = 191.5 + 3 \\times 130.6 = 583.3\\,J/K$",
+          "accept": "مجموع إنتروبي المتفاعلات 583.3 J/K.",
+          "key": {
+            "sympy": "583.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                583.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J/K"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\Delta S^\\circ_r = 385 - 583.3 = -198.3\\,J/K$",
+          "accept": "الناتج -198.3 J/K.",
+          "key": {
+            "sympy": "-198.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -198.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J/K"
+          }
+        }
+      ],
+      "hints": [
+        "الإنتروبي القياسي للعناصر لا يساوي صفراً، فكيف تحسب ΔS° للتفاعل؟",
+        "استعمل مجموع النواتج ناقص مجموع المتفاعلات مع المعاملات.",
+        "اضرب إنتروبي NH3 في 2 وإنتروبي H2 في 3 ثم اطرح."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار الإنتروبي القياسي للعناصر N2 و H2 صفراً.",
+          "why": "هذا صحيح لحرارة التكوين فقط، أما الإنتروبي القياسي للعناصر فموجب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c2-equilibrium-1",
+      "number": "ف2 س1",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "49"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              49.0,
+              0.0
+            ]
+          ],
+          "sympy": "49",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$K_c = \\dfrac{[HI]^2}{[H_2][I_2]}$",
+          "accept": "كتابة تعبير ثابت الاتزان مع تربيع تركيز HI.",
+          "key": {
+            "kind": "none",
+            "sympy": "Kc = HI**2/(H2*I2)"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$K_c = \\dfrac{(0.7)^2}{(0.1)(0.1)} = \\dfrac{0.49}{0.01} = 49$",
+          "accept": "الناتج 49.",
+          "key": {
+            "sympy": "49",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                49.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بكتابة تعبير ثابت الاتزان من المعادلة الموزونة.",
+        "معامل HI هو 2، فكيف يظهر ذلك في التعبير؟",
+        "ربّع تركيز HI واقسمه على حاصل ضرب تركيزي H2 و I2."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدم تربيع تركيز HI.",
+          "why": "المعامل في المعادلة يصبح أساً في تعبير Kc، فيخرج الناتج 70 بدل 49."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c2-equilibrium-2",
+      "number": "ف2 س2",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.667*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.667,
+              0.0
+            ]
+          ],
+          "sympy": "0.667*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "جدول الاتزان (التراكيز $mol/L$ لأن الحجم $1\\,L$): البداية $CO = 1,\\ H_2O = 1,\\ CO_2 = 0,\\ H_2 = 0$؛ عند الاتزان $CO = 1-x,\\ H_2O = 1-x,\\ CO_2 = x,\\ H_2 = x$",
+          "accept": "بناء جدول الاتزان بتراكيز 1-x للمتفاعلات و x للنواتج.",
+          "key": {
+            "sympy": "(1 - x, 1 - x, x, x)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [
+                  "x"
+                ],
+                "points": [
+                  {
+                    "x": 0.5
+                  },
+                  {
+                    "x": 1.3
+                  },
+                  {
+                    "x": 2.1
+                  }
+                ],
+                "values": [
+                  [
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    -0.3,
+                    0.0
+                  ],
+                  [
+                    -1.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [
+                  "x"
+                ],
+                "points": [
+                  {
+                    "x": 0.5
+                  },
+                  {
+                    "x": 1.3
+                  },
+                  {
+                    "x": 2.1
+                  }
+                ],
+                "values": [
+                  [
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    -0.3,
+                    0.0
+                  ],
+                  [
+                    -1.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [
+                  "x"
+                ],
+                "points": [
+                  {
+                    "x": 0.5
+                  },
+                  {
+                    "x": 1.3
+                  },
+                  {
+                    "x": 2.1
+                  }
+                ],
+                "values": [
+                  [
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    1.3,
+                    0.0
+                  ],
+                  [
+                    2.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [
+                  "x"
+                ],
+                "points": [
+                  {
+                    "x": 0.5
+                  },
+                  {
+                    "x": 1.3
+                  },
+                  {
+                    "x": 2.1
+                  }
+                ],
+                "values": [
+                  [
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    1.3,
+                    0.0
+                  ],
+                  [
+                    2.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$K_c = \\dfrac{[CO_2][H_2]}{[CO][H_2O]} = \\dfrac{x^2}{(1-x)^2} = 4$",
+          "accept": "كتابة تعبير Kc والتعويض بالمجاهيل ومساواته بـ 4.",
+          "key": {
+            "kind": "none",
+            "sympy": "x**2/(1 - x)**2 = 4"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "بأخذ الجذر: $\\dfrac{x}{1-x} = 2$",
+          "accept": "أخذ الجذر التربيعي للطرفين (الجذر الموجب).",
+          "key": {
+            "kind": "none",
+            "sympy": "x/(1 - x) = 2"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$x = 2 - 2x \\Rightarrow 3x = 2 \\Rightarrow x = 0.667\\,M$",
+          "accept": "x = 0.667 (أو 2/3)، ورفض الجذر x = 2 لأنه أكبر من التركيز الابتدائي.",
+          "key": {
+            "sympy": "0.667",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.667,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$[CO_2] = x = 0.667\\,mol/L$",
+          "accept": "تركيز CO2 عند الاتزان 0.667 M.",
+          "key": {
+            "sympy": "0.667",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.667,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "نظّم التراكيز في جدول: البداية، التغير، الاتزان.",
+        "افرض أن ما يتفاعل من CO هو x وعوّض في تعبير Kc.",
+        "الطرفان مربعان كاملان، فخذ الجذر التربيعي لتحصل على معادلة خطية."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "قبول الجذر x = 2.",
+          "why": "لا يمكن أن يتفاعل أكثر من 1 mol، فتركيز المتفاعل يصبح سالباً."
+        },
+        {
+          "step": 2,
+          "error": "كتابة المقام (1-x) بدل (1-x)^2.",
+          "why": "المقام حاصل ضرب تركيزين كل منهما 1-x، فتختل المعادلة والناتج."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c2-equilibrium-3",
+      "number": "ف2 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2.97*10**(-4)"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.000297,
+              0.0
+            ]
+          ],
+          "sympy": "2.97*10**(-4)",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $K_p = K_c (RT)^{\\Delta n}$",
+          "accept": "كتابة العلاقة بين Kp و Kc.",
+          "key": {
+            "kind": "none",
+            "sympy": "Kp = Kc*(R*T)**Dn"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\Delta n = 2 - (1 + 3) = -2$",
+          "accept": "Δn = -2 (مولات الغاز الناتجة ناقص المتفاعلة).",
+          "key": {
+            "sympy": "-2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$RT = 0.082 \\times 500 = 41$",
+          "accept": "حاصل RT = 41.",
+          "key": {
+            "sympy": "41",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                41.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$K_p = 0.5 \\times (41)^{-2} = \\dfrac{0.5}{1681} = 2.97\\times10^{-4}$",
+          "accept": "الناتج 2.97×10^-4 تقريباً.",
+          "key": {
+            "sympy": "2.97*10**(-4)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.000297,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "ما العلاقة التي تربط Kp بـ Kc؟",
+        "احسب Δn من معاملات الغازات فقط: النواتج ناقص المتفاعلات.",
+        "عوّض Δn = -2 فيصبح Kp = Kc ÷ (RT)^2."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "حساب Δn = +2 (المتفاعلات ناقص النواتج).",
+          "why": "Δn تساوي مولات النواتج الغازية ناقص المتفاعلة، والعكس يعطي 840.5 بدل 2.97×10^-4."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c2-equilibrium-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "40"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              40.0,
+              0.0
+            ]
+          ],
+          "sympy": "40",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$K_c = \\dfrac{[SO_3]^2}{[SO_2]^2[O_2]}$",
+          "accept": "كتابة تعبير ثابت الاتزان مع الأسس الصحيحة.",
+          "key": {
+            "kind": "none",
+            "sympy": "Kc = SO3**2/(SO2**2*O2)"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$K_c = \\dfrac{(0.4)^2}{(0.2)^2(0.1)} = \\dfrac{0.16}{0.004} = 40$",
+          "accept": "الناتج 40.",
+          "key": {
+            "sympy": "40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                40.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "اكتب تعبير ثابت الاتزان من المعادلة الموزونة.",
+        "معاملات SO2 و SO3 تساوي 2، فتظهر أُساً في التعبير.",
+        "ربّع تركيز SO3 واقسمه على مربع تركيز SO2 مضروباً في تركيز O2."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إهمال تربيع تركيزي SO2 و SO3.",
+          "why": "المعاملات تصبح أسساً، وإهمالها يعطي 20 بدل 40."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c2-equilibrium-5",
+      "number": "ف2 س5",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.267"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.267,
+              0.0
+            ]
+          ],
+          "sympy": "0.267",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "التراكيز عند الاتزان (الحجم $1\\,L$): $[PCl_5] = 1 - 0.4 = 0.6\\,M$",
+          "accept": "تركيز PCl5 المتبقي 0.6 M.",
+          "key": {
+            "sympy": "0.6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.6,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$[PCl_3] = [Cl_2] = 0.4\\,M$ (من نسب المولات 1:1:1)",
+          "accept": "تركيز كل من PCl3 و Cl2 يساوي 0.4 M.",
+          "key": {
+            "sympy": "0.4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$K_c = \\dfrac{[PCl_3][Cl_2]}{[PCl_5]}$",
+          "accept": "كتابة تعبير ثابت الاتزان.",
+          "key": {
+            "kind": "none",
+            "sympy": "Kc = PCl3*Cl2/PCl5"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$K_c = \\dfrac{0.4 \\times 0.4}{0.6} = \\dfrac{0.16}{0.6} = 0.267$",
+          "accept": "الناتج 0.267 (أو 4/15).",
+          "key": {
+            "sympy": "0.267",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.267,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "ما الذي يتبقى من PCl5 بعد تفكك 0.4 mol منه؟",
+        "كل مول يتفكك من PCl5 يعطي مولاً من PCl3 ومولاً من Cl2.",
+        "احسب التراكيز عند الاتزان ثم عوّض في تعبير Kc."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "التعويض بالتركيز الابتدائي 1 M لـ PCl5.",
+          "why": "يجب استعمال تراكيز الاتزان، فيخرج 0.16 بدل 0.267."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-1",
+      "number": "ف3 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              2.0,
+              0.0
+            ]
+          ],
+          "sympy": "2",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$HCl$ حامض قوي يتأين تاماً: $[H_3O^+] = 0.01\\,M = 10^{-2}\\,M$",
+          "accept": "تركيز أيون الهيدرونيوم يساوي تركيز الحامض 0.01 M.",
+          "key": {
+            "sympy": "0.01",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.01,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$pH = -\\log[H_3O^+] = -\\log 10^{-2} = 2$",
+          "accept": "الناتج pH = 2.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "هل HCl حامض قوي أم ضعيف؟",
+        "تأين الحامض القوي تام، فتركيز أيون الهيدرونيوم يساوي تركيز الحامض.",
+        "طبّق pH = -log[H3O+]."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة pH = -2 بإهمال الإشارة السالبة في القانون.",
+          "why": "pH تساوي سالب اللوغاريتم، فلوغاريتم 0.01 سالب والناتج موجب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-2",
+      "number": "ف3 س2",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "12.7"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              12.7,
+              0.0
+            ]
+          ],
+          "sympy": "12.7",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$NaOH$ قاعدة قوية: $[OH^-] = 0.05\\,M$",
+          "accept": "تركيز أيون الهيدروكسيد يساوي تركيز القاعدة 0.05 M.",
+          "key": {
+            "sympy": "0.05",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.05,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$pOH = -\\log[OH^-] = -\\log(0.05) = 1.3$",
+          "accept": "pOH = 1.3.",
+          "key": {
+            "sympy": "1.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$pH = 14 - pOH = 14 - 1.3 = 12.7$",
+          "accept": "الناتج pH = 12.7 (أو بحساب [H3O+] = Kw/[OH-] = 2×10^-13).",
+          "key": {
+            "sympy": "12.7",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                12.7,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "في محلول قاعدي احسب أولاً تركيز أيون الهيدروكسيد.",
+        "احسب pOH ثم اربطه بـ pH عند 25 درجة.",
+        "استعمل pH + pOH = 14."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "التوقف عند 1.3 واعتبارها pH.",
+          "why": "1.3 هي pOH، والمحلول قاعدي فلا يمكن أن تكون pH أقل من 7."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-3",
+      "number": "ف3 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2.87"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              2.87,
+              0.0
+            ]
+          ],
+          "sympy": "2.87",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$CH_3COOH$ حامض ضعيف: $[H_3O^+] = \\sqrt{K_a \\times C_a}$",
+          "accept": "كتابة قانون تركيز الهيدرونيوم للحامض الضعيف (أو جدول الاتزان مع إهمال x أمام 0.1).",
+          "key": {
+            "kind": "none",
+            "sympy": "H = sqrt(Ka*Ca)"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$[H_3O^+] = \\sqrt{1.8\\times10^{-5} \\times 0.1} = \\sqrt{1.8\\times10^{-6}}$",
+          "accept": "التعويض الصحيح تحت الجذر.",
+          "key": {
+            "sympy": "sqrt(1.8*10**(-6))",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0013416408,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$[H_3O^+] = 1.34\\times10^{-3}\\,M$",
+          "accept": "تركيز الهيدرونيوم 1.34×10^-3 M.",
+          "key": {
+            "sympy": "0.00134",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.00134,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$pH = -\\log(1.34\\times10^{-3}) = 2.87$",
+          "accept": "الناتج pH = 2.87.",
+          "key": {
+            "sympy": "2.87",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.87,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "حامض الخليك ضعيف، فلا يتأين تاماً.",
+        "تركيز الهيدرونيوم في الحامض الضعيف يحسب من Ka والتركيز.",
+        "[H3O+] يساوي جذر حاصل ضرب Ka في تركيز الحامض، ثم خذ سالب اللوغاريتم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "معاملة الحامض كقوي واعتبار [H3O+] = 0.1.",
+          "why": "الحامض الضعيف يتأين جزئياً، فيخرج pH = 1 خطأً."
+        },
+        {
+          "step": 3,
+          "error": "نسيان أخذ الجذر التربيعي.",
+          "why": "يصبح الناتج 1.8×10^-6 وتكون pH = 5.74 خطأً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-4",
+      "number": "ف3 س4",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "5.05"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5.05,
+              0.0
+            ]
+          ],
+          "sympy": "5.05",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "قانون المحلول المنظم (حامض ضعيف وملحه): $pH = pK_a + \\log\\dfrac{[\\text{ملح}]}{[\\text{حامض}]}$",
+          "accept": "كتابة معادلة المحلول المنظم (أو [H3O+] = Ka×[حامض]/[ملح]).",
+          "key": {
+            "kind": "none",
+            "sympy": "pH = pKa + log(salt/acid)"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$pK_a = -\\log(1.8\\times10^{-5}) = 4.74$",
+          "accept": "pKa = 4.74 (أو 4.745).",
+          "key": {
+            "sympy": "4.74",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.74,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\log\\dfrac{0.2}{0.1} = \\log 2 = 0.3$",
+          "accept": "لوغاريتم النسبة 0.3.",
+          "key": {
+            "sympy": "0.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$pH = 4.74 + 0.3 = 5.05$",
+          "accept": "الناتج pH = 5.05 تقريباً (5.04 مقبولة بالتقريب).",
+          "key": {
+            "sympy": "5.05",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.05,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "المحلول يحوي حامضاً ضعيفاً وملحه، فما نوعه؟",
+        "استعمل علاقة المحلول المنظم التي تربط pH بـ pKa ونسبة الملح إلى الحامض.",
+        "احسب pKa ثم أضف لوغاريتم نسبة تركيز الملح إلى تركيز الحامض."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قلب النسبة إلى حامض/ملح.",
+          "why": "تصبح pH = 4.44 خطأً، والملح في البسط لأن زيادة الملح ترفع pH."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-5",
+      "number": "ف3 س5",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "1.69*10**(-10)"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              1.69e-10,
+              0.0
+            ]
+          ],
+          "sympy": "1.69*10**(-10)",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$AgCl(s) \\rightleftharpoons Ag^+(aq) + Cl^-(aq)$، فإن $[Ag^+] = [Cl^-] = s$",
+          "accept": "كتابة معادلة الذوبان الموزونة.",
+          "key": {
+            "sympy": "(1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$K_{sp} = [Ag^+][Cl^-] = s^2$",
+          "accept": "كتابة Ksp = s^2.",
+          "key": {
+            "kind": "none",
+            "sympy": "Ksp = s**2"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$K_{sp} = (1.3\\times10^{-5})^2 = 1.69\\times10^{-10}$",
+          "accept": "الناتج 1.69×10^-10.",
+          "key": {
+            "sympy": "1.69*10**(-10)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.69e-10,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "اكتب معادلة تفكك AgCl في الماء.",
+        "كل مول يذوب يعطي مولاً من Ag+ ومولاً من Cl-.",
+        "Ksp تساوي مربع الذوبانية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تربيع العدد 1.3 فقط وإهمال تربيع الأس (كتابة 1.69×10^-5).",
+          "why": "يجب تربيع الأس أيضاً فيصبح 10^-10."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-6",
+      "number": "ف3 س6",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2*10**(-4)*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.0002,
+              0.0
+            ]
+          ],
+          "sympy": "2*10**(-4)*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$CaF_2(s) \\rightleftharpoons Ca^{2+}(aq) + 2F^-(aq)$، فإن $[Ca^{2+}] = s$ و $[F^-] = 2s$",
+          "accept": "كتابة معادلة الذوبان مع [F-] = 2s.",
+          "key": {
+            "sympy": "(1, 1, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$K_{sp} = [Ca^{2+}][F^-]^2 = s(2s)^2 = 4s^3$",
+          "accept": "كتابة Ksp = 4s^3.",
+          "key": {
+            "kind": "none",
+            "sympy": "4*s**3"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$4s^3 = 3.2\\times10^{-11} \\Rightarrow s^3 = 8\\times10^{-12}$",
+          "accept": "الحصول على s^3 = 8×10^-12.",
+          "key": {
+            "kind": "none",
+            "sympy": "s**3 = 8*10**(-12)"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$s = \\sqrt[3]{8\\times10^{-12}} = 2\\times10^{-4}\\,mol/L$",
+          "accept": "الذوبانية 2×10^-4 mol/L.",
+          "key": {
+            "sympy": "2*10**(-4)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0002,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "اكتب معادلة تفكك CaF2 وانتبه لعدد أيونات الفلوريد.",
+        "إذا كانت الذوبانية s فإن تركيز F- يساوي 2s.",
+        "عوّض في Ksp = s(2s)^2 = 4s^3 ثم خذ الجذر التكعيبي."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة Ksp = s × 2s أو s^3 بدل 4s^3.",
+          "why": "تركيز الفلوريد 2s ويُربّع، فإهمال ذلك يغير الذوبانية."
+        },
+        {
+          "step": 4,
+          "error": "أخذ الجذر التربيعي بدل التكعيبي.",
+          "why": "المجهول مرفوع للأس 3، فالجذر التربيعي يعطي قيمة خاطئة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c3-ionic-7",
+      "number": "ف3 س7",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "5.13"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5.13,
+              0.0
+            ]
+          ],
+          "sympy": "5.13",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$NH_4Cl$ ملح من حامض قوي وقاعدة ضعيفة، يتحلل أيون $NH_4^+$: $NH_4^+ + H_2O \\rightleftharpoons NH_3 + H_3O^+$ فيكون المحلول حامضياً",
+          "accept": "كتابة معادلة التحلل المائي لأيون الأمونيوم.",
+          "key": {
+            "sympy": "(1, 1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "قانون التحلل: $[H_3O^+] = \\sqrt{\\dfrac{K_w}{K_b} \\times C_{\\text{ملح}}}$",
+          "accept": "كتابة القانون (أو حساب Kh = Kw/Kb أولاً).",
+          "key": {
+            "kind": "none",
+            "sympy": "H = sqrt(Kw/Kb*Cs)"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$K_h = \\dfrac{K_w}{K_b} = \\dfrac{1\\times10^{-14}}{1.8\\times10^{-5}} = 5.56\\times10^{-10}$",
+          "accept": "ثابت التحلل 5.56×10^-10.",
+          "key": {
+            "sympy": "5.56*10**(-10)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.56e-10,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$[H_3O^+] = \\sqrt{5.56\\times10^{-10} \\times 0.1} = \\sqrt{5.56\\times10^{-11}} = 7.45\\times10^{-6}\\,M$",
+          "accept": "تركيز الهيدرونيوم 7.45×10^-6 M.",
+          "key": {
+            "sympy": "7.45*10**(-6)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                7.45e-06,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$pH = -\\log(7.45\\times10^{-6}) = 5.13$",
+          "accept": "الناتج pH = 5.13.",
+          "key": {
+            "sympy": "5.13",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.13,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "من أي حامض وقاعدة يتكون هذا الملح، وأي أيوناته يتحلل؟",
+        "أيون الأمونيوم يتحلل ويعطي H3O+، وثابت تحلله يحسب من Kw و Kb.",
+        "[H3O+] = جذر (Kw/Kb × تركيز الملح)، ثم خذ سالب اللوغاريتم."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "استعمال Kb مباشرة بدل Kw/Kb.",
+          "why": "Kb لقاعدة الأمونيا وليس لتحلل أيون الأمونيوم، فيخرج pH خاطئاً."
+        },
+        {
+          "step": 5,
+          "error": "حساب pOH ثم طرحه من 14 مع أن المحسوب [H3O+].",
+          "why": "يعطي pH قاعدية 8.87 لمحلول حامضي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-1",
+      "number": "ف4 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "1.10*V",
+          "unit": "V"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              1.1,
+              0.0
+            ]
+          ],
+          "sympy": "1.10*V",
+          "tol": 0.02,
+          "unit": "V"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}$ (النحاس كاثود والخارصين انود)",
+          "accept": "يُمنح الدرجة على كتابة القانون صحيحاً أو ما يكافئه (جهد اختزال الكاثود + جهد تأكسد الانود).",
+          "key": {
+            "kind": "none",
+            "sympy": "E = E_cathode - E_anode"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$E^\\circ_{cell} = 0.34\\,V - (-0.76\\,V) = 1.10\\,V$",
+          "accept": "التعويض الصحيح والناتج 1.10 V أو 1.1 V مع الوحدة.",
+          "key": {
+            "sympy": "1.10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "V"
+          }
+        }
+      ],
+      "hints": [
+        "حدد أي القطبين يحدث عنده الاختزال وأيهما يحدث عنده التأكسد.",
+        "القطب ذو جهد الاختزال الأعلى هو الكاثود.",
+        "اطرح جهد اختزال الانود من جهد اختزال الكاثود."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "طرح جهد النحاس من جهد الخارصين فيصبح الناتج -1.10 V",
+          "why": "عكس الكاثود والانود يعطي جهداً سالباً لخلية تلقائية وهذا خطأ."
+        },
+        {
+          "step": 2,
+          "error": "جمع الجهدين بإشارتيهما دون عكس إشارة الانود فيكون الناتج -0.42 V",
+          "why": "عند استعمال الجمع يجب عكس إشارة جهد الانود ليصبح جهد تأكسد."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-2",
+      "number": "ف4 س2",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "2Al + 3Cu^2+ -> 2Al^3+ + 3Cu"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "2Al + 3Cu^2+ -> 2Al^3+ + 3Cu",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نصف تفاعل التأكسد: $Al \\rightarrow Al^{3+} + 3e^-$",
+          "accept": "كتابة نصف تفاعل التأكسد موزوناً بالكتلة والشحنة.",
+          "key": {
+            "sympy": "(1, 1, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نصف تفاعل الاختزال: $Cu^{2+} + 2e^- \\rightarrow Cu$",
+          "accept": "كتابة نصف تفاعل الاختزال موزوناً بالكتلة والشحنة.",
+          "key": {
+            "sympy": "(1, 2, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "نساوي عدد الالكترونات: نضرب الأول في 2 والثاني في 3: $2Al \\rightarrow 2Al^{3+} + 6e^-$ و $3Cu^{2+} + 6e^- \\rightarrow 3Cu$",
+          "accept": "ضرب نصفي التفاعل بالعاملين الصحيحين لتساوي الالكترونات المفقودة والمكتسبة (6 الكترونات).",
+          "key": {
+            "sympy": "(2, 3, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "بالجمع: $2Al + 3Cu^{2+} \\rightarrow 2Al^{3+} + 3Cu$",
+          "accept": "المعادلة النهائية موزونة كتلةً وشحنةً بالمعاملات 2، 3، 2، 3.",
+          "key": {
+            "sympy": "(2, 3, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "قسّم التفاعل إلى نصف تفاعل تأكسد ونصف تفاعل اختزال.",
+        "احسب عدد الالكترونات في كل نصف تفاعل.",
+        "اجعل عدد الالكترونات المفقودة يساوي عدد المكتسبة باستعمال المضاعف المشترك الأصغر."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الاكتفاء بموازنة الذرات وكتابة $Al + Cu^{2+} \\rightarrow Al^{3+} + Cu$",
+          "why": "المعادلة غير موزونة بالشحنة (+2 مقابل +3) فلا تُقبل."
+        },
+        {
+          "step": 1,
+          "error": "كتابة الالكترونات في جهة المتفاعلات في نصف تفاعل التأكسد",
+          "why": "التأكسد فقدان الكترونات فتظهر في جهة النواتج."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-3",
+      "number": "ف4 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.635*g",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.635,
+              0.0
+            ]
+          ],
+          "sympy": "0.635*g",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $Q = I \\times t$",
+          "accept": "كتابة قانون كمية الكهربائية.",
+          "key": {
+            "kind": "none",
+            "sympy": "Q = I*t"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$Q = 2\\,A \\times 965\\,s = 1930\\,C$",
+          "accept": "حساب كمية الكهربائية 1930 C.",
+          "key": {
+            "sympy": "1930",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1930.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "C"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "نصف تفاعل الكاثود: $Cu^{2+} + 2e^- \\rightarrow Cu$، الكتلة المكافئة $= \\frac{63.5}{2} = 31.75\\,g$",
+          "accept": "تحديد أن عدد الالكترونات 2 أو حساب الكتلة المكافئة 31.75 g.",
+          "key": {
+            "sympy": "31.75",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                31.75,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "القانون: $m = \\frac{Q \\times M}{n \\times F}$",
+          "accept": "كتابة قانون فاراداي بأي صيغة مكافئة.",
+          "key": {
+            "kind": "none",
+            "sympy": "m = Q*M/(n*F)"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$m = \\frac{1930\\,C \\times 63.5\\,g/mol}{2 \\times 96500\\,C/mol} = 0.635\\,g$",
+          "accept": "التعويض والناتج 0.635 g؛ يُقبل الحل بعدد مولات الالكترونات (0.02 mol) ثم مولات النحاس (0.01 mol).",
+          "key": {
+            "sympy": "0.635",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.635,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بحساب كمية الكهربائية المارة.",
+        "كل أيون نحاس يحتاج الكترونين ليترسب.",
+        "استعمل قانون فاراداي الذي يربط الكتلة بكمية الكهربائية والفاراداي."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "نسيان القسمة على 2 فيكون الناتج 1.27 g",
+          "why": "أيون النحاس ثنائي الشحنة فيحتاج 2 فاراداي لترسيب مول واحد."
+        },
+        {
+          "step": 2,
+          "error": "تحويل الزمن إلى دقائق أو ساعات",
+          "why": "وحدة الكولوم هي أمبير × ثانية فيجب أن يبقى الزمن بالثواني."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-4",
+      "number": "ف4 س4",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "3860*s",
+          "unit": "s"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              3860.0,
+              0.0
+            ]
+          ],
+          "sympy": "3860*s",
+          "tol": 0.02,
+          "unit": "s"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "عدد مولات الفضة: $n_{Ag} = \\frac{m}{M} = \\frac{2.16\\,g}{108\\,g/mol} = 0.02\\,mol$",
+          "accept": "حساب عدد مولات الفضة 0.02 mol.",
+          "key": {
+            "sympy": "0.02",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.02,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نصف التفاعل: $Ag^{+} + e^- \\rightarrow Ag$، أي مول الكترونات لكل مول فضة",
+          "accept": "تحديد أن ترسيب مول فضة يحتاج فاراداي واحداً.",
+          "key": {
+            "sympy": "(1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$Q = n \\times F = 0.02\\,mol \\times 96500\\,C/mol = 1930\\,C$",
+          "accept": "حساب كمية الكهربائية 1930 C.",
+          "key": {
+            "sympy": "1930",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1930.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "C"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "القانون: $t = \\frac{Q}{I}$",
+          "accept": "كتابة العلاقة بين الزمن وكمية الكهربائية والتيار.",
+          "key": {
+            "kind": "none",
+            "sympy": "t = Q/I"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$t = \\frac{1930\\,C}{0.5\\,A} = 3860\\,s$",
+          "accept": "الناتج 3860 s؛ يُقبل التعويض المباشر في $m = \\frac{I t M}{n F}$.",
+          "key": {
+            "sympy": "3860",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3860.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "s"
+          }
+        }
+      ],
+      "hints": [
+        "احسب عدد مولات الفضة المطلوب ترسيبها.",
+        "أيون الفضة أحادي الشحنة، فكم الكتروناً يحتاج؟",
+        "احسب كمية الكهربائية ثم اقسمها على شدة التيار."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "ضرب كمية الكهربائية في التيار بدل القسمة",
+          "why": "الزمن يساوي كمية الكهربائية مقسومة على التيار وليس حاصل ضربهما."
+        },
+        {
+          "step": 2,
+          "error": "اعتبار عدد الالكترونات 2 للفضة",
+          "why": "شحنة أيون الفضة +1 فيحتاج الكتروناً واحداً، والخطأ يضاعف الزمن."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-5",
+      "number": "ف4 س5",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "-212.3*kJ",
+          "unit": "kJ"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              -212.3,
+              0.0
+            ]
+          ],
+          "sympy": "-212.3*kJ",
+          "tol": 0.02,
+          "unit": "kJ"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $\\Delta G^\\circ = -nFE^\\circ_{cell}$",
+          "accept": "كتابة القانون مع الإشارة السالبة.",
+          "key": {
+            "kind": "none",
+            "sympy": "DeltaG = -n*F*E"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$\\Delta G^\\circ = -2 \\times 96500\\,C/mol \\times 1.10\\,V = -212300\\,J/mol$",
+          "accept": "التعويض الصحيح والناتج -212300 J لكل مول.",
+          "key": {
+            "sympy": "-212300",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -212300.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "J"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "بالتحويل إلى كيلوجول: $\\Delta G^\\circ = \\frac{-212300}{1000} = -212.3\\,kJ$",
+          "accept": "التحويل الصحيح إلى -212.3 kJ مع الإشارة السالبة.",
+          "key": {
+            "sympy": "-212.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -212.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "kJ"
+          }
+        }
+      ],
+      "hints": [
+        "تذكر العلاقة بين الطاقة الحرة وجهد الخلية.",
+        "العلاقة تحتوي عدد الالكترونات والفاراداي وإشارة سالبة.",
+        "الناتج بالجول، فاقسم على 1000 للتحويل."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إهمال الإشارة السالبة",
+          "why": "الخلية الكلفانية تلقائية فقيمة $\\Delta G^\\circ$ سالبة، والإشارة الموجبة تعني تفاعلاً غير تلقائي."
+        },
+        {
+          "step": 3,
+          "error": "ترك الناتج بالجول",
+          "why": "السؤال يطلب الكيلوجول فيجب القسمة على 1000."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c4-electro-6",
+      "number": "ف4 س6",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.56*L",
+          "unit": "L"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.56,
+              0.0
+            ]
+          ],
+          "sympy": "0.56*L",
+          "tol": 0.02,
+          "unit": "L"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "تفاعل الانود: $2H_2O \\rightarrow O_2 + 4H^{+} + 4e^-$، أي $4F$ لكل مول $O_2$",
+          "accept": "كتابة نصف تفاعل تحرر الأوكسجين وأن المول منه يحتاج 4 الكترونات.",
+          "key": {
+            "sympy": "(2, 1, 4, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "عدد مولات الالكترونات: $n_{e} = \\frac{Q}{F} = \\frac{9650\\,C}{96500\\,C/mol} = 0.1\\,mol$",
+          "accept": "حساب عدد الفاراداي 0.1.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "عدد مولات الأوكسجين: $n_{O_2} = \\frac{0.1}{4} = 0.025\\,mol$",
+          "accept": "القسمة على 4 والحصول على 0.025 mol.",
+          "key": {
+            "sympy": "0.025",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.025,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "القانون: $V = n \\times V_m$",
+          "accept": "كتابة علاقة الحجم بعدد المولات والحجم المولي.",
+          "key": {
+            "kind": "none",
+            "sympy": "V = n*V_m"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$V = 0.025\\,mol \\times 22.4\\,L/mol = 0.56\\,L$",
+          "accept": "الناتج 0.56 L؛ ويُقبل التناسب: 4 × 96500 C تحرر 22.4 L.",
+          "key": {
+            "sympy": "0.56",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.56,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        }
+      ],
+      "hints": [
+        "اكتب نصف تفاعل تحرر الأوكسجين عند الانود.",
+        "كم الكتروناً يلزم لتحرير جزيء أوكسجين واحد؟",
+        "حوّل كمية الكهربائية إلى مولات الكترونات ثم إلى مولات أوكسجين ثم إلى حجم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على 2 بدل 4 فيكون الحجم 1.12 L",
+          "why": "تحرير مول أوكسجين يحتاج 4 مولات الكترونات لا 2 (الرقم 2 خاص بالهيدروجين)."
+        },
+        {
+          "step": 5,
+          "error": "استعمال عدد مولات الالكترونات مباشرة فيكون الحجم 2.24 L",
+          "why": "يجب تحويل مولات الالكترونات إلى مولات الأوكسجين أولاً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c5-coordination-1",
+      "number": "ف5 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "3"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              3.0,
+              0.0
+            ]
+          ],
+          "sympy": "3",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نفرض عدد تأكسد الحديد $x$، ومجموع أعداد التأكسد يساوي شحنة الأيون المعقد $-3$",
+          "accept": "يُمنح على أن مجموع أعداد التأكسد يساوي شحنة الأيون.",
+          "key": {
+            "kind": "none",
+            "sympy": "x + 6*(-1) = -3"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$x + 6(-1) = -3$",
+          "accept": "كتابة المعادلة الصحيحة بستة ليكندات سيانيد.",
+          "key": {
+            "kind": "none",
+            "sympy": "x - 6 = -3"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$x = -3 + 6 = +3$",
+          "accept": "عدد تأكسد الحديد +3.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "مجموع أعداد التأكسد في الأيون يساوي شحنته.",
+        "عدد ليكندات السيانيد ستة، وكل منها شحنته -1.",
+        "اكتب معادلة بمجهول واحد هو عدد تأكسد الحديد وحلها."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "جعل المجموع صفراً بدل -3 فيكون الناتج +6",
+          "why": "الأيون المعقد مشحون، فالمجموع يساوي شحنته لا الصفر."
+        },
+        {
+          "step": 2,
+          "error": "عدّ CN مرة واحدة",
+          "why": "يجب ضرب شحنة الليكند في عدده (6)."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c5-coordination-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "A's marked steps [1] have no key, so the self-check can't mark them"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "6"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              6.0,
+              0.0
+            ]
+          ],
+          "sympy": "6",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "العدد التناسقي = عدد الذرات المانحة المرتبطة مباشرة بالذرة المركزية: $4$ من $NH_3$ و $2$ من $Cl^-$ (ليكندات أحادية السن)",
+          "accept": "تعريف العدد التناسقي أو تحديد عدد الليكندات الأحادية السن.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "العدد التناسقي $= 4 + 2 = 6$",
+          "accept": "العدد التناسقي 6.",
+          "key": {
+            "sympy": "6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                6.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "العدد التناسقي لا يعتمد على الشحنة بل على عدد الروابط مع الذرة المركزية.",
+        "كل من الأمونيا والكلوريد ليكند أحادي السن.",
+        "اجمع أعداد الليكندات داخل القوس المربع."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة 4 لعدّ الأمونيا فقط",
+          "why": "أيونات الكلوريد داخل القوس مرتبطة بالكوبلت أيضاً فتُحسب."
+        },
+        {
+          "step": 2,
+          "error": "الخلط بين العدد التناسقي وعدد التأكسد",
+          "why": "عدد التأكسد +3 أما العدد التناسقي فهو عدد الروابط التناسقية 6."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c5-coordination-3",
+      "number": "ف5 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "A's marked steps [1] have no key, so the self-check can't mark them"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "3"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              3.0,
+              0.0
+            ]
+          ],
+          "sympy": "3",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الأيون المعقد هو $[Co(NH_3)_4Cl_2]^{+}$ لأن الأيون الخارجي $Cl^-$؛ $NH_3$ متعادل وشحنة $Cl^-$ داخل القوس $-1$",
+          "accept": "تحديد شحنة الأيون المعقد +1 وشحنات الليكندات.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$x + 4(0) + 2(-1) = +1$",
+          "accept": "كتابة المعادلة الصحيحة؛ يُقبل أيضاً $x + 0 + 3(-1) = 0$ للمركب كله.",
+          "key": {
+            "kind": "none",
+            "sympy": "x - 2 = 1"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$x = +3$",
+          "accept": "عدد تأكسد الكوبلت +3.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "حدد الأيون الموجود خارج القوس وشحنته.",
+        "الأمونيا ليكند متعادل والكلوريد شحنته -1.",
+        "مجموع أعداد التأكسد في المركب المتعادل يساوي صفراً."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إهمال الكلوريد الخارجي وجعل مجموع ما داخل القوس صفراً فيكون الناتج +2",
+          "why": "المعقد مع أيونه الخارجي متعادل، فما داخل القوس شحنته +1."
+        },
+        {
+          "step": 2,
+          "error": "إعطاء الأمونيا شحنة",
+          "why": "الأمونيا جزيء متعادل فعدد تأكسده الكلي صفر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c5-coordination-4",
+      "number": "ف5 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "A's marked steps [1] have no key, so the self-check can't mark them"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "4"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              4.0,
+              0.0
+            ]
+          ],
+          "sympy": "4",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "المركب متعادل: شحنة $K$ تساوي $+1$ وشحنة $Cl^-$ تساوي $-1$، ونفرض عدد تأكسد البلاتين $x$",
+          "accept": "تحديد شحنات البوتاسيوم والكلوريد وأن مجموع المركب صفر.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$2(+1) + x + 6(-1) = 0$",
+          "accept": "كتابة المعادلة الصحيحة؛ يُقبل $x + 6(-1) = -2$ للأيون $[PtCl_6]^{2-}$.",
+          "key": {
+            "kind": "none",
+            "sympy": "x - 4 = 0"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$x = +4$",
+          "accept": "عدد تأكسد البلاتين +4.",
+          "key": {
+            "sympy": "4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "مجموع أعداد التأكسد في المركب المتعادل يساوي صفراً.",
+        "في المركب ذرتا بوتاسيوم وستة أيونات كلوريد.",
+        "اكتب المعادلة بمجهول واحد هو عدد تأكسد البلاتين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان ذرتي البوتاسيوم فيكون الناتج +6",
+          "why": "البوتاسيوم خارج القوس يحمل شحنة +2 كلية يجب احتسابها."
+        },
+        {
+          "step": 2,
+          "error": "عدّ البوتاسيوم مرة واحدة فيكون الناتج +5",
+          "why": "الصيغة تحوي ذرتي بوتاسيوم."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c5-coordination-5",
+      "number": "ف5 س5",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "A's marked steps [1] have no key, so the self-check can't mark them"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "227.5",
+          "unit": "g/mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              227.5,
+              0.0
+            ]
+          ],
+          "sympy": "227.5",
+          "tol": 0.02,
+          "unit": "g/mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الصيغة تحوي: $Cu$ واحد، $4N$، $12H$، $S$ واحد، $4O$",
+          "accept": "عدّ الذرات صحيحاً.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$M = 63.5 + 4(14) + 12(1) + 32 + 4(16)$",
+          "accept": "التعويض بالكتل الذرية مع المعاملات الصحيحة.",
+          "key": {
+            "sympy": "63.5 + 4*14 + 12*1 + 32 + 4*16",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                227.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$M = 63.5 + 56 + 12 + 32 + 64 = 227.5\\,g/mol$",
+          "accept": "الناتج 227.5 g/mol.",
+          "key": {
+            "sympy": "227.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                227.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "عدّ ذرات كل عنصر في الصيغة.",
+        "انتبه أن المعامل 4 يضرب في كل ما داخل قوس الأمونيا.",
+        "اضرب عدد ذرات كل عنصر في كتلته الذرية واجمع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "حساب 3 ذرات هيدروجين فقط",
+          "why": "المعامل 4 يضرب الأمونيا كلها فيصبح عدد الهيدروجين 12."
+        },
+        {
+          "step": 1,
+          "error": "نسيان ذرات الأوكسجين الأربع في الكبريتات",
+          "why": "الكبريتات $SO_4$ كتلتها 96 وليس 32."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c6-organic-1",
+      "number": "ف6 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "C3H8 + 5O2 -> 3CO2 + 4H2O"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "C3H8 + 5O2 -> 3CO2 + 4H2O",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  5.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  4.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الكاربون ثم الهيدروجين: $C_3H_8 + O_2 \\rightarrow 3CO_2 + 4H_2O$",
+          "accept": "موازنة الكاربون (3) والهيدروجين (4).",
+          "key": {
+            "sympy": "(1, 3, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "ذرات الأوكسجين في النواتج: $3(2) + 4(1) = 10$ أي $5O_2$",
+          "accept": "حساب 10 ذرات أوكسجين و5 جزيئات $O_2$.",
+          "key": {
+            "sympy": "5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$C_3H_8 + 5O_2 \\rightarrow 3CO_2 + 4H_2O$",
+          "accept": "المعادلة الموزونة بالمعاملات 1، 5، 3، 4.",
+          "key": {
+            "sympy": "(1, 5, 3, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بموازنة ذرات الكاربون.",
+        "ثم وازن ذرات الهيدروجين بالماء.",
+        "وازن الأوكسجين أخيراً لأنه موجود منفرداً في المتفاعلات."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عدّ أوكسجين الماء مرتين",
+          "why": "كل جزيء ماء يحوي ذرة أوكسجين واحدة فقط."
+        },
+        {
+          "step": 3,
+          "error": "تغيير الصيغ (مثل كتابة $O$ بدل $O_2$)",
+          "why": "الموازنة تكون بالمعاملات فقط دون تغيير الصيغ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c6-organic-2",
+      "number": "ف6 س2",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "C2H5OH + 3O2 -> 2CO2 + 3H2O"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "C2H5OH + 3O2 -> 2CO2 + 3H2O",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الكاربون والهيدروجين: $C_2H_5OH + O_2 \\rightarrow 2CO_2 + 3H_2O$",
+          "accept": "موازنة الكاربون (2) والهيدروجين (3).",
+          "key": {
+            "sympy": "(1, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "أوكسجين النواتج $= 2(2) + 3 = 7$، وفي الكحول ذرة واحدة، فيلزم $6$ ذرات أي $3O_2$",
+          "accept": "حساب 3 جزيئات أوكسجين مع احتساب أوكسجين الكحول.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$C_2H_5OH + 3O_2 \\rightarrow 2CO_2 + 3H_2O$",
+          "accept": "المعادلة الموزونة بالمعاملات 1، 3، 2، 3.",
+          "key": {
+            "sympy": "(1, 3, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "وازن الكاربون أولاً ثم الهيدروجين.",
+        "عدد ذرات الهيدروجين الكلي في الكحول 6.",
+        "لا تنس ذرة الأوكسجين الموجودة في الكحول عند موازنة الأوكسجين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان أوكسجين الكحول فيكون المعامل 7/2",
+          "why": "ذرة الأوكسجين في مجموعة الهيدروكسيل تُحسب ضمن المتفاعلات."
+        },
+        {
+          "step": 1,
+          "error": "حساب الهيدروجين 5 بدل 6",
+          "why": "هيدروجين مجموعة OH يُضاف إلى الخمسة فيصبح المجموع 6."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c6-organic-3",
+      "number": "ف6 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "17.6*g",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              17.6,
+              0.0
+            ]
+          ],
+          "sympy": "17.6*g",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M(CH_3COOH) = 2(12) + 4(1) + 2(16) = 60\\,g/mol$",
+          "accept": "الكتلة المولية للحامض 60 g/mol.",
+          "key": {
+            "sympy": "60",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                60.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n = \\frac{m}{M} = \\frac{12\\,g}{60\\,g/mol} = 0.2\\,mol$",
+          "accept": "عدد مولات الحامض 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة النسبة المولية $1:1$، إذن $n_{ester} = 0.2\\,mol$",
+          "accept": "استعمال النسبة المولية 1:1.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$M(CH_3COOC_2H_5) = 4(12) + 8(1) + 2(16) = 88\\,g/mol$",
+          "accept": "الكتلة المولية للأستر 88 g/mol.",
+          "key": {
+            "sympy": "88",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                88.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$m = n \\times M = 0.2\\,mol \\times 88\\,g/mol = 17.6\\,g$",
+          "accept": "الناتج 17.6 g؛ ويُقبل التناسب: 60 g حامض تعطي 88 g أستر.",
+          "key": {
+            "sympy": "17.6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                17.6,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة الحامض إلى مولات.",
+        "انظر إلى معاملات المعادلة الموزونة لتجد نسبة مولات الأستر إلى الحامض.",
+        "احسب الكتلة المولية للأستر واضربها في عدد مولاته."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "حساب الكتلة المولية للأستر خطأً (مثل 74 أو 102)",
+          "why": "صيغة خلات الإثيل $C_4H_8O_2$ وكتلتها 88."
+        },
+        {
+          "step": 5,
+          "error": "افتراض أن كتلة الأستر تساوي كتلة الحامض",
+          "why": "الكتلة لا تنتقل بنسبة 1:1، المولات هي التي تنتقل."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c6-organic-4",
+      "number": "ف6 س4",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "C6H12O6"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نسبة الأوكسجين $= 100 - 40 - 6.67 = 53.33\\%$؛ نأخذ $100\\,g$ من المركب",
+          "accept": "حساب نسبة الأوكسجين 53.33%.",
+          "key": {
+            "sympy": "53.33",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                53.33,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_C = \\frac{40}{12} = 3.33$، $n_H = \\frac{6.67}{1} = 6.67$، $n_O = \\frac{53.33}{16} = 3.33$",
+          "accept": "قسمة كل نسبة على الكتلة الذرية للعنصر.",
+          "key": {
+            "sympy": "(3.33, 6.67, 3.33)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.33,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    6.67,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.33,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "بالقسمة على أصغر عدد $3.33$: $C : H : O = 1 : 2 : 1$، الصيغة الأولية $CH_2O$",
+          "accept": "الوصول إلى النسبة 1:2:1 والصيغة الأولية $CH_2O$.",
+          "key": {
+            "sympy": "(1, 2, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "كتلة الصيغة الأولية: $12 + 2(1) + 16 = 30\\,g/mol$",
+          "accept": "كتلة الصيغة الأولية 30.",
+          "key": {
+            "sympy": "30",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                30.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$n = \\frac{M}{M_{empirical}} = \\frac{180}{30} = 6$",
+          "accept": "حساب عدد مرات تكرار الصيغة الأولية 6.",
+          "key": {
+            "sympy": "6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                6.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 6,
+          "marks": 1,
+          "text_md": "الصيغة الجزيئية $= (CH_2O)_6 = C_6H_{12}O_6$",
+          "accept": "الصيغة الجزيئية $C_6H_{12}O_6$.",
+          "key": {
+            "kind": "none",
+            "sympy": "C6H12O6"
+          }
+        }
+      ],
+      "hints": [
+        "افترض أن كتلة العينة 100 g فتصبح النسب المئوية كتلاً.",
+        "حوّل كتلة كل عنصر إلى مولات ثم اقسم على أصغرها.",
+        "قارن كتلة الصيغة الأولية بالكتلة المولية المعطاة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان حساب نسبة الأوكسجين",
+          "why": "الأوكسجين هو الباقي ويجب حسابه بالطرح من 100."
+        },
+        {
+          "step": 2,
+          "error": "قسمة النسب المئوية مباشرة على بعضها دون القسمة على الكتل الذرية",
+          "why": "النسبة بين الذرات نسبة مولات وليست نسبة كتل."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-1",
+      "number": "ف7 س1",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.08*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.08,
+              0.0
+            ]
+          ],
+          "sympy": "0.08*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "المعادلة: $HCl + NaOH \\rightarrow NaCl + H_2O$، النسبة المولية $1:1$",
+          "accept": "كتابة المعادلة وأن النسبة 1:1.",
+          "key": {
+            "sympy": "(1, 1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "القانون: $M_a V_a = M_b V_b$",
+          "accept": "كتابة قانون التسحيح.",
+          "key": {
+            "kind": "none",
+            "sympy": "M_a*V_a = M_b*V_b"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$M_a \\times 25\\,mL = 0.1\\,M \\times 20\\,mL$",
+          "accept": "التعويض الصحيح.",
+          "key": {
+            "kind": "none",
+            "sympy": "25*M_a = 0.1*20"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$M_a = \\frac{0.1 \\times 20}{25} = 0.08\\,M$",
+          "accept": "الناتج 0.08 M؛ ويُقبل الحل بالمولات (0.002 mol).",
+          "key": {
+            "sympy": "0.08",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.08,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "اكتب معادلة التعادل وحدد النسبة المولية.",
+        "عند نقطة التكافؤ مولات الحامض تساوي مولات القاعدة هنا.",
+        "استعمل العلاقة بين المولارية والحجم لكلا المحلولين."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تبديل الحجمين",
+          "why": "كل مولارية تُضرب في حجم محلولها، والتبديل يعطي 0.125 M."
+        },
+        {
+          "step": 4,
+          "error": "خلط وحدات الحجم (لتر مع مليلتر)",
+          "why": "يجب أن يكون الحجمان بالوحدة نفسها في طرفي القانون."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-2",
+      "number": "ف7 س2",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.25*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.25,
+              0.0
+            ]
+          ],
+          "sympy": "0.25*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "عدد مولات القاعدة: $n_b = M_b V_b = 0.2\\,M \\times 0.025\\,L = 0.005\\,mol$",
+          "accept": "حساب مولات هيدروكسيد الصوديوم 0.005 mol.",
+          "key": {
+            "sympy": "0.005",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.005,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "من المعادلة: $n_a = \\frac{n_b}{2}$",
+          "accept": "استعمال النسبة المولية 1:2.",
+          "key": {
+            "kind": "none",
+            "sympy": "n_a = n_b/2"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$n_a = \\frac{0.005}{2} = 0.0025\\,mol$",
+          "accept": "مولات الحامض 0.0025 mol.",
+          "key": {
+            "sympy": "0.0025",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0025,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "القانون: $M_a = \\frac{n_a}{V_a}$",
+          "accept": "كتابة قانون المولارية.",
+          "key": {
+            "kind": "none",
+            "sympy": "M_a = n_a/V_a"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$M_a = \\frac{0.0025\\,mol}{0.010\\,L} = 0.25\\,M$",
+          "accept": "الناتج 0.25 M؛ ويُقبل $\\frac{M_a V_a}{1} = \\frac{M_b V_b}{2}$.",
+          "key": {
+            "sympy": "0.25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.25,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "احسب عدد مولات القاعدة المستهلكة.",
+        "لاحظ أن مول الحامض يتعادل مع مولين من القاعدة.",
+        "اقسم مولات الحامض على حجمه باللتر."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "اعتبار النسبة 1:1 فيكون الناتج 0.5 M",
+          "why": "حامض الكبريتيك ثنائي البروتون فيحتاج مولين من القاعدة."
+        },
+        {
+          "step": 5,
+          "error": "القسمة على الحجم بالمليلتر",
+          "why": "المولارية مول لكل لتر فيجب تحويل 10 mL إلى 0.010 L."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-3",
+      "number": "ف7 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.071*g",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.071,
+              0.0
+            ]
+          ],
+          "sympy": "0.071*g",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M(AgCl) = 108 + 35.5 = 143.5\\,g/mol$",
+          "accept": "الكتلة المولية لكلوريد الفضة 143.5.",
+          "key": {
+            "sympy": "143.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                143.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "القانون: $m_{Cl} = m_{AgCl} \\times \\frac{M_{Cl}}{M_{AgCl}}$",
+          "accept": "كتابة العلاقة أو المعامل الوزني.",
+          "key": {
+            "kind": "none",
+            "sympy": "m_Cl = m_AgCl*M_Cl/M_AgCl"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "المعامل الوزني $= \\frac{35.5}{143.5} = 0.247$",
+          "accept": "حساب المعامل الوزني 0.247 تقريباً.",
+          "key": {
+            "sympy": "0.247",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.247,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$m_{Cl} = 0.287\\,g \\times \\frac{35.5}{143.5}$",
+          "accept": "التعويض الصحيح.",
+          "key": {
+            "sympy": "0.287*35.5/143.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.071,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$m_{Cl} = 0.071\\,g$",
+          "accept": "الناتج 0.071 g؛ ويُقبل الحل بالمولات (0.002 mol).",
+          "key": {
+            "sympy": "0.071",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.071,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "احسب الكتلة المولية لكلوريد الفضة.",
+        "كل مول من الراسب يحوي مولاً واحداً من الكلور.",
+        "اضرب كتلة الراسب في نسبة كتلة الكلور إلى كتلة الراسب."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قلب المعامل الوزني (143.5/35.5)",
+          "why": "المطلوب جزء من الراسب فيجب أن يكون المعامل أقل من 1."
+        },
+        {
+          "step": 1,
+          "error": "استعمال كتلة $Cl_2$ (71)",
+          "why": "الراسب يحوي ذرة كلور واحدة فتُستعمل 35.5."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-4",
+      "number": "ف7 س4",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "50"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              50.0,
+              0.0
+            ]
+          ],
+          "sympy": "50",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M(CO_2) = 12 + 2(16) = 44\\,g/mol$، $M(CaCO_3) = 40 + 12 + 3(16) = 100\\,g/mol$",
+          "accept": "حساب الكتلتين الموليتين.",
+          "key": {
+            "sympy": "(44, 100)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    44.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    100.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_{CO_2} = \\frac{0.44\\,g}{44\\,g/mol} = 0.01\\,mol$",
+          "accept": "مولات ثنائي أوكسيد الكاربون 0.01 mol.",
+          "key": {
+            "sympy": "0.01",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.01,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة النسبة $1:1$، إذن $n_{CaCO_3} = 0.01\\,mol$",
+          "accept": "استعمال النسبة المولية 1:1.",
+          "key": {
+            "sympy": "0.01",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.01,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$m_{CaCO_3} = 0.01\\,mol \\times 100\\,g/mol = 1\\,g$",
+          "accept": "كتلة كاربونات الكالسيوم النقية 1 g.",
+          "key": {
+            "sympy": "1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "القانون: $\\% = \\frac{m_{CaCO_3}}{m_{sample}} \\times 100\\%$",
+          "accept": "كتابة قانون النسبة المئوية.",
+          "key": {
+            "kind": "none",
+            "sympy": "p = m_pure/m_sample*100"
+          }
+        },
+        {
+          "ord": 6,
+          "marks": 1,
+          "text_md": "$\\% = \\frac{1\\,g}{2\\,g} \\times 100\\% = 50\\%$",
+          "accept": "الناتج 50%.",
+          "key": {
+            "sympy": "50",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                50.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "احسب عدد مولات الغاز المتحرر.",
+        "كل مول من الكاربونات يعطي مولاً من الغاز.",
+        "قارن كتلة الكاربونات النقية بكتلة النموذج كله."
+      ],
+      "common_errors": [
+        {
+          "step": 6,
+          "error": "قسمة كتلة الغاز على كتلة النموذج فيكون الناتج 22%",
+          "why": "المطلوب نسبة الكاربونات لا نسبة الغاز."
+        },
+        {
+          "step": 1,
+          "error": "حساب كتلة $CaCO_3$ المولية خطأً",
+          "why": "فيها ثلاث ذرات أوكسجين فتكون 100 g/mol."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-5",
+      "number": "ف7 س5",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.4*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.4,
+              0.0
+            ]
+          ],
+          "sympy": "0.4*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M(NaOH) = 23 + 16 + 1 = 40\\,g/mol$",
+          "accept": "الكتلة المولية 40 g/mol.",
+          "key": {
+            "sympy": "40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                40.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n = \\frac{4\\,g}{40\\,g/mol} = 0.1\\,mol$",
+          "accept": "عدد المولات 0.1 mol.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "القانون: $M = \\frac{n}{V(L)}$، و $V = 250\\,mL = 0.25\\,L$",
+          "accept": "كتابة القانون وتحويل الحجم إلى 0.25 L.",
+          "key": {
+            "sympy": "0.25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.25,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$M = \\frac{0.1\\,mol}{0.25\\,L} = 0.4\\,M$",
+          "accept": "الناتج 0.4 M؛ ويُقبل $M = \\frac{m \\times 1000}{M_{wt} \\times V(mL)}$.",
+          "key": {
+            "sympy": "0.4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "احسب الكتلة المولية للمذاب.",
+        "حوّل الكتلة إلى عدد مولات.",
+        "المولارية مولات لكل لتر من المحلول."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على 250 بدل 0.25",
+          "why": "المولارية تُحسب بالحجم باللتر."
+        },
+        {
+          "step": 4,
+          "error": "قسمة الكتلة على الحجم مباشرة",
+          "why": "المولارية تتطلب عدد المولات لا الكتلة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-6",
+      "number": "ف7 س6",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.2*M",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.2,
+              0.0
+            ]
+          ],
+          "sympy": "0.2*M",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "القانون: $M_1 V_1 = M_2 V_2$",
+          "accept": "كتابة قانون التخفيف.",
+          "key": {
+            "kind": "none",
+            "sympy": "M_1*V_1 = M_2*V_2"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$2\\,M \\times 50\\,mL = M_2 \\times 500\\,mL$",
+          "accept": "التعويض الصحيح.",
+          "key": {
+            "kind": "none",
+            "sympy": "2*50 = 500*M_2"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$M_2 = \\frac{2 \\times 50}{500} = 0.2\\,M$",
+          "accept": "الناتج 0.2 M.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "عدد مولات المذاب لا يتغير عند التخفيف.",
+        "اكتب العلاقة بين التركيز والحجم قبل التخفيف وبعده.",
+        "عوّض واحسب التركيز الجديد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "استعمال حجم الماء المضاف (450 mL) بدل الحجم النهائي",
+          "why": "$V_2$ هو الحجم الكلي بعد التخفيف أي 500 mL."
+        },
+        {
+          "step": 3,
+          "error": "ضرب بدل القسمة فيكون التركيز أكبر من الأصلي",
+          "why": "التخفيف يقلل التركيز دائماً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-7",
+      "number": "ف7 س7",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "8.9*g",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              8.9,
+              0.0
+            ]
+          ],
+          "sympy": "8.9*g",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$n_{Al} = \\frac{2.7\\,g}{27\\,g/mol} = 0.1\\,mol$، $n_{Cl_2} = \\frac{7.1\\,g}{71\\,g/mol} = 0.1\\,mol$",
+          "accept": "حساب مولات المادتين.",
+          "key": {
+            "sympy": "(0.1, 0.1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    0.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    0.1,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نقسم على المعاملات: $Al: \\frac{0.1}{2} = 0.05$، $Cl_2: \\frac{0.1}{3} = 0.033$",
+          "accept": "المقارنة بقسمة المولات على المعاملات أو بحساب الكلور اللازم (0.15 mol).",
+          "key": {
+            "sympy": "(0.05, 0.0333)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    0.05,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    0.0333,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "الكاشف المحدد هو $Cl_2$ لأن ناتج قسمته أصغر",
+          "accept": "تحديد الكلور كاشفاً محدداً مع التعليل.",
+          "key": {
+            "kind": "none",
+            "sympy": "Cl2"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "من المعادلة: $n_{AlCl_3} = 0.1 \\times \\frac{2}{3} = 0.0667\\,mol$",
+          "accept": "مولات الناتج من الكاشف المحدد.",
+          "key": {
+            "sympy": "0.0667",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0667,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$M(AlCl_3) = 27 + 3(35.5) = 133.5\\,g/mol$",
+          "accept": "الكتلة المولية 133.5 g/mol.",
+          "key": {
+            "sympy": "133.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                133.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 6,
+          "marks": 1,
+          "text_md": "$m = 0.0667\\,mol \\times 133.5\\,g/mol = 8.9\\,g$",
+          "accept": "الناتج 8.9 g.",
+          "key": {
+            "sympy": "8.9",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                8.9,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة كل متفاعل إلى مولات.",
+        "قارن المولات مع معاملات المعادلة لتعرف أيهما ينفد أولاً.",
+        "احسب مولات الناتج من الكاشف المحدد فقط ثم حوّلها إلى كتلة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار الكاشفين متساويين لأن مولاتهما متساوية",
+          "why": "يجب أخذ معاملات المعادلة بالحسبان، فالكلور يحتاج 3 مقابل 2."
+        },
+        {
+          "step": 6,
+          "error": "الحساب من الألمنيوم فيكون الناتج 13.35 g",
+          "why": "الألمنيوم فائض والكمية الناتجة يحددها الكاشف المحدد."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-8",
+      "number": "ف7 س8",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "Fe2O3 + 3CO -> 2Fe + 3CO2"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "Fe2O3 + 3CO -> 2Fe + 3CO2",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الحديد: $Fe_2O_3 + CO \\rightarrow 2Fe + CO_2$",
+          "accept": "موازنة ذرات الحديد بالمعامل 2.",
+          "key": {
+            "sympy": "(1, 1, 2, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "كل $CO$ يأخذ ذرة أوكسجين واحدة، و $Fe_2O_3$ يعطي 3 ذرات، إذن $3CO$ و $3CO_2$",
+          "accept": "موازنة الكاربون والأوكسجين بالمعامل 3.",
+          "key": {
+            "sympy": "(1, 3, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2$",
+          "accept": "المعادلة الموزونة بالمعاملات 1، 3، 2، 3.",
+          "key": {
+            "sympy": "(1, 3, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بموازنة ذرات الحديد.",
+        "كل جزيء CO يتحول إلى $CO_2$ بأخذ ذرة أوكسجين واحدة.",
+        "كم ذرة أوكسجين يفقد أوكسيد الحديد الثلاثي؟"
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة $Fe_2O_3 + CO \\rightarrow 2Fe + CO_2$ مع تعديل الأوكسجين بكسور خطأً",
+          "why": "عدد ذرات الأوكسجين يجب أن يتساوي: 3 + 3 = 6 في كل جهة."
+        },
+        {
+          "step": 3,
+          "error": "وضع معاملين مختلفين لـ CO و $CO_2$",
+          "why": "عدد ذرات الكاربون يفرض أن يتساوي المعاملان."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12chem-c7-analytical-9",
+      "number": "ف7 س9",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  5.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  8.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  5.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  4.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نصف تفاعل التأكسد: $Fe^{2+} \\rightarrow Fe^{3+} + e^-$",
+          "accept": "كتابة نصف تفاعل التأكسد موزوناً.",
+          "key": {
+            "sympy": "(1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نصف تفاعل الاختزال (موازنة O بالماء و H بـ $H^+$): $MnO_4^{-} + 8H^{+} \\rightarrow Mn^{2+} + 4H_2O$",
+          "accept": "موازنة الأوكسجين بالماء والهيدروجين بأيونات الهيدروجين.",
+          "key": {
+            "sympy": "(1, 8, 1, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    8.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "موازنة الشحنة بالالكترونات: $MnO_4^{-} + 8H^{+} + 5e^- \\rightarrow Mn^{2+} + 4H_2O$",
+          "accept": "إضافة 5 الكترونات (المنغنيز من +7 إلى +2).",
+          "key": {
+            "sympy": "(1, 8, 5, 1, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    8.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "نضرب نصف تفاعل التأكسد في 5: $5Fe^{2+} \\rightarrow 5Fe^{3+} + 5e^-$",
+          "accept": "مساواة الالكترونات بضرب نصف تفاعل الحديد في 5.",
+          "key": {
+            "sympy": "(5, 5, 5)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "بالجمع: $MnO_4^{-} + 5Fe^{2+} + 8H^{+} \\rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O$",
+          "accept": "المعادلة النهائية بالمعاملات 1، 5، 8، 1، 5، 4.",
+          "key": {
+            "sympy": "(1, 5, 8, 1, 5, 4)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    8.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 6,
+          "marks": 1,
+          "text_md": "التحقق من الشحنة: يسار $-1 + 10 + 8 = +17$، يمين $+2 + 15 = +17$",
+          "accept": "التحقق من تساوي الشحنة في الجهتين (+17).",
+          "key": {
+            "sympy": "17",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                17.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "افصل التفاعل إلى نصفي تأكسد واختزال.",
+        "في الوسط الحامضي وازن الأوكسجين بجزيئات الماء والهيدروجين بأيونات $H^+$.",
+        "احسب تغير عدد تأكسد المنغنيز لتعرف عدد الالكترونات ثم ساوِ بين نصفي التفاعل."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "إضافة 3 الكترونات بدل 5",
+          "why": "المنغنيز يتغير من +7 إلى +2 أي يكتسب 5 الكترونات."
+        },
+        {
+          "step": 4,
+          "error": "نسيان ضرب نصف تفاعل الحديد في 5",
+          "why": "عدد الالكترونات المفقودة يجب أن يساوي المكتسبة وإلا لا تتوازن الشحنة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ catalog.get('/catalog', async (c) => {
                 SUM(CASE WHEN ${APPROVED} THEN 1 ELSE 0 END) AS approved,
                 SUM(CASE WHEN ${PUBLIC_WHERE} THEN 1 ELSE 0 END) AS published,
                 SUM(CASE WHEN q.status = 'draft-sample' THEN 1 ELSE 0 END) AS samples
-           FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN paper p ON p.id = q.paper_id
+           FROM question q JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id LEFT JOIN paper p ON p.id = q.paper_id
           GROUP BY t.exam_subject_id`,
       )
       .all<{ e: string; approved: number; published: number; samples: number }>(),

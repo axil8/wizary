@@ -8,6 +8,7 @@ import { fail } from '../lib/http';
 import { timingSafeEqual } from '../lib/crypto';
 import { createPack } from '../lib/access';
 import { review } from './review';
+import { switches } from './switches';
 
 export const admin = new Hono<AppEnv>();
 
@@ -42,3 +43,4 @@ admin.post('/packs', vValidator('json', PackSchema, (r) => { if (!r.success) fai
 });
 
 admin.route('/', review);
+admin.route('/', switches);

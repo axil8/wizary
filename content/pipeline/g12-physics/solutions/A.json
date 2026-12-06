@@ -1,0 +1,3097 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format.md@268e9faa79",
+  "paper_id": "practice-g12-physics",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12phy-c1-capacitors-1": {
+      "steps": [
+        {
+          "text_md": "$Q = C\\,\\Delta V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Q = C*V",
+              "units": {
+                "Q": "C",
+                "C": "F",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "Q = C*V",
+          "accept": "كتابة العلاقة $Q = C\\Delta V$ أو أي صيغة مكافئة لها."
+        },
+        {
+          "text_md": "$Q = 4\\times10^{-6}\\,F \\times 12\\,V$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*uF*12*V",
+              "result": "48*uC"
+            }
+          ],
+          "key": "48",
+          "accept": "تعويض السعة بوحدة الفاراد أو المايكروفاراد وفرق الجهد تعويضاً صحيحاً.",
+          "unit": "uC"
+        },
+        {
+          "text_md": "$Q = 48\\times10^{-6}\\,C = 48\\,\\mu C$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*uF*12*V",
+              "result": "48*uC"
+            }
+          ],
+          "key": "48",
+          "accept": "الناتج $48\\,\\mu C$ أو $4.8\\times10^{-5}\\,C$ مع الوحدة.",
+          "unit": "uC"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "48*uC",
+        "unit": "uC"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة التي تربط الشحنة بالسعة وفرق الجهد؟",
+        "الشحنة على أي صفيحة تساوي حاصل ضرب السعة في فرق الجهد بين الصفيحتين.",
+        "حوّل المايكروفاراد إلى فاراد بالضرب في $10^{-6}$ ثم اضرب في فرق الجهد."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة الناتج 48 C بدلاً من 48 μC",
+          "why": "إهمال البادئة مايكرو يجعل الناتج أكبر مليون مرة فتضيع درجة الناتج."
+        }
+      ]
+    },
+    "g12phy-c1-capacitors-2": {
+      "steps": [
+        {
+          "text_md": "$\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "C_eq = 1/(1/C1 + 1/C2 + 1/C3)",
+              "units": {
+                "C_eq": "F",
+                "C1": "F",
+                "C2": "F",
+                "C3": "F"
+              }
+            }
+          ],
+          "key": "C_eq = 1/(1/C1 + 1/C2 + 1/C3)",
+          "accept": "كتابة علاقة ربط التوالي بمقلوب السعات."
+        },
+        {
+          "text_md": "$\\frac{1}{C_{eq}} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3+2+1}{6} = 1\\,(\\mu F)^{-1}$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "1/2 + 1/3 + 1/6",
+                "6/6",
+                "1"
+              ]
+            }
+          ],
+          "key": "1",
+          "accept": "جمع المقلوبات تعويضاً صحيحاً والحصول على 1 أو 6/6."
+        },
+        {
+          "text_md": "$C_{eq} = 1\\,\\mu F$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(2*uF) + 1/(3*uF) + 1/(6*uF))",
+              "result": "1*uF"
+            }
+          ],
+          "key": "1",
+          "accept": "الناتج $1\\,\\mu F$ أو $10^{-6}\\,F$ مع الوحدة.",
+          "unit": "uF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1*uF",
+        "unit": "uF"
+      },
+      "confidence": "high",
+      "hints": [
+        "في ربط التوالي، هل تجمع السعات مباشرة أم مقلوباتها؟",
+        "في التوالي يجمع مقلوب كل سعة للحصول على مقلوب السعة المكافئة.",
+        "وحّد المقامات بالمقام المشترك 6 ثم اقلب الناتج."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "جمع السعات مباشرة 2+3+6=11",
+          "why": "هذه علاقة ربط التوازي وليست التوالي، فيضيع القانون والناتج."
+        },
+        {
+          "step": 3,
+          "error": "نسيان قلب الناتج النهائي",
+          "why": "المجموع هو مقلوب السعة المكافئة لا السعة نفسها."
+        }
+      ]
+    },
+    "g12phy-c1-capacitors-3": {
+      "steps": [
+        {
+          "text_md": "$C_{eq} = C_1 + C_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "C_eq = C1 + C2",
+              "units": {
+                "C_eq": "F",
+                "C1": "F",
+                "C2": "F"
+              }
+            }
+          ],
+          "key": "C_eq = C1 + C2",
+          "accept": "كتابة علاقة ربط التوازي."
+        },
+        {
+          "text_md": "$C_{eq} = 6 + 3 = 9\\,\\mu F$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6*uF + 3*uF",
+              "result": "9*uF"
+            }
+          ],
+          "key": "9",
+          "accept": "السعة المكافئة $9\\,\\mu F$.",
+          "unit": "uF"
+        },
+        {
+          "text_md": "$PE = \\frac{1}{2} C_{eq} (\\Delta V)^2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "PE = C*V**2/2",
+              "units": {
+                "PE": "J",
+                "C": "F",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "PE = C*V**2/2",
+          "accept": "كتابة علاقة الطاقة المختزنة، أو $\\frac{1}{2}Q\\Delta V$ أو $\\frac{Q^2}{2C}$."
+        },
+        {
+          "text_md": "$PE = \\frac{1}{2}\\times 9\\times10^{-6}\\,F \\times (10\\,V)^2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "9*uF*(10*V)**2/2",
+              "result": "4.5*10**(-4)*J"
+            }
+          ],
+          "key": "4.5*10**(-4)",
+          "accept": "تعويض صحيح للسعة المكافئة وفرق الجهد.",
+          "unit": "J"
+        },
+        {
+          "text_md": "$PE = 4.5\\times10^{-4}\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "9*uF*(10*V)**2/2",
+              "result": "4.5*10**(-4)*J"
+            }
+          ],
+          "key": "4.5*10**(-4)",
+          "accept": "الناتج $4.5\\times10^{-4}\\,J$ أو $450\\,\\mu J$ مع الوحدة، ويقبل جمع طاقتي المتسعتين $3\\times10^{-4} + 1.5\\times10^{-4}$.",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4.5*10**(-4)*J",
+        "unit": "J"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بإيجاد السعة المكافئة لربط التوازي.",
+        "في التوازي تجمع السعات مباشرة، ثم استعمل علاقة الطاقة المختزنة في متسعة.",
+        "الطاقة تساوي نصف حاصل ضرب السعة المكافئة في مربع فرق الجهد."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "نسيان تربيع فرق الجهد",
+          "why": "الطاقة تتناسب مع مربع فرق الجهد، فالناتج يصبح أصغر عشر مرات."
+        },
+        {
+          "step": 4,
+          "error": "نسيان المعامل $\\frac{1}{2}$",
+          "why": "الطاقة المختزنة نصف $C\\Delta V^2$ فيتضاعف الناتج خطأً."
+        }
+      ]
+    },
+    "g12phy-c1-capacitors-4": {
+      "steps": [
+        {
+          "text_md": "$C = \\frac{\\varepsilon_0 A}{d}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "C = e0*A/d",
+              "units": {
+                "C": "F",
+                "e0": "F/m",
+                "A": "m**2",
+                "d": "m"
+              }
+            }
+          ],
+          "key": "C = e0*A/d",
+          "accept": "كتابة علاقة سعة المتسعة ذات الصفيحتين المتوازيتين والعازل هواء."
+        },
+        {
+          "text_md": "$C = \\frac{8.85\\times10^{-12} \\times 0.02}{1\\times10^{-3}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+              "result": "177*pF"
+            }
+          ],
+          "key": "177",
+          "accept": "التعويض مع تحويل البعد إلى متر $10^{-3}\\,m$.",
+          "unit": "pF"
+        },
+        {
+          "text_md": "$C = 1.77\\times10^{-10}\\,F$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+              "result": "1.77*10**(-10)*F"
+            }
+          ],
+          "key": "1.77*10**(-10)",
+          "accept": "الناتج بالفاراد $1.77\\times10^{-10}\\,F$.",
+          "unit": "F"
+        },
+        {
+          "text_md": "$C = 177\\,pF$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+              "result": "177*pF"
+            }
+          ],
+          "key": "177",
+          "accept": "التحويل إلى البيكوفاراد: $177\\,pF$.",
+          "unit": "pF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "177*pF",
+        "unit": "pF"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العوامل التي تعتمد عليها سعة متسعة ذات صفيحتين متوازيتين؟",
+        "السعة تتناسب طردياً مع المساحة وعكسياً مع البعد بين الصفيحتين.",
+        "حوّل المليمتر إلى متر، ثم تذكّر أن $1\\,pF = 10^{-12}\\,F$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تعويض البعد 1 بدلاً من $10^{-3}\\,m$",
+          "why": "عدم التحويل إلى المتر يجعل الناتج أصغر ألف مرة."
+        },
+        {
+          "step": 4,
+          "error": "الخطأ في التحويل إلى البيكوفاراد",
+          "why": "السؤال يطلب الناتج بوحدة pF فيضيع الناتج إذا ترك بالفاراد أو حوّل خطأً."
+        }
+      ]
+    },
+    "g12phy-c1-capacitors-5": {
+      "steps": [
+        {
+          "text_md": "بعد فصل البطارية تبقى الشحنة ثابتة $Q = 60\\,\\mu C$، والعازل يكبّر السعة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$C_k = k\\,C$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Ck = k*C",
+              "units": {
+                "Ck": "F",
+                "k": "1",
+                "C": "F"
+              }
+            }
+          ],
+          "key": "Ck = k*C",
+          "accept": "كتابة علاقة السعة بعد إدخال العازل."
+        },
+        {
+          "text_md": "$C_k = 4 \\times 5 = 20\\,\\mu F$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*5*uF",
+              "result": "20*uF"
+            }
+          ],
+          "key": "20",
+          "accept": "السعة بعد العازل $20\\,\\mu F$.",
+          "unit": "uF"
+        },
+        {
+          "text_md": "$\\Delta V_k = \\frac{Q}{C_k}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "V = Q/C",
+              "units": {
+                "V": "V",
+                "Q": "C",
+                "C": "F"
+              }
+            }
+          ],
+          "key": "V = Q/C",
+          "accept": "كتابة $\\Delta V = Q/C$ مع ثبات الشحنة، أو $\\Delta V_k = \\Delta V/k$."
+        },
+        {
+          "text_md": "$\\Delta V_k = \\frac{60\\times10^{-6}}{20\\times10^{-6}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "60*uC/(20*uF)",
+              "result": "3*V"
+            }
+          ],
+          "key": "3",
+          "accept": "تعويض الشحنة الثابتة والسعة الجديدة.",
+          "unit": "V"
+        },
+        {
+          "text_md": "$\\Delta V_k = 3\\,V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "60*uC/(20*uF)",
+              "result": "3*V"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج $3\\,V$، ويقبل الحل بإيجاد $\\Delta V = 12\\,V$ قبل العازل ثم القسمة على 4.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "ماذا يبقى ثابتاً عند فصل المتسعة عن البطارية قبل إدخال العازل؟",
+        "الشحنة تبقى ثابتة، والسعة تزداد بمقدار ثابت العزل.",
+        "احسب السعة الجديدة $kC$ ثم اقسم الشحنة عليها."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "افتراض أن فرق الجهد يبقى 12 V",
+          "why": "فرق الجهد يبقى ثابتاً فقط إذا بقيت البطارية متصلة، وهنا فصلت فالثابت هو الشحنة."
+        },
+        {
+          "step": 3,
+          "error": "قسمة السعة على ثابت العزل بدلاً من ضربها",
+          "why": "العازل يزيد السعة ولا ينقصها."
+        }
+      ]
+    },
+    "g12phy-c2-induction-1": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon_{ind} = v B L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "e = v*B*L",
+              "units": {
+                "e": "V",
+                "v": "m/s",
+                "B": "T",
+                "L": "m"
+              }
+            }
+          ],
+          "key": "e = v*B*L",
+          "accept": "كتابة علاقة القوة الدافعة الحركية $\\varepsilon = vBL$."
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = 4 \\times 0.2 \\times 0.5$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*m/s*0.2*T*0.5*m",
+              "result": "0.4*V"
+            }
+          ],
+          "key": "0.4",
+          "accept": "التعويض الصحيح بالقيم الثلاث.",
+          "unit": "V"
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = 0.4\\,V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*m/s*0.2*T*0.5*m",
+              "result": "0.4*V"
+            }
+          ],
+          "key": "0.4",
+          "accept": "الناتج $0.4\\,V$ مع الوحدة.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما نوع القوة الدافعة التي تتولد في ساق تتحرك داخل مجال مغناطيسي؟",
+        "القوة الدافعة الحركية تعتمد على السرعة وكثافة الفيض وطول الساق.",
+        "اضرب السرعة في كثافة الفيض في طول الساق لأن الزوايا كلها قائمة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان الوحدة أو كتابتها أمبير",
+          "why": "القوة الدافعة الكهربائية تقاس بالفولت، والناتج بلا وحدة صحيحة يفقد درجته."
+        }
+      ]
+    },
+    "g12phy-c2-induction-2": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon_{ind} = -N\\frac{\\Delta\\Phi_B}{\\Delta t}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "e = N*Phi/t",
+              "units": {
+                "e": "V",
+                "N": "1",
+                "Phi": "Wb",
+                "t": "s"
+              }
+            }
+          ],
+          "key": "e = N*Phi/t",
+          "accept": "كتابة قانون فراداي مع عدد اللفات (الإشارة السالبة اختيارية للمقدار)."
+        },
+        {
+          "text_md": "$\\Delta\\Phi_B = 0.01 - 0.03 = -0.02\\,Wb$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.01*Wb - 0.03*Wb",
+              "result": "-0.02*Wb"
+            }
+          ],
+          "key": "-0.02",
+          "accept": "حساب التغير في الفيض $-0.02\\,Wb$ أو مقداره $0.02\\,Wb$.",
+          "unit": "Wb"
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = -200 \\times \\frac{-0.02}{0.1}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "-200*(-0.02*Wb)/(0.1*s)",
+              "result": "40*V"
+            }
+          ],
+          "key": "40",
+          "accept": "التعويض الصحيح في قانون فراداي.",
+          "unit": "V"
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = 40\\,V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "-200*(-0.02*Wb)/(0.1*s)",
+              "result": "40*V"
+            }
+          ],
+          "key": "40",
+          "accept": "الناتج $40\\,V$ مع الوحدة.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "40*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "أي قانون يربط القوة الدافعة المحتثة بتغير الفيض؟",
+        "قانون فراداي: القوة الدافعة تساوي عدد اللفات في المعدل الزمني لتغير الفيض.",
+        "احسب التغير في الفيض (النهائي ناقص الابتدائي) ثم اضربه في عدد اللفات واقسم على الزمن."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان الضرب في عدد اللفات",
+          "why": "الفيض المعطى لكل لفة، فالناتج يصبح 0.2 V بدلاً من 40 V."
+        }
+      ]
+    },
+    "g12phy-c2-induction-3": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon_{ind} = -L\\frac{\\Delta I}{\\Delta t}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "e = L*I/t",
+              "units": {
+                "e": "V",
+                "L": "H",
+                "I": "A",
+                "t": "s"
+              }
+            }
+          ],
+          "key": "e = L*I/t",
+          "accept": "كتابة علاقة القوة الدافعة المحتثة الذاتية."
+        },
+        {
+          "text_md": "$\\Delta I = 1 - 5 = -4\\,A$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1*A - 5*A",
+              "result": "-4*A"
+            }
+          ],
+          "key": "-4",
+          "accept": "التغير في التيار $-4\\,A$ أو مقداره $4\\,A$.",
+          "unit": "A"
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = -0.4 \\times \\frac{-4}{0.02}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "-0.4*H*(-4*A)/(0.02*s)",
+              "result": "80*V"
+            }
+          ],
+          "key": "80",
+          "accept": "التعويض الصحيح.",
+          "unit": "V"
+        },
+        {
+          "text_md": "$\\varepsilon_{ind} = 80\\,V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "-0.4*H*(-4*A)/(0.02*s)",
+              "result": "80*V"
+            }
+          ],
+          "key": "80",
+          "accept": "الناتج $80\\,V$ مع الوحدة.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "80*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين القوة الدافعة الذاتية ومعدل تغير التيار؟",
+        "القوة الدافعة الذاتية تساوي معامل الحث الذاتي في المعدل الزمني لتغير التيار.",
+        "احسب التغير في التيار ثم اقسمه على الزمن واضرب في معامل الحث."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "جمع التيارين بدلاً من طرحهما",
+          "why": "المطلوب التغير في التيار وليس مجموعه، فيصبح الناتج 120 V خطأً."
+        }
+      ]
+    },
+    "g12phy-c2-induction-4": {
+      "steps": [
+        {
+          "text_md": "$PE = \\frac{1}{2} L I^2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "PE = L*I**2/2",
+              "units": {
+                "PE": "J",
+                "L": "H",
+                "I": "A"
+              }
+            }
+          ],
+          "key": "PE = L*I**2/2",
+          "accept": "كتابة علاقة الطاقة المختزنة في المحث."
+        },
+        {
+          "text_md": "$PE = \\frac{1}{2}\\times 50\\times10^{-3} \\times (4)^2$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "50*mH*(4*A)**2/2",
+              "result": "0.4*J"
+            }
+          ],
+          "key": "0.4",
+          "accept": "التعويض مع تحويل المليهنري إلى هنري وتربيع التيار.",
+          "unit": "J"
+        },
+        {
+          "text_md": "$PE = 0.4\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "50*mH*(4*A)**2/2",
+              "result": "0.4*J"
+            }
+          ],
+          "key": "0.4",
+          "accept": "الناتج $0.4\\,J$ مع الوحدة.",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4*J",
+        "unit": "J"
+      },
+      "confidence": "high",
+      "hints": [
+        "أين تختزن الطاقة في الملف، وعلى ماذا تعتمد؟",
+        "الطاقة المختزنة تعتمد على معامل الحث الذاتي ومربع التيار.",
+        "حوّل $50\\,mH$ إلى هنري ثم استعمل نصف $LI^2$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عدم تحويل mH إلى H",
+          "why": "تعويض 50 بدلاً من 0.05 يجعل الناتج أكبر ألف مرة."
+        },
+        {
+          "step": 2,
+          "error": "نسيان تربيع التيار",
+          "why": "الطاقة تتناسب مع مربع التيار."
+        }
+      ]
+    },
+    "g12phy-c2-induction-5": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon_{max} = N B A \\omega$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "e = N*B*A*w",
+              "units": {
+                "e": "V",
+                "N": "1",
+                "B": "T",
+                "A": "m**2",
+                "w": "rad/s"
+              }
+            }
+          ],
+          "key": "e = N*B*A*w",
+          "accept": "كتابة علاقة المقدار الأعظم للقوة الدافعة في المولد."
+        },
+        {
+          "text_md": "$\\varepsilon_{max} = 100 \\times 0.4 \\times 0.05 \\times 100$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*0.4*T*0.05*m**2*100/s",
+              "result": "200*V"
+            }
+          ],
+          "key": "200",
+          "accept": "التعويض الصحيح بالقيم الأربع.",
+          "unit": "V"
+        },
+        {
+          "text_md": "$\\varepsilon_{max} = 200\\,V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*0.4*T*0.05*m**2*100/s",
+              "result": "200*V"
+            }
+          ],
+          "key": "200",
+          "accept": "الناتج $200\\,V$ مع الوحدة.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "200*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "متى تكون القوة الدافعة المحتثة في المولد أعظم ما يمكن؟",
+        "المقدار الأعظم يعتمد على عدد اللفات وكثافة الفيض والمساحة والانطلاق الزاوي.",
+        "اضرب الكميات الأربع معاً لأن جيب الزاوية يساوي 1 عند القيمة العظمى."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان عدد اللفات",
+          "why": "الناتج يصبح 2 V وهو لمولد ذي لفة واحدة."
+        }
+      ]
+    },
+    "g12phy-c3-ac-1": {
+      "steps": [
+        {
+          "text_md": "$V_m = \\sqrt{2}\\,V_{eff}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Vm = sqrt(2)*Veff",
+              "units": {
+                "Vm": "V",
+                "Veff": "V"
+              }
+            }
+          ],
+          "key": "Vm = sqrt(2)*Veff",
+          "accept": "كتابة العلاقة $V_{eff} = 0.707 V_m$ أو $V_m = \\sqrt{2}V_{eff}$."
+        },
+        {
+          "text_md": "$V_m = 1.414 \\times 220 = 311\\,V$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "sqrt(2)*220*V",
+              "result": "311*V"
+            }
+          ],
+          "key": "311",
+          "unit": "V",
+          "accept": "الناتج $311\\,V$ تقريباً (يقبل 311.1 أو $220\\sqrt{2}\\,V$)."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "311*V",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين القيمة المؤثرة والقيمة العظمى لفرق الجهد المتناوب؟",
+        "القيمة المؤثرة تساوي 0.707 من القيمة العظمى.",
+        "اضرب القيمة المؤثرة في $\\sqrt{2}$ أي 1.414."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب 220 في 0.707",
+          "why": "هذا يعطي قيمة أصغر من المؤثرة، والقيمة العظمى أكبر دائماً من المؤثرة."
+        }
+      ]
+    },
+    "g12phy-c3-ac-2": {
+      "steps": [
+        {
+          "text_md": "$X_L = 2\\pi f L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "XL = 2*pi*f*L",
+              "units": {
+                "XL": "ohm",
+                "f": "Hz",
+                "L": "H"
+              }
+            }
+          ],
+          "key": "XL = 2*pi*f*L",
+          "accept": "كتابة علاقة رادة الحث."
+        },
+        {
+          "text_md": "$X_L = 2 \\times 3.14 \\times 50 \\times 0.2$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*3.14*50*Hz*0.2*H",
+              "result": "62.8*ohm"
+            }
+          ],
+          "key": "62.8",
+          "accept": "التعويض الصحيح بأخذ $\\pi = 3.14$.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$X_L = 62.8\\,\\Omega$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*3.14*50*Hz*0.2*H",
+              "result": "62.8*ohm"
+            }
+          ],
+          "key": "62.8",
+          "accept": "الناتج $62.8\\,\\Omega$ مع الوحدة.",
+          "unit": "ohm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "62.8*ohm",
+        "unit": "ohm"
+      },
+      "confidence": "high",
+      "hints": [
+        "على ماذا تعتمد رادة الحث؟",
+        "رادة الحث تتناسب طردياً مع التردد ومعامل الحث الذاتي.",
+        "اضرب $2\\pi$ في التردد في معامل الحث."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة الوحدة هنري بدلاً من أوم",
+          "why": "الرادة نوع من الممانعة وتقاس بالأوم."
+        }
+      ]
+    },
+    "g12phy-c3-ac-3": {
+      "steps": [
+        {
+          "text_md": "$X_C = \\frac{1}{2\\pi f C}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "XC = 1/(2*pi*f*C)",
+              "units": {
+                "XC": "ohm",
+                "f": "Hz",
+                "C": "F"
+              }
+            }
+          ],
+          "key": "XC = 1/(2*pi*f*C)",
+          "accept": "كتابة علاقة رادة السعة."
+        },
+        {
+          "text_md": "$X_C = \\frac{1}{2 \\times 3.14 \\times 50 \\times 100\\times10^{-6}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*50*Hz*100*uF)",
+              "result": "31.8*ohm"
+            }
+          ],
+          "key": "31.8",
+          "accept": "التعويض مع تحويل المايكروفاراد إلى فاراد.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$X_C = \\frac{1}{0.0314}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*3.14*50*100*10**(-6)",
+              "rhs": "0.0314"
+            }
+          ],
+          "key": "1/0.0314",
+          "accept": "تبسيط المقام إلى 0.0314."
+        },
+        {
+          "text_md": "$X_C \\approx 31.8\\,\\Omega$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*50*Hz*100*uF)",
+              "result": "31.8*ohm"
+            }
+          ],
+          "key": "31.8",
+          "accept": "الناتج $31.8\\,\\Omega$ تقريباً (يقبل 31.85 أو 32).",
+          "unit": "ohm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "31.8*ohm",
+        "unit": "ohm"
+      },
+      "confidence": "high",
+      "hints": [
+        "هل رادة السعة تزداد أم تقل بزيادة التردد؟",
+        "رادة السعة تتناسب عكسياً مع التردد والسعة.",
+        "اقسم واحداً على حاصل ضرب $2\\pi$ في التردد في السعة بالفاراد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تعويض السعة 100 بدلاً من $10^{-4}\\,F$",
+          "why": "عدم التحويل إلى الفاراد يجعل الناتج صغيراً جداً وخاطئاً."
+        }
+      ]
+    },
+    "g12phy-c3-ac-4": {
+      "steps": [
+        {
+          "text_md": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Z = sqrt(R**2 + (XL - XC)**2)",
+              "units": {
+                "Z": "ohm",
+                "R": "ohm",
+                "XL": "ohm",
+                "XC": "ohm"
+              }
+            }
+          ],
+          "key": "Z = sqrt(R**2 + (XL - XC)**2)",
+          "accept": "كتابة علاقة الممانعة لدائرة RLC متوالية."
+        },
+        {
+          "text_md": "$X_L - X_C = 60 - 20 = 40\\,\\Omega$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "60*ohm - 20*ohm",
+              "result": "40*ohm"
+            }
+          ],
+          "key": "40",
+          "accept": "حساب صافي الرادة $40\\,\\Omega$.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$Z = \\sqrt{(30)^2 + (40)^2} = \\sqrt{2500}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "sqrt((30*ohm)**2 + (40*ohm)**2)",
+              "result": "50*ohm"
+            }
+          ],
+          "key": "50",
+          "accept": "التعويض الصحيح في علاقة الممانعة.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$Z = 50\\,\\Omega$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "sqrt((30*ohm)**2 + (40*ohm)**2)",
+              "result": "50*ohm"
+            }
+          ],
+          "key": "50",
+          "accept": "الممانعة $50\\,\\Omega$.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$I_{eff} = \\frac{V_{eff}}{Z}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "I = V/Z",
+              "units": {
+                "I": "A",
+                "V": "V",
+                "Z": "ohm"
+              }
+            }
+          ],
+          "key": "I = V/Z",
+          "accept": "كتابة علاقة التيار المؤثر."
+        },
+        {
+          "text_md": "$I_{eff} = \\frac{100}{50} = 2\\,A$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*V/(50*ohm)",
+              "result": "2*A"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج $2\\,A$ مع الوحدة.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2*A",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بإيجاد الممانعة الكلية للدائرة المتوالية.",
+        "الممانعة تحسب من المقاومة وصافي الرادة (الحثية ناقص السعوية) بعلاقة فيثاغورس.",
+        "بعد إيجاد الممانعة اقسم فرق الجهد المؤثر عليها."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "جمع المقاومة والرادات جمعاً جبرياً 30+60+20",
+          "why": "الجهود في دائرة التيار المتناوب غير متطاورة فتجمع اتجاهياً لا جبرياً."
+        },
+        {
+          "step": 2,
+          "error": "جمع الرادتين بدلاً من طرحهما",
+          "why": "رادة الحث ورادة السعة متعاكستان في الطور فيطرح أحدهما من الآخر."
+        }
+      ]
+    },
+    "g12phy-c3-ac-5": {
+      "steps": [
+        {
+          "text_md": "$f_r = \\frac{1}{2\\pi\\sqrt{LC}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "f = 1/(2*pi*sqrt(L*C))",
+              "units": {
+                "f": "Hz",
+                "L": "H",
+                "C": "F"
+              }
+            }
+          ],
+          "key": "f = 1/(2*pi*sqrt(L*C))",
+          "accept": "كتابة علاقة التردد الرنيني."
+        },
+        {
+          "text_md": "$f_r = \\frac{1}{2 \\times 3.14 \\times \\sqrt{0.1 \\times 10\\times10^{-6}}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*sqrt(0.1*H*10*uF))",
+              "result": "159*Hz"
+            }
+          ],
+          "key": "159",
+          "accept": "التعويض الصحيح مع تحويل المايكروفاراد.",
+          "unit": "Hz"
+        },
+        {
+          "text_md": "$\\sqrt{LC} = \\sqrt{10^{-6}} = 10^{-3}\\,s$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "sqrt(0.1*H*10*uF)",
+              "result": "10**(-3)*s"
+            }
+          ],
+          "key": "10**(-3)",
+          "unit": "s",
+          "accept": "حساب $\\sqrt{LC} = 10^{-3}$."
+        },
+        {
+          "text_md": "$f_r = \\frac{1}{6.28\\times10^{-3}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*3.14*10**(-3)",
+              "rhs": "6.28*10**(-3)"
+            }
+          ],
+          "key": "1/(6.28*10**(-3))",
+          "accept": "تبسيط المقام إلى $6.28\\times10^{-3}$."
+        },
+        {
+          "text_md": "$f_r \\approx 159\\,Hz$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*sqrt(0.1*H*10*uF))",
+              "result": "159*Hz"
+            }
+          ],
+          "key": "159",
+          "accept": "الناتج $159\\,Hz$ تقريباً (يقبل 159.2).",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "159*Hz",
+        "unit": "Hz"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما الشرط الذي يتحقق في دائرة الرنين بين رادة الحث ورادة السعة؟",
+        "عند الرنين تتساوى الرادتان، ومنه تستنتج علاقة التردد الرنيني.",
+        "احسب $\\sqrt{LC}$ أولاً ثم اقسم واحداً على $2\\pi$ مضروبة فيه."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان أخذ الجذر التربيعي لـ LC",
+          "why": "التردد الرنيني يتناسب عكسياً مع جذر LC لا مع LC نفسه."
+        }
+      ]
+    },
+    "g12phy-c4-emwaves-1": {
+      "steps": [
+        {
+          "text_md": "$c = \\lambda f \\Rightarrow \\lambda = \\frac{c}{f}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "lam = c/f",
+              "units": {
+                "lam": "m",
+                "c": "m/s",
+                "f": "Hz"
+              }
+            }
+          ],
+          "key": "lam = c/f",
+          "accept": "كتابة العلاقة $c = \\lambda f$."
+        },
+        {
+          "text_md": "$\\lambda = \\frac{3\\times10^{8}}{100\\times10^{6}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(100*MHz)",
+              "result": "3*m"
+            }
+          ],
+          "key": "3",
+          "accept": "التعويض مع تحويل الميكاهيرتز إلى هيرتز.",
+          "unit": "m"
+        },
+        {
+          "text_md": "$\\lambda = 3\\,m$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(100*MHz)",
+              "result": "3*m"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج $3\\,m$ مع الوحدة.",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3*m",
+        "unit": "m"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين سرعة الموجة وطولها الموجي وترددها؟",
+        "سرعة الضوء تساوي الطول الموجي في التردد.",
+        "حوّل $100\\,MHz$ إلى $10^{8}\\,Hz$ ثم اقسم سرعة الضوء عليه."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عدم تحويل MHz إلى Hz",
+          "why": "الناتج يصبح أكبر مليون مرة."
+        }
+      ]
+    },
+    "g12phy-c4-emwaves-2": {
+      "steps": [
+        {
+          "text_md": "$f = \\frac{1}{2\\pi\\sqrt{LC}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "f = 1/(2*pi*sqrt(L*C))",
+              "units": {
+                "f": "Hz",
+                "L": "H",
+                "C": "F"
+              }
+            }
+          ],
+          "key": "f = 1/(2*pi*sqrt(L*C))",
+          "accept": "كتابة علاقة تردد دائرة الاهتزاز."
+        },
+        {
+          "text_md": "$f = \\frac{1}{2\\times3.14\\times\\sqrt{2\\times10^{-3}\\times8\\times10^{-9}}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+              "result": "39.8*kHz"
+            }
+          ],
+          "key": "39.8",
+          "accept": "التعويض مع تحويل mH و nF.",
+          "unit": "kHz"
+        },
+        {
+          "text_md": "$\\sqrt{LC} = \\sqrt{16\\times10^{-12}} = 4\\times10^{-6}\\,s$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "sqrt(2*mH*8*nF)",
+              "result": "4*10**(-6)*s"
+            }
+          ],
+          "key": "4*10**(-6)",
+          "unit": "s",
+          "accept": "حساب $\\sqrt{LC} = 4\\times10^{-6}$."
+        },
+        {
+          "text_md": "$f = \\frac{1}{2.512\\times10^{-5}} \\approx 3.98\\times10^{4}\\,Hz$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+              "result": "3.98*10**4*Hz"
+            }
+          ],
+          "key": "3.98*10**4",
+          "accept": "الناتج بالهيرتز $3.98\\times10^{4}\\,Hz$ تقريباً.",
+          "unit": "Hz"
+        },
+        {
+          "text_md": "$f \\approx 39.8\\,kHz$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+              "result": "39.8*kHz"
+            }
+          ],
+          "key": "39.8",
+          "accept": "التحويل إلى الكيلوهيرتز: $39.8\\,kHz$ تقريباً (يقبل 39.81 أو 40).",
+          "unit": "kHz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "39.8*kHz",
+        "unit": "kHz"
+      },
+      "confidence": "high",
+      "hints": [
+        "تردد الموجات المتولدة يساوي تردد دائرة الاهتزاز، فما علاقته؟",
+        "التردد يتناسب عكسياً مع جذر حاصل ضرب معامل الحث في السعة.",
+        "حوّل إلى H و F، احسب $\\sqrt{LC}$، ثم اقسم واحداً على $2\\pi\\sqrt{LC}$ وحوّل إلى kHz بالقسمة على 1000."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الخطأ في جذر قوى العشرة",
+          "why": "جذر $10^{-12}$ هو $10^{-6}$، والخطأ فيه يغير الناتج بقوى عشرة كاملة."
+        },
+        {
+          "step": 5,
+          "error": "ترك الناتج بالهيرتز",
+          "why": "السؤال يطلب الناتج بوحدة الكيلوهيرتز."
+        }
+      ]
+    },
+    "g12phy-c4-emwaves-3": {
+      "steps": [
+        {
+          "text_md": "$c = \\lambda f \\Rightarrow f = \\frac{c}{\\lambda}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "f = c/lam",
+              "units": {
+                "f": "Hz",
+                "c": "m/s",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "f = c/lam",
+          "accept": "كتابة العلاقة $c = \\lambda f$."
+        },
+        {
+          "text_md": "$f = \\frac{3\\times10^{8}}{600\\times10^{-9}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(600*nm)",
+              "result": "5*10**14*Hz"
+            }
+          ],
+          "key": "5*10**14",
+          "accept": "التعويض مع تحويل النانومتر إلى متر.",
+          "unit": "Hz"
+        },
+        {
+          "text_md": "$f = 5\\times10^{14}\\,Hz$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(600*nm)",
+              "result": "5*10**14*Hz"
+            }
+          ],
+          "key": "5*10**14",
+          "accept": "الناتج $5\\times10^{14}\\,Hz$ مع الوحدة.",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5*10**14*Hz",
+        "unit": "Hz"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين سرعة الضوء والطول الموجي والتردد؟",
+        "التردد يساوي سرعة الضوء مقسومة على الطول الموجي.",
+        "حوّل $600\\,nm$ إلى $6\\times10^{-7}\\,m$ ثم اقسم."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "الخطأ في تحويل النانومتر",
+          "why": "$1\\,nm = 10^{-9}\\,m$، والخطأ فيه يغير قوة العشرة في الناتج."
+        }
+      ]
+    },
+    "g12phy-c4-emwaves-4": {
+      "steps": [
+        {
+          "text_md": "النبضة تقطع المسافة ذهاباً وإياباً، فالمسافة الكلية ضعف بعد الهدف.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$d = \\frac{c\\,t}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "d = c*t/2",
+              "units": {
+                "d": "m",
+                "c": "m/s",
+                "t": "s"
+              }
+            }
+          ],
+          "key": "d = c*t/2",
+          "accept": "كتابة العلاقة $2d = ct$ أو $d = ct/2$."
+        },
+        {
+          "text_md": "$d = \\frac{3\\times10^{8}\\times2\\times10^{-4}}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+              "result": "30*km"
+            }
+          ],
+          "key": "30",
+          "accept": "التعويض الصحيح مع القسمة على 2.",
+          "unit": "km"
+        },
+        {
+          "text_md": "$d = 3\\times10^{4}\\,m$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+              "result": "3*10**4*m"
+            }
+          ],
+          "key": "3*10**4",
+          "accept": "الناتج بالمتر $3\\times10^{4}\\,m$.",
+          "unit": "m"
+        },
+        {
+          "text_md": "$d = 30\\,km$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+              "result": "30*km"
+            }
+          ],
+          "key": "30",
+          "accept": "التحويل إلى الكيلومتر: $30\\,km$.",
+          "unit": "km"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "30*km",
+        "unit": "km"
+      },
+      "confidence": "high",
+      "hints": [
+        "كم مرة تقطع النبضة المسافة بين الجهاز والهدف؟",
+        "الزمن المعطى لرحلة الذهاب والإياب معاً، والنبضة تسير بسرعة الضوء.",
+        "اضرب سرعة الضوء في الزمن ثم اقسم على 2 وحوّل إلى الكيلومتر."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان القسمة على 2",
+          "why": "الزمن للذهاب والإياب، فالناتج يصبح 60 km وهو ضعف البعد."
+        },
+        {
+          "step": 5,
+          "error": "ترك الناتج بالمتر",
+          "why": "السؤال يطلب البعد بوحدة الكيلومتر."
+        }
+      ]
+    },
+    "g12phy-c4-emwaves-5": {
+      "steps": [
+        {
+          "text_md": "$\\lambda = \\frac{c}{f}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "lam = c/f",
+              "units": {
+                "lam": "m",
+                "c": "m/s",
+                "f": "Hz"
+              }
+            }
+          ],
+          "key": "lam = c/f",
+          "accept": "كتابة العلاقة $c = \\lambda f$."
+        },
+        {
+          "text_md": "$\\lambda = \\frac{3\\times10^{8}}{75\\times10^{6}} = 4\\,m$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(75*MHz)",
+              "result": "4*m"
+            }
+          ],
+          "key": "4",
+          "accept": "حساب الطول الموجي $4\\,m$.",
+          "unit": "m"
+        },
+        {
+          "text_md": "$\\ell = \\frac{\\lambda}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "l = lam/2",
+              "units": {
+                "l": "m",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "l = lam/2",
+          "accept": "كتابة أن طول الهوائي نصف الطول الموجي."
+        },
+        {
+          "text_md": "$\\ell = \\frac{4}{2} = 2\\,m$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(75*MHz)/2",
+              "result": "2*m"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج $2\\,m$ مع الوحدة.",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2*m",
+        "unit": "m"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين طول الهوائي ثنائي القطب والطول الموجي؟",
+        "احسب الطول الموجي أولاً من سرعة الضوء والتردد.",
+        "بعد إيجاد الطول الموجي خذ نصفه."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "اعتبار طول الهوائي مساوياً للطول الموجي كله",
+          "why": "الهوائي ثنائي القطب طوله نصف الطول الموجي، فالناتج 4 m خطأ."
+        }
+      ]
+    },
+    "g12phy-c5-optics-1": {
+      "steps": [
+        {
+          "text_md": "قانون البعد بين مركزي هدبتين مضيئتين متتاليتين: $\\Delta y = \\frac{\\lambda L}{d}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "y = lam*L/d",
+              "units": {
+                "y": "m",
+                "lam": "m",
+                "L": "m",
+                "d": "m"
+              }
+            }
+          ],
+          "key": "y = lam*L/d",
+          "accept": "كتابة القانون $\\Delta y = \\lambda L/d$ أو أي صيغة مكافئة له."
+        },
+        {
+          "text_md": "$\\Delta y = \\frac{600\\times10^{-9}\\,m \\times 1\\,m}{0.2\\times10^{-3}\\,m}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "600*nm*1*m/(0.2*mm)",
+              "result": "3*mm"
+            }
+          ],
+          "key": "3",
+          "accept": "تعويض القيم بعد تحويلها إلى المتر بشكل صحيح.",
+          "unit": "mm"
+        },
+        {
+          "text_md": "$\\Delta y = 3\\times10^{-3}\\,m = 3\\,mm$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "600*10**(-9)*m*1*m/(0.2*10**(-3)*m)",
+              "result": "3*mm"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج $3\\,mm$ أو $3\\times10^{-3}\\,m$ مع التحويل إلى المليمتر.",
+          "unit": "mm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3*mm",
+        "unit": "mm"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما الكميات المعطاة وما الكمية المطلوبة في تجربة يونك؟",
+        "تذكر العلاقة التي تربط البعد بين هدبتين متتاليتين بالطول الموجي وبعد الشاشة والبعد بين الشقين.",
+        "حوّل النانومتر والمليمتر إلى المتر ثم اضرب الطول الموجي في بعد الشاشة واقسم على البعد بين الشقين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تعويض $0.2$ بدلاً من $0.2\\times10^{-3}$ دون تحويل المليمتر إلى متر.",
+          "why": "اختلاط الوحدات يعطي ناتجاً أصغر بألف مرة فتضيع درجة التعويض والناتج."
+        },
+        {
+          "step": 3,
+          "error": "ترك الناتج بالمتر وعدم تحويله إلى المليمتر.",
+          "why": "السؤال يطلب الجواب بالمليمتر فيفقد درجة الوحدة."
+        }
+      ]
+    },
+    "g12phy-c5-optics-2": {
+      "steps": [
+        {
+          "text_md": "$\\Delta y = \\frac{\\lambda L}{d} \\Rightarrow \\lambda = \\frac{\\Delta y\\, d}{L}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "lam = y*d/L",
+              "units": {
+                "y": "m",
+                "lam": "m",
+                "L": "m",
+                "d": "m"
+              }
+            }
+          ],
+          "key": "lam = y*d/L",
+          "accept": "كتابة القانون وجعل الطول الموجي موضوعاً له."
+        },
+        {
+          "text_md": "$\\lambda = \\frac{2.5\\times10^{-3}\\,m \\times 0.4\\times10^{-3}\\,m}{2\\,m}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2.5*mm*0.4*mm/(2*m)",
+              "result": "500*nm"
+            }
+          ],
+          "key": "500",
+          "accept": "تعويض القيم بالمتر تعويضاً صحيحاً.",
+          "unit": "nm"
+        },
+        {
+          "text_md": "$\\lambda = 5\\times10^{-7}\\,m = 500\\,nm$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2.5*10**(-3)*m*0.4*10**(-3)*m/(2*m)",
+              "result": "500*nm"
+            }
+          ],
+          "key": "500",
+          "accept": "الناتج $500\\,nm$ أو $5\\times10^{-7}\\,m$ محولاً إلى النانومتر.",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "500*nm",
+        "unit": "nm"
+      },
+      "confidence": "high",
+      "hints": [
+        "أي قانون في تجربة يونك يحتوي على الطول الموجي والبعد بين الهدب؟",
+        "اجعل الطول الموجي موضوعاً للقانون $\\Delta y = \\lambda L/d$.",
+        "اضرب البعد بين الهدبتين في البعد بين الشقين (بالمتر) واقسم على بعد الشاشة ثم حوّل إلى النانومتر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "قلب العلاقة إلى $\\lambda = \\Delta y L/d$.",
+          "why": "خطأ في إعادة ترتيب القانون يعطي قيمة غير منطقية للطول الموجي."
+        },
+        {
+          "step": 3,
+          "error": "الخطأ في الأسس عند التحويل ($10^{-7}\\,m$ تساوي $100\\,nm$).",
+          "why": "التحويل إلى النانومتر يحتاج القسمة على $10^{-9}$."
+        }
+      ]
+    },
+    "g12phy-c5-optics-3": {
+      "steps": [
+        {
+          "text_md": "ثابت المحزز: $d = \\frac{1}{N} = \\frac{1}{5000}\\,cm = 2\\times10^{-4}\\,cm = 2\\times10^{-6}\\,m$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "cm/5000",
+              "result": "2*10**(-6)*m"
+            }
+          ],
+          "key": "2*10**(-6)",
+          "accept": "حساب البعد بين خطين متجاورين $2\\times10^{-6}\\,m$ أو $2\\times10^{-4}\\,cm$.",
+          "unit": "m"
+        },
+        {
+          "text_md": "قانون المحزز: $d\\sin\\theta = m\\lambda$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "d*s = m0*lam",
+              "units": {
+                "d": "m",
+                "s": "1",
+                "m0": "1",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "d*sin(theta) = m*lam",
+          "accept": "كتابة قانون المحزز $d\\sin\\theta = m\\lambda$."
+        },
+        {
+          "text_md": "$2\\times10^{-6}\\sin\\theta = 1\\times500\\times10^{-9} \\Rightarrow \\sin\\theta = \\frac{500\\times10^{-9}}{2\\times10^{-6}} = 0.25$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "500*10**(-9)/(2*10**(-6))",
+              "rhs": "1/4"
+            }
+          ],
+          "key": "sin(theta) = 0.25",
+          "accept": "الوصول إلى $\\sin\\theta = 0.25$ بتعويض $m = 1$."
+        },
+        {
+          "text_md": "$\\theta = \\sin^{-1}(0.25) \\approx 14.5^\\circ$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "asin(0.25)*180/pi",
+              "result": "14.5",
+              "tol": 0.05
+            }
+          ],
+          "key": "14.5",
+          "accept": "الزاوية $14.5^\\circ$ تقريباً (يقبل $14.48^\\circ$)."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "14.5"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بإيجاد البعد بين خطين متجاورين في المحزز من عدد الخطوط في السنتيمتر.",
+        "استعمل قانون المحزز الذي يربط ثابت المحزز بزاوية الحيود والطول الموجي ورتبة الهدب.",
+        "عوّض $m = 1$ واحسب $\\sin\\theta$ بقسمة الطول الموجي على ثابت المحزز ثم أوجد الزاوية بالدالة العكسية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "أخذ $d = 5000$ أو نسيان تحويل السنتيمتر إلى متر.",
+          "why": "ثابت المحزز هو مقلوب عدد الخطوط في وحدة الطول وبالمتر، والخطأ فيه يفسد كل ما بعده."
+        },
+        {
+          "step": 4,
+          "error": "كتابة قيمة الجيب $0.25$ على أنها الزاوية.",
+          "why": "المطلوب الزاوية نفسها لا جيبها."
+        }
+      ]
+    },
+    "g12phy-c5-optics-4": {
+      "steps": [
+        {
+          "text_md": "الانعكاس عن السطح العلوي (من هواء إلى غشاء) يحدث فيه انقلاب في الطور بمقدار $\\frac{\\lambda}{2}$، ولا يحدث عند السطح السفلي، لذا شرط التداخل البنّاء: $2nt = (m + \\frac{1}{2})\\lambda$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2*n*t = (m + 1/2)*lam",
+          "accept": "ذكر فرق الطور بسبب الانعكاس وكتابة شرط التداخل البنّاء $2nt = (m+\\frac12)\\lambda$."
+        },
+        {
+          "text_md": "أقل سمك عندما $m = 0$: $2nt = \\frac{\\lambda}{2} \\Rightarrow t = \\frac{\\lambda}{4n}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2*n*t = lam/2",
+              "var": "t",
+              "solutions": [
+                "lam/(4*n)"
+              ],
+              "domain": "complex"
+            }
+          ],
+          "key": "t = lam/(4*n)",
+          "accept": "الوصول إلى $t = \\lambda/(4n)$ بوضع $m = 0$."
+        },
+        {
+          "text_md": "$t = \\frac{532\\,nm}{4\\times1.33}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "532*nm/(4*1.33)",
+              "result": "100*nm"
+            }
+          ],
+          "key": "100",
+          "accept": "تعويض الطول الموجي ومعامل الانكسار تعويضاً صحيحاً.",
+          "unit": "nm"
+        },
+        {
+          "text_md": "$t = \\frac{532}{5.32} = 100\\,nm$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "532/(4*1.33)",
+              "rhs": "100"
+            },
+            {
+              "type": "units",
+              "expr": "532*nm/5.32",
+              "result": "100*nm"
+            }
+          ],
+          "key": "100",
+          "accept": "الناتج $100\\,nm$.",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "100*nm",
+        "unit": "nm"
+      },
+      "confidence": "high",
+      "hints": [
+        "فكّر فيما يحدث لطور الضوء عند انعكاسه عن وسط معامل انكساره أكبر.",
+        "اكتب شرط التداخل البنّاء للضوء المنعكس عن غشاء رقيق مع مراعاة انقلاب الطور عند سطح واحد فقط.",
+        "خذ أصغر رتبة في الشرط ثم اجعل السمك موضوعاً للقانون وعوّض الطول الموجي في الهواء ومعامل الانكسار."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "استعمال الشرط $2nt = m\\lambda$ دون مراعاة انقلاب الطور.",
+          "why": "الانعكاس عن السطح العلوي يضيف نصف طول موجي فيصبح الشرط $(m+\\frac12)\\lambda$ ويختلف الناتج."
+        },
+        {
+          "step": 2,
+          "error": "نسيان معامل الانكسار فيكون $t = \\lambda/4 = 133\\,nm$.",
+          "why": "الطول الموجي داخل الغشاء هو $\\lambda/n$ فيجب القسمة على $n$."
+        }
+      ]
+    },
+    "g12phy-c5-optics-5": {
+      "steps": [
+        {
+          "text_md": "قانون بروستر: $\\tan\\theta_p = n$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "tan(theta_p) = n",
+          "accept": "كتابة قانون بروستر $\\tan\\theta_p = n$ (أو $n_2/n_1$)."
+        },
+        {
+          "text_md": "$\\tan\\theta_p = \\frac{\\sqrt{3}}{1} = \\sqrt{3}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "sqrt(3)/1",
+              "rhs": "sqrt(3)"
+            }
+          ],
+          "key": "tan(theta_p) = sqrt(3)",
+          "accept": "التعويض $\\tan\\theta_p = \\sqrt{3}$."
+        },
+        {
+          "text_md": "$\\theta_p = \\tan^{-1}\\sqrt{3} = 60^\\circ$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "atan(sqrt(3))*180/pi",
+              "rhs": "60"
+            }
+          ],
+          "key": "60",
+          "accept": "الزاوية $60^\\circ$."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "60"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين زاوية الاستقطاب ومعامل انكسار المادة؟",
+        "تذكر قانون بروستر الذي يربط ظل زاوية السقوط بمعامل الانكسار.",
+        "عوّض معامل الانكسار في ظل الزاوية ثم ابحث عن الزاوية التي ظلها هذا العدد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "استعمال $\\sin\\theta_p = n$ بدلاً من الظل.",
+          "why": "قانون بروستر يعتمد على الظل، والجيب لا يمكن أن يساوي $\\sqrt{3}$."
+        },
+        {
+          "step": 3,
+          "error": "كتابة $30^\\circ$.",
+          "why": "$\\tan 30^\\circ = 1/\\sqrt{3}$ وليس $\\sqrt{3}$."
+        }
+      ]
+    },
+    "g12phy-c6-modern-1": {
+      "steps": [
+        {
+          "text_md": "$E = hf = \\frac{hc}{\\lambda}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "E = h*c/lam",
+              "units": {
+                "E": "J",
+                "h": "J*s",
+                "c": "m/s",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "E = h*c/lam",
+          "accept": "كتابة القانون $E = hc/\\lambda$ أو $E = hf$ مع $f = c/\\lambda$."
+        },
+        {
+          "text_md": "$E = \\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{400\\times10^{-9}} = 4.97\\times10^{-19}\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(400*nm)",
+              "result": "4.97*10**(-19)*J"
+            }
+          ],
+          "key": "4.97*10**(-19)",
+          "accept": "حساب الطاقة بالجول $4.97\\times10^{-19}\\,J$ (يقبل $4.9725\\times10^{-19}$).",
+          "unit": "J"
+        },
+        {
+          "text_md": "$E = \\frac{4.97\\times10^{-19}}{1.6\\times10^{-19}} \\approx 3.11\\,eV$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63*10**(-34)*3*10**8/(400*10**(-9))/(1.6*10**(-19))",
+              "result": "3.11",
+              "tol": 0.01
+            },
+            {
+              "type": "units",
+              "expr": "4.9725*10**(-19)*J",
+              "result": "3.11*eV"
+            }
+          ],
+          "key": "3.11",
+          "accept": "الناتج $3.11\\,eV$ تقريباً (يقبل $3.1\\,eV$).",
+          "unit": "eV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3.11*eV",
+        "unit": "eV"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين طاقة الفوتون وتردده؟",
+        "عبّر عن التردد بدلالة سرعة الضوء والطول الموجي.",
+        "احسب الطاقة بالجول أولاً ثم اقسمها على $1.6\\times10^{-19}$ للتحويل إلى الالكترون فولت."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تعويض $400$ بدلاً من $400\\times10^{-9}$.",
+          "why": "يجب تحويل النانومتر إلى المتر لتكون الوحدات متجانسة."
+        },
+        {
+          "step": 3,
+          "error": "ضرب الناتج في $1.6\\times10^{-19}$ بدلاً من القسمة.",
+          "why": "التحويل من الجول إلى الالكترون فولت يكون بالقسمة."
+        }
+      ]
+    },
+    "g12phy-c6-modern-2": {
+      "steps": [
+        {
+          "text_md": "معادلة اينشتاين الكهروضوئية: $KE_{max} = hf - W_0 = \\frac{hc}{\\lambda} - W_0$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "KE = h*c/lam - W0",
+          "accept": "كتابة معادلة اينشتاين الكهروضوئية."
+        },
+        {
+          "text_md": "$E = \\frac{hc}{\\lambda} = \\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{300\\times10^{-9}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(300*nm)",
+              "result": "6.63*10**(-19)*J"
+            }
+          ],
+          "key": "6.63*10**(-19)",
+          "accept": "تعويض صحيح في قانون طاقة الفوتون.",
+          "unit": "J"
+        },
+        {
+          "text_md": "$E = 6.63\\times10^{-19}\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "6.63*10**(-34)*3*10**8/(300*10**(-9))",
+              "rhs": "6.63*10**(-19)"
+            }
+          ],
+          "key": "6.63*10**(-19)",
+          "accept": "طاقة الفوتون $6.63\\times10^{-19}\\,J$.",
+          "unit": "J"
+        },
+        {
+          "text_md": "$E = \\frac{6.63\\times10^{-19}}{1.6\\times10^{-19}} \\approx 4.14\\,eV$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63/1.6",
+              "result": "4.14",
+              "tol": 0.01
+            },
+            {
+              "type": "units",
+              "expr": "6.63*10**(-19)*J",
+              "result": "4.14*eV"
+            }
+          ],
+          "key": "4.14",
+          "accept": "تحويل طاقة الفوتون إلى $4.14\\,eV$ (أو تحويل دالة الشغل إلى الجول بدلاً من ذلك).",
+          "unit": "eV"
+        },
+        {
+          "text_md": "$KE_{max} = 4.14 - 2.5 \\approx 1.64\\,eV$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63/1.6 - 2.5",
+              "result": "1.64",
+              "tol": 0.01
+            },
+            {
+              "type": "units",
+              "expr": "6.63*10**(-19)*J - 2.5*eV",
+              "result": "1.64*eV"
+            }
+          ],
+          "key": "1.64",
+          "accept": "الناتج $1.64\\,eV$ تقريباً (يقبل $1.6\\,eV$ أو $2.63\\times10^{-19}\\,J$ محولاً).",
+          "unit": "eV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.64*eV",
+        "unit": "eV"
+      },
+      "confidence": "high",
+      "hints": [
+        "الطاقة الحركية العظمى للالكترون هي ما يتبقى من طاقة الفوتون بعد تحرير الالكترون.",
+        "اكتب معادلة اينشتاين الكهروضوئية واحسب طاقة الفوتون من طوله الموجي.",
+        "حوّل طاقة الفوتون إلى الالكترون فولت ثم اطرح منها دالة الشغل."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "طرح دالة الشغل بوحدة $eV$ من طاقة الفوتون بوحدة الجول مباشرة.",
+          "why": "لا يجوز طرح كميتين بوحدتين مختلفتين؛ يجب توحيد الوحدة أولاً."
+        },
+        {
+          "step": 4,
+          "error": "الضرب في $1.6\\times10^{-19}$ عند التحويل إلى $eV$.",
+          "why": "التحويل من الجول إلى الالكترون فولت يكون بالقسمة."
+        }
+      ]
+    },
+    "g12phy-c6-modern-3": {
+      "steps": [
+        {
+          "text_md": "$W_0 = hf_0 \\Rightarrow f_0 = \\frac{W_0}{h}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "f = W/h",
+              "units": {
+                "f": "Hz",
+                "W": "J",
+                "h": "J*s"
+              }
+            }
+          ],
+          "key": "f0 = W0/h",
+          "accept": "كتابة العلاقة $W_0 = hf_0$ وجعل التردد موضوعاً لها."
+        },
+        {
+          "text_md": "$W_0 = 2\\times1.6\\times10^{-19} = 3.2\\times10^{-19}\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*eV",
+              "result": "3.2*10**(-19)*J"
+            }
+          ],
+          "key": "3.2*10**(-19)",
+          "accept": "تحويل دالة الشغل إلى الجول $3.2\\times10^{-19}\\,J$.",
+          "unit": "J"
+        },
+        {
+          "text_md": "$f_0 = \\frac{3.2\\times10^{-19}\\,J}{6.63\\times10^{-34}\\,J\\cdot s} \\approx 4.83\\times10^{14}\\,Hz$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3.2*10**(-19)*J/(6.63*10**(-34)*J*s)",
+              "result": "4.83*10**14*Hz"
+            }
+          ],
+          "key": "4.83*10**14",
+          "accept": "الناتج $4.83\\times10^{14}\\,Hz$ تقريباً.",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4.83*10**14*Hz",
+        "unit": "Hz"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين دالة الشغل وتردد العتبة؟",
+        "دالة الشغل تساوي طاقة فوتون تردده يساوي تردد العتبة.",
+        "حوّل دالة الشغل إلى الجول ثم اقسمها على ثابت بلانك."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تعويض $2$ مباشرة دون التحويل إلى الجول.",
+          "why": "ثابت بلانك بوحدة $J\\cdot s$ فيجب أن تكون الطاقة بالجول."
+        },
+        {
+          "step": 3,
+          "error": "الخطأ في طرح الأسس فيكتب $4.83\\times10^{-14}$.",
+          "why": "$10^{-19}/10^{-34} = 10^{15}$ والناتج $0.483\\times10^{15} = 4.83\\times10^{14}$."
+        }
+      ]
+    },
+    "g12phy-c6-modern-4": {
+      "steps": [
+        {
+          "text_md": "قانون دي برولي: $\\lambda = \\frac{h}{mv}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "lam = h/(m0*v)",
+              "units": {
+                "lam": "m",
+                "h": "J*s",
+                "m0": "kg",
+                "v": "m/s"
+              }
+            }
+          ],
+          "key": "lam = h/(m*v)",
+          "accept": "كتابة قانون دي برولي $\\lambda = h/p = h/(mv)$."
+        },
+        {
+          "text_md": "$\\lambda = \\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\times2\\times10^{6}} = \\frac{6.63\\times10^{-34}}{1.822\\times10^{-24}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "9.11*10**(-31)*2*10**6",
+              "rhs": "1.822*10**(-24)"
+            }
+          ],
+          "key": "6.63*10**(-34)/(1.822*10**(-24))",
+          "accept": "تعويض صحيح وحساب الزخم $1.822\\times10^{-24}\\,kg\\cdot m/s$."
+        },
+        {
+          "text_md": "$\\lambda \\approx 3.64\\times10^{-10}\\,m$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6.63*10**(-34)*J*s/(9.11*10**(-31)*kg*2*10**6*m/s)",
+              "result": "3.64*10**(-10)*m"
+            }
+          ],
+          "key": "3.64*10**(-10)",
+          "accept": "الناتج $3.64\\times10^{-10}\\,m$.",
+          "unit": "m"
+        },
+        {
+          "text_md": "$\\lambda = 3.64\\times10^{-10}\\,m = 0.364\\,nm$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3.64*10**(-10)*m",
+              "result": "0.364*nm"
+            }
+          ],
+          "key": "0.364",
+          "accept": "التحويل إلى النانومتر $0.364\\,nm$.",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.364*nm",
+        "unit": "nm"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجسيم المتحرك يصاحبه طول موجي يعتمد على زخمه.",
+        "اكتب قانون دي برولي الذي يربط الطول الموجي بثابت بلانك والزخم.",
+        "احسب الزخم بضرب الكتلة في السرعة ثم اقسم ثابت بلانك عليه وحوّل الناتج إلى النانومتر."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الخطأ في الأسس: $10^{-34}/10^{-24} = 10^{-10}$ وليس $10^{-58}$.",
+          "why": "عند القسمة تُطرح الأسس لا تُجمع."
+        },
+        {
+          "step": 4,
+          "error": "التحويل الخاطئ إلى النانومتر بكتابة $3.64\\,nm$.",
+          "why": "$1\\,nm = 10^{-9}\\,m$ فيكون $3.64\\times10^{-10}\\,m = 0.364\\,nm$."
+        }
+      ]
+    },
+    "g12phy-c6-modern-5": {
+      "steps": [
+        {
+          "text_md": "قانون فين للإزاحة: $\\lambda_{max} T = 2.9\\times10^{-3}\\,m\\cdot K$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "lam*T = 2.9*10**(-3)",
+          "accept": "كتابة قانون فين $\\lambda_{max}T = $ ثابت."
+        },
+        {
+          "text_md": "$\\lambda_{max} = \\frac{2.9\\times10^{-3}}{5800}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2.9*10**(-3)*m*K/(5800*K)",
+              "result": "500*nm"
+            }
+          ],
+          "key": "500",
+          "accept": "تعويض صحيح بقسمة ثابت فين على درجة الحرارة.",
+          "unit": "nm"
+        },
+        {
+          "text_md": "$\\lambda_{max} = 5\\times10^{-7}\\,m = 500\\,nm$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "5*10**(-7)*m",
+              "result": "500*nm"
+            },
+            {
+              "type": "equal",
+              "lhs": "2.9*10**(-3)/5800",
+              "rhs": "5*10**(-7)"
+            }
+          ],
+          "key": "500",
+          "accept": "الناتج $500\\,nm$ أو $5\\times10^{-7}\\,m$ محولاً.",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "500*nm",
+        "unit": "nm"
+      },
+      "confidence": "high",
+      "hints": [
+        "أي قانون يربط درجة حرارة الجسم الأسود بالطول الموجي لأعظم شدة إشعاع؟",
+        "حاصل ضرب الطول الموجي لأعظم شدة في درجة الحرارة المطلقة يساوي ثابتاً.",
+        "اقسم ثابت فين على درجة الحرارة المطلقة ثم حوّل الناتج من المتر إلى النانومتر."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب ثابت فين في درجة الحرارة بدلاً من القسمة.",
+          "why": "الطول الموجي يتناسب عكسياً مع درجة الحرارة."
+        },
+        {
+          "step": 3,
+          "error": "ترك الناتج بالمتر.",
+          "why": "السؤال يطلب الجواب بالنانومتر."
+        }
+      ]
+    },
+    "g12phy-c7-electronics-1": {
+      "steps": [
+        {
+          "text_md": "$\\beta = \\frac{I_C}{I_B} \\Rightarrow I_C = \\beta I_B$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "I_C = beta*I_B",
+          "accept": "كتابة العلاقة $\\beta = I_C/I_B$."
+        },
+        {
+          "text_md": "$I_C = 100\\times20\\,\\mu A = 2000\\,\\mu A = 2\\,mA$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*20*uA",
+              "result": "2*mA"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج $2\\,mA$ (أو $2000\\,\\mu A$ محولاً).",
+          "unit": "mA"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2*mA",
+        "unit": "mA"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما تعريف نسبة تكبير التيار في دائرة الباعث المشترك؟",
+        "نسبة التكبير هي نسبة تيار الجامع إلى تيار القاعدة.",
+        "اضرب نسبة التكبير في تيار القاعدة ثم حوّل المايكرو أمبير إلى ملي أمبير."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة الناتج $2000\\,mA$.",
+          "why": "$2000\\,\\mu A$ تساوي $2\\,mA$؛ الخلط بين البادئتين يغيّر الناتج ألف مرة."
+        },
+        {
+          "step": 1,
+          "error": "قسمة تيار القاعدة على $\\beta$.",
+          "why": "تيار الجامع أكبر من تيار القاعدة بـ $\\beta$ مرة."
+        }
+      ]
+    },
+    "g12phy-c7-electronics-2": {
+      "steps": [
+        {
+          "text_md": "$\\alpha = \\frac{I_C}{I_E}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "alpha = I_C/I_E",
+          "accept": "كتابة العلاقة $\\alpha = I_C/I_E$."
+        },
+        {
+          "text_md": "$\\alpha = \\frac{4.9\\,mA}{5\\,mA} = 0.98$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4.9/5",
+              "rhs": "0.98"
+            }
+          ],
+          "key": "0.98",
+          "accept": "الناتج $0.98$ بلا وحدة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.98"
+      },
+      "confidence": "high",
+      "hints": [
+        "في دائرة القاعدة المشتركة، أي تيار هو الداخل وأي تيار هو الخارج؟",
+        "نسبة تكبير التيار $\\alpha$ هي تيار الجامع مقسوماً على تيار الباعث.",
+        "اقسم $4.9$ على $5$ ولاحظ أن الناتج أقل من الواحد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة تيار الباعث على تيار الجامع فيكون الناتج $1.02$.",
+          "why": "$\\alpha$ دائماً أقل من الواحد لأن تيار الجامع أصغر من تيار الباعث."
+        },
+        {
+          "step": 2,
+          "error": "وضع وحدة $mA$ للناتج.",
+          "why": "$\\alpha$ نسبة بين تيارين فهي بلا وحدة."
+        }
+      ]
+    },
+    "g12phy-c7-electronics-3": {
+      "steps": [
+        {
+          "text_md": "$\\beta = \\frac{\\alpha}{1-\\alpha}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "beta = alpha/(1 - alpha)",
+          "accept": "كتابة العلاقة $\\beta = \\alpha/(1-\\alpha)$."
+        },
+        {
+          "text_md": "$\\beta = \\frac{0.99}{1-0.99} = \\frac{0.99}{0.01}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1-0.99",
+              "rhs": "0.01"
+            }
+          ],
+          "key": "0.99/0.01",
+          "accept": "تعويض $\\alpha = 0.99$ وحساب المقام $0.01$."
+        },
+        {
+          "text_md": "$\\beta = 99$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.99/(1-0.99)",
+              "rhs": "99"
+            }
+          ],
+          "key": "99",
+          "accept": "الناتج $99$ بلا وحدة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "99"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين نسبتي تكبير التيار في ربط القاعدة المشتركة والباعث المشترك؟",
+        "استعمل $I_E = I_C + I_B$ لتصل إلى علاقة $\\beta$ بدلالة $\\alpha$.",
+        "عوّض في $\\beta = \\alpha/(1-\\alpha)$ وانتبه إلى حساب المقام."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة $\\beta = (1-\\alpha)/\\alpha$.",
+          "why": "قلب العلاقة يعطي ناتجاً صغيراً جداً بينما $\\beta$ كبيرة."
+        },
+        {
+          "step": 3,
+          "error": "تقريب الناتج إلى $100$.",
+          "why": "الناتج الدقيق $99$ والتقريب يفقد درجة الناتج."
+        }
+      ]
+    },
+    "g12phy-c7-electronics-4": {
+      "steps": [
+        {
+          "text_md": "$A_V = \\frac{V_{out}}{V_{in}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "A_V = V_out/V_in",
+          "accept": "كتابة قانون كسب الفولتية."
+        },
+        {
+          "text_md": "$A_V = \\frac{4\\,V}{20\\times10^{-3}\\,V} = 200$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4/(20*10**(-3))",
+              "rhs": "200"
+            },
+            {
+              "type": "units",
+              "expr": "4*V/(20*mV)",
+              "result": "200"
+            }
+          ],
+          "key": "200",
+          "accept": "الناتج $200$ بلا وحدة بعد توحيد الوحدات."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "200"
+      },
+      "confidence": "high",
+      "hints": [
+        "كيف يُعرّف كسب الفولتية للمكبر؟",
+        "كسب الفولتية هو نسبة فولتية الإشارة الخارجة إلى الداخلة.",
+        "حوّل الملي فولت إلى فولت قبل القسمة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة $4$ على $20$ مباشرة فيكون الناتج $0.2$.",
+          "why": "يجب توحيد الوحدات؛ $20\\,mV = 0.02\\,V$."
+        }
+      ]
+    },
+    "g12phy-c7-electronics-5": {
+      "steps": [
+        {
+          "text_md": "$A_P = A_I \\times A_V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "A_P = A_I*A_V",
+          "accept": "كتابة العلاقة: كسب القدرة = كسب التيار × كسب الفولتية."
+        },
+        {
+          "text_md": "$A_P = 50\\times40 = 2000$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "50*40",
+              "rhs": "2000"
+            }
+          ],
+          "key": "2000",
+          "accept": "الناتج $2000$ بلا وحدة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2000"
+      },
+      "confidence": "high",
+      "hints": [
+        "القدرة تساوي حاصل ضرب التيار في الفولتية.",
+        "فكّر كيف يرتبط كسب القدرة بكسب التيار وكسب الفولتية.",
+        "اضرب كسب التيار في كسب الفولتية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "جمع الكسبين بدلاً من ضربهما.",
+          "why": "$P = IV$ لذا كسب القدرة هو حاصل ضرب الكسبين."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-1": {
+      "steps": [
+        {
+          "text_md": "عدد أعمار النصف: $n = \\frac{t}{T_{1/2}} = \\frac{20}{5} = 4$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "20/5",
+              "rhs": "4"
+            }
+          ],
+          "key": "4",
+          "accept": "حساب عدد أعمار النصف $n = 4$."
+        },
+        {
+          "text_md": "$m = m_0\\left(\\frac{1}{2}\\right)^{n}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "m = m0*(1/2)**n",
+          "accept": "كتابة قانون التحلل $m = m_0/2^n$."
+        },
+        {
+          "text_md": "$m = 80\\times\\left(\\frac{1}{2}\\right)^{4} = \\frac{80}{16} = 5\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "80*g*(1/2)**4",
+              "result": "5*g"
+            }
+          ],
+          "key": "5",
+          "accept": "الناتج $5\\,g$ (أو التنصيف المتتالي $80\\to40\\to20\\to10\\to5$).",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5*g",
+        "unit": "g"
+      },
+      "confidence": "high",
+      "hints": [
+        "كم مرة يتكرر عمر النصف خلال المدة المعطاة؟",
+        "في كل عمر نصف تقل الكتلة المتبقية إلى نصفها.",
+        "اقسم الزمن على عمر النصف ثم نصّف الكتلة الأصلية بذلك العدد من المرات."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "طرح نصف الكتلة في كل مرة من الكتلة الأصلية (أي $80 - 4\\times40$).",
+          "why": "التنصيف يكون للكتلة المتبقية في كل مرة لا للكتلة الأصلية."
+        },
+        {
+          "step": 1,
+          "error": "قسمة عمر النصف على الزمن فيكون $n = 0.25$.",
+          "why": "عدد أعمار النصف هو الزمن مقسوماً على عمر النصف."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-2": {
+      "steps": [
+        {
+          "text_md": "$A = A_0\\left(\\frac{1}{2}\\right)^{n}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "A = A0*(1/2)**n",
+          "accept": "كتابة قانون النشاط $A = A_0/2^n$."
+        },
+        {
+          "text_md": "$\\frac{A_0}{A} = \\frac{1600}{100} = 16 = 2^{n}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1600/100",
+              "rhs": "16"
+            }
+          ],
+          "key": "2**n = 16",
+          "accept": "الوصول إلى $2^n = 16$."
+        },
+        {
+          "text_md": "$n = 4$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2**n = 16",
+              "var": "n",
+              "solutions": [
+                "4"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "4",
+          "accept": "عدد أعمار النصف $4$."
+        },
+        {
+          "text_md": "$T_{1/2} = \\frac{t}{n} = \\frac{12\\,h}{4} = 3\\,h$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "12*h/4",
+              "result": "3*h"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج $3$ ساعات.",
+          "unit": "h"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3*h",
+        "unit": "h"
+      },
+      "confidence": "high",
+      "hints": [
+        "كم مرة تنصّف النشاط حتى وصل من $1600$ إلى $100$؟",
+        "اقسم النشاط الابتدائي على النهائي واكتب الناتج قوةً للعدد $2$.",
+        "بعد معرفة عدد أعمار النصف، اقسم الزمن الكلي عليه."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "أخذ $n = 16$ بدلاً من $2^n = 16$.",
+          "why": "النسبة $16$ تساوي $2^4$ فعدد أعمار النصف $4$ لا $16$."
+        },
+        {
+          "step": 4,
+          "error": "ضرب الزمن في عدد أعمار النصف.",
+          "why": "عمر النصف هو الزمن الكلي مقسوماً على عدد أعمار النصف."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-3": {
+      "steps": [
+        {
+          "text_md": "$BE = \\Delta m \\times 931\\,MeV/u$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "BE = dm*931",
+          "accept": "كتابة العلاقة طاقة الربط = نقص الكتلة × $931$."
+        },
+        {
+          "text_md": "$BE = 0.0304\\times931$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.0304*931*MeV",
+              "result": "28.3*MeV"
+            }
+          ],
+          "key": "28.3",
+          "accept": "تعويض نقص الكتلة في العلاقة.",
+          "unit": "MeV"
+        },
+        {
+          "text_md": "$BE \\approx 28.3\\,MeV$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.0304*931",
+              "result": "28.3",
+              "tol": 0.01
+            }
+          ],
+          "key": "28.3",
+          "accept": "الناتج $28.3\\,MeV$ (يقبل $28.30$).",
+          "unit": "MeV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "28.3*MeV",
+        "unit": "MeV"
+      },
+      "confidence": "high",
+      "hints": [
+        "طاقة الربط تكافئ نقص الكتلة في النواة.",
+        "كل وحدة كتل ذرية تكافئ $931\\,MeV$.",
+        "اضرب نقص الكتلة بوحدة $u$ في $931$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة نقص الكتلة على $931$.",
+          "why": "التحويل من $u$ إلى $MeV$ يكون بالضرب في $931$."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-4": {
+      "steps": [
+        {
+          "text_md": "$\\frac{BE}{A} = \\frac{BE}{A}$ حيث $A = 16$ نيوكليون",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "A = 16",
+          "accept": "تحديد عدد النيوكليونات $A = 16$ وكتابة العلاقة."
+        },
+        {
+          "text_md": "$\\frac{BE}{A} = \\frac{127.6\\,MeV}{16} = 7.975\\,MeV$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "127.6*MeV/16",
+              "result": "7.975*MeV"
+            }
+          ],
+          "key": "7.975",
+          "accept": "الناتج $7.975\\,MeV$ لكل نيوكليون (يقبل $7.98$).",
+          "unit": "MeV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "7.975*MeV",
+        "unit": "MeV"
+      },
+      "confidence": "high",
+      "hints": [
+        "معدل طاقة الربط يُحسب لكل نيوكليون في النواة.",
+        "عدد النيوكليونات هو العدد الكتلي للنواة.",
+        "اقسم طاقة الربط الكلية على العدد الكتلي."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "القسمة على العدد الذري $8$ فيكون الناتج $15.95\\,MeV$.",
+          "why": "النيوكليونات هي البروتونات والنيوترونات معاً، أي العدد الكتلي $16$."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-5": {
+      "steps": [
+        {
+          "text_md": "$E = mc^{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "E = m*c**2",
+          "accept": "كتابة قانون اينشتاين $E = mc^2$."
+        },
+        {
+          "text_md": "$m = 2\\,mg = 2\\times10^{-6}\\,kg$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*mg",
+              "result": "2*10**(-6)*kg"
+            }
+          ],
+          "key": "2*10**(-6)",
+          "accept": "تحويل الكتلة إلى الكيلوغرام.",
+          "unit": "kg"
+        },
+        {
+          "text_md": "$E = 2\\times10^{-6}\\times(3\\times10^{8})^{2} = 1.8\\times10^{11}\\,J$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*10**(-6)*kg*(3*10**8*m/s)**2",
+              "result": "1.8*10**11*J"
+            }
+          ],
+          "key": "1.8*10**11",
+          "accept": "الناتج $1.8\\times10^{11}\\,J$.",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.8*10**11*J",
+        "unit": "J"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما العلاقة بين الكتلة والطاقة المكافئة لها؟",
+        "استعمل قانون اينشتاين لتكافؤ الكتلة والطاقة بعد تحويل الكتلة إلى الكيلوغرام.",
+        "اضرب الكتلة بالكيلوغرام في مربع سرعة الضوء."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تحويل $2\\,mg$ إلى $2\\times10^{-3}\\,kg$.",
+          "why": "الملغرام جزء من مليون من الكيلوغرام، فالناتج يصبح أكبر بألف مرة."
+        },
+        {
+          "step": 3,
+          "error": "نسيان تربيع سرعة الضوء.",
+          "why": "القانون $E = mc^2$ والتربيع أساسي في الناتج."
+        }
+      ]
+    },
+    "g12phy-c8-nuclear-6": {
+      "steps": [
+        {
+          "text_md": "$^{238}_{92}U \\rightarrow\\, ^{A}_{Z}Th + \\,^{4}_{2}He$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "238 = A + 4",
+          "accept": "كتابة معادلة التحلل مع حفظ العدد الكتلي والعدد الذري."
+        },
+        {
+          "text_md": "حفظ العدد الكتلي: $238 = A + 4 \\Rightarrow A = 234$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "238 = A + 4",
+              "var": "A",
+              "solutions": [
+                "234"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "234",
+          "accept": "$A = 234$."
+        },
+        {
+          "text_md": "حفظ العدد الذري: $92 = Z + 2 \\Rightarrow Z = 90$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "92 = Z + 2",
+              "var": "Z",
+              "solutions": [
+                "90"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "90",
+          "accept": "$Z = 90$."
+        }
+      ],
+      "final": {
+        "kind": "tuple",
+        "values": [
+          "234",
+          "90"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ما الذي يُحفظ في التفاعلات النووية؟",
+        "مجموع الأعداد الكتلية ومجموع الأعداد الذرية متساويان في طرفي المعادلة.",
+        "اطرح العدد الكتلي والعدد الذري لجسيمة ألفا من نظيريهما لليورانيوم."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "طرح $2$ من العدد الكتلي و$4$ من العدد الذري.",
+          "why": "جسيمة ألفا عددها الكتلي $4$ وعددها الذري $2$ وليس العكس."
+        }
+      ]
+    }
+  }
+}

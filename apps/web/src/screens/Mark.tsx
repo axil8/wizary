@@ -9,6 +9,7 @@ import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { MathKeypad } from '../components/MathKeypad';
 import { SimilarQuestions } from '../components/Similar';
+import { useModuleOn } from '../lib/modules';
 import { AppBar, ErrorState, EmptyState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 const PROMPT: Record<CheckExpect, string> = {
@@ -219,6 +220,8 @@ const STATUS_TEXT = {
 } as const;
 
 function Result({ form, result, again }: { form: CheckForm; result: CheckResult; again: () => void }) {
+  const similarOn = useModuleOn('similar');
+  const reportOn = useModuleOn('report');
   const [reported, setReported] = useState(false);
   return (
     <>
@@ -284,7 +287,7 @@ function Result({ form, result, again }: { form: CheckForm; result: CheckResult;
         </ol>
       )}
 
-      {result.score < result.max && (
+      {similarOn && result.score < result.max && (
         <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="سؤال مشابه">
           <h2 className="type-section" style={{ margin: 0 }}>تمرّن الآن على سؤال مشابه</h2>
           <SimilarQuestions questionId={form.questionId} limit={2} />
@@ -295,7 +298,7 @@ function Result({ form, result, again }: { form: CheckForm; result: CheckResult;
         <Link to={`/q/${form.questionId}`} className="btn btn-primary btn-block">اعرض الحل كاملاً</Link>
         <button className="btn btn-secondary btn-block" onClick={again}><Icon name="refresh" /> حاول مرة ثانية</button>
         <Link to="/bank" className="btn btn-ghost btn-block">سؤال آخر</Link>
-        <button
+        {reportOn && <button
           className="btn btn-ghost"
           style={{ color: 'var(--text-tertiary)', fontWeight: 400 }}
           disabled={reported}
@@ -306,7 +309,7 @@ function Result({ form, result, again }: { form: CheckForm; result: CheckResult;
           }}
         >
           <Icon name="flag" size={16} /> {reported ? 'وصلنا بلاغك. شكراً.' : 'جوابي صحيح والتصحيح غلط؟ بلّغنا'}
-        </button>
+        </button>}
       </div>
     </>
   );

@@ -1,0 +1,659 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-physics",
+    "kind": "sample",
+    "subject": "physics",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 physics practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-12 scientific physics paper, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for units and arithmetic; Zaid reviews before anything is shown. Chapter list follows our reading of the grade-12 scientific physics book and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g12phy-c1-capacitors-1",
+      "bank_id": "g12phy-c1-capacitors-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12phy-c1-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعة سعتها $4\\,\\mu F$ ربطت بين قطبي بطارية فرق الجهد بين قطبيها $12\\,V$. احسب مقدار الشحنة المختزنة في أي من صفيحتيها.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "4*uF*12*V",
+        "unit": "uC"
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-2",
+      "bank_id": "g12phy-c1-capacitors-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12phy-c1-capacitors",
+      "difficulty": 2,
+      "text_md": "ثلاث متسعات سعاتها $2\\,\\mu F$ و $3\\,\\mu F$ و $6\\,\\mu F$ ربطت على التوالي. احسب السعة المكافئة للمجموعة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(1/(2*uF)+1/(3*uF)+1/(6*uF))",
+        "unit": "uF"
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-3",
+      "bank_id": "g12phy-c1-capacitors-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12phy-c1-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعتان سعتاهما $6\\,\\mu F$ و $3\\,\\mu F$ ربطتا على التوازي ثم ربطت المجموعة بين قطبي بطارية فرق الجهد بين قطبيها $10\\,V$. احسب الطاقة الكلية المختزنة في المجموعة.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/2*(6*uF+3*uF)*(10*V)**2",
+        "unit": "J"
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-4",
+      "bank_id": "g12phy-c1-capacitors-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12phy-c1-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعة ذات صفيحتين متوازيتين، مساحة كل صفيحة $0.02\\,m^2$ والبعد بينهما $1\\,mm$ والفراغ بينهما هواء. احسب سعتها بوحدة البيكوفاراد، علماً أن سماحية الفراغ $\\varepsilon_0 = 8.85\\times10^{-12}\\,F/m$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "8.85*10**-12*F/m*0.02*m**2/(1*mm)",
+        "unit": "pF"
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-5",
+      "bank_id": "g12phy-c1-capacitors-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12phy-c1-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعة سعتها $5\\,\\mu F$ والهواء عازل بين صفيحتيها، شحنت حتى صارت شحنتها $60\\,\\mu C$ ثم فصلت عن البطارية، وأدخل بين صفيحتيها لوح عازل ثابت عزله $4$ يملأ الحيز بينهما. احسب فرق الجهد بين صفيحتيها بعد إدخال العازل.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "60*uC/(4*5*uF)",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-1",
+      "bank_id": "g12phy-c2-induction-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12phy-c2-induction",
+      "difficulty": 2,
+      "text_md": "ساق موصلة طولها $0.5\\,m$ تتحرك بسرعة ثابتة $4\\,m/s$ باتجاه عمودي على مجال مغناطيسي منتظم كثافة فيضه $0.2\\,T$، والساق عمودية على المجال وعلى اتجاه حركتها. احسب مقدار القوة الدافعة الكهربائية المحتثة على طرفي الساق.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.2*T*0.5*m*4*m/s",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-2",
+      "bank_id": "g12phy-c2-induction-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12phy-c2-induction",
+      "difficulty": 2,
+      "text_md": "ملف عدد لفاته $200$ لفة، تغير الفيض المغناطيسي الذي يخترق كل لفة منه من $0.03\\,Wb$ إلى $0.01\\,Wb$ خلال $0.1\\,s$. احسب مقدار معدل القوة الدافعة الكهربائية المحتثة في الملف.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "200*(0.03-0.01)*Wb/(0.1*s)",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-3",
+      "bank_id": "g12phy-c2-induction-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12phy-c2-induction",
+      "difficulty": 2,
+      "text_md": "ملف معامل حثه الذاتي $0.4\\,H$ تغير التيار المنساب فيه من $5\\,A$ إلى $1\\,A$ خلال $0.02\\,s$. احسب مقدار القوة الدافعة الكهربائية المحتثة الذاتية في الملف.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.4*H*(5-1)*A/(0.02*s)",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-4",
+      "bank_id": "g12phy-c2-induction-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12phy-c2-induction",
+      "difficulty": 2,
+      "text_md": "ملف معامل حثه الذاتي $50\\,mH$ ينساب فيه تيار ثابت مقداره $4\\,A$. احسب الطاقة المختزنة في المجال المغناطيسي للملف.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/2*50*mH*(4*A)**2",
+        "unit": "J"
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-5",
+      "bank_id": "g12phy-c2-induction-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12phy-c2-induction",
+      "difficulty": 2,
+      "text_md": "مولد كهربائي بسيط ملفه $100$ لفة ومساحة اللفة الواحدة $0.05\\,m^2$، يدور بانطلاق زاوي ثابت $100\\,rad/s$ داخل مجال مغناطيسي منتظم كثافة فيضه $0.4\\,T$. احسب المقدار الأعظم للقوة الدافعة الكهربائية المحتثة.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "100*0.4*T*0.05*m**2*100/s",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-1",
+      "bank_id": "g12phy-c3-ac-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12phy-c3-ac",
+      "difficulty": 2,
+      "text_md": "مصدر تيار متناوب القيمة المؤثرة لفرق جهده $220\\,V$. احسب المقدار الأعظم لفرق جهده.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "220*sqrt(2)*V",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-2",
+      "bank_id": "g12phy-c3-ac-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12phy-c3-ac",
+      "difficulty": 2,
+      "text_md": "ملف مهمل المقاومة معامل حثه الذاتي $0.2\\,H$ ربط بمصدر تيار متناوب تردده $50\\,Hz$. احسب رادة الحث للملف (خذ $\\pi = 3.14$).",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*3.14*50*Hz*0.2*H",
+        "unit": "ohm"
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-3",
+      "bank_id": "g12phy-c3-ac-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12phy-c3-ac",
+      "difficulty": 2,
+      "text_md": "متسعة سعتها $100\\,\\mu F$ ربطت بمصدر تيار متناوب تردده $50\\,Hz$. احسب رادة السعة (خذ $\\pi = 3.14$).",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(2*3.14*50*Hz*100*uF)",
+        "unit": "ohm"
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-4",
+      "bank_id": "g12phy-c3-ac-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12phy-c3-ac",
+      "difficulty": 2,
+      "text_md": "دائرة تيار متناوب متوالية الربط تحتوي مقاومة صرف $30\\,\\Omega$ وملفاً مهمل المقاومة رادة حثه $60\\,\\Omega$ ومتسعة رادة سعتها $20\\,\\Omega$، ربطت بمصدر القيمة المؤثرة لفرق جهده $100\\,V$. احسب القيمة المؤثرة للتيار في الدائرة.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "100*V/sqrt((30*ohm)**2+(60*ohm-20*ohm)**2)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-5",
+      "bank_id": "g12phy-c3-ac-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12phy-c3-ac",
+      "difficulty": 2,
+      "text_md": "دائرة رنين متوالية فيها ملف معامل حثه الذاتي $0.1\\,H$ ومتسعة سعتها $10\\,\\mu F$. احسب التردد الرنيني للدائرة (خذ $\\pi = 3.14$).",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(2*3.14*sqrt(0.1*H*10*uF))",
+        "unit": "Hz"
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-1",
+      "bank_id": "g12phy-c4-emwaves-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12phy-c4-emwaves",
+      "difficulty": 2,
+      "text_md": "محطة إذاعية تبث موجات كهرومغناطيسية ترددها $100\\,MHz$. احسب الطول الموجي لهذه الموجات، علماً أن سرعة الضوء $c = 3\\times10^{8}\\,m/s$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "3*10**8*m/s/(100*MHz)",
+        "unit": "m"
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-2",
+      "bank_id": "g12phy-c4-emwaves-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12phy-c4-emwaves",
+      "difficulty": 2,
+      "text_md": "دائرة اهتزاز كهربائي تتكون من ملف معامل حثه الذاتي $2\\,mH$ ومتسعة سعتها $8\\,nF$. احسب تردد الموجات الكهرومغناطيسية التي تولدها بوحدة الكيلوهيرتز (خذ $\\pi = 3.14$).",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+        "unit": "kHz"
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-3",
+      "bank_id": "g12phy-c4-emwaves-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12phy-c4-emwaves",
+      "difficulty": 2,
+      "text_md": "ضوء أحادي اللون طوله الموجي في الفراغ $600\\,nm$. احسب تردده، علماً أن سرعة الضوء $c = 3\\times10^{8}\\,m/s$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "3*10**8*m/s/(600*nm)",
+        "unit": "Hz"
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-4",
+      "bank_id": "g12phy-c4-emwaves-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12phy-c4-emwaves",
+      "difficulty": 2,
+      "text_md": "أرسل جهاز رادار نبضة كهرومغناطيسية فعادت إليه بعد انعكاسها عن هدف بعد زمن قدره $2\\times10^{-4}\\,s$. احسب بعد الهدف عن الجهاز بوحدة الكيلومتر، علماً أن سرعة الضوء $c = 3\\times10^{8}\\,m/s$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "3*10**8*m/s*2*10**-4*s/2",
+        "unit": "km"
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-5",
+      "bank_id": "g12phy-c4-emwaves-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12phy-c4-emwaves",
+      "difficulty": 2,
+      "text_md": "هوائي ثنائي القطب طوله يساوي نصف الطول الموجي للموجات التي يستقبلها. احسب طول الهوائي المناسب لاستقبال موجات ترددها $75\\,MHz$، علماً أن سرعة الضوء $c = 3\\times10^{8}\\,m/s$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "3*10**8*m/s/(75*MHz)/2",
+        "unit": "m"
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-1",
+      "bank_id": "g12phy-c5-optics-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12phy-c5-optics",
+      "difficulty": 2,
+      "text_md": "في تجربة يونك للشقين، كان البعد بين الشقين $0.2\\,mm$ وبعد الشاشة عن الشقين $1\\,m$ والطول الموجي للضوء المستعمل $600\\,nm$. احسب البعد بين مركزي هدبتين مضيئتين متتاليتين بوحدة المليمتر.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "600*nm*1*m/(0.2*mm)",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-2",
+      "bank_id": "g12phy-c5-optics-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12phy-c5-optics",
+      "difficulty": 2,
+      "text_md": "في تجربة يونك للشقين، كان البعد بين مركزي هدبتين مضيئتين متتاليتين $2.5\\,mm$ والبعد بين الشقين $0.4\\,mm$ وبعد الشاشة عن الشقين $2\\,m$. احسب الطول الموجي للضوء المستعمل بوحدة النانومتر.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2.5*mm*0.4*mm/(2*m)",
+        "unit": "nm"
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-3",
+      "bank_id": "g12phy-c5-optics-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12phy-c5-optics",
+      "difficulty": 2,
+      "text_md": "محزز حيود يحتوي على $5000$ خط في كل سنتيمتر، سقط عليه عمودياً ضوء طوله الموجي $500\\,nm$. احسب زاوية الحيود للهدب المضيء ذي المرتبة الأولى بالدرجات.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "asin(500*10**-9/(10**-2/5000))*180/pi"
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-4",
+      "bank_id": "g12phy-c5-optics-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12phy-c5-optics",
+      "difficulty": 2,
+      "text_md": "غشاء صابون رقيق معامل انكساره $1.33$ يحيط به الهواء، سقط عليه عمودياً ضوء طوله الموجي في الهواء $532\\,nm$. احسب أقل سمك للغشاء يجعل الضوء المنعكس عنه تداخلاً بنّاءً، بوحدة النانومتر.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "532*nm/(4*1.33)",
+        "unit": "nm"
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-5",
+      "bank_id": "g12phy-c5-optics-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12phy-c5-optics",
+      "difficulty": 2,
+      "text_md": "سقط ضوء غير مستقطب من الهواء على سطح مادة شفافة معامل انكسارها $\\sqrt{3}$. احسب زاوية السقوط التي يكون عندها الضوء المنعكس مستقطباً استقطاباً تاماً (زاوية بروستر) بالدرجات.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "atan(sqrt(3))*180/pi"
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-1",
+      "bank_id": "g12phy-c6-modern-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g12phy-c6-modern",
+      "difficulty": 2,
+      "text_md": "احسب طاقة الفوتون الواحد لضوء طوله الموجي $400\\,nm$ بوحدة الالكترون فولت، علماً أن ثابت بلانك $h = 6.63\\times10^{-34}\\,J\\cdot s$ و سرعة الضوء $c = 3\\times10^{8}\\,m/s$ و $1\\,eV = 1.6\\times10^{-19}\\,J$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "6.63*10**-34*J*s*3*10**8*m/s/(400*nm)/(1.6*10**-19*J)*eV",
+        "unit": "eV"
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-2",
+      "bank_id": "g12phy-c6-modern-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g12phy-c6-modern",
+      "difficulty": 2,
+      "text_md": "سقط ضوء طوله الموجي $300\\,nm$ على سطح فلز دالة الشغل له $2.5\\,eV$. احسب الطاقة الحركية العظمى للالكترونات المنبعثة بوحدة الالكترون فولت، علماً أن ثابت بلانك $h = 6.63\\times10^{-34}\\,J\\cdot s$ و سرعة الضوء $c = 3\\times10^{8}\\,m/s$ و $1\\,eV = 1.6\\times10^{-19}\\,J$.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(6.63*10**-34*3*10**8/(300*10**-9)/(1.6*10**-19) - 2.5)*eV",
+        "unit": "eV"
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-3",
+      "bank_id": "g12phy-c6-modern-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g12phy-c6-modern",
+      "difficulty": 2,
+      "text_md": "فلز دالة الشغل له $2\\,eV$. احسب تردد العتبة لهذا الفلز، علماً أن ثابت بلانك $h = 6.63\\times10^{-34}\\,J\\cdot s$ و $1\\,eV = 1.6\\times10^{-19}\\,J$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*1.6*10**-19*J/(6.63*10**-34*J*s)",
+        "unit": "Hz"
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-4",
+      "bank_id": "g12phy-c6-modern-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g12phy-c6-modern",
+      "difficulty": 2,
+      "text_md": "الكترون كتلته $9.11\\times10^{-31}\\,kg$ يتحرك بسرعة $2\\times10^{6}\\,m/s$. احسب الطول الموجي المصاحب له (طول موجة دي برولي) بوحدة النانومتر، علماً أن ثابت بلانك $h = 6.63\\times10^{-34}\\,J\\cdot s$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "6.63*10**-34*J*s/(9.11*10**-31*kg*2*10**6*m/s)",
+        "unit": "nm"
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-5",
+      "bank_id": "g12phy-c6-modern-5",
+      "number": "ف6 س5",
+      "chapter": 6,
+      "topic": "g12phy-c6-modern",
+      "difficulty": 2,
+      "text_md": "جسم أسود درجة حرارته المطلقة $5800\\,K$. احسب الطول الموجي الذي تكون عنده شدة الإشعاع أعظم ما يمكن بوحدة النانومتر، علماً أن ثابت فين يساوي $2.9\\times10^{-3}\\,m\\cdot K$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2.9*10**-3*m*K/(5800*K)",
+        "unit": "nm"
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-1",
+      "bank_id": "g12phy-c7-electronics-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g12phy-c7-electronics",
+      "difficulty": 2,
+      "text_md": "ترانزستور في دائرة باعث مشترك، نسبة تكبير التيار فيه $\\beta = 100$، وتيار القاعدة $20\\,\\mu A$. احسب تيار الجامع بوحدة الملي أمبير.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "100*20*uA",
+        "unit": "mA"
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-2",
+      "bank_id": "g12phy-c7-electronics-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g12phy-c7-electronics",
+      "difficulty": 2,
+      "text_md": "ترانزستور تيار الباعث فيه $5\\,mA$ وتيار الجامع $4.9\\,mA$. احسب نسبة تكبير التيار في دائرة القاعدة المشتركة $\\alpha$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "4.9*mA/(5*mA)"
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-3",
+      "bank_id": "g12phy-c7-electronics-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g12phy-c7-electronics",
+      "difficulty": 2,
+      "text_md": "ترانزستور نسبة تكبير التيار فيه في دائرة القاعدة المشتركة $\\alpha = 0.99$. احسب نسبة تكبير التيار في دائرة الباعث المشترك $\\beta$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.99/(1-0.99)"
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-4",
+      "bank_id": "g12phy-c7-electronics-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g12phy-c7-electronics",
+      "difficulty": 2,
+      "text_md": "مكبر ترانزستوري فولتية الإشارة الداخلة إليه $20\\,mV$ وفولتية الإشارة الخارجة منه $4\\,V$. احسب كسب الفولتية للمكبر.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "4*V/(20*mV)"
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-5",
+      "bank_id": "g12phy-c7-electronics-5",
+      "number": "ف7 س5",
+      "chapter": 7,
+      "topic": "g12phy-c7-electronics",
+      "difficulty": 2,
+      "text_md": "مكبر ترانزستوري بربط الباعث المشترك، كسب التيار فيه $50$ وكسب الفولتية $40$. احسب كسب القدرة للمكبر.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "50*40"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-1",
+      "bank_id": "g12phy-c8-nuclear-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "عينة من نظير مشع كتلتها $80\\,g$ وعمر النصف له $5$ أيام. احسب كتلة ما يتبقى من النظير دون تحلل بعد مرور $20$ يوماً.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "80*g*(1/2)**(20/5)",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-2",
+      "bank_id": "g12phy-c8-nuclear-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "قل نشاط عينة مشعة من $1600\\,Bq$ إلى $100\\,Bq$ خلال $12$ ساعة. احسب عمر النصف للنظير بالساعات.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "12/log(1600/100, 2)*h",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-3",
+      "bank_id": "g12phy-c8-nuclear-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "نواة الهيليوم $^{4}_{2}He$ نقص الكتلة لها $0.0304\\,u$. احسب طاقة الربط النووية لها بوحدة المليون الكترون فولت، علماً أن $1\\,u$ يكافئ $931\\,MeV$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.0304*931*MeV",
+        "unit": "MeV"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-4",
+      "bank_id": "g12phy-c8-nuclear-4",
+      "number": "ف8 س4",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "طاقة الربط النووية لنواة الأوكسجين $^{16}_{8}O$ تساوي $127.6\\,MeV$. احسب معدل طاقة الربط النووية لكل نيوكليون بوحدة المليون الكترون فولت.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "127.6/16*MeV",
+        "unit": "MeV"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-5",
+      "bank_id": "g12phy-c8-nuclear-5",
+      "number": "ف8 س5",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "احسب الطاقة المتحررة عند تحول كتلة مقدارها $2\\,mg$ بأكملها إلى طاقة، علماً أن سرعة الضوء $c = 3\\times10^{8}\\,m/s$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*mg*(3*10**8*m/s)**2",
+        "unit": "J"
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-6",
+      "bank_id": "g12phy-c8-nuclear-6",
+      "number": "ف8 س6",
+      "chapter": 8,
+      "topic": "g12phy-c8-nuclear",
+      "difficulty": 2,
+      "text_md": "تحللت نواة اليورانيوم $^{238}_{92}U$ بانبعاث جسيمة ألفا $^{4}_{2}He$ فتحولت إلى نواة الثوريوم $Th$. اكتب العدد الكتلي $A$ والعدد الذري $Z$ لنواة الثوريوم الناتجة بالترتيب $(A, Z)$.",
+      "marks": 3,
+      "answer_kind": "tuple"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import type { SimilarQuestion } from '@wizary/shared';
 import { useApi } from '../lib/api';
+import { useModuleOn } from '../lib/modules';
 import { Link } from '../lib/router';
 import { MathText } from './Math';
 import { Icon } from './Icon';
@@ -12,7 +13,9 @@ const firstLine = (md: string) => (md.length > 100 ? md.slice(0, md.lastIndexOf(
  * every step proven by the maths check), then one from the same topic. Stored questions only: no AI call.
  */
 export function SimilarQuestions({ questionId, limit = 2 }: { questionId: string; limit?: number }) {
-  const q = useApi<{ questions: SimilarQuestion[] }>(`/api/similar/${encodeURIComponent(questionId)}?limit=${limit}`);
+  const on = useModuleOn('similar');
+  const q = useApi<{ questions: SimilarQuestion[] }>(on ? `/api/similar/${encodeURIComponent(questionId)}?limit=${limit}` : null);
+  if (!on) return null;
   if (q.state === 'loading') return <SkeletonRows rows={limit} />;
   if (q.state === 'error') return <ErrorState error={q.error} onRetry={q.reload} />;
   if (q.data.questions.length === 0) {
