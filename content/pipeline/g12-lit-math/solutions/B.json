@@ -1,0 +1,1226 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format.md@ca10462e9b",
+  "paper_id": "practice-g12-lit-math",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12litm-c1-seq-1": {
+      "steps": [
+        {
+          "text_md": "$a_n = a + (n-1)d \\Rightarrow a_{10} = 3 + 9\\times 4 = 39$",
+          "marks": 2,
+          "key": "39",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "3 + 9*4",
+              "rhs": "39"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "39"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c1-seq-2": {
+      "steps": [
+        {
+          "text_md": "$a = 5,\\ d = 3,\\ n = 20$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$S_n = \\frac{n}{2}[2a + (n-1)d] = 10[10 + 57] = 670$",
+          "marks": 3,
+          "key": "670",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "10*(2*5 + 19*3)",
+              "rhs": "670"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "670"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c1-seq-3": {
+      "steps": [
+        {
+          "text_md": "$a_n = 5 + (n-1)3 = 62$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "5 + (n-1)*3 = 62",
+              "var": "n",
+              "solutions": [
+                "20"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$3(n-1) = 57 \\Rightarrow n = 20$ حداً",
+          "marks": 2,
+          "key": "20",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "3*(n-1) = 57",
+              "var": "n",
+              "solutions": [
+                "20"
+              ],
+              "domain": "real"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          "20"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c1-seq-4": {
+      "steps": [
+        {
+          "text_md": "$r = 6/2 = 3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "6/2",
+              "rhs": "3"
+            }
+          ]
+        },
+        {
+          "text_md": "$a_6 = a r^5 = 2\\times 3^5 = 486$",
+          "marks": 2,
+          "key": "486",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*3**5",
+              "rhs": "486"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "486"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c1-seq-5": {
+      "steps": [
+        {
+          "text_md": "$a + 2d = 11$ ... (1) ، $a + 7d = 26$ ... (2)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "بالطرح: $5d = 15 \\Rightarrow d = 3$",
+          "marks": 2,
+          "key": "3",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "5*d = 15",
+              "var": "d",
+              "solutions": [
+                "3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$a = 11 - 6 = 5$",
+          "marks": 2,
+          "key": "5",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "11 - 2*3",
+              "rhs": "5"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          "5",
+          "3"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c2-matrix-1": {
+      "steps": [
+        {
+          "text_md": "$3\\times 5 - (-2)(4) = 15 + 8 = 23$",
+          "marks": 2,
+          "key": "23",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "3*5 - (-2)*4",
+              "rhs": "23"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "23"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c2-matrix-2": {
+      "steps": [
+        {
+          "text_md": "بالفك حسب الصف الأول: $1(-1-4) - 2(3-8) + 0$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1*(-1*1 - 4*1) - 2*(3*1 - 4*2) + 0",
+              "rhs": "5"
+            }
+          ]
+        },
+        {
+          "text_md": "$= -5 + 10 = 5$",
+          "marks": 2,
+          "key": "5",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "-5 + 10",
+              "rhs": "5"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "5"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c2-matrix-3": {
+      "steps": [
+        {
+          "text_md": "$x^2 - 6 = 10$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "x*x - 2*3",
+              "rhs": "x**2 - 6"
+            }
+          ]
+        },
+        {
+          "text_md": "$x^2 = 16 \\Rightarrow x = \\pm 4$",
+          "marks": 2,
+          "key": "x**2 = 16",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x**2 - 6 = 10",
+              "var": "x",
+              "solutions": [
+                "-4",
+                "4"
+              ],
+              "domain": "real"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          "4",
+          "-4"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c2-matrix-4": {
+      "steps": [
+        {
+          "text_md": "$\\Delta = \\begin{vmatrix} 2 & 3 \\\\ 1 & -1 \\end{vmatrix} = -2 - 3 = -5$",
+          "marks": 1,
+          "key": "-5",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*(-1) - 3*1",
+              "rhs": "-5"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta_x = \\begin{vmatrix} 7 & 3 \\\\ 1 & -1 \\end{vmatrix} = -7 - 3 = -10$",
+          "marks": 1,
+          "key": "-10",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "7*(-1) - 3*1",
+              "rhs": "-10"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta_y = \\begin{vmatrix} 2 & 7 \\\\ 1 & 1 \\end{vmatrix} = 2 - 7 = -5$",
+          "marks": 1,
+          "key": "-5",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*1 - 7*1",
+              "rhs": "-5"
+            }
+          ]
+        },
+        {
+          "text_md": "$x = -10/-5 = 2$ ، $y = -5/-5 = 1$",
+          "marks": 1,
+          "key": "(2, 1)",
+          "checks": [
+            {
+              "type": "satisfies",
+              "equation": "2*x + 3*y = 7",
+              "subs": {
+                "x": "2",
+                "y": "1"
+              }
+            },
+            {
+              "type": "satisfies",
+              "equation": "x - y = 1",
+              "subs": {
+                "x": "2",
+                "y": "1"
+              }
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          [
+            "2",
+            "1"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c2-matrix-5": {
+      "steps": [
+        {
+          "text_md": "$\\Delta = \\begin{vmatrix} 1&1&1 \\\\ 2&-1&1 \\\\ 1&2&-1 \\end{vmatrix} = 1(1-2) - 1(-2-1) + 1(4+1) = -1 + 3 + 5 = 7$",
+          "marks": 1,
+          "key": "7",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "Matrix([[1,1,1],[2,-1,1],[1,2,-1]]).det()",
+              "rhs": "7"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta_x = \\begin{vmatrix} 6&1&1 \\\\ 3&-1&1 \\\\ 2&2&-1 \\end{vmatrix} = 7$",
+          "marks": 1,
+          "key": "7",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "Matrix([[6,1,1],[3,-1,1],[2,2,-1]]).det()",
+              "rhs": "7"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta_y = \\begin{vmatrix} 1&6&1 \\\\ 2&3&1 \\\\ 1&2&-1 \\end{vmatrix} = 14$",
+          "marks": 1,
+          "key": "14",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "Matrix([[1,6,1],[2,3,1],[1,2,-1]]).det()",
+              "rhs": "14"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta_z = \\begin{vmatrix} 1&1&6 \\\\ 2&-1&3 \\\\ 1&2&2 \\end{vmatrix} = 21$",
+          "marks": 1,
+          "key": "21",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "Matrix([[1,1,6],[2,-1,3],[1,2,2]]).det()",
+              "rhs": "21"
+            }
+          ]
+        },
+        {
+          "text_md": "$x = 7/7 = 1$ ، $y = 14/7 = 2$ ، $z = 21/7 = 3$",
+          "marks": 2,
+          "key": "(1, 2, 3)",
+          "checks": [
+            {
+              "type": "satisfies",
+              "equation": "x + y + z = 6",
+              "subs": {
+                "x": "1",
+                "y": "2",
+                "z": "3"
+              }
+            },
+            {
+              "type": "satisfies",
+              "equation": "2*x - y + z = 3",
+              "subs": {
+                "x": "1",
+                "y": "2",
+                "z": "3"
+              }
+            },
+            {
+              "type": "satisfies",
+              "equation": "x + 2*y - z = 2",
+              "subs": {
+                "x": "1",
+                "y": "2",
+                "z": "3"
+              }
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c3-limit-1": {
+      "steps": [
+        {
+          "text_md": "بالتعويض المباشر: $4 + 6 - 1 = 9$",
+          "marks": 2,
+          "key": "9",
+          "checks": [
+            {
+              "type": "limit",
+              "f": "x**2 + 3*x - 1",
+              "var": "x",
+              "to": "2",
+              "result": "9"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "9"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c3-limit-2": {
+      "steps": [
+        {
+          "text_md": "التعويض يعطي $0/0$، نحلل: $\\frac{(x-3)(x+3)}{x-3} = x+3$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(x**2 - 9)/(x - 3)",
+              "rhs": "x + 3"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\lim = 3 + 3 = 6$",
+          "marks": 1,
+          "key": "6",
+          "checks": [
+            {
+              "type": "limit",
+              "f": "(x**2 - 9)/(x - 3)",
+              "var": "x",
+              "to": "3",
+              "result": "6"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "6"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c3-limit-3": {
+      "steps": [
+        {
+          "text_md": "التعويض يعطي $0/0$. $x^3 - 1 = (x-1)(x^2+x+1)$ و $x^2+2x-3 = (x-1)(x+3)$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(x**3 - 1)/(x**2 + 2*x - 3)",
+              "rhs": "(x**2 + x + 1)/(x + 3)"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\lim = \\frac{1+1+1}{1+3} = \\frac{3}{4}$",
+          "marks": 2,
+          "key": "3/4",
+          "checks": [
+            {
+              "type": "limit",
+              "f": "(x**3 - 1)/(x**2 + 2*x - 3)",
+              "var": "x",
+              "to": "1",
+              "result": "3/4"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "3/4"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c3-limit-4": {
+      "steps": [
+        {
+          "text_md": "نقسم البسط والمقام على $x^2$: $\\frac{3 - 2/x + 1/x^2}{2 + 5/x^2} \\to \\frac{3}{2}$",
+          "marks": 3,
+          "key": "3/2",
+          "checks": [
+            {
+              "type": "limit",
+              "f": "(3*x**2 - 2*x + 1)/(2*x**2 + 5)",
+              "var": "x",
+              "to": "oo",
+              "result": "3/2"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "3/2"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c3-limit-5": {
+      "steps": [
+        {
+          "text_md": "$f(2) = 4 - 1 = 3$ والنهاية من اليمين $= 3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "x**2 - 1",
+              "subs": {
+                "x": "2"
+              },
+              "result": "3"
+            }
+          ]
+        },
+        {
+          "text_md": "النهاية من اليسار: $2k + 1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "k*x + 1",
+              "subs": {
+                "x": "2"
+              },
+              "result": "2*k + 1"
+            }
+          ]
+        },
+        {
+          "text_md": "للاستمرار: $2k + 1 = 3 \\Rightarrow k = 1$",
+          "marks": 3,
+          "key": "1",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2*k + 1 = 3",
+              "var": "k",
+              "solutions": [
+                "1"
+              ],
+              "domain": "real"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          "1"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c4-deriv-1": {
+      "steps": [
+        {
+          "text_md": "$\\frac{dy}{dx} = 12x^2 - 10x + 7$",
+          "marks": 2,
+          "key": "12*x**2 - 10*x + 7",
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "4*x**3 - 5*x**2 + 7*x - 2",
+              "var": "x",
+              "result": "12*x**2 - 10*x + 7"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "12*x**2 - 10*x + 7"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c4-deriv-2": {
+      "steps": [
+        {
+          "text_md": "$f' = 2(x^2-3) + (2x+1)(2x)$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "(2*x + 1)*(x**2 - 3)",
+              "var": "x",
+              "result": "2*(x**2 - 3) + (2*x + 1)*2*x"
+            }
+          ]
+        },
+        {
+          "text_md": "$= 6x^2 + 2x - 6$",
+          "marks": 1,
+          "key": "6*x**2 + 2*x - 6",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*(x**2 - 3) + (2*x + 1)*2*x",
+              "rhs": "6*x**2 + 2*x - 6"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "6*x**2 + 2*x - 6"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c4-deriv-3": {
+      "steps": [
+        {
+          "text_md": "$f' = \\frac{2x(x-2) - (x^2+1)(1)}{(x-2)^2}$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "(x**2 + 1)/(x - 2)",
+              "var": "x",
+              "result": "(2*x*(x - 2) - (x**2 + 1))/(x - 2)**2"
+            }
+          ]
+        },
+        {
+          "text_md": "$= \\frac{x^2 - 4x - 1}{(x-2)^2}$",
+          "marks": 2,
+          "key": "(x**2 - 4*x - 1)/(x - 2)**2",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(2*x*(x - 2) - (x**2 + 1))/(x - 2)**2",
+              "rhs": "(x**2 - 4*x - 1)/(x - 2)**2"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "(x**2 - 4*x - 1)/(x - 2)**2"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c4-deriv-4": {
+      "steps": [
+        {
+          "text_md": "قاعدة السلسلة: $\\frac{dy}{dx} = 4(3x^2-1)^3 \\cdot 6x$",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "(3*x**2 - 1)**4",
+              "var": "x",
+              "result": "24*x*(3*x**2 - 1)**3"
+            }
+          ]
+        },
+        {
+          "text_md": "$= 24x(3x^2-1)^3$",
+          "marks": 1,
+          "key": "24*x*(3*x**2 - 1)**3",
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4*(3*x**2 - 1)**3*6*x",
+              "rhs": "24*x*(3*x**2 - 1)**3"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "24*x*(3*x**2 - 1)**3"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c4-deriv-5": {
+      "steps": [
+        {
+          "text_md": "$f'(x) = 3x^2 - 4x + 5$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "x**3 - 2*x**2 + 5*x",
+              "var": "x",
+              "result": "3*x**2 - 4*x + 5"
+            }
+          ]
+        },
+        {
+          "text_md": "$f'(1) = 3 - 4 + 5 = 4$",
+          "marks": 1,
+          "key": "4",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "3*x**2 - 4*x + 5",
+              "subs": {
+                "x": "1"
+              },
+              "result": "4"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "4"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c5-diffapp-1": {
+      "steps": [
+        {
+          "text_md": "$f'(x) = 2x - 6 = 0 \\Rightarrow x = 3$",
+          "marks": 1,
+          "key": "3",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2*x - 6 = 0",
+              "var": "x",
+              "solutions": [
+                "3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$f(3) = 9 - 18 + 4 = -5$ فالنقطة $(3, -5)$",
+          "marks": 1,
+          "key": "-5",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "x**2 - 6*x + 4",
+              "subs": {
+                "x": "3"
+              },
+              "result": "-5"
+            }
+          ]
+        },
+        {
+          "text_md": "$f''(x) = 2 > 0$ إذن نهاية صغرى محلية",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "x**2 - 6*x + 4",
+              "var": "x",
+              "result": "2",
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          [
+            "3",
+            "-5"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c5-diffapp-2": {
+      "steps": [
+        {
+          "text_md": "$f'(x) = 3x^2 - 6x - 9 = 3(x-3)(x+1) = 0$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "3*x**2 - 6*x - 9 = 0",
+              "var": "x",
+              "solutions": [
+                "-1",
+                "3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$f''(x) = 6x - 6$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "x**3 - 3*x**2 - 9*x + 5",
+              "var": "x",
+              "result": "6*x - 6",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "text_md": "$f''(-1) = -12 < 0$: نهاية عظمى، $f(-1) = 10$",
+          "marks": 1,
+          "key": "10",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "x**3 - 3*x**2 - 9*x + 5",
+              "subs": {
+                "x": "-1"
+              },
+              "result": "10"
+            },
+            {
+              "type": "eval",
+              "expr": "6*x - 6",
+              "subs": {
+                "x": "-1"
+              },
+              "result": "-12"
+            }
+          ]
+        },
+        {
+          "text_md": "$f''(3) = 12 > 0$: نهاية صغرى، $f(3) = -22$",
+          "marks": 1,
+          "key": "-22",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "x**3 - 3*x**2 - 9*x + 5",
+              "subs": {
+                "x": "3"
+              },
+              "result": "-22"
+            },
+            {
+              "type": "eval",
+              "expr": "6*x - 6",
+              "subs": {
+                "x": "3"
+              },
+              "result": "12"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "set",
+        "values": [
+          [
+            "-1",
+            "10"
+          ],
+          [
+            "3",
+            "-22"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12litm-c5-diffapp-3": {
+      "steps": [
+        {
+          "text_md": "$f'(x) = 3x^2 - 12 > 0$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "x**3 - 12*x",
+              "var": "x",
+              "result": "3*x**2 - 12"
+            }
+          ]
+        },
+        {
+          "text_md": "$x^2 > 4 \\Rightarrow x < -2$ أو $x > 2$",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "inequality",
+              "ineq": "3*x**2 - 12 > 0",
+              "var": "x",
+              "solution": "Union(Interval.open(-oo, -2), Interval.open(2, oo))"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "interval",
+        "value": "Union(Interval.open(-oo, -2), Interval.open(2, oo))"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c5-diffapp-4": {
+      "steps": [
+        {
+          "text_md": "$v(t) = s'(t) = 3t^2 - 12t + 9$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "derivative",
+              "f": "t**3 - 6*t**2 + 9*t",
+              "var": "t",
+              "result": "3*t**2 - 12*t + 9"
+            }
+          ]
+        },
+        {
+          "text_md": "$v(4) = 48 - 48 + 9 = 9\\ m/s$",
+          "marks": 2,
+          "key": "9",
+          "unit": "m/s",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "3*t**2 - 12*t + 9",
+              "subs": {
+                "t": "4"
+              },
+              "result": "9"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "9",
+        "unit": "m/s"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c5-diffapp-5": {
+      "steps": [
+        {
+          "text_md": "نصف المحيط $= 20$؛ الطول $x$ والعرض $20 - x$، المساحة $A = x(20 - x) = 20x - x^2$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "x*(20 - x)",
+              "rhs": "20*x - x**2"
+            }
+          ]
+        },
+        {
+          "text_md": "$A' = 20 - 2x = 0 \\Rightarrow x = 10$ و $A'' = -2 < 0$ نهاية عظمى",
+          "marks": 2,
+          "key": "10",
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "20 - 2*x = 0",
+              "var": "x",
+              "solutions": [
+                "10"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$A = 10 \\times 10 = 100\\ cm^2$",
+          "marks": 1,
+          "key": "100",
+          "unit": "cm^2",
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "x*(20 - x)",
+              "subs": {
+                "x": "10"
+              },
+              "result": "100"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "100",
+        "unit": "cm^2"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c6-integral-1": {
+      "steps": [
+        {
+          "text_md": "$\\int (6x^2 - 4x + 3)dx = 2x^3 - 2x^2 + 3x + C$",
+          "marks": 3,
+          "key": "2*x**3 - 2*x**2 + 3*x + C",
+          "checks": [
+            {
+              "type": "integral",
+              "f": "6*x**2 - 4*x + 3",
+              "var": "x",
+              "result": "2*x**3 - 2*x**2 + 3*x"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "antiderivative",
+        "value": "2*x**3 - 2*x**2 + 3*x + C",
+        "var": "x"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c6-integral-2": {
+      "steps": [
+        {
+          "text_md": "$[x^2 + x]_1^3 = (9 + 3) - (1 + 1)$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(9 + 3) - (1 + 1)",
+              "rhs": "10"
+            }
+          ]
+        },
+        {
+          "text_md": "$= 10$",
+          "marks": 1,
+          "key": "10",
+          "checks": [
+            {
+              "type": "integral",
+              "f": "2*x + 1",
+              "var": "x",
+              "lower": "1",
+              "upper": "3",
+              "result": "10"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "10"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c6-integral-3": {
+      "steps": [
+        {
+          "text_md": "$[x^3 - x^2]_0^2 = (8 - 4) - 0$",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(8 - 4) - 0",
+              "rhs": "4"
+            }
+          ]
+        },
+        {
+          "text_md": "$= 4$",
+          "marks": 1,
+          "key": "4",
+          "checks": [
+            {
+              "type": "integral",
+              "f": "3*x**2 - 2*x",
+              "var": "x",
+              "lower": "0",
+              "upper": "2",
+              "result": "4"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "4"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c6-integral-4": {
+      "steps": [
+        {
+          "text_md": "$\\int x^{1/2}dx = \\frac{2}{3}x^{3/2}$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "integral",
+              "f": "sqrt(x)",
+              "var": "x",
+              "result": "2*x**(3/2)/3"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\frac{2}{3}(4^{3/2} - 1) = \\frac{2}{3}(8 - 1) = \\frac{14}{3}$",
+          "marks": 2,
+          "key": "14/3",
+          "checks": [
+            {
+              "type": "integral",
+              "f": "sqrt(x)",
+              "var": "x",
+              "lower": "1",
+              "upper": "4",
+              "result": "14/3"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "14/3"
+      },
+      "confidence": "high"
+    },
+    "g12litm-c6-integral-5": {
+      "steps": [
+        {
+          "text_md": "نقاط التقاطع مع محور السينات: $x^2 - 4 = 0 \\Rightarrow x = \\pm 2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x**2 - 4 = 0",
+              "var": "x",
+              "solutions": [
+                "-2",
+                "2"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "الدالة سالبة على $(-2, 2)$ فالمساحة $A = \\int_{-2}^{2} (4 - x^2)dx$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$= [4x - \\frac{x^3}{3}]_{-2}^{2} = (8 - \\frac{8}{3}) - (-8 + \\frac{8}{3}) = \\frac{32}{3}$",
+          "marks": 2,
+          "key": "32/3",
+          "checks": [
+            {
+              "type": "integral",
+              "f": "4 - x**2",
+              "var": "x",
+              "lower": "-2",
+              "upper": "2",
+              "result": "32/3"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "value",
+        "value": "32/3"
+      },
+      "confidence": "high"
+    }
+  }
+}

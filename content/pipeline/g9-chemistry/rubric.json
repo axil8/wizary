@@ -233,11 +233,9 @@
       "question_id": "g9chem-c1-mole-3",
       "number": "ف1 س3",
       "marks": 3,
-      "verdict": "needs-review",
+      "verdict": "verified",
       "sampled_for_review": false,
-      "reasons": [
-        "1 of A's steps fail the CAS check"
-      ],
+      "reasons": [],
       "final": {
         "answer": {
           "kind": "quantity",

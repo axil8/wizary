@@ -8,6 +8,7 @@ import { AppBar, Footer, Num } from '../components/ui';
 import { S } from '../lib/strings';
 import { StudyChoiceRow } from './Welcome';
 import { OfflineCard, clearLocalPractice } from '../modules/paper';
+import { clearSeason } from '../modules/season';
 import { ShareCard } from '../modules/family';
 import { ShareLinks } from '../modules/share';
 import { isoDate } from '@wizary/shared';
@@ -33,6 +34,7 @@ export function Settings() {
     if (kind === 'delete') {
       clearPrefs();
       clearQabool();
+      clearSeason();
     }
     setConfirm(null);
     setDone(kind === 'release' ? 'حرّرنا هذا الجهاز. تقدر تستعمل الرمز على جهاز آخر.' : 'حذفنا سجل تدريبك من هذا الجهاز.');

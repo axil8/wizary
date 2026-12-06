@@ -1,0 +1,1811 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-lit-geography",
+    "kind": "sample",
+    "subject": "geography",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary geography practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary geography (الجغرافية للصف السادس الإعدادي الأدبي) ministerial paper, five or six per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The chapter list (geography of the Arab homeland: location; natural features; water resources; population; agriculture, livestock, minerals and oil; industry, transport, trade and Arab economic integration) is our best reading of the current book and must be checked against the current edition: chapter titles, order and number may differ."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12geo-c1-loc-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يقع الوطن العربي في قارتي آسيا (الجناح الشرقي) وأفريقيا (الجناح الغربي)، ولا يمتد إلى أوروبا أو أستراليا.",
+          "accept": "اختيار البديل الصحيح (C) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في موقع العراق ومصر.",
+        "العراق والجزيرة العربية في قارة، ومصر والمغرب في قارة أخرى.",
+        "الجناح الشرقي في قارة كبيرة شرقًا، والجناح الغربي في القارة التي يجري فيها النيل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار آسيا وأوروبا",
+          "why": "لا تقع أي دولة عربية في قارة أوروبا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "آسيا وأوروبا",
+          "أفريقيا وأوروبا",
+          "آسيا وأفريقيا",
+          "آسيا وأستراليا"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c1-loc-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مضيق باب المندب",
+          "alternates": [
+            "باب المندب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مضيق باب المندب: يصل البحر الأحمر بخليج عدن ثم المحيط الهندي.",
+          "accept": "ذكر مضيق باب المندب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المضيق في جنوب البحر الأحمر.",
+        "يقع بين اليمن وجيبوتي.",
+        "اسمه يبدأ بكلمة «باب»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة مضيق هرمز",
+          "why": "هرمز يتحكم بمدخل الخليج العربي لا البحر الأحمر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c1-loc-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مضيق هرمز يقع بين عُمان وإيران ويتحكم بمدخل الخليج العربي، أما باب المندب فيتحكم بمدخل البحر الأحمر الجنوبي.",
+          "accept": "اختيار البديل الصحيح (A) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن المضيق عند نهاية الخليج الجنوبية.",
+        "يقع بين سلطنة عُمان وإيران.",
+        "ليس باب المندب، فذاك للبحر الأحمر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار باب المندب",
+          "why": "باب المندب مدخل البحر الأحمر لا الخليج العربي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "مضيق هرمز",
+          "مضيق جبل طارق",
+          "مضيق باب المندب",
+          "مضيق البوسفور"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c1-loc-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قناة السويس ممر صناعي في مصر يصل البحر المتوسط (بورسعيد) بالبحر الأحمر (السويس).",
+          "accept": "اختيار البديل الصحيح (D) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "القناة تمر في أرض مصر.",
+        "طرفها الشمالي عند بورسعيد والجنوبي عند السويس.",
+        "أحد البحرين شمال مصر والآخر شرقها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البحر الأحمر والمحيط الهندي",
+          "why": "هذا وصف مضيق باب المندب لا قناة السويس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البحر الأحمر والمحيط الهندي",
+          "البحر المتوسط والمحيط الأطلسي",
+          "الخليج العربي وبحر العرب",
+          "البحر المتوسط والبحر الأحمر"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c1-loc-5",
+      "number": "ف1 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مضيق جبل طارق",
+          "alternates": [
+            "جبل طارق"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مضيق جبل طارق: يفصل المغرب عن إسبانيا ويصل البحر المتوسط بالمحيط الأطلسي.",
+          "accept": "ذكر مضيق جبل طارق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المضيق في أقصى غرب البحر المتوسط.",
+        "سمّي باسم قائد عربي فتح الأندلس.",
+        "اسمه مرتبط بالقائد طارق بن زياد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة مضيق البوسفور",
+          "why": "البوسفور في تركيا ويصل البحر الأسود ببحر مرمرة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c1-loc-6",
+      "number": "ف1 س6",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A's final answer does not match the question writer's key (R gives only the central position; P and Q also give seas, straits and trade routes.)",
+        "B's final answer does not match the question writer's key (لتوسطه قارات العالم القديم وإطلاله على بحار ومحيطات ومضائق مهمة تمر بها التجارة العالمية vs لتوسّطه قارات العالم القديم الثلاث آسيا وأفريقيا وأوروبا)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "توسطه قارات العالم القديم؛ إطلاله على بحار ومحيطات مهمة؛ تحكمه بالمضائق والممرات المائية؛ ملتقى طرق التجارة العالمية",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "يتوسط قارات العالم القديم الثلاث آسيا وأفريقيا وأوروبا.",
+          "accept": "ذكر توسطه قارات العالم القديم، أو وقوعه في قلب العالم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "يطل على بحار ومسطحات مائية مهمة كالمحيط الأطلسي والهندي والبحر المتوسط والأحمر والخليج العربي.",
+          "accept": "ذكر إطلاله على بحار ومحيطات مهمة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "يتحكم بمضائق وممرات مائية مهمة مثل هرمز وباب المندب وجبل طارق وقناة السويس.",
+          "accept": "ذكر تحكمه بالمضائق والممرات المائية أو ذكر اثنين منها.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "ملتقى طرق التجارة والمواصلات البرية والبحرية والجوية العالمية.",
+          "accept": "ذكر أنه ملتقى طرق التجارة والمواصلات العالمية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في موقعه بالنسبة إلى القارات.",
+        "انظر إلى المسطحات المائية والمضائق المحيطة به.",
+        "تذكّر أثر ذلك على التجارة والمواصلات بين الشرق والغرب."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ذكر المضائق دون بيان أنه يتحكم بها",
+          "why": "المطلوب أهمية الموقع، أي التحكم والسيطرة، لا مجرد التعداد."
+        },
+        {
+          "step": 1,
+          "error": "ذكر قارتين فقط",
+          "why": "الأهمية في توسطه القارات الثلاث للعالم القديم."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c2-nat-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "جبال أطلس تمتد في المغرب والجزائر وتونس، أما زاغروس وطوروس فعلى الحدود الشمالية والشرقية للجناح الآسيوي.",
+          "accept": "اختيار البديل الصحيح (B) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المغرب العربي في شمال غرب أفريقيا.",
+        "أحد الخيارات جبال على حدود العراق وإيران فاستبعدها.",
+        "اسم هذه الجبال هو أيضًا اسم محيط قريب منها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار زاغروس",
+          "why": "زاغروس في شرق العراق وإيران لا في المغرب العربي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "زاغروس",
+          "أطلس",
+          "طوروس",
+          "الحجاز"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c2-nat-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الصحراء الكبرى",
+          "alternates": [
+            "الصحراء الأفريقية الكبرى"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصحراء الكبرى: أكبر صحراء في الوطن العربي والعالم، تمتد من المحيط الأطلسي إلى البحر الأحمر.",
+          "accept": "ذكر الصحراء الكبرى (أو الصحراء الأفريقية الكبرى).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الصحراء في الجناح الأفريقي.",
+        "تمتد في عدة دول منها ليبيا والجزائر.",
+        "اسمها يصف حجمها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الربع الخالي",
+          "why": "الربع الخالي في شبه جزيرة العرب لا في شمال أفريقيا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c2-nat-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الربع الخالي يقع في جنوب شبه جزيرة العرب، أما النفود ففي شمالها.",
+          "accept": "اختيار البديل الصحيح (C) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن صحراء في جنوب الجزيرة العربية.",
+        "صحراء النفود في الشمال فاستبعدها.",
+        "اسمها يدل على خلوّها من السكان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار صحراء النفود",
+          "why": "النفود في شمال شبه الجزيرة لا جنوبها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "صحراء النفود",
+          "الصحراء الغربية",
+          "الربع الخالي",
+          "صحراء سيناء"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c2-nat-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مناخ البحر المتوسط حار جاف صيفًا دافئ ممطر شتاءً، لأن أمطاره شتوية تجلبها المنخفضات الجوية.",
+          "accept": "اختيار البديل الصحيح (B) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر متى تسقط الأمطار على سواحل الشام والمغرب.",
+        "الأمطار في هذا الإقليم شتوية.",
+        "الصيف فيه بلا أمطار تقريبًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار بارد ممطر صيفًا",
+          "why": "أمطار البحر المتوسط شتوية لا صيفية."
+        }
+      ],
+      "choice": {
+        "options": [
+          "حار ممطر طوال السنة",
+          "حار جاف صيفًا دافئ ممطر شتاءً",
+          "بارد ممطر صيفًا جاف شتاءً",
+          "جاف طوال السنة"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c2-nat-5",
+      "number": "ف2 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Each answer lists different causes; R gives only the pressure belt, P adds tropical latitudes and mountains, Q adds trade winds and deserts.)",
+        "A's final answer does not match the question writer's key (Each answer lists different causes; R gives only the pressure belt, P adds tropical latitudes and mountains, Q adds trade winds and deserts.)",
+        "B's final answer does not match the question writer's key (لوقوعه في نطاق الضغط المرتفع شبه المداري والرياح التجارية الجافة واتساع الصحاري vs لوقوع معظمه في نطاق الضغط المرتفع شبه المداري)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "وقوعه في العروض المدارية الحارة؛ نطاق الضغط المرتفع شبه المداري؛ الرياح التجارية الجافة؛ موازاة الجبال للسواحل",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "وقوع معظم الوطن العربي في العروض المدارية وشبه المدارية الحارة.",
+          "accept": "ذكر وقوعه في العروض المدارية الحارة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وقوعه ضمن نطاق الضغط المرتفع شبه المداري الذي يمنع صعود الهواء وتكوّن الأمطار.",
+          "accept": "ذكر نطاق الضغط المرتفع شبه المداري.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "هبوب الرياح التجارية الجافة عليه من اليابس.",
+          "accept": "ذكر الرياح التجارية الجافة، أو هبوب رياح من اليابس.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "امتداد السلاسل الجبلية موازية للسواحل فتمنع وصول المؤثرات البحرية إلى الداخل، مع اتساع المساحات البعيدة عن البحار.",
+          "accept": "ذكر موازاة الجبال للسواحل أو بعد الداخل عن المسطحات المائية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في دوائر العرض التي يقع فيها.",
+        "تذكّر أنظمة الضغط والرياح التي تؤثر فيه.",
+        "انظر أيضًا إلى اتجاه الجبال بالنسبة إلى السواحل."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القول إن الرياح التجارية رطبة",
+          "why": "الرياح التجارية تهب من اليابس فتكون جافة."
+        },
+        {
+          "step": 2,
+          "error": "كتابة الضغط المنخفض",
+          "why": "الضغط المرتفع هو الذي يسبب الجفاف."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النيل أطول نهر في الوطن العربي (وفي العالم)، وهو أطول كثيرًا من دجلة والفرات.",
+          "accept": "اختيار البديل الصحيح (C) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في النهر الذي يجري في أكثر من دولة أفريقية.",
+        "يجري في السودان ومصر.",
+        "يصب في البحر المتوسط عند دلتا كبيرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الفرات",
+          "why": "الفرات أطول نهر في الجناح الآسيوي فقط، والنيل أطول منه."
+        }
+      ],
+      "choice": {
+        "options": [
+          "دجلة",
+          "الفرات",
+          "النيل",
+          "الأردن"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "ينبع دجلة والفرات من هضبة الأناضول في تركيا، أما هضبة الحبشة فمنبع النيل الأزرق.",
+          "accept": "اختيار البديل الصحيح (B) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المنبع خارج الوطن العربي في دولة مجاورة للعراق من الشمال.",
+        "هذه الدولة هي تركيا.",
+        "هضبة الحبشة للنيل فاستبعدها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار هضبة الحبشة",
+          "why": "هضبة الحبشة منبع النيل الأزرق لا دجلة والفرات."
+        }
+      ],
+      "choice": {
+        "options": [
+          "هضبة الحبشة",
+          "هضبة الأناضول في تركيا",
+          "جبال أطلس",
+          "هضبة نجد"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "البئر الارتوازية",
+          "alternates": [
+            "الآبار الارتوازية",
+            "بئر ارتوازي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "البئر الارتوازية: تتدفق مياهها إلى السطح تلقائيًا بفعل الضغط.",
+          "accept": "ذكر البئر الارتوازية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الماء يخرج وحده بلا مضخة.",
+        "هو نوع من الآبار سمّي باسم إقليم فرنسي.",
+        "يبدأ اسمه بـ«الار…»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة العين أو الينبوع",
+          "why": "العين ماء طبيعي، والسؤال عن بئر محفورة يتدفق ماؤها بالضغط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تحلية مياه البحر",
+          "alternates": [
+            "محطات التحلية",
+            "تحلية المياه"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تحلية مياه البحر: تعتمد عليها دول الخليج العربي لتوفير مياه الشرب.",
+          "accept": "ذكر تحلية مياه البحر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في مصدر ماء واسع يحيط بهذه الدول.",
+        "ماء البحر مالح فيحتاج معالجة.",
+        "المعالجة هي إزالة الملوحة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة المياه الجوفية فقط",
+          "why": "المياه الجوفية محدودة، والوسيلة الرئيسة المقصودة هي التحلية."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-5",
+      "number": "ف3 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Q omits upstream dams; R gives only the upstream sources fact.)",
+        "A's final answer does not match the question writer's key (Q omits upstream dams; R gives only the upstream sources fact.)",
+        "B's final answer does not match the question writer's key (لأن منابع أنهاره خارج الوطن العربي وقلة الأمطار وتزايد السكان والطلب على المياه vs لأن منابع أهم الأنهار العربية تقع خارج الوطن العربي)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "منابع الأنهار خارج الوطن العربي؛ سدود دول المنبع؛ قلة الأمطار وجفاف المناخ؛ زيادة السكان والطلب على المياه",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "وقوع منابع أهم الأنهار العربية (النيل ودجلة والفرات) خارج الوطن العربي.",
+          "accept": "ذكر أن منابع الأنهار خارج الوطن العربي.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "إقامة دول المنبع السدود والمشاريع على الأنهار مما يقلل الحصص المائية العربية.",
+          "accept": "ذكر سدود دول المنبع أو تحكمها بالمياه.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "قلة الأمطار وسيادة المناخ الجاف وارتفاع التبخر.",
+          "accept": "ذكر قلة الأمطار أو جفاف المناخ.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "الزيادة السكانية وتزايد الطلب على المياه للزراعة والصناعة والشرب.",
+          "accept": "ذكر زيادة السكان أو زيادة الطلب على المياه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر من أين تأتي مياه الأنهار العربية.",
+        "تذكّر ما تبنيه تركيا وإثيوبيا على الأنهار.",
+        "أضف أثر المناخ وزيادة السكان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إن الأنهار تنبع من داخل الوطن العربي",
+          "why": "المشكلة أصلًا أن المنابع خارجه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c3-water-6",
+      "number": "ف3 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الواحة",
+          "alternates": [
+            "الواحات"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الواحة: بقعة خضراء في الصحراء تظهر فيها المياه الجوفية فتقوم عليها الزراعة والسكن.",
+          "accept": "ذكر الواحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "مكان أخضر وسط الرمال.",
+        "تنتشر فيه زراعة النخيل.",
+        "من أمثلتها سيوة في مصر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة البئر الارتوازية",
+          "why": "البئر مصدر ماء فقط، والواحة هي المنطقة الخضراء كلها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c4-pop-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مصر أكثر الدول العربية سكانًا، ويزيد عدد سكانها على 100 مليون نسمة.",
+          "accept": "اختيار البديل الصحيح (D) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الدولة التي يجري فيها النيل حتى البحر.",
+        "سكانها يتجاوزون 100 مليون.",
+        "عاصمتها القاهرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الجزائر",
+          "why": "الجزائر أكبر مساحة لكنها ليست الأكثر سكانًا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الجزائر",
+          "العراق",
+          "السعودية",
+          "مصر"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c4-pop-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الكثافة السكانية",
+          "alternates": [
+            "الكثافة العامة للسكان",
+            "كثافة السكان"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الكثافة السكانية: عدد السكان في الكيلومتر المربع الواحد.",
+          "accept": "ذكر الكثافة السكانية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المصطلح يربط السكان بالمساحة.",
+        "يقاس بنسمة لكل كم2.",
+        "كلمته الأولى تدل على الازدحام."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة التوزيع السكاني",
+          "why": "التوزيع يصف أماكن السكان، لا عددهم في وحدة المساحة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c4-pop-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الزيادة الطبيعية",
+          "alternates": [
+            "النمو الطبيعي",
+            "الزيادة الطبيعية للسكان"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الزيادة الطبيعية: الفرق بين عدد المواليد وعدد الوفيات في السنة.",
+          "accept": "ذكر الزيادة الطبيعية (أو النمو الطبيعي للسكان).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المصطلح لا يدخل فيه المهاجرون.",
+        "يعتمد على الولادة والموت فقط.",
+        "هو نوع من الزيادة يوصف بأنه «طبيعي»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الزيادة غير الطبيعية",
+          "why": "تلك ناتجة عن الهجرة لا عن المواليد والوفيات."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c4-pop-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يهاجر سكان الريف إلى المدن بحثًا عن فرص العمل والخدمات الصحية والتعليمية، أما بقية الخيارات فهي عكس الواقع.",
+          "accept": "اختيار البديل الصحيح (A) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في ما تقدمه المدينة ولا يجده الريفي في قريته.",
+        "الأجور في المدن أعلى لا أقل.",
+        "المدن توفر الوظائف والمدارس والمستشفيات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار انخفاض أجور العمل في المدن",
+          "why": "الأجور المنخفضة تطرد ولا تجذب، والأجور في المدن أعلى."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البحث عن فرص العمل والخدمات",
+          "وفرة الأراضي الزراعية في المدن",
+          "انخفاض أجور العمل في المدن",
+          "قلّة السكان في المدن"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c4-pop-5",
+      "number": "ف4 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Q adds flat land and job opportunities; R adds transport, climate and desert surroundings; P gives only water and soil.)",
+        "A's final answer does not match the question writer's key (Q adds flat land and job opportunities; R adds transport, climate and desert surroundings; P gives only water and soil.)",
+        "B's final answer does not match the question writer's key (لتوفر مياه النيل وخصوبة التربة الغرينية وانبساط الأرض وكثرة فرص العمل vs لتوافر المياه والتربة الخصبة)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "توفر مياه النيل؛ خصوبة التربة؛ استواء السطح وسهولة النقل؛ إحاطته بالصحارى واعتدال المناخ",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "توفر المياه العذبة من نهر النيل طوال السنة.",
+          "accept": "ذكر توفر المياه من نهر النيل.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "خصوبة التربة الطينية التي يرسبها النهر.",
+          "accept": "ذكر خصوبة التربة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "استواء السطح واتساع الأراضي الزراعية وسهولة النقل والمواصلات.",
+          "accept": "ذكر استواء السطح أو سهولة النقل أو اتساع الأراضي الزراعية.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "اعتدال المناخ، وإحاطة الوادي بالصحارى الجافة غير الصالحة للسكن.",
+          "accept": "ذكر اعتدال المناخ أو إحاطته بالصحارى الطاردة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في ما يقدمه النهر للإنسان.",
+        "تذكّر حال الأرض والتربة حوله.",
+        "قارن الوادي بالصحارى التي تحيط به."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "الاكتفاء بذكر الصحارى دون ربطها بالتركز",
+          "why": "يجب بيان أن الصحارى طاردة فيتجمع السكان قرب النهر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c5-res-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "القطن محصول الألياف الرئيس في مصر والسودان، ويشتهر القطن المصري بطول تيلته.",
+          "accept": "اختيار البديل الصحيح (B) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في محصول تصنع منه الملابس.",
+        "يشتهر به مشروع الجزيرة في السودان.",
+        "القطن المصري طويل التيلة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الكتان",
+          "why": "الكتان يزرع بكميات قليلة ولا تشتهر به الدولتان كالقطن."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الكتان",
+          "القطن",
+          "الجوت",
+          "القنّب"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c5-res-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "نخيل التمر يتحمل الحرارة والجفاف والملوحة فينتشر في الواحات، أما الزيتون والبرتقال فمحاصيل إقليم البحر المتوسط.",
+          "accept": "اختيار البديل الصحيح (C) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في شجرة تتحمل الحر الشديد.",
+        "العراق من أشهر الدول بها.",
+        "ثمرها يؤكل مجففًا أو رطبًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الزيتون",
+          "why": "الزيتون من محاصيل مناخ البحر المتوسط لا الواحات الحارة الجافة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الزيتون",
+          "البرتقال",
+          "نخيل التمر",
+          "التفاح"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c5-res-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المغرب الأول عربيًا في إنتاج الفوسفات واحتياطيه، ويملك أكبر احتياطي في العالم.",
+          "accept": "اختيار البديل الصحيح (A) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الدولة في المغرب العربي.",
+        "تطل على المحيط الأطلسي.",
+        "تملك أكبر احتياطي فوسفات في العالم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العراق",
+          "why": "العراق ينتج الفوسفات (عكاشات) لكنه ليس الأول عربيًا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المغرب",
+          "العراق",
+          "ليبيا",
+          "اليمن"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c5-res-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الرعي المتنقل",
+          "alternates": [
+            "الرعي البدوي",
+            "الرعي الرحّال"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الرعي المتنقل (البدوي): ينتقل فيه الرعاة بحيواناتهم بحثًا عن الماء والكلأ.",
+          "accept": "ذكر الرعي المتنقل أو الرعي البدوي.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الرعاة لا يستقرون في مكان واحد.",
+        "يرتبط بحياة البدو.",
+        "هو عكس الرعي المستقر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الرعي المستقر",
+          "why": "الرعي المستقر يبقى فيه الرعاة في مكان ثابت."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c5-res-5",
+      "number": "ف5 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Q gives only reserves and output; P adds cost and proximity; R adds energy source, dependence and exports.)",
+        "A's final answer does not match the question writer's key (Q gives only reserves and output; P adds cost and proximity; R adds energy source, dependence and exports.)",
+        "B's final answer does not match the question writer's key (لأنه المصدر الرئيس للطاقة والعالم يعتمد على النفط العربي لكبر احتياطيه وإنتاجه وتصديره vs لضخامة احتياطيه وكثرة إنتاجه)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "كبر الاحتياطي؛ غزارة الإنتاج؛ قلة تكاليف الإنتاج وجودته؛ قرب الحقول من الموانئ والأسواق",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "ضخامة الاحتياطي النفطي العربي، فهو أكبر احتياطي في العالم.",
+          "accept": "ذكر كبر الاحتياطي.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "غزارة الإنتاج وارتفاع نسبته من الإنتاج العالمي.",
+          "accept": "ذكر غزارة الإنتاج أو كبر حجمه.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "انخفاض تكاليف الإنتاج وجودة النوعية لقرب الحقول من السطح.",
+          "accept": "ذكر قلة تكاليف الإنتاج أو جودة النفط.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "قرب الحقول من السواحل والموانئ وتوسط موقعه بين أسواق الاستهلاك في أوروبا وآسيا.",
+          "accept": "ذكر قرب الحقول من الموانئ أو من الأسواق العالمية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في كمية النفط المخزونة والمنتجة.",
+        "تذكّر كلفة استخراجه مقارنة بغيره.",
+        "انظر إلى موقع الحقول من البحر والأسواق."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "الاكتفاء بقول «لأنه كثير»",
+          "why": "يجب التمييز بين الاحتياطي والإنتاج، فكل منهما نقطة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصناعات البتروكيمياوية تستخدم النفط والغاز الطبيعي مادة خامًا لإنتاج البلاستيك والأسمدة وغيرها.",
+          "accept": "اختيار البديل الصحيح (C) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم الصناعة مشتق من النفط.",
+        "كلمة «بترول» جزء من الاسم.",
+        "تجمع بين البترول والكيمياء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الإنشائية",
+          "why": "الإنشائية تعتمد على الإسمنت والحجر لا على النفط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الغذائية",
+          "النسيجية",
+          "البتروكيمياوية",
+          "الإنشائية"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1869",
+          "alternates": [
+            "عام 1869"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "افتُتحت قناة السويس للملاحة عام 1869.",
+          "accept": "ذكر عام 1869.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كان ذلك في القرن التاسع عشر.",
+        "في النصف الثاني من ذلك القرن.",
+        "قبل سنة 1870 بعام واحد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1956",
+          "why": "1956 عام تأميم القناة لا افتتاحها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النقل البحري أرخص وسائل النقل للبضائع الثقيلة لمسافات طويلة لكبر حمولة السفن، أما الجوي فهو الأغلى.",
+          "accept": "اختيار البديل الصحيح (D) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في الوسيلة الأكبر حمولة.",
+        "السفن تحمل آلاف الأطنان.",
+        "الجوي أسرع لكنه أغلى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار السكك الحديد",
+          "why": "السكك رخيصة برًا لكن البحري أرخص للمسافات الطويلة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الجوي",
+          "بالشاحنات",
+          "بالسكك الحديد",
+          "البحري"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-4",
+      "number": "ف6 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أم قصر في البصرة هو الميناء العراقي الرئيس على الخليج العربي، أما العقبة فأردني وطرطوس سوري وجدة سعودي.",
+          "accept": "اختيار البديل الصحيح (A) مع ذكر نصّه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الميناء في محافظة البصرة.",
+        "البقية موانئ لدول عربية أخرى.",
+        "يقع قرب الحدود مع الكويت."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العقبة",
+          "why": "العقبة ميناء أردني على البحر الأحمر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "أم قصر",
+          "العقبة",
+          "طرطوس",
+          "جدة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-5",
+      "number": "ف6 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (P gives only similar products; Q adds transport, customs, political limits and trade orientation; R adds transport, customs and foreign ties; Q has political limits R lacks.)",
+        "A's final answer does not match the question writer's key (P gives only similar products; Q adds transport, customs, political limits and trade orientation; R adds transport, customs and foreign ties; Q has political limits R lacks.)",
+        "B's final answer does not match the question writer's key (لتشابه الإنتاج وضعف النقل والقيود الجمركية والسياسية واتجاه التجارة نحو الدول الصناعية vs لتشابه منتجاتها وصادراتها)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تشابه المنتجات؛ ضعف النقل؛ القيود الجمركية؛ الارتباط بالدول الأجنبية",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "تشابه المنتجات والصادرات العربية لاعتمادها على المواد الأولية الخام كالنفط.",
+          "accept": "ذكر تشابه الإنتاج أو الاعتماد على المواد الخام.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "ضعف شبكة النقل والمواصلات بين الدول العربية.",
+          "accept": "ذكر ضعف طرق النقل والمواصلات.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "القيود الجمركية والإجراءات الإدارية بين الدول العربية.",
+          "accept": "ذكر الرسوم أو القيود الجمركية.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "ارتباط اقتصاد الدول العربية بالدول الصناعية الأجنبية تصديرًا واستيرادًا، والخلافات السياسية.",
+          "accept": "ذكر الارتباط بالأسواق الأجنبية أو الخلافات السياسية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في نوع ما تنتجه الدول العربية.",
+        "تذكّر حال الطرق والحدود بينها.",
+        "انظر إلى من تبيع له وتشتري منه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "قول «لأنها لا تنتج شيئًا»",
+          "why": "الدول العربية تنتج، لكن إنتاجها متشابه فلا تحتاج بعضها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12geo-c6-ind-6",
+      "number": "ف6 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for geography: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "التكامل الاقتصادي العربي",
+          "alternates": [
+            "التكامل الاقتصادي"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التكامل الاقتصادي العربي: تعاون الدول العربية وتنسيق خططها حتى يكمّل بعضها بعضًا.",
+          "accept": "ذكر التكامل الاقتصادي (العربي).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة مشتقة من «يكمّل».",
+        "تخص المجال الاقتصادي.",
+        "هي «الت...» الاقتصادي العربي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة التبادل التجاري",
+          "why": "التبادل جزء من العلاقات، والتكامل هو تنسيق الخطط كلها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

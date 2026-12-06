@@ -1,0 +1,44 @@
+[
+  {
+    "id": "g12litm-c1-seq",
+    "chapter_no": 1,
+    "chapter_name": "المتتابعات",
+    "name": "المتتابعات الحسابية والهندسية",
+    "sort": 1
+  },
+  {
+    "id": "g12litm-c2-matrix",
+    "chapter_no": 2,
+    "chapter_name": "المصفوفات والمحددات",
+    "name": "المحددات وحل المعادلات بطريقة كرامر",
+    "sort": 1
+  },
+  {
+    "id": "g12litm-c3-limit",
+    "chapter_no": 3,
+    "chapter_name": "الغايات والاستمرارية",
+    "name": "الغايات والاستمرارية",
+    "sort": 1
+  },
+  {
+    "id": "g12litm-c4-deriv",
+    "chapter_no": 4,
+    "chapter_name": "المشتقة",
+    "name": "قواعد الاشتقاق",
+    "sort": 1
+  },
+  {
+    "id": "g12litm-c5-diffapp",
+    "chapter_no": 5,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "التزايد والتناقص والقيم العظمى والصغرى",
+    "sort": 1
+  },
+  {
+    "id": "g12litm-c6-integral",
+    "chapter_no": 6,
+    "chapter_name": "التكامل",
+    "name": "التكامل غير المحدد والمحدد والمساحات",
+    "sort": 1
+  }
+]
