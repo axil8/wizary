@@ -6,4 +6,6 @@ export * from './schemas';
 export * from './exams';
 export * from './stepkey';
 export * from './equiv';
+export * from './brand';
+export * from './catalog';
 export * from './modules';

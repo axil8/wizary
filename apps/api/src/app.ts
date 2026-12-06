@@ -17,6 +17,7 @@ import { practice } from './routes/practice';
 import { teacher } from './routes/teacher';
 import { publicPages } from './routes/public';
 import { passes } from './routes/passes';
+import { catalog } from './routes/catalog';
 import { noWayl, type WaylClient } from './lib/wayl';
 import { moduleGate, moduleState } from './lib/modules';
 
@@ -83,6 +84,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', practice);
   app.route('/api', teacher);
   app.route('/api', passes);
+  app.route('/api', catalog);
   app.route('/api/admin', admin);
   // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
   app.route('/', publicPages);

@@ -48,7 +48,7 @@ describe('module registry', () => {
   });
 
   it('core paths belong to no module', () => {
-    for (const p of ['/api/health', '/api/modules', '/api/exams', '/api/session', '/api/pin/redeem', '/api/device/release', '/api/data/delete', '/api/webhooks/wayl', '/api/admin/switches', '/robots.txt']) {
+    for (const p of ['/api/health', '/api/modules', '/api/exams', '/api/catalog', '/api/session', '/api/pin/redeem', '/api/device/release', '/api/data/delete', '/api/webhooks/wayl', '/api/admin/switches', '/robots.txt']) {
       expect(moduleForPath(p), p).toBeNull();
     }
   });

@@ -2,6 +2,7 @@ import type { QuestionSummary } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSession } from '../lib/session';
+import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Footer, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
@@ -22,7 +23,7 @@ export function Home() {
   return (
     <>
       <AppBar
-        title="وزاري"
+        title={S.appName}
         end={
           <Link to="/settings" className="icon-btn" aria-label="الإعدادات">
             <Icon name="settings" />

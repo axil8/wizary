@@ -3,6 +3,7 @@ import { ROUND_AR, stageAr, type ExamSubject, type QuestionSummary, type Topic }
 import { useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { S } from '../lib/strings';
+import { readChoice } from '../lib/study';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Marks, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
@@ -22,7 +23,9 @@ export function Bank({ search }: { search: string }) {
   // Which exam (stage × branch × subject). Only live subjects with questions are offered; the first one is the default.
   const exams = useApi<{ exams: ExamWithCount[] }>('/api/exams');
   const offered = useMemo(() => (exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0), [exams.data]);
-  const exam = offered.find((e) => e.id === params.get('exam'))?.id ?? offered[0]?.id ?? null;
+  // Opens on the subject the student picked in the welcome flow, when it has questions.
+  const preferred = useMemo(() => readChoice()?.subjects.find((id) => offered.some((e) => e.id === id)) ?? null, [offered]);
+  const exam = offered.find((e) => e.id === params.get('exam'))?.id ?? preferred ?? offered[0]?.id ?? null;
   const ready = exams.state !== 'loading';
   const q = new URLSearchParams();
   if (exam) q.set('exam', exam);
@@ -47,7 +50,7 @@ export function Bank({ search }: { search: string }) {
   const go = (next: { exam?: string | null; chapter?: number | null }) => {
     const p = new URLSearchParams();
     const e = next.exam !== undefined ? next.exam : exam;
-    if (e && e !== offered[0]?.id) p.set('exam', e);
+    if (e && e !== (preferred ?? offered[0]?.id)) p.set('exam', e);
     if (next.chapter) p.set('chapter', String(next.chapter));
     navigate(p.size ? `/bank?${p}` : '/bank', { replace: true });
   };
