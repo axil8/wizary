@@ -19,6 +19,7 @@ import { publicPages } from './routes/public';
 import { passes } from './routes/passes';
 import { catalog } from './routes/catalog';
 import { noWayl, type WaylClient } from './lib/wayl';
+import { moduleGate, moduleState } from './lib/modules';
 
 export interface AppDeps {
   /** Clock, injectable for tests. */
@@ -66,14 +67,14 @@ export function createApp(deps: AppDeps = {}) {
     await next();
   });
 
-  // The live AI tutor is off unless TUTOR_LIVE is "1": students get the stored hint ladder and
-  // "why this step loses marks" notes instead, with no model call. Nothing in the web app links to it.
-  app.all('/api/tutor', async (c, next) => {
-    if (c.env.TUTOR_LIVE !== '1') return c.json({ error: 'not found', code: 'not_found' }, 404);
-    await next();
-  });
+  // Module switches (ZF): a path owned by a switched-off module answers 404 here, before its route.
+  // The live AI tutor and photo marking are modules that also need TUTOR_LIVE / PHOTO_MARKING = "1".
+  app.use('*', moduleGate);
 
   app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
+  // What the web app may show: every module's effective state and the stage switches. No caching, so a
+  // switch shows on the next screen load.
+  app.get('/api/modules', async (c) => c.json(await moduleState(c.env)));
 
   app.route('/api', bank);
   app.route('/api', access);

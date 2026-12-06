@@ -8,3 +8,4 @@ export * from './stepkey';
 export * from './equiv';
 export * from './brand';
 export * from './catalog';
+export * from './modules';

@@ -10,6 +10,7 @@ import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, Count, ErrorState, Marks, Num, SampleBadge } from '../components/ui';
 import { SimilarQuestions } from '../components/Similar';
+import { useModuleOn } from '../lib/modules';
 
 function Disclosure({ title, icon, children, defaultOpen = false }: { title: string; icon: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -93,6 +94,7 @@ export function Steps({ q }: { q: QuestionDetail }) {
  * steps were lost, so the notebook can bring exactly those back, then offer a similar question to practise.
  */
 function SelfCheck({ q }: { q: QuestionDetail }) {
+  const similarOn = useModuleOn('similar');
   const [v, setV] = useState<number | undefined>();
   const [lost, setLost] = useState<number[]>([]);
   const [saved, setSaved] = useState<number | null>(null);
@@ -132,7 +134,7 @@ function SelfCheck({ q }: { q: QuestionDetail }) {
           {S.selfCheckSaved}{saved < q.marks && <> أضفناه إلى «أخطائي»، ويرجع لك بعد <Num>3</Num> أيام.</>}
         </span>
       )}
-      {saved !== null && saved < q.marks && (
+      {similarOn && saved !== null && saved < q.marks && (
         <section style={{ display: 'grid', gap: 'var(--space-2)' }} aria-label="سؤال مشابه">
           <h3 className="type-section" style={{ margin: 0 }}>تمرّن الآن على سؤال مشابه</h3>
           <SimilarQuestions questionId={q.id} limit={2} />
@@ -171,6 +173,7 @@ export function QuestionScreen({ id }: { id: string }) {
 }
 
 function QuestionBody({ q: initial }: { q: QuestionDetail }) {
+  const markOn = useModuleOn('self_check');
   const [q, setQ] = useState(initial);
   const help = q.help;
   const unlocked = help ? help.solutionUnlocked : q.steps.length > 0;
@@ -206,11 +209,11 @@ function QuestionBody({ q: initial }: { q: QuestionDetail }) {
           <LockedSolution q={q} onChange={setQ} />
         )}
       </div>
-      <div className="sticky-cta">
+      {markOn && <div className="sticky-cta">
         <Link to={`/q/${q.id}/mark`} className="btn btn-primary btn-block">
           <Icon name="check" /> {S.markMine}
         </Link>
-      </div>
+      </div>}
     </>
   );
 }

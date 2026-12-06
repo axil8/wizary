@@ -1,5 +1,6 @@
 // A tiny history router: no dependency, enough for a dozen screens.
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
+import { screenOn, useModules } from './modules';
 
 const listeners = new Set<() => void>();
 
@@ -29,7 +30,10 @@ export function goBack(fallback: string) {
   else navigate(fallback, { replace: true });
 }
 
+/** An in-app link. A link to a switched-off module's screen renders nothing (module switches, ZF). */
 export function Link({ to, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {
+  const modules = useModules();
+  if (!screenOn(modules, to)) return null;
   return (
     <a
       href={to}

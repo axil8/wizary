@@ -84,7 +84,7 @@ html, body { overflow-x: clip; }
 .sticky-cta { position: fixed; inset-inline: 0; inset-block-end: calc(64px + env(safe-area-inset-bottom)); padding: var(--space-3) var(--gutter); background: linear-gradient(to top, var(--bg-page) 70%, transparent); z-index: 5; }
 .sticky-cta > * { max-inline-size: 640px; margin-inline: auto; }
 
-.tabbar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); padding-block-end: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg-primary) 92%, transparent); backdrop-filter: blur(16px); border-block-start: var(--stroke) solid var(--border-secondary); }
+.tabbar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-block-end: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg-primary) 92%, transparent); backdrop-filter: blur(16px); border-block-start: var(--stroke) solid var(--border-secondary); }
 .tabbar a { display: grid; justify-items: center; gap: 2px; padding-block: var(--space-2); min-block-size: 56px; color: var(--text-tertiary); text-decoration: none; font-size: var(--text-12); }
 .tabbar a[aria-current='page'] { color: var(--accent); font-weight: var(--weight-semibold); }
 
@@ -106,3 +106,12 @@ html, body { overflow-x: clip; }
   .sticky-cta { inset-block-end: 0; }
   .screen-inner { max-inline-size: 760px; }
 }
+
+/* On/off switch (module switches page, ZF). 44px touch target, thumb slides to the inline end when on. */
+.switch { position: relative; flex: none; inline-size: 52px; block-size: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.switch::before { content: ''; position: absolute; inset-inline: 0; inset-block: 8px; border-radius: var(--radius-full); background: var(--bg-tertiary); border: var(--stroke) solid var(--border-primary); transition: background-color var(--dur-fast) var(--ease); }
+.switch::after { content: ''; position: absolute; inset-block-start: 12px; inset-inline-start: 4px; inline-size: 20px; block-size: 20px; border-radius: var(--radius-full); background: var(--bg-primary); box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform var(--dur-fast) var(--ease); }
+.switch[aria-checked='true']::before { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked='true']::after { transform: translateX(24px); }
+[dir='rtl'] .switch[aria-checked='true']::after { transform: translateX(-24px); }
+.switch[disabled] { cursor: not-allowed; opacity: .5; }

@@ -1,0 +1,102 @@
+// Module registry (ZF): every feature of Wizary is a module with an on/off switch.
+// The switch is global (students have no accounts, so nothing is per user). Stages and exam subjects
+// have their own switches too (see `stageKey` and `exam_subject.live`).
+//
+// Adding a module: add a row here (default on only when it is finished, tested and its content approved),
+// list its API paths in apps/api/src/lib/modules.ts, its screens below, and a test row in
+// apps/api/test/modules.test.ts. No migration: the database stores only switches Zaid has changed.
+
+export const MODULE_IDS = [
+  'bank',
+  'self_check',
+  'similar',
+  'progress',
+  'notebook',
+  'mock',
+  'map',
+  'report',
+  'public_pages',
+  'teacher_packs',
+  'passes',
+  'photo_marking',
+  'tutor',
+] as const;
+
+export type ModuleId = (typeof MODULE_IDS)[number];
+
+export interface ModuleDef {
+  id: ModuleId;
+  /** Short Arabic name for the admin page. */
+  nameAr: string;
+  /** One line in Arabic: what students lose when it is off. */
+  descAr: string;
+  /**
+   * State when Zaid has never touched the switch. A paid module's effective default is its server setting:
+   * on only where that env var is "1" (it is not, in production), and the switch can still turn it off.
+   */
+  defaultOn: boolean;
+  /**
+   * Paid AI modules also need a server setting (an env var only Zaid sets in Cloudflare), so one tap on the
+   * phone can never start spending money by itself.
+   */
+  needsEnv?: 'PHOTO_MARKING' | 'TUTOR_LIVE';
+  /** Web screens this module owns, as path patterns ('/q/:id/mark'). Links to them disappear when it is off. */
+  screens: string[];
+}
+
+export const MODULES: Record<ModuleId, ModuleDef> = {
+  bank: { id: 'bank', nameAr: 'بنك الأسئلة', descAr: 'قائمة الأسئلة وصفحة السؤال مع التلميحات والحل.', defaultOn: true, screens: ['/bank', '/bank/*', '/q/:id'] },
+  self_check: { id: 'self_check', nameAr: 'التصحيح الذاتي', descAr: 'يكتب الطالب نتيجة كل خطوة ويصحّحها التطبيق مجاناً.', defaultOn: true, screens: ['/q/:id/mark'] },
+  similar: { id: 'similar', nameAr: 'أسئلة مشابهة', descAr: 'بعد خطأ، يقترح سؤالاً مشابهاً للتدريب.', defaultOn: true, screens: [] },
+  progress: { id: 'progress', nameAr: 'الرئيسية والتقدّم', descAr: 'الشاشة الرئيسية: الجاهزية لكل فصل وأسئلة اليوم.', defaultOn: true, screens: ['/home'] },
+  notebook: { id: 'notebook', nameAr: 'دفتر الأخطاء', descAr: 'الأسئلة التي أخطأ فيها الطالب تعود بعد 3 و7 و14 يوماً.', defaultOn: true, screens: ['/mistakes'] },
+  mock: { id: 'mock', nameAr: 'الامتحان التجريبي', descAr: 'امتحان قصير بوقت، سؤال من كل فصل.', defaultOn: true, screens: ['/mock'] },
+  map: { id: 'map', nameAr: 'تاريخ الأسئلة', descAr: 'خريطة المواضيع ودرجاتها في الامتحانات السابقة.', defaultOn: true, screens: ['/map', '/map/backtest'] },
+  report: { id: 'report', nameAr: 'الإبلاغ عن خطأ', descAr: 'زر «في خطأ؟» تحت السؤال يرسل لك بلاغاً.', defaultOn: true, screens: [] },
+  public_pages: { id: 'public_pages', nameAr: 'صفحات الحلول العامة', descAr: 'صفحات حلول الأسئلة الوزارية لمحرّكات البحث.', defaultOn: true, screens: [] },
+  teacher_packs: { id: 'teacher_packs', nameAr: 'حزم المدرّسين', descAr: 'المدرّس يشتري رموزاً لطلابه.', defaultOn: true, screens: ['/teachers', '/teacher/:token'] },
+  passes: { id: 'passes', nameAr: 'اشتراك الطالب', descAr: 'الطالب يشترك بنفسه بمادة أو بالسنة كاملة.', defaultOn: true, screens: ['/passes', '/pass/:token'] },
+  photo_marking: { id: 'photo_marking', nameAr: 'تصحيح بالصورة (مدفوع)', descAr: 'يصوّر الطالب حلّه ويصحّحه ذكاء اصطناعي. له كلفة لكل صورة.', defaultOn: true, needsEnv: 'PHOTO_MARKING', screens: [] },
+  tutor: { id: 'tutor', nameAr: 'المعلّم الذكي (مدفوع)', descAr: 'محادثة ذكاء اصطناعي حول السؤال. له كلفة لكل رسالة.', defaultOn: true, needsEnv: 'TUTOR_LIVE', screens: [] },
+};
+
+export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);
+
+/** Switch keys as stored in `feature_switch.key`. */
+export const moduleKey = (id: ModuleId) => `module:${id}`;
+export const stageKey = (stage: number) => `stage:${stage}`;
+
+/** What GET /api/modules returns: the effective state of every switch a student-facing screen needs. */
+export interface ModuleState {
+  modules: Record<ModuleId, boolean>;
+  stages: Record<'6' | '9' | '12', boolean>;
+}
+
+export const DEFAULT_MODULE_STATE: ModuleState = {
+  modules: Object.fromEntries(MODULE_IDS.map((id) => [id, MODULES[id].defaultOn && !MODULES[id].needsEnv])) as Record<ModuleId, boolean>,
+  stages: { '6': true, '9': true, '12': true },
+};
+
+function matchPattern(pattern: string, path: string): boolean {
+  const p = pattern.split('/').filter(Boolean);
+  const s = path.split('/').filter(Boolean);
+  if (p[p.length - 1] === '*') return s.length >= p.length - 1 && p.slice(0, -1).every((seg, i) => seg.startsWith(':') || seg === s[i]);
+  if (p.length !== s.length) return false;
+  return p.every((seg, i) => seg.startsWith(':') || seg === s[i]);
+}
+
+/** The module that owns a web screen, or null for core screens (landing, PIN, settings, review). */
+export function moduleForScreen(path: string): ModuleId | null {
+  const clean = path.split(/[?#]/)[0] ?? '';
+  // Most specific first: '/q/:id/mark' belongs to self_check, '/q/:id' to bank.
+  let best: { id: ModuleId; len: number } | null = null;
+  for (const id of MODULE_IDS) {
+    for (const pat of MODULES[id].screens) {
+      if (matchPattern(pat, clean)) {
+        const len = pat.split('/').length;
+        if (!best || len > best.len) best = { id, len };
+      }
+    }
+  }
+  return best?.id ?? null;
+}
