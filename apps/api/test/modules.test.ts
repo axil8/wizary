@@ -32,6 +32,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   photo_marking: [['POST', '/api/uploads', { contentType: 'image/jpeg', bytes: 1000 }], ['POST', '/api/mark', { questionId: 's-001', imageKey: 'x' }], ['GET', '/api/img/abc']],
   tutor: [['POST', '/api/tutor', { questionId: 's-001', message: 'ليش؟', history: [] }]],
   weekly_paper: [['GET', '/api/offline/pack'], ['GET', '/api/paper/weekly'], ['POST', '/api/paper/submit', {}]],
+  companion: [['GET', '/api/companion']],
 };
 
 const setSwitch = (key: string, on: boolean) => makeClient(env).call('POST', '/api/admin/switches', { key, on }, auth);
@@ -61,6 +62,8 @@ describe('module registry', () => {
     expect(moduleForScreen('/map/backtest')).toBe('map');
     expect(moduleForScreen('/teacher/tok')).toBe('teacher_packs');
     expect(moduleForScreen('/pass/tok')).toBe('passes');
+    expect(moduleForScreen('/goal')).toBe('companion');
+    expect(moduleForScreen('/home')).toBe('progress');
     for (const core of ['/', '/about', '/start', '/pin', '/settings', '/review', '/switches']) expect(moduleForScreen(core), core).toBeNull();
   });
 
@@ -76,6 +79,11 @@ describe('module registry', () => {
 describe.each(MODULE_IDS)('module %s', (id) => {
   it('is reachable while on, 404 everywhere while off, and back when switched on', async () => {
     const c = makeClient(env, {}, `198.51.100.${MODULE_IDS.indexOf(id) + 10}`);
+    // A module that starts off (unfinished or waiting for Zaid) is switched on first, then tested the same way.
+    if (!MODULES[id].defaultOn) {
+      expect(isClosed(await c.call(...(PROBES[id][0]! as [string, string, unknown?])), true)).toBe(true);
+      expect((await setSwitch(`module:${id}`, true)).status).toBe(200);
+    }
     for (const [method, path, body] of PROBES[id]) {
       const r = await c.call(method, path, body);
       expect(isClosed(r, path.startsWith('/api/')) && r.json?.code === 'module_off', `${method} ${path} while on`).toBe(false);

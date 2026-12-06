@@ -16,12 +16,16 @@ import { Review } from './screens/Review';
 import { PassPage, Passes } from './screens/Passes';
 import { Switches } from './screens/Switches';
 import { ModuleOff } from './screens/ModuleOff';
+import { Companion } from './screens/Companion';
+import { Goal } from './screens/Goal';
 import { screenOn, useModules } from './lib/modules';
 import { WeeklyPaper } from './modules/paper';
 
 export function App() {
   const { path, search } = useLocation();
   const modules = useModules();
+  // Z20: with the companion on, the home screen is the exam-year companion; off, the earlier home comes back.
+  const companionOn = modules.modules.companion;
   let screen;
   let m: Record<string, string> | null;
   if (!screenOn(modules, path)) screen = <ModuleOff />;
@@ -36,7 +40,8 @@ export function App() {
   else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
   else if (path === '/start') screen = <Welcome />;
-  else if (path === '/home') screen = <Home />;
+  else if (path === '/home') screen = companionOn ? <Companion /> : <Home />;
+  else if (path === '/goal') screen = <Goal />;
   else if (path === '/mistakes') screen = <Mistakes />;
   else if (path === '/mock') screen = <MockExam />;
   else if (path === '/paper') screen = <WeeklyPaper search={search} />;
