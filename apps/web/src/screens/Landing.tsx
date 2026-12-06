@@ -1,10 +1,14 @@
-import { PACK_PRICES_IQD, PASS_PRICES_IQD, formatNumber, type MarkingResult, type QuestionDetail } from '@wizary/shared';
+import {
+  BRANCH_AR, PASS_PRICES_IQD, STAGE_CHOICES, formatNumber, hasContent, subjectsFor,
+  type CatalogEntry, type MarkingResult, type QuestionDetail,
+} from '@wizary/shared';
 import { Link } from '../lib/router';
 import { useApi } from '../lib/api';
 import { S } from '../lib/strings';
+import { readChoice } from '../lib/study';
 import { Icon } from '../components/Icon';
 import { MathText } from '../components/Math';
-import { Footer, Num, SampleBadge } from '../components/ui';
+import { ErrorState, Footer, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
 
 /** The sample question's worked solution (s-003). Fixed here because the bank keeps a solution locked until an attempt. */
 const DEMO_STEPS = [
@@ -28,30 +32,41 @@ function demoResult(q: QuestionDetail): MarkingResult {
 }
 
 const FAQ: [string, string][] = [
-  ['هل هذا تطبيق وزاري رسمي؟', 'لا. وزاري أداة تدريب مستقلة، لا علاقة لها بوزارة التربية العراقية.'],
-  ['هل تعطوني أسئلة الامتحان القادم؟', 'لا، ولن نفعل. نعرض تاريخ الأسئلة السابقة بالسنوات فقط. أي جهة تدّعي معرفة أسئلة الامتحان القادم تكذب أو تخالف القانون.'],
-  ['من يكتب الحلول؟', 'كل حل يراجعه مدرّس رياضيات قبل نشره. الأسئلة المعلّمة «نموذج تجريبي» لم تُراجع بعد، ونقولها بوضوح.'],
-  ['ماذا تحفظون عني؟', 'لا اسم ولا رقم هاتف ولا حساب. الرمز يرتبط بجهازك فقط. لا نطلب صورة حلّك.'],
-  ['كيف أشترك؟', 'عن طريق مدرّسك: يشتري المدرّس حزمة رموز ويوزّعها على طلابه. يعمل كل رمز على جهازين حتى نهاية امتحانات الدور الثالث (تشرين الثاني).'],
+  [`هل ${S.appName} تطبيق رسمي؟`, `لا. ${S.appName} أداة تدريب مستقلة، لا علاقة لها بوزارة التربية العراقية.`],
+  ['هل تعطوني أسئلة الامتحان القادم؟', 'لا، ولن نفعل. نعرض أسئلة السنوات السابقة بسنتها ودورها فقط. أي جهة تدّعي معرفة أسئلة الامتحان القادم تكذب أو تخالف القانون.'],
+  ['من يكتب الحلول؟', 'يحلّ كل سؤالَ نموذجان من الذكاء الاصطناعي كلٌّ وحده، ويفحص برنامج رياضيات الحساب، ثم نراجع المختلَف عليه قبل النشر. الأسئلة المعلّمة «نموذج تجريبي» كتبناها للتجربة وليست من امتحان سابق.'],
+  ['هل التصحيح مجاني فعلاً؟', 'نعم. التصحيح الذاتي والتلميحات والحلول مجانية وبلا حد لكل مادة جاهزة. الاشتراك يفتح أشياء إضافية ولا يقفل التصحيح.'],
+  ['ماذا تحفظون عني؟', 'لا اسم ولا رقم هاتف ولا حساب. صفّك وموادك محفوظة على جهازك فقط، وتدريبك مربوط برمز عشوائي.'],
 ];
 
 export function Landing() {
   const demo = useApi<{ question: QuestionDetail }>('/api/questions/s-003');
-  const perPin = (n: 25 | 50 | 100) => PACK_PRICES_IQD[n] / n;
+  const catalog = useApi<{ subjects: CatalogEntry[] }>('/api/catalog');
+  const startTo = readChoice() ? '/home' : '/start';
   return (
     <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-8)', paddingBlockStart: 'var(--space-8)' }}>
       <header style={{ display: 'grid', gap: 'var(--space-3)' }}>
-        <span className="type-label" style={{ color: 'var(--accent)', fontWeight: 600 }}>{S.appName} · رياضيات الثالث المتوسط</span>
+        <span className="type-label" style={{ color: 'var(--accent)', fontWeight: 600 }}>{S.appName} · السادس الإعدادي · الثالث المتوسط · السادس الابتدائي</span>
         <h1 className="type-display" style={{ margin: 0, fontSize: 'var(--text-32)' }}>اعرف وين تخسر الدرجات قبل الامتحان الوزاري.</h1>
         <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
-          حل السؤال على ورقتك، اكتب ناتج كل خطوة، وشوف فوراً أي خطوة أخذت درجتها وأي خطوة ضاعت، حسب سلّم الدرجات. التصحيح مجاني وبلا حد. مع بنك أسئلة بحلول مفصّلة، ودفتر يرجّع لك أخطاءك حتى تثبت.
+          حل السؤال على ورقتك، اكتب ناتج كل خطوة، وشوف فوراً أي خطوة أخذت درجتها وأي خطوة ضاعت، حسب سلّم الدرجات. التصحيح الذاتي مجاني وبلا حد، مع تلميحات قبل الحل وحل مفصّل بعده.
         </p>
         <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-          <Link to="/home" className="btn btn-primary" style={{ flex: 1 }}>ابدأ مجاناً</Link>
+          <Link to={startTo} className="btn btn-primary" style={{ flex: 1 }}>ابدأ مجاناً</Link>
           <Link to="/pin" className="btn btn-secondary" style={{ flex: 1 }}>عندي رمز</Link>
         </div>
-        <Link to="/teachers" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>للمدرّسين: حزم الرموز <Icon name="chevron" size={16} /></Link>
       </header>
+
+      <section style={{ display: 'grid', gap: 'var(--space-3)' }}>
+        <h2 className="type-title" style={{ margin: 0 }}>المواد الجاهزة</h2>
+        <p className="type-label" style={{ margin: 0 }}>نعرض المادة هنا حين تُراجع أسئلتها. لا ننشر سؤالاً قبل مراجعته.</p>
+        {catalog.state === 'loading' && <SkeletonRows rows={3} />}
+        {catalog.state === 'error' && <ErrorState error={catalog.error} onRetry={catalog.reload} />}
+        {catalog.state === 'ready' && <StageCards subjects={catalog.data.subjects} />}
+        <a href="/papers" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>
+          حلول الأسئلة الوزارية السابقة <Icon name="chevron" size={16} />
+        </a>
+      </section>
 
       <section style={{ display: 'grid', gap: 'var(--space-3)' }}>
         <h2 className="type-title" style={{ margin: 0 }}>شكل التصحيح</h2>
@@ -63,9 +78,9 @@ export function Landing() {
       <section style={{ display: 'grid', gap: 'var(--space-3)' }}>
         <h2 className="type-title" style={{ margin: 0 }}>كيف يعمل</h2>
         {[
-          ['book', 'اختر سؤالاً', 'من بنك مرتّب حسب فصول الكتاب، لكل سؤال درجته وحله خطوة بخطوة.'],
-          ['check', 'اكتب نواتجك', 'حل على الورقة، ثم اكتب ناتج كل خطوة بلوحة الرياضيات، أو أشّر على الخطوات التي كتبتها.'],
-          ['bulb', 'اعرف وين ضاعت الدرجة', 'كل خطوة: أخذت درجتها أو لا، والخطوة الصحيحة. أي طريقة صحيحة تصل للناتج نفسه تأخذ الدرجة.'],
+          ['book', 'اختر سؤالاً', 'من أسئلة مرتّبة حسب فصول الكتاب، لكل سؤال درجته وحله خطوة بخطوة.'],
+          ['check', 'صحّح بنفسك', 'حل على الورقة، ثم اكتب ناتج كل خطوة بلوحة الرياضيات، أو أشّر على النقاط التي كتبتها، أو اختر الجواب.'],
+          ['bulb', 'اعرف وين ضاعت الدرجة', 'كل خطوة: أخذت درجتها أو لا، والخطوة الصحيحة، وليش تضيع الدرجة عندها.'],
         ].map(([icon, title, body], i) => (
           <div key={title} className="card" style={{ display: 'flex', gap: 'var(--space-3)' }}>
             <span className="num" style={{ flex: 'none', inlineSize: 32, blockSize: 32, borderRadius: 'var(--radius-full)', background: 'var(--accent-tint)', color: 'var(--accent)', display: 'grid', placeItems: 'center', fontWeight: 600 }}>{i + 1}</span>
@@ -78,14 +93,12 @@ export function Landing() {
       </section>
 
       <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
-        <h2 className="type-title" style={{ margin: 0 }}>الأسعار</h2>
+        <h2 className="type-title" style={{ margin: 0 }}>مجاني، والاشتراك اختياري</h2>
+        <p className="type-body" style={{ margin: 0 }}>مجاني دائماً: التصحيح الذاتي، التلميحات، والحلول المفصّلة.</p>
         <p className="type-body" style={{ margin: 0 }}>
-          اشتراك الطالب للموسم كاملاً: السادس الإعدادي مادة واحدة بـ <Num>{formatNumber(PASS_PRICES_IQD[12].subject!)}</Num> دينار أو كل مواد الفرع بـ <Num>{formatNumber(PASS_PRICES_IQD[12].branch!)}</Num>، الثالث المتوسط <Num>{formatNumber(PASS_PRICES_IQD[9].branch!)}</Num>، السادس الابتدائي <Num>{formatNumber(PASS_PRICES_IQD[6].branch!)}</Num>.
+          اشتراك الموسم: السادس الإعدادي مادة واحدة بـ <Num>{formatNumber(PASS_PRICES_IQD[12].subject!)}</Num> دينار أو كل مواد الفرع بـ <Num>{formatNumber(PASS_PRICES_IQD[12].branch!)}</Num>، الثالث المتوسط <Num>{formatNumber(PASS_PRICES_IQD[9].branch!)}</Num>، السادس الابتدائي <Num>{formatNumber(PASS_PRICES_IQD[6].branch!)}</Num>.
         </p>
-        <p className="type-body" style={{ margin: 0 }}>
-          وعن طريق المدرّس: سعر الرمز من <Num>{formatNumber(perPin(100))}</Num> إلى <Num>{formatNumber(perPin(25))}</Num> دينار حسب حجم الحزمة.
-        </p>
-        <p className="type-body" style={{ margin: 0 }}>بدون رمز: التصحيح الذاتي مجاني وبلا حد، والبنك والحلول مفتوحة.</p>
+        <Link to="/passes" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>تفاصيل الاشتراك <Icon name="chevron" size={16} /></Link>
       </section>
 
       <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
@@ -100,6 +113,44 @@ export function Landing() {
         </div>
       </section>
       <Footer />
+    </div>
+  );
+}
+
+/** One card per stage: subjects with approved questions first, then what is being prepared. */
+function StageCards({ subjects }: { subjects: CatalogEntry[] }) {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
+      {STAGE_CHOICES.map((st) => {
+        const all = st.branches.flatMap((b) => subjectsFor(subjects, st.stage, b));
+        const ready = all.filter((e) => e.approved > 0);
+        const samples = all.filter((e) => e.approved === 0 && e.samples > 0);
+        const later = [...new Set(all.filter((e) => !hasContent(e)).map((e) => e.nameAr))];
+        return (
+          <div key={st.stage} className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
+            <span className="type-section">{st.label}</span>
+            {ready.length > 0 ? (
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--space-1_5)' }}>
+                {ready.map((e) => (
+                  <li key={e.id} style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
+                    <Icon name="check" size={16} />
+                    <span className="type-body" style={{ flex: 1 }}>{e.nameAr}{st.branches.length > 1 && ` · ${BRANCH_AR[e.branch]}`}</span>
+                    {e.published > 0
+                      ? <a href={`/papers/${e.id}`} className="type-label" style={{ color: 'var(--accent)' }}><Questions n={e.approved} /></a>
+                      : <span className="type-label"><Questions n={e.approved} /></span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="type-label">لا توجد مادة مراجَعة بعد.</span>
+            )}
+            {samples.length > 0 && (
+              <span className="type-label"><SampleBadge /> للتجربة الآن: {samples.map((e) => e.nameAr).join('، ')}</span>
+            )}
+            {later.length > 0 && <span className="type-meta">قيد التحضير: {later.join('، ')}</span>}
+          </div>
+        );
+      })}
     </div>
   );
 }
