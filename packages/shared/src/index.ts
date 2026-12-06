@@ -12,3 +12,4 @@ export * from './paper';
 export * from './modules';
 export * from './family';
 export * from './season';
+export * from './admission';

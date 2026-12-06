@@ -26,6 +26,7 @@ export const MODULE_ROUTES: Record<ModuleId, RegExp[]> = {
   weekly_paper: [/^\/api\/offline\/pack$/, /^\/api\/paper(\/.*)?$/],
   family: [/^\/api\/family(\/.*)?$/],
   companion: [/^\/api\/companion$/],
+  admission: [/^\/api\/admission$/],
 };
 
 export function moduleForPath(path: string): ModuleId | null {
