@@ -152,7 +152,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (15 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `companion`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (17 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Grades and subjects:** `examOpenWhere(alias)` = `live = 1` and the grade's `grade.live = 1` (Z23; was the `stage:<n>` feature switch); it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
@@ -177,6 +177,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **On the device only** (`lib/companion.ts`, key `wz.companion`): target average, expected mark per subject, daily minutes (15/25/40/60), and today's plan frozen per Baghdad day so it does not reshuffle. Ticks come from the server (`doneSince`). "Delete my data" in settings clears it.
 - **Not here:** admission minimums (Z22 قبول, dated history only), and no live AI.
 - **Tests:** `packages/shared/test/season.test.ts` (dates, average, plan order and budget), `apps/api/test/companion.test.ts` (off by default, per-subject counts, today's ticks, due mistakes, other device sees nothing, stage/subject switches, bad filters), plus the `companion` row in `modules.test.ts`.
+
+### قبول admission guide (Z22, no migration)
+
+- **Module `admission`, default off** until Zaid checks the numbers (`ADMISSION.approved` is false too). Owns `/qabool` (`screens/Qabool.tsx`) and `GET /api/admission`. Entry points: a card on the companion home and a button on `/goal`, both for grade 12 only; `Link` hides them when the module is off.
+- **Data:** `apps/api/src/lib/admission-data.ts`, static, no D1. Published minimum averages of central admission (general channel) per programme (university, college/department, branch `sci`/`lit`, gender), newest year first, each point with its year and source id. Sources: the ministry's files for 2024-2025 (dirasat.mohesr.gov.iq) and 2020-2021 (copy on the University of Baghdad site), and a secondary site for 2025-2026 (shown «لم يُدقَّق بعد»). 2021-2024 missing. 2020-2021 points carry the old track (احيائي/تطبيقي). No estimates or forecasts anywhere. Programme id = `branch:gender:university:college`, stable across data updates. Types and `standing()` (within / edge = within 1 point / above): `packages/shared/src/admission.ts`.
+- **API:** `GET /api/admission` returns the whole set (≈85 programmes) with `cache-control: public, max-age=3600`. No input, no database read, no model call.
+- **On the device only** (`lib/qabool.ts`, key `wz.qabool`): branch, the seven marks per branch (first visit starts from the companion's expected marks), and the ordered list of colleges. "Delete my data" clears it.
+- **Tests:** `apps/api/test/admission.test.ts` (every point has a same-year source with an https link, total/7 matches the average, newest first, unique ids, nothing after 2025-2026, off and unapproved, spot values from the 2024-2025 file, the API closed when off), plus the `admission` row in `modules.test.ts`.
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -289,6 +297,15 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Not offline:** home progress, the map, the notebook, passes and PIN entry still need the network and show their usual "no internet" state.
 - **Privacy:** the pack holds bank content only. "Delete my practice" in Settings also clears the outbox, hint state and any paper in progress on the phone. The solutions sit on the phone in the pack; the app still hides them until an attempt, but a determined student could read them from storage (the same solutions are public on `/solution/<id>` for past papers).
 
+### Family card (Z21)
+
+- **Module `family`, default off** (ZF registry; screen `/family/:token`; API `/api/family/*`). Worker: `apps/api/src/routes/family.ts`. App: `apps/web/src/modules/family/` (`ShareCard` in Settings, `FamilyScreen` for the parent). Shared types and Baghdad-day helpers: `packages/shared/src/family.ts`. No AI, no cost.
+- **The link.** `POST /api/family/link` makes a 32-byte random token, returned once; D1 keeps only its SHA-256 (`family_link`, migration 0011). One live link per student (partial unique index): a new link stops the old one. `GET /api/family/link` tells the student when it was made and last opened; `DELETE` stops it. "Delete my practice" deletes the student's links too. The owner is the same `p:`/`d:` owner as `attempt`; nothing about the parent is stored.
+- **The card** (`GET /api/family/card/:token`): the last 7 Baghdad days. Per day the number of marked questions (any source); days active; distinct questions; **fixed** = questions with full marks this week that lost marks at an earlier attempt; subjects touched; subjects of the student's main year (stage and branch with most attempts) that have visible questions and were not opened this week, with days since last opened; **tonight's question** = the latest fixed question, else the newest notebook card. Effort only: no score, no readiness, no rank. Subject and stage switches apply (`examOpenWhere`, `visibleWhere`).
+- **Review together** (stages 6 and 9, `FAMILY_REVIEW_STAGES`): `GET /api/family/review/:token` gives 5 questions (due notebook cards first, then untried ones, rotated daily) with the answer for the parent (correct choice or last worked step). "نراجعها لاحقاً" → `POST .../later` puts the question in the notebook (box 1, due in 3 days); no attempt or mark is stored, so the card's numbers count only the student's own work.
+- **Abuse brake:** 120 card or review requests per IP per hour (`rate_limit`), on top of unguessable tokens. A parent's phone keeps the links it opened in `localStorage` (`wz_family_links`, max 6) to switch between children; the server never links them.
+- **Not built:** minutes studied (the app does not track time; the prototype's minutes became questions), and any push or message to the parent.
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -371,3 +388,6 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
 | 2026-12-06 | Weekly paper built on the device from the offline pack, not served by the API | One code path online and in airplane mode; the server re-marks every hand-in from its own keys, so a tampered device gains nothing on the server |
 | 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |
+| 2026-12-06 | قبول data is a static file in the API bundle, not D1 | A few dozen rows that change once a year; a reviewed commit is the audit trail, and the page costs no database read |
+| 2026-12-06 | قبول shows only published minimums with year and source, never an estimate | Sprint rule: history, never a forecast; minimums move with applicants and seats every year |
+| 2026-12-06 | Family card counts questions, not minutes; parent review stores no attempt | No time tracking exists and a guessed minute count would mislead; oral answers to a parent are not the student's written work |

@@ -87,6 +87,8 @@ access.post('/data/delete', async (c) => {
     c.env.DB.prepare('DELETE FROM attempt WHERE owner = ?1').bind(caller.owner),
     c.env.DB.prepare('DELETE FROM review_card WHERE owner = ?1').bind(caller.owner),
     c.env.DB.prepare('DELETE FROM help_state WHERE owner = ?1').bind(caller.owner),
+    // A parent's link stops showing anything once the record is gone (Z21).
+    c.env.DB.prepare('DELETE FROM family_link WHERE owner = ?1').bind(caller.owner),
   ]);
   return c.json({ ok: true });
 });

@@ -18,9 +18,11 @@ import { Switches } from './screens/Switches';
 import { ModuleOff } from './screens/ModuleOff';
 import { Companion } from './screens/Companion';
 import { Goal } from './screens/Goal';
+import { Qabool } from './screens/Qabool';
 import { screenOn, useModules } from './lib/modules';
 import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
+import { FamilyScreen } from './modules/family';
 
 export function App() {
   const { path, search } = useLocation();
@@ -38,12 +40,14 @@ export function App() {
   else if (path === '/teachers') screen = <Teachers />;
   else if (path === '/passes') screen = <Passes />;
   else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
+  else if ((m = match('/family/:token', path))) screen = <FamilyScreen token={m.token!} />;
   else if (path === '/review') screen = <Review />;
   else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
   else if (path === '/start') screen = <Welcome />;
   else if (path === '/home') screen = companionOn ? <Companion /> : <Home />;
   else if (path === '/goal') screen = <Goal />;
+  else if (path === '/qabool') screen = <Qabool />;
   else if (path === '/mistakes') screen = <Mistakes />;
   else if (path === '/mock') screen = <MockExam />;
   else if (path === '/paper') screen = <WeeklyPaper search={search} />;
@@ -52,7 +56,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/');
   return (
     <main className="screen">
       {screen}

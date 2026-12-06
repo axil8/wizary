@@ -1,6 +1,6 @@
 // The target average (Z20, /goal): the student sets the average they want and the mark they expect in each
 // subject; we show the average those marks give, how far it is from the target, and where the most room is.
-// Their own estimates, kept on this device only. Admission minimums are a separate module (Z22), not here.
+// Their own estimates, kept on this device only. Admission minimums are the قبول module (Z22, /qabool), linked below.
 import { TARGET_MAX, TARGET_MIN, average, marksToTarget, mostRoom } from '@wizary/shared';
 import { readChoice } from '../lib/study';
 import { usePrefs } from '../lib/companion';
@@ -69,6 +69,9 @@ export function Goal() {
                 </div>
               ))}
             </section>
+            {choice?.stage === 12 && (
+              <Link to="/qabool" className="btn btn-secondary btn-block">أين قُبل طلاب بهذا المعدّل؟ افتح «قبول»</Link>
+            )}
             <p className="type-meta" style={{ margin: 0 }}>هذه تقديراتك أنت، تبقى على جهازك ولا تُرسل لأحد. ليست توقعاً لدرجتك الوزارية.</p>
           </>
         )}

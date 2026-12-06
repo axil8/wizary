@@ -29,6 +29,8 @@ const TEXT: Record<string, string> = {
   passes_not_open: 'الدفع الإلكتروني غير مفتوح بعد.',
   already_entitled: 'اشتراكك يشمل هذا مسبقاً.',
   subject_not_found: 'هذه المادة غير مفتوحة بعد.',
+  link_not_found: 'هذا الرابط لا يعمل. ربما أوقفه الطالب.',
+  rate_limited: 'طلبات كثيرة. انتظر قليلاً ثم حاول مرة ثانية.',
   marking_kind_unsupported: 'تصحيح الصور غير متاح لهذه المادة بعد. راجع الحل النموذجي وصحّح نفسك.',
 };
 
