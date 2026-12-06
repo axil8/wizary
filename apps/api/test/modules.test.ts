@@ -102,6 +102,8 @@ describe.each(MODULE_IDS)('module %s', (id) => {
     expect((await c.call('GET', '/api/modules')).json.modules[id]).toBe(true);
     const [method, path, body] = PROBES[id][0]!;
     expect((await c.call(method, path, body)).json?.code).not.toBe('module_off');
+    // Leave a default-off module as it started, so the next module's "others untouched" check holds.
+    if (!MODULES[id].defaultOn) expect((await setSwitch(`module:${id}`, false)).status).toBe(200);
   });
 });
 

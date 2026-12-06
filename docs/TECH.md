@@ -151,7 +151,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (15 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `companion`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (16 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `companion`, `admission`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
@@ -166,6 +166,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **On the device only** (`lib/companion.ts`, key `wz.companion`): target average, expected mark per subject, daily minutes (15/25/40/60), and today's plan frozen per Baghdad day so it does not reshuffle. Ticks come from the server (`doneSince`). "Delete my data" in settings clears it.
 - **Not here:** admission minimums (Z22 قبول, dated history only), and no live AI.
 - **Tests:** `packages/shared/test/season.test.ts` (dates, average, plan order and budget), `apps/api/test/companion.test.ts` (off by default, per-subject counts, today's ticks, due mistakes, other device sees nothing, stage/subject switches, bad filters), plus the `companion` row in `modules.test.ts`.
+
+### قبول admission guide (Z22, no migration)
+
+- **Module `admission`, default off** until Zaid checks the numbers (`ADMISSION.approved` is false too). Owns `/qabool` (`screens/Qabool.tsx`) and `GET /api/admission`. Entry points: a card on the companion home and a button on `/goal`, both for grade 12 only; `Link` hides them when the module is off.
+- **Data:** `apps/api/src/lib/admission-data.ts`, static, no D1. Published minimum averages of central admission (general channel) per programme (university, college/department, branch `sci`/`lit`, gender), newest year first, each point with its year and source id. Sources: the ministry's files for 2024-2025 (dirasat.mohesr.gov.iq) and 2020-2021 (copy on the University of Baghdad site), and a secondary site for 2025-2026 (shown «لم يُدقَّق بعد»). 2021-2024 missing. 2020-2021 points carry the old track (احيائي/تطبيقي). No estimates or forecasts anywhere. Programme id = `branch:gender:university:college`, stable across data updates. Types and `standing()` (within / edge = within 1 point / above): `packages/shared/src/admission.ts`.
+- **API:** `GET /api/admission` returns the whole set (≈85 programmes) with `cache-control: public, max-age=3600`. No input, no database read, no model call.
+- **On the device only** (`lib/qabool.ts`, key `wz.qabool`): branch, the seven marks per branch (first visit starts from the companion's expected marks), and the ordered list of colleges. "Delete my data" clears it.
+- **Tests:** `apps/api/test/admission.test.ts` (every point has a same-year source with an https link, total/7 matches the average, newest first, unique ids, nothing after 2025-2026, off and unapproved, spot values from the 2024-2025 file, the API closed when off), plus the `admission` row in `modules.test.ts`.
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -358,3 +366,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
 | 2026-12-06 | Weekly paper built on the device from the offline pack, not served by the API | One code path online and in airplane mode; the server re-marks every hand-in from its own keys, so a tampered device gains nothing on the server |
 | 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |
+| 2026-12-06 | قبول data is a static file in the API bundle, not D1 | A few dozen rows that change once a year; a reviewed commit is the audit trail, and the page costs no database read |
+| 2026-12-06 | قبول shows only published minimums with year and source, never an estimate | Sprint rule: history, never a forecast; minimums move with applicants and seats every year |

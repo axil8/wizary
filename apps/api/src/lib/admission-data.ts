@@ -47,11 +47,11 @@ const GOV: Record<string, string> = {
 };
 
 const programs: AdmissionProgram[] = [];
-let n = 0;
 function add(collegeAr: string, uniAr: string, branch: AdmissionBranch, history: AdmissionPoint[], gender: AdmissionGender = 'mixed') {
   const govAr = GOV[uniAr];
   if (!govAr) throw new Error(`no governorate for ${uniAr}`);
-  programs.push({ id: `p${++n}`, collegeAr, uniAr, govAr, branch, gender, history });
+  // Stable id: the student's saved list keeps it on the device across data updates.
+  programs.push({ id: `${branch}:${gender}:${uniAr}:${collegeAr}`, collegeAr, uniAr, govAr, branch, gender, history });
 }
 const B = 'جامعة بغداد';
 

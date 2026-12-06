@@ -18,6 +18,7 @@ import { Switches } from './screens/Switches';
 import { ModuleOff } from './screens/ModuleOff';
 import { Companion } from './screens/Companion';
 import { Goal } from './screens/Goal';
+import { Qabool } from './screens/Qabool';
 import { screenOn, useModules } from './lib/modules';
 import { WeeklyPaper } from './modules/paper';
 
@@ -42,6 +43,7 @@ export function App() {
   else if (path === '/start') screen = <Welcome />;
   else if (path === '/home') screen = companionOn ? <Companion /> : <Home />;
   else if (path === '/goal') screen = <Goal />;
+  else if (path === '/qabool') screen = <Qabool />;
   else if (path === '/mistakes') screen = <Mistakes />;
   else if (path === '/mock') screen = <MockExam />;
   else if (path === '/paper') screen = <WeeklyPaper search={search} />;
