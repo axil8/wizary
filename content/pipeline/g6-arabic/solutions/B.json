@@ -1,0 +1,568 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g6-arabic",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g6ar-c1-fiil-1": {
+      "steps": [
+        {
+          "text_md": "«اُكْتُبْ» يطلب حدوث الكتابة من المخاطب بعد الكلام، فهو فعل أمر. الماضي يدل على ما مضى، والمضارع يبدأ بحرف المضارعة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c1-fiil-2": {
+      "steps": [
+        {
+          "text_md": "الفعل الماضي «كَتَبُوا» اتصلت به واو الجماعة، فيُبنى على الضم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مبني على الضم لاتصاله بواو الجماعة"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c1-fiil-3": {
+      "steps": [
+        {
+          "text_md": "«يَذْهَبُ» فعل مضارع مرفوع بالضمة. في الخيارات الأخرى الفعل مجزوم بلم أو منصوب بلن أو هو فعل أمر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c2-fail-1": {
+      "steps": [
+        {
+          "text_md": "الفاعل هو من قام بالفعل. التلميذ هو الذي قرأ، فهو الفاعل. القصة هي المفعول به.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c2-fail-2": {
+      "steps": [
+        {
+          "text_md": "«المعلّمُ» هو من قام بالشرح فهو فاعل. هو اسم مفرد فيُرفع بالضمة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c2-fail-3": {
+      "steps": [
+        {
+          "text_md": "«اللاعبانِ» مثنى، فيُرفع بالألف نيابة عن الضمة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اللاعبانِ؛ الألف"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c3-maful-1": {
+      "steps": [
+        {
+          "text_md": "«المهندسِينَ» جمع مذكر سالم، وينصب بالياء نيابة عن الفتحة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c3-maful-2": {
+      "steps": [
+        {
+          "text_md": "الفلاح سقى شيئاً، وهذا الشيء هو الزرع، فهو المفعول به.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الزرعَ"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c3-maful-3": {
+      "steps": [
+        {
+          "text_md": "في «حَمَلَ الولدُ الحقيبةَ» وقع الحمل على الحقيبة، فهي مفعول به. بقية الجمل لا فيها شيء وقع عليه الفعل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c4-mubtada-1": {
+      "steps": [
+        {
+          "text_md": "«السماءُ» مبتدأ، و«صافيةٌ» هو الذي أخبر عن السماء فهو الخبر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c4-mubtada-2": {
+      "steps": [
+        {
+          "text_md": "المبتدأ مرفوع والخبر مرفوع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مرفوعان"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c4-mubtada-3": {
+      "steps": [
+        {
+          "text_md": "«مجتهدانِ» أخبر عن المبتدأ «الطالبانِ»، وهو مثنى فيُرفع بالألف.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "خبر مرفوع وعلامة رفعه الألف لأنه مثنى"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c5-kana-1": {
+      "steps": [
+        {
+          "text_md": "«كان» ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c5-kana-2": {
+      "steps": [
+        {
+          "text_md": "«أصبح» مثل «كان»: ترفع الاسم «الجوُّ» وتنصب الخبر «بارداً».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c5-kana-3": {
+      "steps": [
+        {
+          "text_md": "«نشيطاً» هو خبر كان، والخبر بعد كان منصوب بالفتحة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "خبر كان منصوب وعلامة نصبه الفتحة الظاهرة على آخره"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c6-inna-1": {
+      "steps": [
+        {
+          "text_md": "«إنّ» وأخواتها تنصب المبتدأ ويسمى اسمها، وترفع الخبر ويسمى خبرها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c6-inna-2": {
+      "steps": [
+        {
+          "text_md": "«لعلّ» تنصب المبتدأ فيصير اسمها منصوباً بالفتحة: لعلَّ المطرَ نازلٌ.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الفتحة"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c6-inna-3": {
+      "steps": [
+        {
+          "text_md": "اسم إنّ منصوب «العلمَ» وخبرها مرفوع «نورٌ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c7-khamsa-1": {
+      "steps": [
+        {
+          "text_md": "«أبوكَ» من الأسماء الخمسة، وترفع بالواو نيابة عن الضمة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c7-khamsa-2": {
+      "steps": [
+        {
+          "text_md": "الأفعال الخمسة هي كل فعل مضارع اتصل به ألف الاثنين أو واو الجماعة أو ياء المخاطبة. «تكتبينَ» فيه ياء المخاطبة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c7-khamsa-3": {
+      "steps": [
+        {
+          "text_md": "«لم» تجزم الفعل، والأفعال الخمسة تُجزم بحذف النون. فنقول: لم يحضروا.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لَمْ يَحضروا (تُحذف النون لأن الفعل مجزوم بلم)"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c8-muthanna-1": {
+      "steps": [
+        {
+          "text_md": "جمع المذكر السالم يرفع بالواو والنون: «مُعلِّمونَ». «مُعلِّمِينَ» للنصب والجر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c8-muthanna-2": {
+      "steps": [
+        {
+          "text_md": "المثنى في النصب يكون بالياء والنون مع فتح ما قبل الياء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "شجرتَيْنِ"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c8-muthanna-3": {
+      "steps": [
+        {
+          "text_md": "«كُتُب» تغير فيها شكل المفرد «كتاب»، فهي جمع تكسير.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c9-naat-1": {
+      "steps": [
+        {
+          "text_md": "«جميلةً» تصف المدينة وتبين صفتها، فهي النعت.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c9-naat-2": {
+      "steps": [
+        {
+          "text_md": "«الكريمُ» يصف الرجل، وهو يتبعه في الرفع.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "نعت مرفوع وعلامة رفعه الضمة الظاهرة على آخره"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c9-naat-3": {
+      "steps": [
+        {
+          "text_md": "الطالبتين مثنى مؤنث منصوب، والنعت يتبعه فيكون مثنى مؤنثاً منصوباً: «المجتهدتَيْنِ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c10-imla-1": {
+      "steps": [
+        {
+          "text_md": "في «بِنْت» التاء مبسوطة، وتبقى تاء عند الوقف عليها، وليست مربوطة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c10-imla-2": {
+      "steps": [
+        {
+          "text_md": "الفعل الثلاثي إذا كان أصل ألفه واواً كتبت الألف قائمة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن أصل الألف واو (دعا يدعو) فتكتب ألفاً قائمة"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c10-imla-3": {
+      "steps": [
+        {
+          "text_md": "«اِستخراج» من الأسماء التي أفعالها خماسية أو سداسية، فهمزتها همزة وصل لا تُنطق في وسط الكلام.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6ar-c10-imla-4": {
+      "steps": [
+        {
+          "text_md": "في «سُئِلَ» الهمزة مكسورة وما قبلها مضموم، والأقوى هو الكسرة، فتكتب على ياء بلا نقط.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن الهمزة مكسورة، والكسرة أقوى من الضمة التي قبلها، فتكتب على نبرة"
+      },
+      "confidence": "high"
+    }
+  }
+}

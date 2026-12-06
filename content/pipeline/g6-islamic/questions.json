@@ -1,0 +1,566 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g6-islamic",
+    "kind": "sample",
+    "subject": "islamic",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 islamic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary Islamic education paper (التربية الإسلامية للصف السادس الابتدائي), organised by area (short surahs and their meanings, creed, worship, the Prophet's life, manners). Not a past paper, no year. Verses are shown by reference only and filled from the Tanzil text. Only points agreed by Sunni and Shia scholars are asked. The surah and lesson list of the current book is UNCONFIRMED (no web check was made); the areas and the short surahs chosen follow our reading and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g6isl-c1-quran-1",
+      "bank_id": "g6isl-c1-quran-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:112:1-4}}\nعن أيّ شيء تتحدّث هذه السورة الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "قصص الأنبياء السابقين",
+          "وحدانية الله تعالى وأنه لا شبيه له",
+          "أحكام الصلاة والصيام",
+          "وصف الجنة والنار"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-2",
+      "bank_id": "g6isl-c1-quran-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:112:2}}\nما معنى اسم الله «الصَّمَد»؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الذي يحتاج إليه الخلق كلّهم وهو لا يحتاج إلى أحد",
+        "alternates": [
+          "السيّد الذي يُقصَد في الحاجات",
+          "الذي يلجأ إليه الناس في حاجاتهم"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-3",
+      "bank_id": "g6isl-c1-quran-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:108:1}}\nما معنى «الكوثر» في الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخير الكثير الذي أعطاه الله لنبيّه",
+          "جبل في مكة المكرمة",
+          "اسم من أسماء القرآن",
+          "بئر زمزم"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-4",
+      "bank_id": "g6isl-c1-quran-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:103:1-3}}\nاذكر صفتين من صفات الناجين من الخسران كما في سورة العصر.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الإيمان؛ العمل الصالح",
+        "alternates": [
+          "الإيمان؛ التواصي بالحق",
+          "العمل الصالح؛ التواصي بالصبر",
+          "الإيمان؛ التواصي بالصبر",
+          "العمل الصالح؛ التواصي بالحق",
+          "الإيمان؛ العمل الصالح؛ التواصي بالحق؛ التواصي بالصبر"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-5",
+      "bank_id": "g6isl-c1-quran-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:105:1-5}}\nما الحادثة التي تتحدّث عنها هذه السورة الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "هجرة النبي إلى المدينة",
+          "غزوة بدر",
+          "محاولة أبرهة هدم الكعبة بجيشه ومعه الفيل",
+          "بناء إبراهيم عليه السلام للكعبة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-6",
+      "bank_id": "g6isl-c1-quran-6",
+      "number": "ف1 س6",
+      "chapter": 1,
+      "topic": "g6isl-c1-quran",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:107:1-3}}\nاذكر عملين سيّئين وصفت بهما السورة الكريمة من يكذّب بالدين.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "يدفع اليتيم بقسوة؛ لا يحثّ على إطعام المسكين",
+        "alternates": [
+          "يقهر اليتيم؛ لا يحضّ على طعام المسكين",
+          "يظلم اليتيم ويطرده؛ لا يدعو إلى إطعام المسكين"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-1",
+      "bank_id": "g6isl-c2-aqeedah-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 1,
+      "text_md": "كم عدد أركان الإيمان؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-2",
+      "bank_id": "g6isl-c2-aqeedah-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 1,
+      "text_md": "ما الاسم الذي نطلقه على الإيمان بأن الله واحد لا شريك له؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التوحيد",
+        "alternates": [
+          "توحيد الله"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-3",
+      "bank_id": "g6isl-c2-aqeedah-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "الكتاب الذي أنزله الله تعالى على نبيّه موسى عليه السلام هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الإنجيل",
+          "الزبور",
+          "القرآن الكريم",
+          "التوراة"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-4",
+      "bank_id": "g6isl-c2-aqeedah-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "ما اسم الملَك الذي كان ينزل بالوحي على الأنبياء؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "جبريل عليه السلام",
+        "alternates": [
+          "جبرائيل",
+          "جبريل"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-5",
+      "bank_id": "g6isl-c2-aqeedah-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 3,
+      "text_md": "علّل: لا يغيب عن الله تعالى شيء من أعمالنا.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأن الله عليم بكل شيء يرى ويسمع كل شيء",
+        "alternates": [
+          "لأن الله يعلم السرّ والعلن",
+          "لأن من صفات الله العلم الشامل لكل شيء"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-6",
+      "bank_id": "g6isl-c2-aqeedah-6",
+      "number": "ف2 س6",
+      "chapter": 2,
+      "topic": "g6isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "النبي الذي خُتمت به الرسالات فلا نبيّ بعده هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "محمد صلى الله عليه وآله وسلم",
+          "عيسى عليه السلام",
+          "إبراهيم عليه السلام",
+          "نوح عليه السلام"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-1",
+      "bank_id": "g6isl-c3-ibadat-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 1,
+      "text_md": "كم عدد ركعات صلاة المغرب؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ركعتان",
+          "ثلاث ركعات",
+          "أربع ركعات",
+          "ركعة واحدة"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-2",
+      "bank_id": "g6isl-c3-ibadat-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 1,
+      "text_md": "ما الصلاة التي يُصلّيها المسلمون جماعةً يوم الجمعة ظهرًا وتسبقها خطبة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "صلاة الجمعة",
+        "alternates": [
+          "الجمعة"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-3",
+      "bank_id": "g6isl-c3-ibadat-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 2,
+      "text_md": "في أيّ شهر يصوم المسلمون الصيام الواجب؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "شهر شعبان",
+          "شهر ذي الحجة",
+          "شهر رمضان",
+          "شهر محرّم"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-4",
+      "bank_id": "g6isl-c3-ibadat-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 2,
+      "text_md": "إلى أيّ جهة يتوجّه المسلم في صلاته؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الكعبة المشرّفة في مكة المكرمة",
+        "alternates": [
+          "القبلة",
+          "الكعبة",
+          "المسجد الحرام"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-5",
+      "bank_id": "g6isl-c3-ibadat-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 3,
+      "text_md": "علّل: يُخرج المسلم الزكاة من ماله.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها فريضة تطهّر المال وتعين الفقراء والمحتاجين",
+        "alternates": [
+          "لمساعدة الفقراء وتطهير المال",
+          "لأن الله فرضها ليعين بها الأغنياء الفقراء"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-6",
+      "bank_id": "g6isl-c3-ibadat-6",
+      "number": "ف3 س6",
+      "chapter": 3,
+      "topic": "g6isl-c3-ibadat",
+      "difficulty": 2,
+      "text_md": "الحج واجب على المسلم:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "كل سنة",
+          "مرة واحدة في العمر لمن استطاع",
+          "مرتين في العمر",
+          "على الرجال فقط دون شرط"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-1",
+      "bank_id": "g6isl-c4-seerah-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 1,
+      "text_md": "في أيّ مدينة وُلد النبي محمد صلى الله عليه وآله وسلم؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المدينة المنورة",
+          "الطائف",
+          "مكة المكرمة",
+          "القدس"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-2",
+      "bank_id": "g6isl-c4-seerah-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 1,
+      "text_md": "ما اسم أبي النبي محمد صلى الله عليه وآله وسلم؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "عبد الله بن عبد المطلب",
+        "alternates": [
+          "عبد الله"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-3",
+      "bank_id": "g6isl-c4-seerah-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 2,
+      "text_md": "في أيّ غار كان النبي يتعبّد قبل البعثة، ونزل عليه فيه الوحي أول مرة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "غار ثور",
+          "غار حراء",
+          "غار جبل أحد",
+          "غار في الطائف"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-4",
+      "bank_id": "g6isl-c4-seerah-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 2,
+      "text_md": "بماذا لقّب أهلُ مكة النبيَّ قبل البعثة لصدقه وحفظه للأمانات؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الصادق الأمين",
+        "alternates": [
+          "الأمين"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-5",
+      "bank_id": "g6isl-c4-seerah-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 2,
+      "text_md": "إلى أيّ مدينة هاجر النبي صلى الله عليه وآله وسلم من مكة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "يثرب (المدينة المنورة)",
+          "الحبشة",
+          "الطائف",
+          "دمشق"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-6",
+      "bank_id": "g6isl-c4-seerah-6",
+      "number": "ف4 س6",
+      "chapter": 4,
+      "topic": "g6isl-c4-seerah",
+      "difficulty": 3,
+      "text_md": "ما أول عمل قام به النبي صلى الله عليه وآله وسلم بعد وصوله إلى المدينة المنورة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "بناء المسجد",
+        "alternates": [
+          "بناء مسجده",
+          "بنى المسجد النبوي",
+          "بناء مسجد قباء"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-1",
+      "bank_id": "g6isl-c5-akhlaq-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g6isl-c5-akhlaq",
+      "difficulty": 1,
+      "text_md": "قول الحقّ ومطابقة الكلام لما حدث فعلًا يسمّى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الكرم",
+          "الصبر",
+          "الشجاعة",
+          "الصدق"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-2",
+      "bank_id": "g6isl-c5-akhlaq-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g6isl-c5-akhlaq",
+      "difficulty": 1,
+      "text_md": "ما اسم الخُلُق الذي يعني حفظ ما يُعطى لنا من أشياء وردّها إلى أصحابها؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الأمانة",
+        "alternates": [
+          "أداء الأمانة"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-3",
+      "bank_id": "g6isl-c5-akhlaq-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g6isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "أيّ تصرّف من التصرّفات الآتية يدلّ على برّ الوالدين؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "رفع الصوت عليهما عند الغضب",
+          "طاعتهما في الخير والدعاء لهما",
+          "تركهما وحدهما عند المرض",
+          "الخروج من البيت دون إذنهما"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-4",
+      "bank_id": "g6isl-c5-akhlaq-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g6isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "ماذا يقول المسلم قبل أن يبدأ طعامه؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "بسم الله",
+        "alternates": [
+          "يسمّي الله",
+          "التسمية"
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-5",
+      "bank_id": "g6isl-c5-akhlaq-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g6isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "وجد سعيد في طريقه حجرًا قد يُسقط المارّة. ما التصرّف الصحيح؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "يتركه ويمضي في طريقه",
+          "يرميه على أحد البيوت",
+          "يرفعه ويبعده عن الطريق",
+          "يضعه في وسط الطريق"
+        ],
+        "correct": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g6-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 english practice items, by skill",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary English paper (English for Iraq, 6th primary): vocabulary, simple grammar, spelling, short dialogues and one short reading passage written by us. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Organised by skill, not by book unit, because the unit list of the current English for Iraq 6th primary edition was not confirmed (no web search used); the skill list should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g6en-c1-vocab-1",
+      "bank_id": "g6en-c1-vocab-1",
+      "number": "U1 Q1",
+      "chapter": 1,
+      "topic": "g6en-c1-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nWhich word is a vegetable?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "apple",
+          "carrot",
+          "banana",
+          "orange"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-2",
+      "bank_id": "g6en-c1-vocab-2",
+      "number": "U1 Q2",
+      "chapter": 1,
+      "topic": "g6en-c1-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nA ___ works in a hospital and helps sick people.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "farmer",
+          "pilot",
+          "nurse",
+          "baker"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-3",
+      "bank_id": "g6en-c1-vocab-3",
+      "number": "U1 Q3",
+      "chapter": 1,
+      "topic": "g6en-c1-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThe opposite of \"hot\" is ___.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "cold",
+          "big",
+          "tall",
+          "fast"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-4",
+      "bank_id": "g6en-c1-vocab-4",
+      "number": "U1 Q4",
+      "chapter": 1,
+      "topic": "g6en-c1-vocab",
+      "difficulty": 2,
+      "text_md": "Write the missing word:\n\nWe borrow and read books in the ___. It is a quiet room in the school.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "library",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-5",
+      "bank_id": "g6en-c1-vocab-5",
+      "number": "U1 Q5",
+      "chapter": 1,
+      "topic": "g6en-c1-vocab",
+      "difficulty": 2,
+      "text_md": "Write the plural of the word \"child\".",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "children",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c2-present-1",
+      "bank_id": "g6en-c2-present-1",
+      "number": "U2 Q1",
+      "chapter": 2,
+      "topic": "g6en-c2-present",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nMy sister ___ to school every day.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "walk",
+          "walks",
+          "walking",
+          "is walk"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c2-present-2",
+      "bank_id": "g6en-c2-present-2",
+      "number": "U2 Q2",
+      "chapter": 2,
+      "topic": "g6en-c2-present",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nLook! The boys ___ football in the garden now.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "play",
+          "plays",
+          "are playing",
+          "played"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c2-present-3",
+      "bank_id": "g6en-c2-present-3",
+      "number": "U2 Q3",
+      "chapter": 2,
+      "topic": "g6en-c2-present",
+      "difficulty": 2,
+      "text_md": "Correct the verb in brackets:\n\nAli ___ (not / like) fish.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "doesn't like",
+        "alternates": [
+          "does not like"
+        ]
+      }
+    },
+    {
+      "id": "g6en-c2-present-4",
+      "bank_id": "g6en-c2-present-4",
+      "number": "U2 Q4",
+      "chapter": 2,
+      "topic": "g6en-c2-present",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThere ___ three cats under the table.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "is",
+          "am",
+          "be",
+          "are"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6en-c3-past-1",
+      "bank_id": "g6en-c3-past-1",
+      "number": "U3 Q1",
+      "chapter": 3,
+      "topic": "g6en-c3-past",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nYesterday we ___ to the zoo.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c3-past-2",
+      "bank_id": "g6en-c3-past-2",
+      "number": "U3 Q2",
+      "chapter": 3,
+      "topic": "g6en-c3-past",
+      "difficulty": 2,
+      "text_md": "Write the past simple of the verb \"buy\".",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "bought",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c3-past-3",
+      "bank_id": "g6en-c3-past-3",
+      "number": "U3 Q3",
+      "chapter": 3,
+      "topic": "g6en-c3-past",
+      "difficulty": 1,
+      "text_md": "Correct the verb in brackets:\n\nLast summer my family ___ (visit) Basra.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "visited",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c3-past-4",
+      "bank_id": "g6en-c3-past-4",
+      "number": "U3 Q4",
+      "chapter": 3,
+      "topic": "g6en-c3-past",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\n___ you watch the film last night?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Do",
+          "Did",
+          "Does",
+          "Are"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c4-compare-1",
+      "bank_id": "g6en-c4-compare-1",
+      "number": "U4 Q1",
+      "chapter": 4,
+      "topic": "g6en-c4-compare",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nAn elephant is ___ than a dog.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "big",
+          "more big",
+          "biggest",
+          "bigger"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6en-c4-compare-2",
+      "bank_id": "g6en-c4-compare-2",
+      "number": "U4 Q2",
+      "chapter": 4,
+      "topic": "g6en-c4-compare",
+      "difficulty": 2,
+      "text_md": "Correct the word in brackets:\n\nMount Everest is the ___ (high) mountain in the world.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "highest",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c4-compare-3",
+      "bank_id": "g6en-c4-compare-3",
+      "number": "U4 Q3",
+      "chapter": 4,
+      "topic": "g6en-c4-compare",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nTomorrow I ___ visit my grandmother.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "am going to",
+          "going to",
+          "goes to",
+          "went to"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6en-c4-compare-4",
+      "bank_id": "g6en-c4-compare-4",
+      "number": "U4 Q4",
+      "chapter": 4,
+      "topic": "g6en-c4-compare",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nFish ___ swim, but they can't walk.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "isn't",
+          "can't",
+          "can",
+          "doesn't"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-1",
+      "bank_id": "g6en-c5-spelling-1",
+      "number": "U5 Q1",
+      "chapter": 5,
+      "topic": "g6en-c5-spelling",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nWhich word is spelled correctly?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Wensday",
+          "Wednesday",
+          "Wednsday",
+          "Wedensday"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-2",
+      "bank_id": "g6en-c5-spelling-2",
+      "number": "U5 Q2",
+      "chapter": 5,
+      "topic": "g6en-c5-spelling",
+      "difficulty": 1,
+      "text_md": "Write the missing letter:\n\nb _ rd (an animal that can fly)",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "i",
+        "alternates": [
+          "bird"
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-3",
+      "bank_id": "g6en-c5-spelling-3",
+      "number": "U5 Q3",
+      "chapter": 5,
+      "topic": "g6en-c5-spelling",
+      "difficulty": 2,
+      "text_md": "Write the missing letters:\n\nThe seventh month of the year is J _ _ y.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ul",
+        "alternates": [
+          "July"
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-4",
+      "bank_id": "g6en-c5-spelling-4",
+      "number": "U5 Q4",
+      "chapter": 5,
+      "topic": "g6en-c5-spelling",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nWhich sentence is written correctly?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "my name is Sara.",
+          "My name is sara.",
+          "My name is Sara.",
+          "my Name is sara."
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-1",
+      "bank_id": "g6en-c6-dialogue-1",
+      "number": "U6 Q1",
+      "chapter": 6,
+      "topic": "g6en-c6-dialogue",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nA: How old are you?\n\nB: ___",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "I'm fine, thank you.",
+          "I'm from Iraq.",
+          "It's three o'clock.",
+          "I'm twelve years old."
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-2",
+      "bank_id": "g6en-c6-dialogue-2",
+      "number": "U6 Q2",
+      "chapter": 6,
+      "topic": "g6en-c6-dialogue",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nA: ___\n\nB: It's on Monday.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "When is your English lesson?",
+          "Where is your school?",
+          "What colour is your bag?",
+          "Who is your teacher?"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-3",
+      "bank_id": "g6en-c6-dialogue-3",
+      "number": "U6 Q3",
+      "chapter": 6,
+      "topic": "g6en-c6-dialogue",
+      "difficulty": 2,
+      "text_md": "Complete the dialogue with two words:\n\nA: ___ ___ is this pen?\n\nB: It's 1000 dinars.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "How much",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-4",
+      "bank_id": "g6en-c6-dialogue-4",
+      "number": "U6 Q4",
+      "chapter": 6,
+      "topic": "g6en-c6-dialogue",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nA: Thank you very much!\n\nB: ___",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Good night.",
+          "You're welcome.",
+          "See you.",
+          "I'm sorry."
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-5",
+      "bank_id": "g6en-c6-dialogue-5",
+      "number": "U6 Q5",
+      "chapter": 6,
+      "topic": "g6en-c6-dialogue",
+      "difficulty": 1,
+      "text_md": "Complete the dialogue with one word:\n\nA: ___ do you live?\n\nB: I live in Mosul.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Where",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g6en-c7-reading-1",
+      "bank_id": "g6en-c7-reading-1",
+      "number": "U7 Q1",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 1,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nHow many sisters does Hassan have?",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "two",
+        "alternates": [
+          "2",
+          "He has two sisters"
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-2",
+      "bank_id": "g6en-c7-reading-2",
+      "number": "U7 Q2",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 1,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nHow does Hassan go to school?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "by car",
+          "on foot",
+          "by bus",
+          "by bike"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6en-c7-reading-3",
+      "bank_id": "g6en-c7-reading-3",
+      "number": "U7 Q3",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 1,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nWhat is Hassan's favourite subject?",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "science",
+        "alternates": [
+          "His favourite subject is science"
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-4",
+      "bank_id": "g6en-c7-reading-4",
+      "number": "U7 Q4",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 1,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nWhen does the family visit Hassan's grandparents?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "On Fridays",
+          "On Mondays",
+          "Every morning",
+          "After school"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6en-c7-reading-5",
+      "bank_id": "g6en-c7-reading-5",
+      "number": "U7 Q5",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 2,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nTrue or false?\n\nHassan lives in Karbala.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "True",
+          "False"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6en-c7-reading-6",
+      "bank_id": "g6en-c7-reading-6",
+      "number": "U7 Q6",
+      "chapter": 7,
+      "topic": "g6en-c7-reading",
+      "difficulty": 3,
+      "text_md": "Read the text, then answer.\n\n> Hassan is twelve years old. He lives in Najaf with his parents and his two sisters, Zainab and Huda. Every morning he gets up at six o'clock and has breakfast with his family. He goes to school by bus. His favourite subject is science because he likes doing experiments. After school, he plays football with his friends in the park. On Fridays, the family visits their grandparents in Karbala. Hassan wants to be a doctor when he grows up.\n\nWhy does Hassan like science? Answer in a few words.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "because he likes doing experiments",
+        "alternates": [
+          "he likes doing experiments",
+          "doing experiments",
+          "experiments"
+        ]
+      }
+    }
+  ]
+}

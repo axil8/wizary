@@ -1,0 +1,553 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g9-physics",
+    "kind": "sample",
+    "subject": "physics",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 physics practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-9 (3rd intermediate) physics paper, computation items only, one set per chapter. Not a past paper, no year. Every constant the question needs is given in its text. Chapter list follows our best reading of the current Iraqi 3rd-intermediate physics book (a web search did not confirm it) and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g9phy-c1-static-1",
+      "bank_id": "g9phy-c1-static-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g9phy-c1-static",
+      "difficulty": 2,
+      "text_md": "شحنتان نقطيتان $q_1 = 2\\,\\mu C$ و $q_2 = 3\\,\\mu C$ البعد بينهما $0.3\\,m$ في الهواء. احسب مقدار القوة الكهربائية المتبادلة بينهما، علماً أن ثابت كولوم $k = 9\\times10^{9}\\,N\\cdot m^2/C^2$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "9*10**9*N*m**2/C**2*(2*uC)*(3*uC)/(0.3*m)**2",
+        "unit": "N"
+      }
+    },
+    {
+      "id": "g9phy-c1-static-2",
+      "bank_id": "g9phy-c1-static-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g9phy-c1-static",
+      "difficulty": 1,
+      "text_md": "وضعت شحنة اختبارية مقدارها $4\\,\\mu C$ في نقطة داخل مجال كهربائي فتأثرت بقوة مقدارها $0.02\\,N$. احسب مقدار المجال الكهربائي في تلك النقطة بوحدة $N/C$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(0.02*N)/(4*uC)",
+        "unit": "N/C"
+      }
+    },
+    {
+      "id": "g9phy-c1-static-3",
+      "bank_id": "g9phy-c1-static-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g9phy-c1-static",
+      "difficulty": 2,
+      "text_md": "جسم معدني فقد $5\\times10^{12}$ إلكتروناً. احسب مقدار الشحنة التي اكتسبها بوحدة المايكروكولوم، علماً أن شحنة الإلكترون $e = 1.6\\times10^{-19}\\,C$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "5*10**12*1.6*10**(-19)*C",
+        "unit": "uC"
+      }
+    },
+    {
+      "id": "g9phy-c1-static-4",
+      "bank_id": "g9phy-c1-static-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g9phy-c1-static",
+      "difficulty": 3,
+      "text_md": "القوة الكهربائية المتبادلة بين شحنتين نقطيتين $16\\,N$. إذا ضوعف البعد بينهما مع بقاء الشحنتين ثابتتين، فاحسب مقدار القوة الجديدة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "16*N*(1/2)**2",
+        "unit": "N"
+      }
+    },
+    {
+      "id": "g9phy-c2-capacitors-1",
+      "bank_id": "g9phy-c2-capacitors-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g9phy-c2-capacitors",
+      "difficulty": 1,
+      "text_md": "متسعة شحنت حتى أصبحت الشحنة على أي من صفيحتيها $60\\,\\mu C$ وفرق الجهد بين صفيحتيها $12\\,V$. احسب سعة المتسعة.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(60*uC)/(12*V)",
+        "unit": "uF"
+      }
+    },
+    {
+      "id": "g9phy-c2-capacitors-2",
+      "bank_id": "g9phy-c2-capacitors-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g9phy-c2-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعتان سعتاهما $6\\,\\mu F$ و $3\\,\\mu F$ ربطتا على التوالي. احسب السعة المكافئة لهما.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(1/(6*uF)+1/(3*uF))",
+        "unit": "uF"
+      }
+    },
+    {
+      "id": "g9phy-c2-capacitors-3",
+      "bank_id": "g9phy-c2-capacitors-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g9phy-c2-capacitors",
+      "difficulty": 2,
+      "text_md": "متسعتان سعتاهما $4\\,\\mu F$ و $6\\,\\mu F$ ربطتا على التوازي ثم ربطت المجموعة بين قطبي بطارية فرق الجهد بين قطبيها $10\\,V$. احسب الشحنة الكلية المختزنة في المجموعة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(4*uF+6*uF)*10*V",
+        "unit": "uC"
+      }
+    },
+    {
+      "id": "g9phy-c2-capacitors-4",
+      "bank_id": "g9phy-c2-capacitors-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g9phy-c2-capacitors",
+      "difficulty": 3,
+      "text_md": "متسعة سعتها $10\\,\\mu F$ شحنت بفرق جهد $20\\,V$. احسب الطاقة المختزنة في مجالها الكهربائي بوحدة الجول.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/2*(10*uF)*(20*V)**2",
+        "unit": "J"
+      }
+    },
+    {
+      "id": "g9phy-c3-current-1",
+      "bank_id": "g9phy-c3-current-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g9phy-c3-current",
+      "difficulty": 1,
+      "text_md": "يمر في مقطع موصل $120\\,C$ من الشحنة خلال دقيقة واحدة. احسب مقدار التيار الكهربائي المار فيه.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(120*C)/(60*s)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g9phy-c3-current-2",
+      "bank_id": "g9phy-c3-current-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g9phy-c3-current",
+      "difficulty": 1,
+      "text_md": "مقاومة مقدارها $4\\,\\Omega$ ربطت بين طرفي بطارية فرق الجهد بين قطبيها $12\\,V$. احسب مقدار التيار المار في المقاومة.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(12*V)/(4*ohm)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g9phy-c3-current-3",
+      "bank_id": "g9phy-c3-current-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g9phy-c3-current",
+      "difficulty": 2,
+      "text_md": "ثلاث مقاومات $2\\,\\Omega$ و $4\\,\\Omega$ و $6\\,\\Omega$ ربطت على التوالي ثم ربطت المجموعة بين قطبي بطارية فرق الجهد بين قطبيها $24\\,V$. احسب مقدار التيار المار في الدائرة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(24*V)/(2*ohm+4*ohm+6*ohm)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g9phy-c3-current-4",
+      "bank_id": "g9phy-c3-current-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g9phy-c3-current",
+      "difficulty": 2,
+      "text_md": "مقاومتان $6\\,\\Omega$ و $3\\,\\Omega$ ربطتا على التوازي. احسب المقاومة المكافئة لهما.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(1/(6*ohm)+1/(3*ohm))",
+        "unit": "ohm"
+      }
+    },
+    {
+      "id": "g9phy-c3-current-5",
+      "bank_id": "g9phy-c3-current-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g9phy-c3-current",
+      "difficulty": 2,
+      "text_md": "مصباح كهربائي يعمل بفرق جهد $220\\,V$ ويمر فيه تيار $0.5\\,A$. احسب القدرة الكهربائية المستهلكة في المصباح.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "220*V*0.5*A",
+        "unit": "W"
+      }
+    },
+    {
+      "id": "g9phy-c4-magnetism-1",
+      "bank_id": "g9phy-c4-magnetism-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g9phy-c4-magnetism",
+      "difficulty": 1,
+      "text_md": "سلك مستقيم طوله $0.2\\,m$ يحمل تياراً $4\\,A$ وضع عمودياً على خطوط مجال مغناطيسي منتظم كثافة فيضه $0.5\\,T$. احسب مقدار القوة المغناطيسية المؤثرة في السلك.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.5*T*4*A*0.2*m",
+        "unit": "N"
+      }
+    },
+    {
+      "id": "g9phy-c4-magnetism-2",
+      "bank_id": "g9phy-c4-magnetism-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g9phy-c4-magnetism",
+      "difficulty": 2,
+      "text_md": "سلك مستقيم طوله $0.5\\,m$ يحمل تياراً $5\\,A$ وضع في مجال مغناطيسي منتظم كثافة فيضه $0.2\\,T$ بحيث يصنع السلك زاوية $30^\\circ$ مع اتجاه المجال. احسب مقدار القوة المغناطيسية المؤثرة في السلك.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.2*T*5*A*0.5*m*sin(pi/6)",
+        "unit": "N"
+      }
+    },
+    {
+      "id": "g9phy-c4-magnetism-3",
+      "bank_id": "g9phy-c4-magnetism-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g9phy-c4-magnetism",
+      "difficulty": 2,
+      "text_md": "سلك مستقيم طوله $0.4\\,m$ موضوع عمودياً على مجال مغناطيسي منتظم كثافة فيضه $0.3\\,T$ فتأثر بقوة مغناطيسية مقدارها $0.6\\,N$. احسب مقدار التيار المار في السلك.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(0.6*N)/(0.3*T*0.4*m)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g9phy-c4-magnetism-4",
+      "bank_id": "g9phy-c4-magnetism-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g9phy-c4-magnetism",
+      "difficulty": 3,
+      "text_md": "شحنة نقطية مقدارها $2\\,\\mu C$ تتحرك بسرعة $3\\times10^{5}\\,m/s$ عمودياً على مجال مغناطيسي منتظم كثافة فيضه $0.4\\,T$. احسب مقدار القوة المغناطيسية المؤثرة فيها.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*uC*3*10**5*m/s*0.4*T",
+        "unit": "N"
+      }
+    },
+    {
+      "id": "g9phy-c5-induction-1",
+      "bank_id": "g9phy-c5-induction-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g9phy-c5-induction",
+      "difficulty": 1,
+      "text_md": "محولة مثالية عدد لفات ملفها الابتدائي $1000$ لفة وعدد لفات ملفها الثانوي $50$ لفة، ربط ملفها الابتدائي بمصدر فرق جهده $220\\,V$. احسب فرق الجهد بين طرفي الملف الثانوي.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "220*V*50/1000",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g9phy-c5-induction-2",
+      "bank_id": "g9phy-c5-induction-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g9phy-c5-induction",
+      "difficulty": 2,
+      "text_md": "محولة مثالية تخفض فرق الجهد من $240\\,V$ إلى $12\\,V$، وعدد لفات ملفها الثانوي $40$ لفة. احسب عدد لفات ملفها الابتدائي.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "40*240/12"
+      }
+    },
+    {
+      "id": "g9phy-c5-induction-3",
+      "bank_id": "g9phy-c5-induction-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g9phy-c5-induction",
+      "difficulty": 2,
+      "text_md": "محولة مثالية فرق الجهد على ملفها الابتدائي $220\\,V$ وفرق الجهد على ملفها الثانوي $11\\,V$ والتيار في ملفها الثانوي $10\\,A$. احسب مقدار التيار في ملفها الابتدائي.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(11*V*10*A)/(220*V)",
+        "unit": "A"
+      }
+    },
+    {
+      "id": "g9phy-c5-induction-4",
+      "bank_id": "g9phy-c5-induction-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g9phy-c5-induction",
+      "difficulty": 3,
+      "text_md": "ملف عدد لفاته $100$ لفة تغير الفيض المغناطيسي الذي يخترقه بمقدار $0.02\\,Wb$ خلال $0.1\\,s$. احسب مقدار القوة الدافعة الكهربائية المحتثة في الملف.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "100*(0.02*Wb)/(0.1*s)",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g9phy-c6-waves-1",
+      "bank_id": "g9phy-c6-waves-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g9phy-c6-waves",
+      "difficulty": 1,
+      "text_md": "موجة صوتية ترددها $500\\,Hz$ وطولها الموجي $0.68\\,m$. احسب سرعة انتشارها.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "500*Hz*0.68*m",
+        "unit": "m/s"
+      }
+    },
+    {
+      "id": "g9phy-c6-waves-2",
+      "bank_id": "g9phy-c6-waves-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g9phy-c6-waves",
+      "difficulty": 2,
+      "text_md": "أطلق شخص صوتاً أمام جدار عالٍ فسمع صداه بعد $2\\,s$. إذا كانت سرعة الصوت في الهواء $340\\,m/s$ فاحسب بعد الشخص عن الجدار.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "340*m/s*2*s/2",
+        "unit": "m"
+      }
+    },
+    {
+      "id": "g9phy-c6-waves-3",
+      "bank_id": "g9phy-c6-waves-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g9phy-c6-waves",
+      "difficulty": 1,
+      "text_md": "احسب الزمن الدوري لموجة ترددها $50\\,Hz$.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(50*Hz)",
+        "unit": "s"
+      }
+    },
+    {
+      "id": "g9phy-c6-waves-4",
+      "bank_id": "g9phy-c6-waves-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g9phy-c6-waves",
+      "difficulty": 2,
+      "text_md": "موجة صوتية ترددها $3000\\,Hz$ تنتشر في الماء بسرعة $1500\\,m/s$. احسب طولها الموجي.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(1500*m/s)/(3000*Hz)",
+        "unit": "m"
+      }
+    },
+    {
+      "id": "g9phy-c7-reflection-1",
+      "bank_id": "g9phy-c7-reflection-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g9phy-c7-reflection",
+      "difficulty": 1,
+      "text_md": "سقط شعاع ضوئي على مرآة مستوية فصنع زاوية $30^\\circ$ مع سطح المرآة. احسب مقدار زاوية الانعكاس بالدرجات.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "90-30"
+      }
+    },
+    {
+      "id": "g9phy-c7-reflection-2",
+      "bank_id": "g9phy-c7-reflection-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g9phy-c7-reflection",
+      "difficulty": 1,
+      "text_md": "مرآة مقعرة نصف قطر تكورها $40\\,cm$. احسب بعدها البؤري.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "40*cm/2",
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "g9phy-c7-reflection-3",
+      "bank_id": "g9phy-c7-reflection-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g9phy-c7-reflection",
+      "difficulty": 2,
+      "text_md": "جسم وضع على بعد $30\\,cm$ أمام مرآة مقعرة بعدها البؤري $10\\,cm$. احسب بعد الصورة عن المرآة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(1/(10*cm)-1/(30*cm))",
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "g9phy-c7-reflection-4",
+      "bank_id": "g9phy-c7-reflection-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g9phy-c7-reflection",
+      "difficulty": 2,
+      "text_md": "جسم وضع على بعد $20\\,cm$ أمام مرآة مقعرة فتكونت له صورة حقيقية على بعد $60\\,cm$ من المرآة. احسب مقدار التكبير الخطي للصورة.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "60/20"
+      }
+    },
+    {
+      "id": "g9phy-c8-refraction-1",
+      "bank_id": "g9phy-c8-refraction-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g9phy-c8-refraction",
+      "difficulty": 1,
+      "text_md": "سرعة الضوء في وسط شفاف $2\\times10^{8}\\,m/s$. احسب معامل انكسار الوسط، علماً أن سرعة الضوء في الفراغ $3\\times10^{8}\\,m/s$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(3*10**8*m/s)/(2*10**8*m/s)"
+      }
+    },
+    {
+      "id": "g9phy-c8-refraction-2",
+      "bank_id": "g9phy-c8-refraction-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g9phy-c8-refraction",
+      "difficulty": 2,
+      "text_md": "سقط شعاع ضوئي من الهواء على سطح وسط شفاف بزاوية سقوط $60^\\circ$ فانكسر بزاوية $30^\\circ$. احسب معامل انكسار الوسط (اعتبر معامل انكسار الهواء $1$).",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "sin(pi/3)/sin(pi/6)"
+      }
+    },
+    {
+      "id": "g9phy-c8-refraction-3",
+      "bank_id": "g9phy-c8-refraction-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g9phy-c8-refraction",
+      "difficulty": 2,
+      "text_md": "معامل انكسار الزجاج $1.5$. احسب سرعة الضوء في الزجاج، علماً أن سرعة الضوء في الفراغ $3\\times10^{8}\\,m/s$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(3*10**8*m/s)/1.5",
+        "unit": "m/s"
+      }
+    },
+    {
+      "id": "g9phy-c8-refraction-4",
+      "bank_id": "g9phy-c8-refraction-4",
+      "number": "ف8 س4",
+      "chapter": 8,
+      "topic": "g9phy-c8-refraction",
+      "difficulty": 2,
+      "text_md": "جسم وضع على بعد $30\\,cm$ أمام عدسة لامة بعدها البؤري $20\\,cm$. احسب بعد الصورة عن العدسة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1/(1/(20*cm)-1/(30*cm))",
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "g9phy-c8-refraction-5",
+      "bank_id": "g9phy-c8-refraction-5",
+      "number": "ف8 س5",
+      "chapter": 8,
+      "topic": "g9phy-c8-refraction",
+      "difficulty": 3,
+      "text_md": "جسم طوله $4\\,cm$ وضع على بعد $30\\,cm$ أمام عدسة لامة فتكونت له صورة حقيقية على بعد $60\\,cm$ من العدسة. احسب طول الصورة.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "4*cm*60/30",
+        "unit": "cm"
+      }
+    }
+  ]
+}

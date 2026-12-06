@@ -1,0 +1,1138 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format_text.md@8c474b4de7",
+  "paper_id": "practice-g9-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9en-c1-tenses-1": {
+      "steps": [
+        {
+          "text_md": "**has lived**: \"since 2020\" shows an action that started in the past and continues now, so we use the present perfect (has + past participle). \"lived\" (past simple) is wrong because the action has not finished.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (B) has lived, or writing \"has lived\"."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى الكلمة الدالة على الزمن في الجملة.",
+        "كلمة since تدل على حدث بدأ في الماضي وما زال مستمرًا.",
+        "مع since نستخدم المضارع التام: has/have + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"lived\" (past simple).",
+          "why": "الماضي البسيط لحدث انتهى، أما since فتدل على استمرار الحدث حتى الآن فتحتاج المضارع التام."
+        }
+      ]
+    },
+    "g9en-c1-tenses-2": {
+      "steps": [
+        {
+          "text_md": "**was doing**: \"While\" + an action in progress in the past that was interrupted by a short action (the lights went out) takes the past continuous (was/were + verb-ing).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (A) was doing, or writing \"was doing\"."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الحدث الثاني في الجملة بالماضي البسيط وقطع الحدث الأول.",
+        "بعد While نصف حدثًا كان مستمرًا في الماضي.",
+        "الماضي المستمر يتكون من was/were + الفعل مع ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"had done\".",
+          "why": "الماضي التام يعني أن الواجب انتهى قبل انقطاع الكهرباء، بينما While تدل على أن الحدث كان مستمرًا وقت الانقطاع."
+        }
+      ]
+    },
+    "g9en-c1-tenses-3": {
+      "steps": [
+        {
+          "text_md": "Yesterday Sara **bought** a new bag from the market. (\"Yesterday\" → past simple; buy → bought, irregular verb.)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"bought\" only; \"buyed\" or \"buy\" earns no mark."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "bought",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى كلمة Yesterday في أول الجملة.",
+        "Yesterday تحتاج الماضي البسيط.",
+        "الفعل buy شاذ وتصريفه الثاني لا ينتهي بـ ed."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"buyed\".",
+          "why": "الفعل buy فعل شاذ، وتصريفه الثاني bought وليس بإضافة ed."
+        }
+      ]
+    },
+    "g9en-c1-tenses-4": {
+      "steps": [
+        {
+          "text_md": "\"since last summer\" → present perfect negative: **haven't seen**.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using the present perfect (have + past participle) with since."
+        },
+        {
+          "text_md": "We **have not seen** our cousins since last summer. (see → seen)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"have not seen\" or \"haven't seen\" with the correct participle seen."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "have not seen",
+        "alternates": [
+          "haven't seen"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى الكلمة since في الجملة.",
+        "since تحتاج المضارع التام، والفاعل We.",
+        "المضارع التام المنفي: have + not + التصريف الثالث للفعل see."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "Writing \"didn't see\".",
+          "why": "since تدل على مدة مستمرة حتى الآن، فالماضي البسيط لا يناسبها."
+        },
+        {
+          "step": 2,
+          "error": "Writing \"haven't saw\".",
+          "why": "بعد have نستخدم التصريف الثالث seen وليس الثاني saw."
+        }
+      ]
+    },
+    "g9en-c1-passive-1": {
+      "steps": [
+        {
+          "text_md": "**was built**: a bridge does not build itself, so we need the passive; \"in 1950\" is past time, so it is past simple passive (was + past participle). \"built\" alone is active and has no doer.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (D) was built, or writing \"was built\"."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "هل الجسر يقوم بالفعل أم يقع عليه الفعل؟",
+        "الجسر يقع عليه الفعل فنحتاج المبني للمجهول، و in 1950 زمن ماضٍ.",
+        "المبني للمجهول في الماضي: was/were + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"built\".",
+          "why": "built وحدها مبني للمعلوم، والجسر لا يبني نفسه فنحتاج was built."
+        }
+      ]
+    },
+    "g9en-c1-passive-2": {
+      "steps": [
+        {
+          "text_md": "**is served**: coffee does not serve itself, so we need the passive; it is a general fact, so present simple passive (is + past participle).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (C) is served, or writing \"is served\"."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "هل القهوة تقدّم شيئًا أم تُقدَّم؟",
+        "الجملة حقيقة عامة عن عادة في العراق، والقهوة يقع عليها الفعل.",
+        "المبني للمجهول في المضارع البسيط: is/are + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"serves\".",
+          "why": "serves مبني للمعلوم ويعني أن القهوة هي التي تقدّم، وهذا لا معنى له."
+        }
+      ]
+    },
+    "g9en-c1-passive-3": {
+      "steps": [
+        {
+          "text_md": "The object \"the windows\" becomes the subject; it is plural and the verb is past simple → **were**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using \"were\" (not \"was\") after The windows."
+        },
+        {
+          "text_md": "The windows **were cleaned** (by Ali).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"were cleaned\" with the past participle; adding \"by Ali\" is optional and accepted."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "The windows were cleaned by Ali.",
+        "alternates": [
+          "The windows were cleaned."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بالمفعول به the windows ثم فكّر في زمن الفعل cleaned.",
+        "الفعل في الماضي البسيط والفاعل الجديد جمع.",
+        "المبني للمجهول: were + التصريف الثالث للفعل clean، ويمكن إضافة by Ali."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"The windows was cleaned\".",
+          "why": "windows جمع فتأخذ were وليس was."
+        },
+        {
+          "step": 2,
+          "error": "Writing \"The windows were clean by Ali\".",
+          "why": "يجب استخدام التصريف الثالث cleaned بعد were."
+        }
+      ]
+    },
+    "g9en-c1-passive-4": {
+      "steps": [
+        {
+          "text_md": "The object \"many dates\" becomes the subject; it is plural and the verb is present simple → **are**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using \"are\" after Many dates."
+        },
+        {
+          "text_md": "Many dates **are grown** in Iraq (by farmers).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"are grown\" (past participle of grow); \"by farmers\" is optional and accepted."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Many dates are grown in Iraq (by farmers).",
+        "alternates": [
+          "Many dates are grown in Iraq.",
+          "Many dates are grown by farmers in Iraq."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابدأ بالمفعول به many dates ثم انظر إلى زمن الفعل grow.",
+        "الفعل في المضارع البسيط والفاعل الجديد جمع.",
+        "المبني للمجهول: are + التصريف الثالث للفعل grow، وهو فعل شاذ."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "Writing \"are growed\".",
+          "why": "grow فعل شاذ وتصريفه الثالث grown."
+        },
+        {
+          "step": 1,
+          "error": "Writing \"Many dates is grown\".",
+          "why": "dates جمع فتأخذ are وليس is."
+        }
+      ]
+    },
+    "g9en-c1-conditionals-1": {
+      "steps": [
+        {
+          "text_md": "**will stay**: first conditional (a real possible future): If + present simple, will + infinitive. \"would stay\" belongs to the second conditional.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (A) will stay, or writing \"will stay\"."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى زمن الفعل بعد If وكلمة tomorrow.",
+        "الجملة تتحدث عن احتمال حقيقي في المستقبل: الحالة الأولى.",
+        "في الحالة الأولى: If + مضارع بسيط، ثم will + المصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"would stay\".",
+          "why": "would للحالة الثانية التي يكون فعل If فيها ماضيًا، أما هنا فالفعل rains مضارع."
+        }
+      ]
+    },
+    "g9en-c1-conditionals-2": {
+      "steps": [
+        {
+          "text_md": "**were**: second conditional (an imaginary situation): If + past simple, would + infinitive. With \"be\" we use **were** for all subjects, including I.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (D) were, or writing \"were\" (\"was\" is not the option given)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى would في الجزء الثاني من الجملة.",
+        "would تدل على الحالة الثانية: حالة خيالية.",
+        "في الحالة الثانية يأتي الماضي بعد If، ومع be نستخدم شكلًا واحدًا لكل الضمائر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"am\".",
+          "why": "am للحالة الأولى أو الصفرية، ومع would نحتاج الماضي were."
+        }
+      ]
+    },
+    "g9en-c1-conditionals-3": {
+      "steps": [
+        {
+          "text_md": "Zero conditional (a scientific fact): If + present simple, present simple → If you **heat** ice, it melts.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"heat\" (present simple)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "heat",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى الفعل melts في الجزء الثاني.",
+        "الجملة حقيقة علمية: الحالة الصفرية.",
+        "في الحالة الصفرية يكون الفعلان في المضارع البسيط، والفاعل you."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"heats\".",
+          "why": "الفاعل you لا يأخذ s في المضارع البسيط."
+        },
+        {
+          "step": 1,
+          "error": "Writing \"will heat\".",
+          "why": "لا نستخدم will بعد If، والحقائق العلمية تأخذ المضارع البسيط."
+        }
+      ]
+    },
+    "g9en-c1-conditionals-4": {
+      "steps": [
+        {
+          "text_md": "Second conditional (\"would read\"): If + past simple → If I **had** more free time, I would read more books.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"had\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "had",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى would في الجزء الثاني.",
+        "would تدل على الحالة الثانية.",
+        "في الحالة الثانية نضع الفعل بعد If في الماضي البسيط، وماضي have شاذ."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"have\" or \"will have\".",
+          "why": "مع would نحتاج الماضي البسيط بعد If وهو had."
+        }
+      ]
+    },
+    "g9en-c1-reported-1": {
+      "steps": [
+        {
+          "text_md": "**was watching**: in reported speech the tense moves one step back: present continuous \"am watching\" → past continuous \"was watching\"; I → he.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (C) was watching."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "الفعل said في الماضي، فيتغير زمن الكلام المنقول.",
+        "am watching مضارع مستمر، نرجعه خطوة إلى الماضي.",
+        "المضارع المستمر يصبح ماضيًا مستمرًا: was + ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"watched\".",
+          "why": "watched ماضٍ بسيط ويفقد معنى الاستمرار؛ المضارع المستمر يتحول إلى ماضٍ مستمر."
+        }
+      ]
+    },
+    "g9en-c1-reported-2": {
+      "steps": [
+        {
+          "text_md": "**to open**: a reported command uses told + object + **to** + infinitive.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (B) to open."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة الأصلية أمر.",
+        "عند نقل الأمر نستخدم told + الشخص.",
+        "بعد told us يأتي to + المصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"open\".",
+          "why": "في نقل الأمر يجب أن تسبق to المصدر بعد told us."
+        }
+      ]
+    },
+    "g9en-c1-reported-3": {
+      "steps": [
+        {
+          "text_md": "Pronoun change: I → **she**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"she\" in place of I."
+        },
+        {
+          "text_md": "Tense change: can → **could**: Zainab said that she **could** swim.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"could swim\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Zainab said that she could swim.",
+        "alternates": [
+          "Zainab said she could swim."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "عند نقل الكلام غيّر الضمير ليناسب المتكلم.",
+        "زينب أنثى، والفعل said ماضٍ فيتغير الفعل المساعد.",
+        "can تصبح في الكلام المنقول فعلًا مساعدًا ماضيًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"Zainab said that I could swim\".",
+          "why": "يجب تغيير الضمير I إلى she لأن المتكلمة زينب."
+        },
+        {
+          "step": 2,
+          "error": "Writing \"she can swim\".",
+          "why": "بعد said في الماضي نرجع can إلى could."
+        }
+      ]
+    },
+    "g9en-c1-reported-4": {
+      "steps": [
+        {
+          "text_md": "A reported wh-question keeps the question word and uses statement word order (subject before verb): where **I was** going.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"where I was going\" with I before was, without a question mark."
+        },
+        {
+          "text_md": "Pronoun and tense change: you → I, are going → **was going**: My father asked me where I was going.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"I was going\" (past continuous)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "My father asked me where I was going.",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة الأصلية سؤال يبدأ بـ Where.",
+        "في السؤال المنقول نحتفظ بأداة السؤال لكن نكتب الجملة كجملة خبرية.",
+        "غيّر you إلى I، وأرجع are going خطوة إلى الماضي، وضع الفاعل قبل الفعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"where was I going?\"",
+          "why": "في السؤال المنقول لا نقدّم الفعل على الفاعل ولا نضع علامة استفهام."
+        },
+        {
+          "step": 2,
+          "error": "Writing \"where you are going\".",
+          "why": "يجب تغيير الضمير إلى I والزمن إلى was going."
+        }
+      ]
+    },
+    "g9en-c1-relative-1": {
+      "steps": [
+        {
+          "text_md": "**whose**: it shows possession (the man's car). \"who\" would need a verb after it, not a noun.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (D) whose."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "بعد الفراغ اسم (car).",
+        "السيارة تعود للرجل، أي الجملة تدل على الملكية.",
+        "ضمير الوصل الذي يدل على الملكية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"who\".",
+          "why": "who تأتي للعاقل ويليها فعل، أما هنا فيليها اسم يدل على ملكية."
+        }
+      ]
+    },
+    "g9en-c1-relative-2": {
+      "steps": [
+        {
+          "text_md": "**where**: it refers to a place (the village) and is followed by a full clause (my grandparents live). \"which\" would need \"in\": the village which my grandparents live in.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (A) where."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الاسم قبل الفراغ يدل على مكان.",
+        "بعد الفراغ جملة كاملة فيها فاعل وفعل.",
+        "ضمير الوصل الذي يُستخدم للمكان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"which\".",
+          "why": "which تحتاج حرف الجر in في الجملة، وبدونه نستخدم where للمكان."
+        }
+      ]
+    },
+    "g9en-c1-relative-3": {
+      "steps": [
+        {
+          "text_md": "\"a friend\" is a person and the blank is the subject of \"speaks\" → **who**: I have a friend who speaks three languages.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"who\"; \"that\" is also accepted."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "who",
+        "alternates": [
+          "that"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "هل الصديق إنسان أم شيء؟",
+        "الفراغ يقع قبل الفعل speaks، أي أنه فاعل.",
+        "ضمير الوصل للعاقل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"which\".",
+          "why": "which لغير العاقل، والصديق إنسان فنستخدم who."
+        },
+        {
+          "step": 1,
+          "error": "Writing \"whose\".",
+          "why": "whose للملكية ويليها اسم، وهنا يليها فعل."
+        }
+      ]
+    },
+    "g9en-c1-relative-4": {
+      "steps": [
+        {
+          "text_md": "\"which\" replaces \"It\" (the book), so \"It\" is deleted.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Deleting \"It\" and putting \"which\" in its place."
+        },
+        {
+          "text_md": "I read a book **which** was very interesting.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing the full joined sentence correctly."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I read a book which was very interesting.",
+        "alternates": [
+          "I read a book, which was very interesting."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن الكلمة في الجملة الثانية التي تعود على a book.",
+        "It تعود على الكتاب، و which تحل محلها.",
+        "احذف It وضع which بعد a book مباشرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"I read a book which it was very interesting.\"",
+          "why": "which تحل محل It فلا نكرر الضمير."
+        },
+        {
+          "step": 2,
+          "error": "Writing \"I read a book who was very interesting.\"",
+          "why": "الكتاب غير عاقل فنستخدم which وليس who."
+        }
+      ]
+    },
+    "g9en-c1-vocab-1": {
+      "steps": [
+        {
+          "text_md": "**modern**: ancient means very old, so its opposite is modern (new). \"old\" is a synonym, not an opposite.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (D) modern."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما معنى ancient؟",
+        "ancient تعني قديم جدًا.",
+        "ابحث عن كلمة تعني جديد أو حديث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"old\".",
+          "why": "old مرادف لـ ancient وليس ضدها."
+        }
+      ]
+    },
+    "g9en-c1-vocab-2": {
+      "steps": [
+        {
+          "text_md": "**dictionary**: a book (or app) that gives the meanings of words. A calendar shows dates, a timetable shows times.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (B) dictionary."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "فكّر بما تستخدمه عند وجود كلمة جديدة لا تعرفها.",
+        "نحتاج كتابًا فيه الكلمات ومعانيها.",
+        "هو كتاب مرتب حسب الحروف الأبجدية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"calendar\".",
+          "why": "calendar تقويم للتواريخ وليس لمعاني الكلمات."
+        }
+      ]
+    },
+    "g9en-c1-vocab-3": {
+      "steps": [
+        {
+          "text_md": "**receive**: the rule \"i before e except after c\": after c we write **ei** → receive.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (C) receive."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "انتبه إلى ترتيب الحرفين e و i.",
+        "ركّز على الحرفين بعد الحرف c.",
+        "تذكّر القاعدة: i قبل e إلا بعد c."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"recieve\".",
+          "why": "بعد الحرف c يأتي ei وليس ie."
+        }
+      ]
+    },
+    "g9en-c1-vocab-4": {
+      "steps": [
+        {
+          "text_md": "The misspelt word is \"beautifull\"; the suffix **-ful** has one l → **beautiful**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"beautiful\" correctly."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "beautiful",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن الكلمة التي فيها خطأ إملائي في الجملة.",
+        "انظر إلى نهاية الصفة التي تصف garden.",
+        "اللاحقة ful في نهاية الصفات تُكتب بحرف l واحد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"beutiful\" or \"beautifull\" again.",
+          "why": "الكتابة الصحيحة beautiful بحرف l واحد في النهاية و eau في أولها."
+        }
+      ]
+    },
+    "g9en-c1-functions-1": {
+      "steps": [
+        {
+          "text_md": "**Yes, please.** is the polite way to accept an offer. \"Yes, I would like.\" is incomplete (it needs \"to\" or an object).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (A) Yes, please."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة الأولى عرض مهذب لشيء.",
+        "نحتاج ردًا مهذبًا يقبل العرض.",
+        "الرد المهذب القصير بالقبول يتكون من كلمتين."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Yes, I would like.\"",
+          "why": "هذا الرد ناقص؛ الصحيح Yes, I'd like some أو Yes, please."
+        }
+      ]
+    },
+    "g9en-c1-functions-2": {
+      "steps": [
+        {
+          "text_md": "**You're welcome.** is the reply to thanks. \"Never mind\" answers an apology; \"Same to you\" answers a good wish.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (C) You're welcome."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة الأولى شكر.",
+        "ما الذي نقوله عندما يشكرنا أحد؟",
+        "الرد على الشكر يعني \"عفوًا، على الرحب\"."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Never mind.\"",
+          "why": "Never mind ردّ على الاعتذار وليس على الشكر."
+        }
+      ]
+    },
+    "g9en-c1-functions-3": {
+      "steps": [
+        {
+          "text_md": "**Could I open the window, please?** \"Could I ...?\" is used to ask for permission. (A) is an obligation, (C) an order, (D) a statement.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (B)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "طلب الإذن يكون بصيغة سؤال.",
+        "ابحث عن جملة تبدأ بفعل مساعد ثم I.",
+        "Could I ... please? تستخدم لطلب الإذن بأدب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"You must open the window.\"",
+          "why": "must تدل على الإلزام وليست طلب إذن."
+        }
+      ]
+    },
+    "g9en-c1-functions-4": {
+      "steps": [
+        {
+          "text_md": "B gives the time, so A asks about the time: **What time is it?**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"What time is it?\" or \"What's the time?\" (also \"Could you tell me the time, please?\")."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "What time is it?",
+        "alternates": [
+          "What's the time?",
+          "Could you tell me the time, please?"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "اقرأ جواب B جيدًا: عن ماذا يتحدث؟",
+        "B يخبر بالوقت.",
+        "اكتب سؤالًا يبدأ بـ What عن الوقت."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"What time it is?\"",
+          "why": "في السؤال المباشر يأتي is قبل it: What time is it?"
+        }
+      ]
+    },
+    "g9en-c1-reading-1": {
+      "steps": [
+        {
+          "text_md": "**by bus**: the passage says they \"travelled by bus for two hours\".",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (A) by bus."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "ارجع إلى الجملة الثانية في القطعة.",
+        "ابحث عن الفعل travelled.",
+        "بعد travelled تجد وسيلة النقل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"by car\".",
+          "why": "القطعة تذكر الحافلة bus صراحة، ولا تذكر السيارة."
+        }
+      ]
+    },
+    "g9en-c1-reading-2": {
+      "steps": [
+        {
+          "text_md": "**a reed guest house**: the passage says they had lunch \"in a large reed guest house called a mudhif\". The boat is the mashoof.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing (C) a reed guest house."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة mudhif في القطعة.",
+        "انظر إلى ما قبل called a mudhif.",
+        "لا تخلط بين mudhif و mashoof."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"a narrow boat\".",
+          "why": "القارب الضيق اسمه mashoof وليس mudhif."
+        }
+      ]
+    },
+    "g9en-c1-reading-3": {
+      "steps": [
+        {
+          "text_md": "They build their houses **from reeds** (which grow everywhere in the water).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"reeds\" or \"They build their houses from reeds.\""
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "reeds",
+        "alternates": [
+          "from reeds",
+          "They build their houses from reeds."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة houses في القطعة.",
+        "اقرأ الجملة التي تبدأ بـ They build their houses.",
+        "الجواب كلمة واحدة تأتي بعد from."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"water\" or \"buffaloes\".",
+          "why": "القطعة تقول إن البيوت مبنية من القصب reeds؛ الماء مكان نموه فقط."
+        }
+      ]
+    },
+    "g9en-c1-reading-4": {
+      "steps": [
+        {
+          "text_md": "The bus journey took **two hours**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"two hours\" or \"2 hours\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "two hours",
+        "alternates": [
+          "2 hours",
+          "It took two hours."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "ابحث عن كلمة bus في القطعة.",
+        "اقرأ ما بعد travelled by bus.",
+        "الجواب مدة زمنية بالساعات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing \"early in the morning\".",
+          "why": "هذا وقت الانطلاق وليس مدة الرحلة؛ السؤال How long يسأل عن المدة."
+        }
+      ]
+    }
+  }
+}

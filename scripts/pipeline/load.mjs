@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const SAMPLE_NOTE = 'نموذج تجريبي بأسلوب الوزاري، كُتب وفُحص آلياً ثم رُوجع قبل النشر. ليس من امتحان سابق.';
 const BANNED = ['predicted', 'leaks', 'مرشحات', 'توقعات'];
 const INDIC = /[٠-٩۰-۹]/;
-const SUBJECT_AR = { biology: 'الأحياء', arabic: 'اللغة العربية', english: 'اللغة الإنكليزية', islamic: 'التربية الإسلامية' };
+const SUBJECT_AR = { biology: 'الأحياء', arabic: 'اللغة العربية', english: 'اللغة الإنكليزية', islamic: 'التربية الإسلامية', social: 'الاجتماعيات', science: 'العلوم' };
 const KINDS = { 'wizary.pipeline.questions/1': 'questions', 'wizary.pipeline.rubric/1': 'rubric', 'wizary.pipeline.report/1': 'report' };
 
 /** SQL literal. */

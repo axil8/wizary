@@ -1,0 +1,517 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g6-math",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 primary maths practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary (السادس الابتدائي) maths ministerial paper. Not a past paper, no year. Every answer is computed by the CAS. Chapter list follows our best reading of the current Iraqi book (الرياضيات للصف السادس الابتدائي); it was not confirmed against the 2025-2026 edition and should be checked."
+  },
+  "questions": [
+    {
+      "id": "g6math-c1-numbers-1",
+      "bank_id": "g6math-c1-numbers-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g6math-c1-numbers",
+      "difficulty": 1,
+      "text_md": "ما قيمة الرقم $7$ في العدد $3\\,724\\,518\\,906$؟",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "7*10**8"
+      }
+    },
+    {
+      "id": "g6math-c1-numbers-2",
+      "bank_id": "g6math-c1-numbers-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g6math-c1-numbers",
+      "difficulty": 1,
+      "text_md": "اجمع: $4\\,506\\,238 + 2\\,395\\,764$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "4506238+2395764"
+      }
+    },
+    {
+      "id": "g6math-c1-numbers-3",
+      "bank_id": "g6math-c1-numbers-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g6math-c1-numbers",
+      "difficulty": 2,
+      "text_md": "اضرب: $2\\,345 \\times 68$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "2345*68"
+      }
+    },
+    {
+      "id": "g6math-c1-numbers-4",
+      "bank_id": "g6math-c1-numbers-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g6math-c1-numbers",
+      "difficulty": 3,
+      "text_md": "اقسم: $45\\,288 \\div 37$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "45288/37"
+      }
+    },
+    {
+      "id": "g6math-c2-decimals-1",
+      "bank_id": "g6math-c2-decimals-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g6math-c2-decimals",
+      "difficulty": 1,
+      "text_md": "اجمع: $12.75 + 8.6$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "1275/100+86/10"
+      }
+    },
+    {
+      "id": "g6math-c2-decimals-2",
+      "bank_id": "g6math-c2-decimals-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g6math-c2-decimals",
+      "difficulty": 2,
+      "text_md": "اضرب: $3.4 \\times 2.5$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(34/10)*(25/10)"
+      }
+    },
+    {
+      "id": "g6math-c2-decimals-3",
+      "bank_id": "g6math-c2-decimals-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g6math-c2-decimals",
+      "difficulty": 2,
+      "text_md": "اقسم: $9.36 \\div 0.4$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(936/100)/(4/10)"
+      }
+    },
+    {
+      "id": "g6math-c2-decimals-4",
+      "bank_id": "g6math-c2-decimals-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g6math-c2-decimals",
+      "difficulty": 3,
+      "text_md": "اشترت مريم $3$ أقلام، ثمن القلم الواحد $1.25$ ألف دينار، ودفعت $5$ آلاف دينار. كم ألف دينار بقي معها؟",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "5-3*(125/100)"
+      }
+    },
+    {
+      "id": "g6math-c3-fractions-1",
+      "bank_id": "g6math-c3-fractions-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g6math-c3-fractions",
+      "difficulty": 1,
+      "text_md": "اجمع واكتب الناتج بأبسط صورة: $\\dfrac{2}{3} + \\dfrac{3}{4}$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "Rational(2,3)+Rational(3,4)"
+      }
+    },
+    {
+      "id": "g6math-c3-fractions-2",
+      "bank_id": "g6math-c3-fractions-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g6math-c3-fractions",
+      "difficulty": 2,
+      "text_md": "اطرح واكتب الناتج بأبسط صورة: $3\\dfrac{1}{2} - 1\\dfrac{2}{3}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(3+Rational(1,2))-(1+Rational(2,3))"
+      }
+    },
+    {
+      "id": "g6math-c3-fractions-3",
+      "bank_id": "g6math-c3-fractions-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g6math-c3-fractions",
+      "difficulty": 2,
+      "text_md": "اضرب واكتب الناتج بأبسط صورة: $\\dfrac{4}{5} \\times \\dfrac{15}{8}$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "Rational(4,5)*Rational(15,8)"
+      }
+    },
+    {
+      "id": "g6math-c3-fractions-4",
+      "bank_id": "g6math-c3-fractions-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g6math-c3-fractions",
+      "difficulty": 3,
+      "text_md": "اقسم: $2\\dfrac{1}{4} \\div \\dfrac{3}{8}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(2+Rational(1,4))/Rational(3,8)"
+      }
+    },
+    {
+      "id": "g6math-c4-ratio-1",
+      "bank_id": "g6math-c4-ratio-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g6math-c4-ratio",
+      "difficulty": 1,
+      "text_md": "جد قيمة $x$ في التناسب: $\\dfrac{3}{4} = \\dfrac{x}{20}$",
+      "marks": 3,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "3/4 = x/20",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g6math-c4-ratio-2",
+      "bank_id": "g6math-c4-ratio-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g6math-c4-ratio",
+      "difficulty": 1,
+      "text_md": "جد $25\\%$ من العدد $360$.",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "25*360/100"
+      }
+    },
+    {
+      "id": "g6math-c4-ratio-3",
+      "bank_id": "g6math-c4-ratio-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g6math-c4-ratio",
+      "difficulty": 2,
+      "text_md": "في صف $32$ تلميذاً، ونسبة البنين إلى البنات $3 : 5$. كم عدد البنين في الصف؟",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "32*3/8"
+      }
+    },
+    {
+      "id": "g6math-c4-ratio-4",
+      "bank_id": "g6math-c4-ratio-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g6math-c4-ratio",
+      "difficulty": 3,
+      "text_md": "ثمن حقيبة $20\\,000$ دينار، وعليها تخفيض $15\\%$. كم ديناراً ثمنها بعد التخفيض؟",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "20000-20000*15/100"
+      }
+    },
+    {
+      "id": "g6math-c5-integers-1",
+      "bank_id": "g6math-c5-integers-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g6math-c5-integers",
+      "difficulty": 1,
+      "text_md": "جد ناتج: $(-8) + 5 - (-6)$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(-8)+5-(-6)"
+      }
+    },
+    {
+      "id": "g6math-c5-integers-2",
+      "bank_id": "g6math-c5-integers-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g6math-c5-integers",
+      "difficulty": 2,
+      "text_md": "جد ناتج: $(-7) \\times (-4) + (-3) \\times 5$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(-7)*(-4)+(-3)*5"
+      }
+    },
+    {
+      "id": "g6math-c5-integers-3",
+      "bank_id": "g6math-c5-integers-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g6math-c5-integers",
+      "difficulty": 2,
+      "text_md": "جد ناتج: $(-36) \\div 4 + 2$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(-36)/4+2"
+      }
+    },
+    {
+      "id": "g6math-c5-integers-4",
+      "bank_id": "g6math-c5-integers-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g6math-c5-integers",
+      "difficulty": 1,
+      "text_md": "كانت درجة الحرارة في الليل $-5$ درجات، ثم ارتفعت في النهار $12$ درجة. كم صارت درجة الحرارة؟",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "-5+12"
+      }
+    },
+    {
+      "id": "g6math-c6-algebra-1",
+      "bank_id": "g6math-c6-algebra-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g6math-c6-algebra",
+      "difficulty": 1,
+      "text_md": "حل المعادلة: $x + 9 = 23$",
+      "marks": 2,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x + 9 = 23",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g6math-c6-algebra-2",
+      "bank_id": "g6math-c6-algebra-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g6math-c6-algebra",
+      "difficulty": 2,
+      "text_md": "حل المعادلة: $3x - 5 = 16$",
+      "marks": 3,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "3*x - 5 = 16",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g6math-c6-algebra-3",
+      "bank_id": "g6math-c6-algebra-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g6math-c6-algebra",
+      "difficulty": 2,
+      "text_md": "جد قيمة المقدار $2a + 3b$ عندما $a = 4$ و $b = -2$.",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "2*a+3*b",
+        "subs": {
+          "a": "4",
+          "b": "-2"
+        }
+      }
+    },
+    {
+      "id": "g6math-c6-algebra-4",
+      "bank_id": "g6math-c6-algebra-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g6math-c6-algebra",
+      "difficulty": 3,
+      "text_md": "حل المعادلة: $\\dfrac{x}{4} + 3 = 8$",
+      "marks": 4,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x/4 + 3 = 8",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g6math-c7-measure-1",
+      "bank_id": "g6math-c7-measure-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g6math-c7-measure",
+      "difficulty": 1,
+      "text_md": "مستطيل طوله $15$ سم وعرضه $8$ سم. جد محيطه بالسنتيمترات.",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "2*(15+8)"
+      }
+    },
+    {
+      "id": "g6math-c7-measure-2",
+      "bank_id": "g6math-c7-measure-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g6math-c7-measure",
+      "difficulty": 1,
+      "text_md": "مثلث طول قاعدته $10$ سم وارتفاعه $6$ سم. جد مساحته بالسنتيمترات المربعة.",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "10*6/2"
+      }
+    },
+    {
+      "id": "g6math-c7-measure-3",
+      "bank_id": "g6math-c7-measure-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g6math-c7-measure",
+      "difficulty": 2,
+      "text_md": "صندوق على شكل متوازي سطوح مستطيلة، أبعاده $8$ سم و $5$ سم و $4$ سم. جد حجمه بالسنتيمترات المكعبة.",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "8*5*4"
+      }
+    },
+    {
+      "id": "g6math-c7-measure-4",
+      "bank_id": "g6math-c7-measure-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g6math-c7-measure",
+      "difficulty": 3,
+      "text_md": "دائرة طول نصف قطرها $14$ سم. جد مساحتها بالسنتيمترات المربعة، علماً أن $\\pi = \\dfrac{22}{7}$.",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "Rational(22,7)*14**2"
+      }
+    },
+    {
+      "id": "g6math-c7-measure-5",
+      "bank_id": "g6math-c7-measure-5",
+      "number": "ف7 س5",
+      "chapter": 7,
+      "topic": "g6math-c7-measure",
+      "difficulty": 2,
+      "text_md": "قياس زاويتين في مثلث $65^{\\circ}$ و $45^{\\circ}$. جد قياس الزاوية الثالثة بالدرجات.",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "180-65-45"
+      }
+    },
+    {
+      "id": "g6math-c8-stats-1",
+      "bank_id": "g6math-c8-stats-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g6math-c8-stats",
+      "difficulty": 1,
+      "text_md": "جد الوسط الحسابي للأعداد: $12$ ، $15$ ، $9$ ، $18$ ، $16$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(12+15+9+18+16)/5"
+      }
+    },
+    {
+      "id": "g6math-c8-stats-2",
+      "bank_id": "g6math-c8-stats-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g6math-c8-stats",
+      "difficulty": 2,
+      "text_md": "جد الوسيط للأعداد: $7$ ، $3$ ، $9$ ، $5$ ، $11$ ، $4$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "(5+7)/2"
+      }
+    },
+    {
+      "id": "g6math-c8-stats-3",
+      "bank_id": "g6math-c8-stats-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g6math-c8-stats",
+      "difficulty": 1,
+      "text_md": "جد المدى للأعداد: $23$ ، $8$ ، $15$ ، $31$ ، $12$",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "31-8"
+      }
+    },
+    {
+      "id": "g6math-c8-stats-4",
+      "bank_id": "g6math-c8-stats-4",
+      "number": "ف8 س4",
+      "chapter": 8,
+      "topic": "g6math-c8-stats",
+      "difficulty": 2,
+      "text_md": "في كيس $3$ كرات حمراء و $5$ كرات زرقاء وكرتين خضراوين. سُحبت كرة واحدة دون نظر. ما احتمال أن تكون حمراء؟",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "Rational(3,10)"
+      }
+    }
+  ]
+}

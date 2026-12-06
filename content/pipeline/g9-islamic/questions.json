@@ -1,0 +1,609 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g9-islamic",
+    "kind": "sample",
+    "subject": "islamic",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 islamic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 3rd-intermediate Islamic education paper (التربية الإسلامية للصف الثالث المتوسط), organised by area (Quran meanings and lessons, hadith by meaning, creed, worship, the Prophet's life, manners). Not a past paper, no year. Verses are shown by reference only and filled from the Tanzil text; hadith are given by meaning only. Only points shared by all Iraqi students (agreed by Sunni and Shia scholars) are asked. The surah and lesson list of the current book is UNCONFIRMED (no web check was made); the areas, the passages chosen (Luqman 12-19, al-Hujurat 10-13) and the chapter order follow our reading and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g9isl-c1-quran-1",
+      "bank_id": "g9isl-c1-quran-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:31:13}}\nما أوّل ما نهى عنه لقمانُ ابنَه في هذه الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ترك الصلاة",
+          "الشرك بالله تعالى",
+          "عقوق الوالدين",
+          "الكذب على الناس"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9isl-c1-quran-2",
+      "bank_id": "g9isl-c1-quran-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:31:14}}\nبماذا وصّى الله تعالى الإنسانَ في هذه الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "بالإحسان إلى والديه وشكرهما",
+        "alternates": [
+          "برّ الوالدين",
+          "الإحسان إلى الوالدين",
+          "شكر الله وشكر الوالدين"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c1-quran-3",
+      "bank_id": "g9isl-c1-quran-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:31:18}}\nما الخُلُق الذي تنهى عنه هذه الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "البخل بالمال",
+          "الإسراف في الطعام",
+          "كثرة النوم",
+          "التكبّر على الناس والتباهي في المشي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9isl-c1-quran-4",
+      "bank_id": "g9isl-c1-quran-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:49:11}}\nمن الآداب الاجتماعية التي تدعو إليها هذه الآية الكريمة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الإكثار من الصدقة",
+          "طلب العلم",
+          "ترك السخرية من الآخرين ونداؤهم بالألقاب التي يكرهونها",
+          "الإصلاح بين المتخاصمين"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c1-quran-5",
+      "bank_id": "g9isl-c1-quran-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:49:12}}\nاذكر ثلاثة أمور نهت عنها هذه الآية الكريمة.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "كثرة الظنّ السيّئ؛ التجسّس؛ الغيبة",
+        "alternates": [
+          "سوء الظن؛ التجسس؛ الغيبة",
+          "الظن السيئ؛ تتبّع عورات الناس؛ الغيبة"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c1-quran-6",
+      "bank_id": "g9isl-c1-quran-6",
+      "number": "ف1 س6",
+      "chapter": 1,
+      "topic": "g9isl-c1-quran",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:49:13}}\nبحسب هذه الآية الكريمة، ما الميزان الذي يتفاضل به الناس عند الله تعالى؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التقوى",
+          "النسب والقبيلة",
+          "المال والجاه",
+          "اللون واللغة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9isl-c2-hadith-1",
+      "bank_id": "g9isl-c2-hadith-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g9isl-c1-hadith",
+      "difficulty": 1,
+      "text_md": "ورد عن النبي ﷺ حديث معناه أن الأعمال تُقبَل ويُثاب عليها صاحبها بحسب نيّته. ما الدرس الذي نتعلّمه من هذا الحديث؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أن كثرة العمل أهم من نيّته",
+          "أن العمل لا قيمة له مهما كانت نيّته",
+          "أن على المسلم أن يُخلص نيّته لله تعالى في أعماله",
+          "أن النية تكفي عن العمل دائماً"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c2-hadith-2",
+      "bank_id": "g9isl-c2-hadith-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g9isl-c1-hadith",
+      "difficulty": 1,
+      "text_md": "بيّن النبي ﷺ في حديث شريف، بالمعنى، أن المسلم الحقّ هو مَن لا يؤذي المسلمين بعضوين من أعضائه. ما هذان العضوان؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "اللسان؛ اليد",
+        "alternates": [
+          "لسانه ويده",
+          "اليد واللسان"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c2-hadith-3",
+      "bank_id": "g9isl-c2-hadith-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g9isl-c1-hadith",
+      "difficulty": 2,
+      "text_md": "شبّه النبي ﷺ المؤمنين في تراحمهم وتعاطفهم، في حديث معروف بالمعنى، بشيء إذا اشتكى منه جزء تأثّر سائره. ما هذا الشيء؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "البناء العالي",
+          "الجسد الواحد",
+          "الشجرة المثمرة",
+          "النهر الجاري"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9isl-c2-hadith-4",
+      "bank_id": "g9isl-c2-hadith-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g9isl-c1-hadith",
+      "difficulty": 2,
+      "text_md": "بيّن النبي ﷺ، بالمعنى، أن إيمان المسلم لا يكتمل حتى يحبّ لأخيه شيئاً معيّناً. ما هذا الشيء؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ما يحبّه لنفسه",
+        "alternates": [
+          "أن يحب لأخيه ما يحب لنفسه",
+          "الخير الذي يحبه لنفسه"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c2-hadith-5",
+      "bank_id": "g9isl-c2-hadith-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g9isl-c1-hadith",
+      "difficulty": 2,
+      "text_md": "أرشد النبي ﷺ، في حديث معناه حفظ اللسان، المؤمنَ بالله واليوم الآخر إلى أن:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "يتكلّم في كل أمر يعرفه",
+          "يُكثر من الجدال ليُظهر علمه",
+          "لا يتكلّم إلا مع أهله",
+          "يقول خيراً أو يسكت"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9isl-c3-aqeedah-1",
+      "bank_id": "g9isl-c3-aqeedah-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g9isl-c1-aqeedah",
+      "difficulty": 1,
+      "text_md": "عدد أركان الإيمان:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c3-aqeedah-2",
+      "bank_id": "g9isl-c3-aqeedah-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g9isl-c1-aqeedah",
+      "difficulty": 2,
+      "text_md": "عرّف التوحيد في جملة واحدة.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الإيمان بأن الله واحد لا شريك له وإفراده بالعبادة",
+        "alternates": [
+          "إفراد الله تعالى بالعبادة",
+          "الاعتقاد بأن الله واحد لا شريك له"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c3-aqeedah-3",
+      "bank_id": "g9isl-c3-aqeedah-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g9isl-c1-aqeedah",
+      "difficulty": 1,
+      "text_md": "الملَك الموكَّل بإنزال الوحي على الأنبياء عليهم السلام هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "جبريل عليه السلام",
+          "ميكائيل عليه السلام",
+          "إسرافيل عليه السلام",
+          "ملك الموت عليه السلام"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9isl-c3-aqeedah-4",
+      "bank_id": "g9isl-c3-aqeedah-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g9isl-c1-aqeedah",
+      "difficulty": 2,
+      "text_md": "ما اسم الكتاب السماوي الذي أنزله الله تعالى على نبيّه داود عليه السلام؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الزبور",
+        "alternates": [
+          "زبور"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c3-aqeedah-5",
+      "bank_id": "g9isl-c3-aqeedah-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g9isl-c1-aqeedah",
+      "difficulty": 2,
+      "text_md": "الكتاب السماوي الخاتم الذي تكفّل الله تعالى بحفظه من التحريف هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التوراة",
+          "الإنجيل",
+          "صحف إبراهيم",
+          "القرآن الكريم"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9isl-c4-ibadat-1",
+      "bank_id": "g9isl-c4-ibadat-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g9isl-c1-ibadat",
+      "difficulty": 1,
+      "text_md": "العبادة التي تجب على المسلم المستطيع مرة واحدة في العمر هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الصوم",
+          "الحج",
+          "الصلاة",
+          "الزكاة"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9isl-c4-ibadat-2",
+      "bank_id": "g9isl-c4-ibadat-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g9isl-c1-ibadat",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:2:183}}\nما الغاية من الصيام التي تذكرها هذه الآية الكريمة؟ أجب بكلمة واحدة.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التقوى",
+        "alternates": [
+          "تقوى الله"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c4-ibadat-3",
+      "bank_id": "g9isl-c4-ibadat-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g9isl-c1-ibadat",
+      "difficulty": 1,
+      "text_md": "عدد الصلوات المفروضة على المسلم في اليوم والليلة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ثلاث",
+          "أربع",
+          "خمس",
+          "ست"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c4-ibadat-4",
+      "bank_id": "g9isl-c4-ibadat-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g9isl-c1-ibadat",
+      "difficulty": 2,
+      "text_md": "ما معنى الزكاة في اللغة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الطهارة والنماء",
+        "alternates": [
+          "النماء والطهارة",
+          "الزيادة والتطهير",
+          "النمو والطهارة"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c4-ibadat-5",
+      "bank_id": "g9isl-c4-ibadat-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g9isl-c1-ibadat",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:29:45}}\nما أثر الصلاة في سلوك المسلم كما تبيّنه هذه الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تنهاه عن الفحشاء والمنكر",
+          "تُغنيه عن سائر العبادات",
+          "تُعفيه من العمل والكسب",
+          "تجعله يعتزل الناس"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9isl-c5-seerah-1",
+      "bank_id": "g9isl-c5-seerah-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g9isl-c1-seerah",
+      "difficulty": 1,
+      "text_md": "وُلد النبي محمد ﷺ في العام الذي عُرف بـ:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "عام الحزن",
+          "عام الوفود",
+          "عام الفتح",
+          "عام الفيل"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9isl-c5-seerah-2",
+      "bank_id": "g9isl-c5-seerah-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g9isl-c1-seerah",
+      "difficulty": 1,
+      "text_md": "ما اسم المكان الذي نزل فيه الوحي أوّل مرة على النبي ﷺ؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "غار حراء",
+        "alternates": [
+          "حراء",
+          "غار حراء في مكة"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c5-seerah-3",
+      "bank_id": "g9isl-c5-seerah-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g9isl-c1-seerah",
+      "difficulty": 1,
+      "text_md": "هاجر النبي ﷺ من مكة المكرمة إلى مدينة كان اسمها قبل الهجرة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الطائف",
+          "يثرب",
+          "خيبر",
+          "تبوك"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9isl-c5-seerah-4",
+      "bank_id": "g9isl-c5-seerah-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g9isl-c1-seerah",
+      "difficulty": 2,
+      "text_md": "ما اسم الرابطة التي عقدها النبي ﷺ بين المهاجرين والأنصار في المدينة المنورة ليقوّي بها المجتمع الجديد؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المؤاخاة",
+        "alternates": [
+          "المؤاخاة بين المهاجرين والأنصار",
+          "الإخاء"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c5-seerah-5",
+      "bank_id": "g9isl-c5-seerah-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g9isl-c1-seerah",
+      "difficulty": 2,
+      "text_md": "وقعت غزوة بدر الكبرى في شهر رمضان من السنة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الأولى للهجرة",
+          "الخامسة للهجرة",
+          "الثانية للهجرة",
+          "الثامنة للهجرة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c6-akhlaq-1",
+      "bank_id": "g9isl-c6-akhlaq-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g9isl-c1-akhlaq",
+      "difficulty": 1,
+      "text_md": "بأيّ لقب عرفت قريشٌ النبيَّ ﷺ قبل البعثة لصدقه وحفظه للأمانات؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الصادق الأمين",
+        "alternates": [
+          "الأمين",
+          "الصادق الأمين ﷺ"
+        ]
+      }
+    },
+    {
+      "id": "g9isl-c6-akhlaq-2",
+      "bank_id": "g9isl-c6-akhlaq-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g9isl-c1-akhlaq",
+      "difficulty": 2,
+      "text_md": "القناعة هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ترك العمل والكسب",
+          "الرضا بما قسمه الله تعالى مع الأخذ بالأسباب",
+          "جمع المال من أي طريق",
+          "الحزن على ما فات من الدنيا"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9isl-c6-akhlaq-3",
+      "bank_id": "g9isl-c6-akhlaq-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g9isl-c1-akhlaq",
+      "difficulty": 2,
+      "text_md": "ذِكرُك أخاك في غيابه بما يكره، وهو فيه، يُسمّى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النميمة",
+          "البهتان",
+          "الغيبة",
+          "السخرية"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9isl-c6-akhlaq-4",
+      "bank_id": "g9isl-c6-akhlaq-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g9isl-c1-akhlaq",
+      "difficulty": 3,
+      "text_md": "أيّ ممّا يأتي ليس من حقوق الجار على جاره؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "كفّ الأذى عنه",
+          "عيادته إذا مرض",
+          "مواساته في مصيبته",
+          "تتبّع أخبار بيته وأسراره"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9isl-c6-akhlaq-5",
+      "bank_id": "g9isl-c6-akhlaq-5",
+      "number": "ف6 س5",
+      "chapter": 6,
+      "topic": "g9isl-c1-akhlaq",
+      "difficulty": 1,
+      "text_md": "ما الخُلُق الإسلامي الذي هو ضدّ الكذب؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الصدق",
+        "alternates": [
+          "الصِّدق في القول"
+        ]
+      }
+    }
+  ]
+}

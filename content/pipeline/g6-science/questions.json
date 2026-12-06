@@ -1,0 +1,582 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g6-science",
+    "kind": "sample",
+    "subject": "science",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 science practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary science (العلوم للصف السادس الابتدائي) ministerial paper, three per chapter. Not a past paper, no year. No computer proof exists for this subject: two blind solvers are compared with the writer's key and Zaid reviews every item before anything is shown. The chapter list is our best reading of the current Iraqi book (the web search we ran did not confirm the 2025-2026 edition's table of contents) and must be checked against the current edition; chapters may need merging, splitting or renaming."
+  },
+  "questions": [
+    {
+      "id": "g6sci-c1-living-1",
+      "bank_id": "g6sci-c1-living-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g6sci-c1-living",
+      "difficulty": 1,
+      "text_md": "أصغر وحدة حية يتكون منها جسم المخلوق الحي هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النسيج",
+          "الخلية",
+          "العضو",
+          "الجهاز"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6sci-c1-living-2",
+      "bank_id": "g6sci-c1-living-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g6sci-c1-living",
+      "difficulty": 2,
+      "text_md": "أي جزء من الأجزاء الآتية يوجد في الخلية النباتية ولا يوجد في الخلية الحيوانية؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الغشاء الخلوي",
+          "النواة",
+          "الجدار الخلوي",
+          "السايتوبلازم"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6sci-c1-living-3",
+      "bank_id": "g6sci-c1-living-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g6sci-c1-living",
+      "difficulty": 2,
+      "text_md": "ما اسم الجزء في الخلية الذي يتحكم في جميع أنشطتها؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "النواة",
+        "alternates": [
+          "نواة الخلية"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c2-plants-1",
+      "bank_id": "g6sci-c2-plants-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g6sci-c2-plants",
+      "difficulty": 1,
+      "text_md": "الجزء من النبات الذي يمتص الماء والأملاح من التربة هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الجذر",
+          "الساق",
+          "الورقة",
+          "الزهرة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6sci-c2-plants-2",
+      "bank_id": "g6sci-c2-plants-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g6sci-c2-plants",
+      "difficulty": 2,
+      "text_md": "يصنع النبات غذاءه في عملية البناء الضوئي، ويحتاج فيها إلى الماء وضوء الشمس وغاز:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الأوكسجين",
+          "النتروجين",
+          "الهيدروجين",
+          "ثنائي أوكسيد الكربون"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6sci-c2-plants-3",
+      "bank_id": "g6sci-c2-plants-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g6sci-c2-plants",
+      "difficulty": 2,
+      "text_md": "علّل: أوراق النبات خضراء اللون.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها تحتوي على مادة الكلوروفيل (اليخضور)",
+        "alternates": [
+          "لاحتوائها على الكلوروفيل",
+          "لأن فيها اليخضور",
+          "الكلوروفيل"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c3-body-1",
+      "bank_id": "g6sci-c3-body-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g6sci-c3-body",
+      "difficulty": 1,
+      "text_md": "العضو الذي يضخ الدم إلى جميع أجزاء الجسم هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الرئة",
+          "القلب",
+          "المعدة",
+          "الكلية"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6sci-c3-body-2",
+      "bank_id": "g6sci-c3-body-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g6sci-c3-body",
+      "difficulty": 2,
+      "text_md": "يحدث تبادل الغازات (دخول الأوكسجين إلى الدم وخروج ثنائي أوكسيد الكربون) في:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الحويصلات الهوائية في الرئتين",
+          "المريء",
+          "الأمعاء الغليظة",
+          "القصبة الهوائية"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6sci-c3-body-3",
+      "bank_id": "g6sci-c3-body-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g6sci-c3-body",
+      "difficulty": 1,
+      "text_md": "ما اسم الجهاز في جسم الإنسان الذي يحوّل الطعام إلى مواد بسيطة يستفيد منها الجسم؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الجهاز الهضمي",
+        "alternates": [
+          "جهاز الهضم"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c4-ecosystems-1",
+      "bank_id": "g6sci-c4-ecosystems-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g6sci-c4-ecosystems",
+      "difficulty": 1,
+      "text_md": "المخلوقات الحية التي تصنع غذاءها بنفسها تسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المستهلكات",
+          "المحللات",
+          "المنتجات",
+          "المفترسات"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6sci-c4-ecosystems-2",
+      "bank_id": "g6sci-c4-ecosystems-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g6sci-c4-ecosystems",
+      "difficulty": 2,
+      "text_md": "في السلسلة الغذائية: عشب ← جرادة ← ضفدع ← أفعى، المستهلك الأول هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "العشب",
+          "الأفعى",
+          "الضفدع",
+          "الجرادة"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6sci-c4-ecosystems-3",
+      "bank_id": "g6sci-c4-ecosystems-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g6sci-c4-ecosystems",
+      "difficulty": 2,
+      "text_md": "ما دور الفطريات والبكتيريا (المحللات) في النظام البيئي؟",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تحلل بقايا المخلوقات الميتة وتعيد المواد إلى التربة",
+        "alternates": [
+          "تحلل المخلوقات الميتة",
+          "تحليل بقايا النباتات والحيوانات الميتة وإعادة موادها إلى التربة"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c5-earth-1",
+      "bank_id": "g6sci-c5-earth-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g6sci-c5-earth",
+      "difficulty": 1,
+      "text_md": "تفتت الصخور إلى قطع صغيرة بفعل الماء والرياح وتغير درجات الحرارة يسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التجوية",
+          "الترسيب",
+          "الانصهار",
+          "التبخر"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6sci-c5-earth-2",
+      "bank_id": "g6sci-c5-earth-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g6sci-c5-earth",
+      "difficulty": 2,
+      "text_md": "الصخور التي تتكون من تبرد الصهارة (المادة المنصهرة) وتصلبها هي الصخور:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الرسوبية",
+          "النارية",
+          "المتحولة",
+          "الكلسية"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6sci-c5-earth-3",
+      "bank_id": "g6sci-c5-earth-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g6sci-c5-earth",
+      "difficulty": 2,
+      "text_md": "ما الفرق بين التجوية والتعرية؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التجوية تفتيت الصخور، والتعرية نقل الفتات من مكانه إلى مكان آخر",
+        "alternates": [
+          "التجوية تكسير الصخور أما التعرية فنقل نواتجها"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c6-weather-1",
+      "bank_id": "g6sci-c6-weather-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g6sci-c6-weather",
+      "difficulty": 1,
+      "text_md": "الأداة التي تقيس درجة حرارة الهواء هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "البارومتر",
+          "مقياس المطر",
+          "المحرار",
+          "دوارة الرياح"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6sci-c6-weather-2",
+      "bank_id": "g6sci-c6-weather-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g6sci-c6-weather",
+      "difficulty": 2,
+      "text_md": "تحوّل الماء من الحالة الغازية (بخار الماء) إلى قطرات صغيرة في الجو لتتكون الغيوم يسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التبخر",
+          "الانصهار",
+          "التجمد",
+          "التكاثف"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6sci-c6-weather-3",
+      "bank_id": "g6sci-c6-weather-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g6sci-c6-weather",
+      "difficulty": 1,
+      "text_md": "ما اسم الطبقة الغازية التي تحيط بالأرض؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الغلاف الجوي",
+        "alternates": [
+          "الهواء الجوي"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c7-space-1",
+      "bank_id": "g6sci-c7-space-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g6sci-c7-space",
+      "difficulty": 1,
+      "text_md": "يحدث الليل والنهار بسبب:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "دوران الأرض حول محورها",
+          "دوران القمر حول الأرض",
+          "دوران الأرض حول الشمس",
+          "دوران الشمس حول الأرض"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g6sci-c7-space-2",
+      "bank_id": "g6sci-c7-space-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g6sci-c7-space",
+      "difficulty": 2,
+      "text_md": "أقرب كوكب إلى الشمس هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الزهرة",
+          "عطارد",
+          "المريخ",
+          "الأرض"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6sci-c7-space-3",
+      "bank_id": "g6sci-c7-space-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g6sci-c7-space",
+      "difficulty": 2,
+      "text_md": "علّل: نرى القمر بأشكال مختلفة خلال الشهر.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأننا نرى أجزاء مختلفة من نصفه المضاء بضوء الشمس وهو يدور حول الأرض",
+        "alternates": [
+          "بسبب دوران القمر حول الأرض فيتغير الجزء المضاء الذي نراه منه"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c8-matter-1",
+      "bank_id": "g6sci-c8-matter-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g6sci-c8-matter",
+      "difficulty": 2,
+      "text_md": "أي مما يأتي تغير كيميائي؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ذوبان السكر في الماء",
+          "انصهار الجليد",
+          "صدأ الحديد",
+          "تكسير الزجاج"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g6sci-c8-matter-2",
+      "bank_id": "g6sci-c8-matter-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g6sci-c8-matter",
+      "difficulty": 1,
+      "text_md": "ما اسم المادة التي تتكون من نوع واحد من الذرات ولا يمكن تجزئتها إلى مواد أبسط منها؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "العنصر",
+        "alternates": [
+          "عنصر"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c8-matter-3",
+      "bank_id": "g6sci-c8-matter-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g6sci-c8-matter",
+      "difficulty": 2,
+      "text_md": "اذكر حالات المادة الثلاث.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "صلبة؛ سائلة؛ غازية",
+        "alternates": [
+          "الصلبة؛ السائلة؛ الغازية",
+          "صلب؛ سائل؛ غاز"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c9-force-1",
+      "bank_id": "g6sci-c9-force-1",
+      "number": "ف9 س1",
+      "chapter": 9,
+      "topic": "g6sci-c9-force",
+      "difficulty": 2,
+      "text_md": "القوة التي تقاوم حركة جسم ينزلق على سطح آخر تسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الجاذبية",
+          "الاحتكاك",
+          "القوة المغناطيسية",
+          "الدفع"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g6sci-c9-force-2",
+      "bank_id": "g6sci-c9-force-2",
+      "number": "ف9 س2",
+      "chapter": 9,
+      "topic": "g6sci-c9-force",
+      "difficulty": 1,
+      "text_md": "ما اسم القوة التي تسحب الأجسام نحو مركز الأرض؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الجاذبية الأرضية",
+        "alternates": [
+          "الجاذبية",
+          "قوة الجاذبية"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c9-force-3",
+      "bank_id": "g6sci-c9-force-3",
+      "number": "ف9 س3",
+      "chapter": 9,
+      "topic": "g6sci-c9-force",
+      "difficulty": 3,
+      "text_md": "قطعت سيارة مسافة 120 كيلومتراً في ساعتين. كم سرعتها؟",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "60 كيلومتراً في الساعة",
+        "alternates": [
+          "60 كم/ساعة",
+          "60"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c10-energy-1",
+      "bank_id": "g6sci-c10-energy-1",
+      "number": "ف10 س1",
+      "chapter": 10,
+      "topic": "g6sci-c10-energy",
+      "difficulty": 1,
+      "text_md": "أي من المواد الآتية موصلة جيدة للكهرباء؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخشب",
+          "البلاستيك",
+          "المطاط",
+          "النحاس"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g6sci-c10-energy-2",
+      "bank_id": "g6sci-c10-energy-2",
+      "number": "ف10 س2",
+      "chapter": 10,
+      "topic": "g6sci-c10-energy",
+      "difficulty": 2,
+      "text_md": "ما الفرق بين الدائرة الكهربائية المغلقة والمفتوحة من حيث مرور التيار؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المغلقة يمر فيها التيار، والمفتوحة لا يمر فيها التيار",
+        "alternates": [
+          "في المغلقة يسري التيار وفي المفتوحة لا يسري"
+        ]
+      }
+    },
+    {
+      "id": "g6sci-c10-energy-3",
+      "bank_id": "g6sci-c10-energy-3",
+      "number": "ف10 س3",
+      "chapter": 10,
+      "topic": "g6sci-c10-energy",
+      "difficulty": 2,
+      "text_md": "ماذا يحدث عند تقريب القطب الشمالي لمغناطيس من القطب الشمالي لمغناطيس آخر؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "يتنافران",
+        "alternates": [
+          "تنافر",
+          "يحدث تنافر بينهما"
+        ]
+      }
+    }
+  ]
+}

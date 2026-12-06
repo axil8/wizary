@@ -1,0 +1,649 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g9-arabic",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9ar-c1-majhul-1": {
+      "steps": [
+        {
+          "text_md": "الفعل «كُتِبَ» مبني للمجهول، فما بعده نائب فاعل مرفوع وعلامة رفعه الضمة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c1-majhul-2": {
+      "steps": [
+        {
+          "text_md": "يُضمّ أول الفعل الماضي ويُكسر ما قبل آخره فيصير «فُتِحَ»، ويُرفع المفعول به ويصير نائب فاعل، ويحذف الفاعل: فُتِحَ البابُ.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "فُتِحَ البابُ",
+        "alternates": [
+          "فُتِحَ البابُ."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c1-majhul-3": {
+      "steps": [
+        {
+          "text_md": "الفعل الأجوف «قالَ» يصير عند البناء للمجهول «قِيلَ» بكسر القاف وقلب الألف ياءً.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c1-majhul-4": {
+      "steps": [
+        {
+          "text_md": "يُضمّ أول المضارع ويُفتح ما قبل آخره: يُكْتَبُ.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "يُكْتَبُ",
+        "alternates": [
+          "يُكتَبُ"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c2-mutlaq-1": {
+      "steps": [
+        {
+          "text_md": "«فَرَحًا» مصدر من لفظ الفعل وُصف بـ«كبيرًا» فبيّن نوع الفرح، فهو مبين للنوع.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c2-mutlaq-2": {
+      "steps": [
+        {
+          "text_md": "«وَقْفَتَيْنِ» مصدر مثنى يبين عدد مرات الوقوف، فهو مبين للعدد.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c2-mutlaq-3": {
+      "steps": [
+        {
+          "text_md": "«سَيْرًا» مفعول مطلق منصوب وعلامة نصبه الفتحة الظاهرة، وهو مؤكد للفعل.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مفعول مطلق منصوب وعلامة نصبه الفتحة",
+        "alternates": [
+          "مفعول مطلق منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c2-mutlaq-4": {
+      "steps": [
+        {
+          "text_md": "المصدر من الفعل «أَكْرَمَ» هو «إكرامًا».",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "إكرامًا",
+        "alternates": [
+          "إِكْرامًا"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c3-ajlih-1": {
+      "steps": [
+        {
+          "text_md": "«احترامًا» مصدر قلبي يبين سبب الوقوف، فهو مفعول لأجله منصوب.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c3-ajlih-2": {
+      "steps": [
+        {
+          "text_md": "لأن «جلوسًا» مصدر من لفظ الفعل «جلس» نفسه ولا يبين سبب الجلوس، بل يؤكد الفعل، فهو مفعول مطلق منصوب.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنه مصدر من لفظ الفعل يؤكده ولا يبين السبب، فهو مفعول مطلق",
+        "alternates": [
+          "ليس علة للفعل بل مفعول مطلق مؤكد"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c3-ajlih-3": {
+      "steps": [
+        {
+          "text_md": "«طَلَبًا» مصدر قلبي يبين سبب السفر، فهو مفعول لأجله.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c4-zarf-1": {
+      "steps": [
+        {
+          "text_md": "«تحت» ظرف مكان منصوب وعلامة نصبه الفتحة، وهو مضاف.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c4-zarf-2": {
+      "steps": [
+        {
+          "text_md": "«ليلًا» و«ظهرًا» كلمتان تدلان على زمن وقوع الفعل.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لَيْلًا؛ ظُهْرًا",
+        "alternates": [
+          "ليلًا؛ ظهرًا"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c4-zarf-3": {
+      "steps": [
+        {
+          "text_md": "«حيث» ظرف مكان مبني على الضم في محل نصب.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c4-zarf-4": {
+      "steps": [
+        {
+          "text_md": "«يوم» ظرف زمان منصوب وعلامة نصبه الفتحة الظاهرة، وهو مضاف، و«الخميس» مضاف إليه مجرور.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ظرف زمان منصوب وعلامة نصبه الفتحة، وهو مضاف",
+        "alternates": [
+          "ظرف زمان منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c5-maahu-1": {
+      "steps": [
+        {
+          "text_md": "الواو بمعنى «مع» والاسم بعدها «النهر» مفعول معه منصوب وعلامة نصبه الفتحة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c5-maahu-2": {
+      "steps": [
+        {
+          "text_md": "هي واو المعية، بمعنى «مع».",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "واو المعية",
+        "alternates": [
+          "الواو بمعنى مع",
+          "واو المعيّة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c5-maahu-3": {
+      "steps": [
+        {
+          "text_md": "في «استيقظتُ وطلوعَ الشمسِ» الواو بمعنى «مع» وما بعدها مفعول معه، أما الباقي فواو عطف.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c6-hal-1": {
+      "steps": [
+        {
+          "text_md": "«منتصرًا» وصف يبين هيئة الجندي وقت العودة، فهو حال منصوبة وعلامة نصبها الفتحة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c6-hal-2": {
+      "steps": [
+        {
+          "text_md": "الحال «مبتسمًا» تبين هيئة «الطالب»، فهو صاحب الحال.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الطالبُ",
+        "alternates": [
+          "الطالب (الفاعل)"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c6-hal-3": {
+      "steps": [
+        {
+          "text_md": "الجملة الاسمية بعد واو الحال تبين هيئة الطفل، فمحلها نصب حال.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c6-hal-4": {
+      "steps": [
+        {
+          "text_md": "«ضاحكًا» حال منصوبة وعلامة نصبها الفتحة الظاهرة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "حال منصوبة وعلامة نصبها الفتحة",
+        "alternates": [
+          "حال منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c7-tamyiz-1": {
+      "steps": [
+        {
+          "text_md": "«زيتًا» اسم نكرة جامد يزيل الإبهام عن «رطلًا»، فهو تمييز منصوب وعلامة نصبه الفتحة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c7-tamyiz-2": {
+      "steps": [
+        {
+          "text_md": "«نفسًا» يزيل الإبهام عن نسبة الطيب إلى محمد، فهو تمييز نسبة (ملحوظ).",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c7-tamyiz-3": {
+      "steps": [
+        {
+          "text_md": "«كتابًا» تمييز منصوب وعلامة نصبه الفتحة الظاهرة، يميز العدد أحد عشر.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تمييز منصوب وعلامة نصبه الفتحة",
+        "alternates": [
+          "تمييز منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c8-istithna-1": {
+      "steps": [
+        {
+          "text_md": "الجملة تامة مثبتة، فالمستثنى بعد «إلا» يجب نصبه: مستثنى بإلا منصوب وعلامة نصبه الفتحة.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c8-istithna-2": {
+      "steps": [
+        {
+          "text_md": "الأسلوب منفي والمستثنى منه محذوف (استثناء مفرغ)، فيعرب الاسم حسب موقعه فاعلًا مرفوعًا.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c8-istithna-3": {
+      "steps": [
+        {
+          "text_md": "«غير» تعرب على حسب موقعها، والاسم الذي بعدها مضاف إليه مجرور دائمًا.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مجرور بالإضافة (مضاف إليه)",
+        "alternates": [
+          "مضاف إليه مجرور",
+          "يُجَرّ"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c8-istithna-4": {
+      "steps": [
+        {
+          "text_md": "الجملة تامة منفية، فيجوز نصب المستثنى على الاستثناء أو إتباعه بدلًا من المستثنى منه «الطلاب».",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c9-imla-1": {
+      "steps": [
+        {
+          "text_md": "«أَكْرَمَ» فعل ماض رباعي همزته همزة قطع، أما الباقي فمصادر خماسية وسداسية همزتها وصل.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c9-imla-2": {
+      "steps": [
+        {
+          "text_md": "لأن الألف ثالثة في الفعل الثلاثي وأصلها ياء («مشى» من «المشي»)، فتكتب على صورة الياء.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنها ألف ثالثة أصلها ياء",
+        "alternates": [
+          "ألف ثالثة منقلبة عن ياء",
+          "فعل ثلاثي أصل ألفه ياء"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9ar-c9-imla-3": {
+      "steps": [
+        {
+          "text_md": "«دَعَا» أصل ألفه واو («دعوت»)، فتكتب ألفًا قائمة، والبقية أصلها ياء.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9ar-c9-imla-4": {
+      "steps": [
+        {
+          "text_md": "لأن الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتكتب على واو.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن الهمزة ساكنة وما قبلها مضموم",
+        "alternates": [
+          "الهمزة ساكنة بعد ضمة"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

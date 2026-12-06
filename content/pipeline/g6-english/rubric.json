@@ -1,0 +1,1640 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g6-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 english practice items, by skill",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary English paper (English for Iraq, 6th primary): vocabulary, simple grammar, spelling, short dialogues and one short reading passage written by us. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Organised by skill, not by book unit, because the unit list of the current English for Iraq 6th primary edition was not confirmed (no web search used); the skill list should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g6en-c1-vocab-1",
+      "number": "U1 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: carrot. A carrot is a vegetable. Apple, banana and orange are fruits.",
+          "accept": "Choosing B (carrot).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: أيّ كلمة نأكلها مع الطبخ والسلطة، لا كفاكهة؟",
+        "ثلاث كلمات من هذه الكلمات هي فواكه حلوة.",
+        "ابحث عن الكلمة البرتقالية الطويلة التي تنمو تحت الأرض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (orange) because a carrot is orange in colour.",
+          "why": "البرتقال فاكهة وليس خضارًا، فاللون لا يجعل الكلمة خضارًا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "apple",
+          "carrot",
+          "banana",
+          "orange"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c1-vocab-2",
+      "number": "U1 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: nurse. A nurse works in a hospital and helps sick people. A farmer works on a farm, a pilot flies a plane, a baker makes bread.",
+          "accept": "Choosing C (nurse).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اقرأ الجملة: أين يعمل هذا الشخص؟",
+        "الشخص يعمل في المستشفى ويساعد المرضى.",
+        "ليس الطيار ولا الخباز ولا الفلاح، بل من يساعد الطبيب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (pilot).",
+          "why": "الطيار يقود الطائرة ولا يعمل في المستشفى."
+        }
+      ],
+      "choice": {
+        "options": [
+          "farmer",
+          "pilot",
+          "nurse",
+          "baker"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c1-vocab-3",
+      "number": "U1 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "A: cold. Cold is the opposite of hot. Big, tall and fast are not about temperature.",
+          "accept": "Choosing A (cold).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة hot تعني حار.",
+        "ابحث عن كلمة تتكلم عن الحرارة أيضًا.",
+        "ما الكلمة التي تعني بارد؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (fast).",
+          "why": "fast تعني سريع، وعكسها slow، وليس لها علاقة بالحرارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "cold",
+          "big",
+          "tall",
+          "fast"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c1-vocab-4",
+      "number": "U1 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "library",
+          "alternates": [
+            "the library"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "library: We borrow and read books in the library.",
+          "accept": "Writing library (spelling: l-i-b-r-a-r-y).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أين نجد الكتب في المدرسة؟",
+        "هي غرفة هادئة فيها كتب كثيرة نستعيرها.",
+        "الكلمة بالعربية: مكتبة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'liberary' or 'libray'.",
+          "why": "الإملاء الخطأ يضيّع الدرجة، والصحيح library."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'bookshop'.",
+          "why": "bookshop مكان نشتري منه الكتب، لا نستعيرها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c1-vocab-5",
+      "number": "U1 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "children",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "children: The plural of child is children (an irregular plural).",
+          "accept": "Writing children.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هذه الكلمة لا نضيف لها s في الجمع.",
+        "هي جمع غير قياسي (شاذ).",
+        "تبدأ مثل child ثم نضيف لها حروفًا في آخرها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'childs'.",
+          "why": "child جمعه شاذ، فلا نضيف s."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c2-present-1",
+      "number": "U2 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: walks. 'My sister' is he/she/it, and 'every day' shows the present simple, so we add -s to the verb.",
+          "accept": "Choosing B (walks).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة every day تدل على عادة يومية، أي المضارع البسيط.",
+        "My sister تساوي she.",
+        "مع she نضيف حرفًا إلى آخر الفعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (walk).",
+          "why": "مع she/he/it في المضارع البسيط نضيف s للفعل."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (is walk).",
+          "why": "لا نضع is قبل الفعل المجرد."
+        }
+      ],
+      "choice": {
+        "options": [
+          "walk",
+          "walks",
+          "walking",
+          "is walk"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c2-present-2",
+      "number": "U2 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: are playing. 'Look!' and 'now' show the present continuous: are + verb-ing with 'the boys'.",
+          "accept": "Choosing C (are playing).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة now تعني الآن.",
+        "الحدث يحدث الآن، فنستخدم المضارع المستمر.",
+        "المضارع المستمر = am/is/are + فعل ينتهي بـ ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (play).",
+          "why": "play للعادة، لكن now تحتاج المضارع المستمر."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (played).",
+          "why": "played للماضي، والجملة عن الآن."
+        }
+      ],
+      "choice": {
+        "options": [
+          "play",
+          "plays",
+          "are playing",
+          "played"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c2-present-3",
+      "number": "U2 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "doesn't like",
+          "alternates": [
+            "does not like"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Ali doesn't like fish. With he/she (Ali) we use does not + the base verb.",
+          "accept": "Writing doesn't like or does not like.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "Ali يساوي he.",
+        "في النفي مع he نستخدم does not.",
+        "بعد doesn't يأتي الفعل بدون s."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'don't like'.",
+          "why": "don't مع I/you/we/they، أما Ali فهو he فنستخدم doesn't."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'doesn't likes'.",
+          "why": "بعد doesn't يكون الفعل بدون s."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c2-present-4",
+      "number": "U2 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "D: are. 'Three cats' is plural, so we say There are.",
+          "accept": "Choosing D (are).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل three cats مفرد أم جمع؟",
+        "مع الجمع نستخدم There ... ",
+        "مع المفرد There is، ومع الجمع كلمة أخرى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (is).",
+          "why": "is للمفرد، وthree cats جمع."
+        }
+      ],
+      "choice": {
+        "options": [
+          "is",
+          "am",
+          "be",
+          "are"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c3-past-1",
+      "number": "U3 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: went. 'Yesterday' shows the past simple. The past of go is went (irregular).",
+          "accept": "Choosing C (went).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة Yesterday تعني أمس.",
+        "نحتاج فعلًا في الماضي.",
+        "go فعل شاذ، ماضيه لا ينتهي بـ ed."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (go).",
+          "why": "Yesterday تحتاج الماضي، وgo للمضارع."
+        }
+      ],
+      "choice": {
+        "options": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c3-past-2",
+      "number": "U3 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "bought",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "bought: The past simple of buy is bought (irregular verb).",
+          "accept": "Writing bought.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "buy فعل شاذ.",
+        "ماضيه لا ينتهي بـ ed.",
+        "ماضيه يشبه في نهايته كلمة thought."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'buyed'.",
+          "why": "buy فعل شاذ فلا نضيف ed."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'brought'.",
+          "why": "brought ماضي bring وليس buy."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c3-past-3",
+      "number": "U3 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "visited",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "visited: Last summer my family visited Basra. 'Last summer' shows the past simple, so we add -ed.",
+          "accept": "Writing visited.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "Last summer يعني الصيف الماضي.",
+        "نحتاج الماضي البسيط.",
+        "visit فعل قياسي، نضيف له نهاية الماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'visits'.",
+          "why": "visits للمضارع، وLast summer تحتاج الماضي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c3-past-4",
+      "number": "U3 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: Did. 'Last night' is past, so the question uses Did + base verb (watch).",
+          "accept": "Choosing B (Did).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "last night تعني ليلة أمس.",
+        "السؤال عن الماضي.",
+        "في سؤال الماضي البسيط نبدأ بفعل مساعد للماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (Do).",
+          "why": "Do للمضارع، وlast night تحتاج Did."
+        }
+      ],
+      "choice": {
+        "options": [
+          "Do",
+          "Did",
+          "Does",
+          "Are"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c4-compare-1",
+      "number": "U4 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "D: bigger. We compare two things with 'than', so we use the comparative: big → bigger (double g + er).",
+          "accept": "Choosing D (bigger).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة than تعني أكثر من / مقارنة بين شيئين.",
+        "نحتاج صيغة المقارنة.",
+        "الصفة القصيرة نضيف لها er في المقارنة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (more big).",
+          "why": "big صفة قصيرة، فنقول bigger لا more big."
+        },
+        {
+          "step": 1,
+          "error": "Choosing C (biggest).",
+          "why": "biggest للتفضيل بين أكثر من شيئين مع the."
+        }
+      ],
+      "choice": {
+        "options": [
+          "big",
+          "more big",
+          "biggest",
+          "bigger"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c4-compare-2",
+      "number": "U4 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "highest",
+          "alternates": [
+            "the highest"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "highest: 'the ... in the world' needs the superlative: high → the highest.",
+          "accept": "Writing highest (the highest).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة the و in the world تدل على الأفضل بين الجميع.",
+        "نحتاج صيغة التفضيل العليا.",
+        "الصفة القصيرة نضيف لها est."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'higher'.",
+          "why": "higher للمقارنة بين شيئين مع than، وهنا نحتاج highest."
+        },
+        {
+          "step": 1,
+          "error": "Writing 'most high'.",
+          "why": "high صفة قصيرة فنضيف est."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c4-compare-3",
+      "number": "U4 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "A: am going to. For a plan in the future (Tomorrow) with I, we use am going to + verb.",
+          "accept": "Choosing A (am going to).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "Tomorrow تعني غدًا، أي المستقبل.",
+        "نستخدم be going to للخطة في المستقبل.",
+        "مع I نستخدم am."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (going to).",
+          "why": "لا يصح بدون am مع I."
+        },
+        {
+          "step": 1,
+          "error": "Choosing D (went to).",
+          "why": "went للماضي، وTomorrow للمستقبل."
+        }
+      ],
+      "choice": {
+        "options": [
+          "am going to",
+          "going to",
+          "goes to",
+          "went to"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c4-compare-4",
+      "number": "U4 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: can. Fish are able to swim, so we say can. The 'but they can't walk' shows the opposite.",
+          "accept": "Choosing C (can).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل السمك يستطيع السباحة؟",
+        "الجملة الثانية فيها can't، وكلمة but تعني لكن (عكس).",
+        "نحتاج كلمة تعني يستطيع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (can't).",
+          "why": "السمك يسبح، وbut تدل على أن الجزء الأول عكس can't."
+        }
+      ],
+      "choice": {
+        "options": [
+          "isn't",
+          "can't",
+          "can",
+          "doesn't"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c5-spelling-1",
+      "number": "U5 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: Wednesday. It has a silent 'd' after 'We': W-e-d-n-e-s-d-a-y.",
+          "accept": "Choosing B (Wednesday).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هذا اسم يوم الأربعاء.",
+        "فيه حرف لا يُلفظ.",
+        "بعد We يأتي حرف d ثم n."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (Wensday).",
+          "why": "نكتبها كما نلفظها وننسى حرف d الصامت."
+        }
+      ],
+      "choice": {
+        "options": [
+          "Wensday",
+          "Wednesday",
+          "Wednsday",
+          "Wedensday"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c5-spelling-2",
+      "number": "U5 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "i",
+          "alternates": [
+            "bird"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "i: bird.",
+          "accept": "Writing the letter i (bird).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة تعني طائر.",
+        "الحرف الناقص حرف علة.",
+        "الكلمة تُلفظ بيرد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'e' (berd) or 'u' (burd).",
+          "why": "الصوت متشابه لكن الإملاء الصحيح bird."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c5-spelling-3",
+      "number": "U5 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "ul",
+          "alternates": [
+            "July",
+            "u l",
+            "u, l"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "u, l: July.",
+          "accept": "Writing the letters u and l (July).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الشهر السابع هو تموز.",
+        "اسمه يبدأ بـ J وينتهي بـ y.",
+        "بعد J يأتي حرف علة ثم حرف l."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'un' (June).",
+          "why": "June هو الشهر السادس، والسابع July."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c5-spelling-4",
+      "number": "U5 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: My name is Sara. A sentence starts with a capital letter, and a name (Sara) always starts with a capital letter.",
+          "accept": "Choosing C.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الحروف الكبيرة.",
+        "أول الجملة يبدأ بحرف كبير.",
+        "أسماء الناس تبدأ بحرف كبير أيضًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (My name is sara.).",
+          "why": "اسم الشخص يجب أن يبدأ بحرف كبير."
+        }
+      ],
+      "choice": {
+        "options": [
+          "my name is Sara.",
+          "My name is sara.",
+          "My name is Sara.",
+          "my Name is sara."
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c6-dialogue-1",
+      "number": "U6 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "D: I'm twelve years old. 'How old' asks about age.",
+          "accept": "Choosing D.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "How old يسأل عن العمر.",
+        "ابحث عن جواب فيه رقم وسنوات.",
+        "years old تعني سنة من العمر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (I'm fine, thank you.).",
+          "why": "هذا جواب How are you? وليس How old are you?"
+        }
+      ],
+      "choice": {
+        "options": [
+          "I'm fine, thank you.",
+          "I'm from Iraq.",
+          "It's three o'clock.",
+          "I'm twelve years old."
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c6-dialogue-2",
+      "number": "U6 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "A: When is your English lesson? 'On Monday' is a day, so the question uses When.",
+          "accept": "Choosing A.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجواب On Monday يعني يوم الاثنين.",
+        "الجواب عن الوقت أو اليوم.",
+        "أي كلمة سؤال تعني متى؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing B (Where ...?).",
+          "why": "Where يسأل عن المكان، والجواب هنا يوم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "When is your English lesson?",
+          "Where is your school?",
+          "What colour is your bag?",
+          "Who is your teacher?"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c6-dialogue-3",
+      "number": "U6 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "How much",
+          "alternates": [
+            "how much"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "How much: How much is this pen? We ask about price with How much.",
+          "accept": "Writing How much.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجواب سعر بالدينار.",
+        "نسأل عن السعر.",
+        "السؤال عن السعر يبدأ بـ How ثم كلمة أخرى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'How many'.",
+          "why": "How many للعدد، أما السعر فنقول How much."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c6-dialogue-4",
+      "number": "U6 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: You're welcome. This is the polite reply to Thank you.",
+          "accept": "Choosing B.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ماذا نقول عندما يشكرنا أحد؟",
+        "الجواب يعني: عفوًا.",
+        "ليس اعتذارًا ولا وداعًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing D (I'm sorry.).",
+          "why": "I'm sorry للاعتذار، وليس ردًا على الشكر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "Good night.",
+          "You're welcome.",
+          "See you.",
+          "I'm sorry."
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c6-dialogue-5",
+      "number": "U6 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "Where",
+          "alternates": [
+            "where"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Where: Where do you live? The answer 'in Mosul' is a place.",
+          "accept": "Writing Where.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجواب in Mosul هو مكان.",
+        "نسأل عن المكان.",
+        "أي كلمة سؤال تعني أين؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'What'.",
+          "why": "What لا يسأل عن المكان، والجواب مدينة فنقول Where."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-1",
+      "number": "U7 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "two",
+          "alternates": [
+            "2",
+            "two sisters",
+            "He has two sisters."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Hassan has two sisters (Zainab and Huda).",
+          "accept": "Writing two / 2 / He has two sisters.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث في السطر الثاني من النص.",
+        "النص يذكر أسماء أخواته.",
+        "عدّ الأسماء: Zainab و Huda."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'three' (counting Hassan).",
+          "why": "السؤال عن الأخوات فقط، وهما اثنتان."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-2",
+      "number": "U7 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "C: by bus. The text says: He goes to school by bus.",
+          "accept": "Choosing C (by bus).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن كلمة school في النص.",
+        "اقرأ الجملة He goes to school ...",
+        "الجواب وسيلة نقل كبيرة فيها ركاب كثيرون."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (by car).",
+          "why": "النص لا يذكر السيارة، بل الباص."
+        }
+      ],
+      "choice": {
+        "options": [
+          "by car",
+          "on foot",
+          "by bus",
+          "by bike"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-3",
+      "number": "U7 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "science",
+          "alternates": [
+            "Science",
+            "His favourite subject is science."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "His favourite subject is science.",
+          "accept": "Writing science.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن كلمة favourite في النص.",
+        "المادة التي يحبها فيها تجارب.",
+        "اكتب اسم المادة كما في النص."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'football'.",
+          "why": "كرة القدم لعبة بعد المدرسة وليست مادة دراسية."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-4",
+      "number": "U7 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "A: On Fridays. The text says: On Fridays, the family visits their grandparents in Karbala.",
+          "accept": "Choosing A (On Fridays).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن كلمة grandparents في النص.",
+        "انظر إلى الكلمات قبلها في الجملة.",
+        "الجواب يوم من أيام الأسبوع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing C (Every morning).",
+          "why": "every morning وقت الفطور، لا وقت زيارة الأجداد."
+        }
+      ],
+      "choice": {
+        "options": [
+          "On Fridays",
+          "On Mondays",
+          "Every morning",
+          "After school"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-5",
+      "number": "U7 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "B: False. Hassan lives in Najaf. His grandparents live in Karbala.",
+          "accept": "Choosing B (False).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن كلمة lives في النص.",
+        "في أي مدينة يعيش حسن؟",
+        "Karbala مذكورة في النص لكن لمن؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing A (True) because Karbala is in the text.",
+          "why": "كربلاء مدينة الأجداد، أما حسن فيعيش في النجف."
+        }
+      ],
+      "choice": {
+        "options": [
+          "True",
+          "False"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6en-c7-reading-6",
+      "number": "U7 Q6",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "because he likes doing experiments",
+          "alternates": [
+            "he likes doing experiments",
+            "he likes experiments",
+            "doing experiments"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "Because he likes doing experiments.",
+          "accept": "Writing that he likes doing experiments (or: because he likes experiments).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن كلمة because في النص.",
+        "السبب يأتي بعد because في جملة المادة المفضلة.",
+        "السبب له علاقة بالتجارب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Writing 'because he wants to be a doctor'.",
+          "why": "النص يقول إن سبب حبه للعلوم هو التجارب، لا حلم الطب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

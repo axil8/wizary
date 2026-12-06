@@ -1,0 +1,2111 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format.md@df6d60b011",
+  "paper_id": "practice-g9-physics",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9phy-c1-static-1": {
+      "steps": [
+        {
+          "text_md": "قانون كولوم: $F = k\\frac{q_1 q_2}{r^2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "F = k*q1*q2/r**2",
+              "units": {
+                "F": "N",
+                "k": "N*m**2/C**2",
+                "q1": "C",
+                "q2": "C",
+                "r": "m"
+              }
+            }
+          ],
+          "key": "F = k*q1*q2/r**2",
+          "accept": "كتابة قانون كولوم بصورة صحيحة."
+        },
+        {
+          "text_md": "$F = \\frac{9\\times10^{9}\\times 2\\times10^{-6}\\times 3\\times10^{-6}}{(0.3)^2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "9*10**9*2*10**(-6)*3*10**(-6)/0.3**2",
+              "result": "0.6"
+            }
+          ],
+          "key": "9*10**9*2*10**(-6)*3*10**(-6)/0.3**2",
+          "accept": "تعويض الشحنتين بالكولوم والبعد بالمتر في القانون."
+        },
+        {
+          "text_md": "$F = \\frac{54\\times10^{-3}}{0.09} = 0.6\\,N$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "9*10**9*N*m**2/C**2*2*uC*3*uC/(0.3*m)**2",
+              "result": "0.6*N"
+            }
+          ],
+          "key": "0.6",
+          "accept": "الناتج 0.6 N أو $6\\times10^{-1}\\,N$ مع الوحدة.",
+          "unit": "N"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.6",
+        "unit": "N"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما القانون الذي يربط القوة بين شحنتين بالبعد بينهما؟",
+        "حوّل المايكروكولوم إلى كولوم بالضرب في $10^{-6}$ قبل التعويض.",
+        "عوّض في قانون كولوم وانتبه أن البعد يُربَّع في المقام."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان تربيع البعد 0.3 في المقام",
+          "why": "القوة تتناسب عكسياً مع مربع البعد فيتغير الناتج كلياً."
+        },
+        {
+          "step": 2,
+          "error": "تعويض الشحنة 2 بدل $2\\times10^{-6}$",
+          "why": "عدم التحويل إلى الكولوم يعطي ناتجاً أكبر بمليون مليون مرة."
+        }
+      ]
+    },
+    "g9phy-c1-static-2": {
+      "steps": [
+        {
+          "text_md": "شدة المجال: $E = \\frac{F}{q}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "E = F/q",
+              "units": {
+                "E": "N/C",
+                "F": "N",
+                "q": "C"
+              }
+            }
+          ],
+          "key": "E = F/q",
+          "accept": "كتابة $E = F/q$."
+        },
+        {
+          "text_md": "$E = \\frac{0.02}{4\\times10^{-6}} = 5000\\,N/C$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.02*N/(4*uC)",
+              "result": "5000*N/C"
+            }
+          ],
+          "key": "5000",
+          "accept": "الناتج 5000 N/C أو $5\\times10^{3}\\,N/C$.",
+          "unit": "N/C"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5000",
+        "unit": "N/C"
+      },
+      "confidence": "high",
+      "hints": [
+        "المجال الكهربائي هو القوة المؤثرة في وحدة الشحنات.",
+        "اقسم القوة على مقدار الشحنة الاختبارية.",
+        "حوّل $4\\,\\mu C$ إلى كولوم ثم اقسم $0.02$ عليها."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب القوة في الشحنة بدل القسمة",
+          "why": "المجال قوة لكل وحدة شحنة فالعلاقة قسمة."
+        },
+        {
+          "step": 2,
+          "error": "عدم تحويل المايكروكولوم",
+          "why": "يعطي 0.005 بدل 5000."
+        }
+      ]
+    },
+    "g9phy-c1-static-3": {
+      "steps": [
+        {
+          "text_md": "$q = n\\,e$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "q = n*e",
+              "units": {
+                "q": "C",
+                "n": "1",
+                "e": "C"
+              }
+            }
+          ],
+          "key": "q = n*e",
+          "accept": "كتابة $q = ne$."
+        },
+        {
+          "text_md": "$q = 5\\times10^{12}\\times1.6\\times10^{-19} = 8\\times10^{-7}\\,C$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "5*10**12*1.6*10**(-19)*C",
+              "result": "8*10**(-7)*C"
+            }
+          ],
+          "key": "8*10**(-7)",
+          "accept": "الناتج $8\\times10^{-7}\\,C$.",
+          "unit": "C"
+        },
+        {
+          "text_md": "$q = 0.8\\,\\mu C$ (موجبة لأن الجسم فقد إلكترونات)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "8*10**(-7)*C",
+              "result": "0.8*uC"
+            }
+          ],
+          "key": "0.8",
+          "accept": "تحويل الناتج إلى $0.8\\,\\mu C$ ويُقبل ذكر أن الشحنة موجبة.",
+          "unit": "uC"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.8",
+        "unit": "uC"
+      },
+      "confidence": "high",
+      "hints": [
+        "الشحنة تساوي عدد الإلكترونات المفقودة مضروباً في شحنة الإلكترون الواحد.",
+        "استخدم $q = ne$.",
+        "بعد الحساب بالكولوم اقسم على $10^{-6}$ لتحصل على المايكروكولوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ترك الناتج بالكولوم",
+          "why": "السؤال يطلب الوحدة مايكروكولوم."
+        },
+        {
+          "step": 2,
+          "error": "خطأ في جمع الأسس $12 + (-19)$",
+          "why": "الأس الصحيح $-7$ ومنه $0.8\\,\\mu C$."
+        }
+      ]
+    },
+    "g9phy-c1-static-4": {
+      "steps": [
+        {
+          "text_md": "$F \\propto \\frac{1}{r^2}$ لذا $\\frac{F_2}{F_1} = \\left(\\frac{r_1}{r_2}\\right)^2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "F2/F1 = (r1/r2)**2",
+          "accept": "كتابة تناسب القوة عكسياً مع مربع البعد."
+        },
+        {
+          "text_md": "$r_2 = 2r_1 \\Rightarrow \\frac{F_2}{16} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(1/2)**2",
+              "rhs": "1/4"
+            }
+          ],
+          "key": "1/4",
+          "accept": "تعويض $r_2 = 2r_1$ والحصول على النسبة $1/4$."
+        },
+        {
+          "text_md": "$F_2 = \\frac{16}{4} = 4\\,N$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "16*N/4",
+              "result": "4*N"
+            }
+          ],
+          "key": "4",
+          "accept": "الناتج 4 N.",
+          "unit": "N"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4",
+        "unit": "N"
+      },
+      "confidence": "high",
+      "hints": [
+        "كيف تتغير القوة إذا تغير البعد بين الشحنتين؟",
+        "القوة تتناسب عكسياً مع مربع البعد.",
+        "قارن النسبة $F_2/F_1$ بمربع نسبة البعدين."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قسمة القوة على 2 فقط",
+          "why": "التناسب مع مربع البعد فالقوة تقل إلى الربع لا إلى النصف."
+        },
+        {
+          "step": 3,
+          "error": "ضرب القوة في 4",
+          "why": "مضاعفة البعد تقلل القوة لا تزيدها."
+        }
+      ]
+    },
+    "g9phy-c2-capacitors-1": {
+      "steps": [
+        {
+          "text_md": "$C = \\frac{Q}{\\Delta V}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "C = Q/V",
+              "units": {
+                "C": "F",
+                "Q": "C",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "C = Q/V",
+          "accept": "كتابة $C = Q/\\Delta V$."
+        },
+        {
+          "text_md": "$C = \\frac{60\\times10^{-6}}{12} = 5\\times10^{-6}\\,F = 5\\,\\mu F$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "60*uC/(12*V)",
+              "result": "5*uF"
+            }
+          ],
+          "key": "5",
+          "accept": "الناتج $5\\,\\mu F$ أو $5\\times10^{-6}\\,F$.",
+          "unit": "uF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5",
+        "unit": "uF"
+      },
+      "confidence": "high",
+      "hints": [
+        "السعة تربط الشحنة بفرق الجهد.",
+        "السعة = الشحنة ÷ فرق الجهد.",
+        "اقسم $60\\,\\mu C$ على $12\\,V$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب الشحنة في فرق الجهد",
+          "why": "السعة نسبة الشحنة إلى الجهد لا حاصل ضربهما."
+        },
+        {
+          "step": 2,
+          "error": "كتابة الوحدة فولت أو كولوم",
+          "why": "وحدة السعة الفاراد."
+        }
+      ]
+    },
+    "g9phy-c2-capacitors-2": {
+      "steps": [
+        {
+          "text_md": "التوالي: $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "1/Ceq = 1/C1 + 1/C2",
+          "accept": "كتابة قانون التوالي بالمقلوبات."
+        },
+        {
+          "text_md": "$\\frac{1}{C_{eq}} = \\frac{1}{6} + \\frac{1}{3}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1/6 + 1/3",
+              "rhs": "1/2"
+            }
+          ],
+          "key": "1/6 + 1/3",
+          "accept": "التعويض الصحيح بالسعتين."
+        },
+        {
+          "text_md": "$\\frac{1}{C_{eq}} = \\frac{1+2}{6} = \\frac{3}{6} = \\frac{1}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "1/6 + 1/3",
+                "3/6",
+                "1/2"
+              ]
+            }
+          ],
+          "key": "1/2",
+          "accept": "توحيد المقامات والحصول على $1/2$."
+        },
+        {
+          "text_md": "$C_{eq} = 2\\,\\mu F$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(6*uF)+1/(3*uF))",
+              "result": "2*uF"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج $2\\,\\mu F$، ويُقبل $C_1C_2/(C_1+C_2) = 18/9$.",
+          "unit": "uF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "uF"
+      },
+      "confidence": "high",
+      "hints": [
+        "في ربط التوالي تكون السعة المكافئة أصغر من أصغر سعة.",
+        "استخدم مجموع مقلوبات السعات.",
+        "اجمع $1/6 + 1/3$ ثم اقلب الناتج."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "نسيان قلب الناتج وكتابة $C_{eq} = 0.5\\,\\mu F$",
+          "why": "الناتج $1/2$ هو مقلوب السعة المكافئة لا السعة نفسها."
+        },
+        {
+          "step": 1,
+          "error": "جمع السعتين مباشرة $9\\,\\mu F$",
+          "why": "الجمع المباشر قانون التوازي لا التوالي."
+        }
+      ]
+    },
+    "g9phy-c2-capacitors-3": {
+      "steps": [
+        {
+          "text_md": "التوازي: $C_{eq} = C_1 + C_2 = 4 + 6 = 10\\,\\mu F$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*uF+6*uF",
+              "result": "10*uF"
+            }
+          ],
+          "key": "10",
+          "accept": "حساب السعة المكافئة $10\\,\\mu F$ بالجمع.",
+          "unit": "uF"
+        },
+        {
+          "text_md": "$Q_T = C_{eq}\\,\\Delta V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Q = C*V",
+              "units": {
+                "Q": "C",
+                "C": "F",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "Q = C*V",
+          "accept": "كتابة $Q = C\\Delta V$."
+        },
+        {
+          "text_md": "$Q_T = 10\\times10^{-6}\\times10 = 100\\times10^{-6}\\,C = 100\\,\\mu C$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "10*uF*10*V",
+              "result": "100*uC"
+            }
+          ],
+          "key": "100",
+          "accept": "الناتج $100\\,\\mu C$ أو $10^{-4}\\,C$، ويُقبل جمع شحنتي المتسعتين $40 + 60$.",
+          "unit": "uC"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "100",
+        "unit": "uC"
+      },
+      "confidence": "high",
+      "hints": [
+        "في التوازي فرق الجهد نفسه على كل متسعة.",
+        "اجمع السعتين لإيجاد السعة المكافئة.",
+        "اضرب السعة المكافئة في فرق جهد البطارية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "استخدام قانون التوالي للتوازي",
+          "why": "في التوازي تجمع السعات مباشرة فتكون $10\\,\\mu F$ لا $2.4\\,\\mu F$."
+        },
+        {
+          "step": 3,
+          "error": "قسمة السعة على الجهد",
+          "why": "الشحنة حاصل ضرب السعة في الجهد."
+        }
+      ]
+    },
+    "g9phy-c2-capacitors-4": {
+      "steps": [
+        {
+          "text_md": "$PE = \\frac{1}{2} C (\\Delta V)^2$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "PE = C*V**2/2",
+              "units": {
+                "PE": "J",
+                "C": "F",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "PE = C*V**2/2",
+          "accept": "كتابة قانون الطاقة المختزنة، ويُقبل $\\frac{1}{2}Q\\Delta V$ مع حساب $Q$."
+        },
+        {
+          "text_md": "$PE = \\frac{1}{2}\\times10\\times10^{-6}\\times(20)^2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.5*10*10**(-6)*20**2",
+              "result": "0.002"
+            }
+          ],
+          "key": "0.5*10*10**(-6)*20**2",
+          "accept": "تعويض السعة بالفاراد والجهد."
+        },
+        {
+          "text_md": "$PE = \\frac{1}{2}\\times10\\times10^{-6}\\times400 = 2\\times10^{-3}\\,J$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "10*uF*(20*V)**2/2",
+              "result": "0.002*J"
+            }
+          ],
+          "key": "0.002",
+          "accept": "الناتج $2\\times10^{-3}\\,J$ أو $0.002\\,J$.",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.002",
+        "unit": "J"
+      },
+      "confidence": "high",
+      "hints": [
+        "الطاقة المختزنة تعتمد على السعة وفرق الجهد.",
+        "استخدم $PE = \\frac{1}{2}C(\\Delta V)^2$.",
+        "حوّل السعة إلى فاراد وانتبه لتربيع الجهد."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان تربيع فرق الجهد",
+          "why": "يعطي $10^{-4}\\,J$ بدل $2\\times10^{-3}\\,J$."
+        },
+        {
+          "step": 3,
+          "error": "نسيان العامل $\\frac{1}{2}$",
+          "why": "الناتج يتضاعف إلى $4\\times10^{-3}\\,J$."
+        }
+      ]
+    },
+    "g9phy-c3-current-1": {
+      "steps": [
+        {
+          "text_md": "$I = \\frac{Q}{t}$ و $t = 1\\,min = 60\\,s$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1*60*s",
+              "result": "60*s"
+            }
+          ],
+          "key": "I = Q/t",
+          "accept": "كتابة $I = Q/t$ وتحويل الزمن إلى 60 ثانية."
+        },
+        {
+          "text_md": "$I = \\frac{120}{60} = 2\\,A$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "120*C/(60*s)",
+              "result": "2*A"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج 2 A.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "التيار هو كمية الشحنة المارة خلال وحدة الزمن.",
+        "حوّل الدقيقة إلى ثوانٍ.",
+        "اقسم الشحنة على الزمن بالثواني."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "القسمة على 1 دون تحويل الدقيقة",
+          "why": "الزمن يجب أن يكون بالثانية فيصبح الناتج 120 A خطأ."
+        }
+      ]
+    },
+    "g9phy-c3-current-2": {
+      "steps": [
+        {
+          "text_md": "قانون أوم: $I = \\frac{\\Delta V}{R}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "I = V/R",
+              "units": {
+                "I": "A",
+                "V": "V",
+                "R": "ohm"
+              }
+            }
+          ],
+          "key": "I = V/R",
+          "accept": "كتابة قانون أوم بأي صورة."
+        },
+        {
+          "text_md": "$I = \\frac{12}{4} = 3\\,A$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "12*V/(4*ohm)",
+              "result": "3*A"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج 3 A.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "ما القانون الذي يربط الجهد بالتيار والمقاومة؟",
+        "استخدم قانون أوم.",
+        "اقسم فرق الجهد على المقاومة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب الجهد في المقاومة",
+          "why": "من قانون أوم $\\Delta V = IR$ فالتيار يساوي الجهد مقسوماً على المقاومة."
+        }
+      ]
+    },
+    "g9phy-c3-current-3": {
+      "steps": [
+        {
+          "text_md": "التوالي: $R_{eq} = R_1 + R_2 + R_3 = 2 + 4 + 6 = 12\\,\\Omega$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*ohm+4*ohm+6*ohm",
+              "result": "12*ohm"
+            }
+          ],
+          "key": "12",
+          "accept": "حساب المقاومة المكافئة $12\\,\\Omega$.",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$I = \\frac{\\Delta V}{R_{eq}}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "I = V/R",
+              "units": {
+                "I": "A",
+                "V": "V",
+                "R": "ohm"
+              }
+            }
+          ],
+          "key": "I = V/R",
+          "accept": "كتابة قانون أوم."
+        },
+        {
+          "text_md": "$I = \\frac{24}{12} = 2\\,A$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "24*V/(12*ohm)",
+              "result": "2*A"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج 2 A.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "في التوالي يمر التيار نفسه في كل المقاومات.",
+        "اجمع المقاومات لإيجاد المقاومة المكافئة.",
+        "اقسم جهد البطارية على المقاومة المكافئة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "استخدام قانون مقلوبات التوازي",
+          "why": "المقاومات على التوالي تجمع مباشرة."
+        },
+        {
+          "step": 3,
+          "error": "قسمة الجهد على مقاومة واحدة فقط",
+          "why": "التيار في الدائرة يحدده مجموع المقاومات."
+        }
+      ]
+    },
+    "g9phy-c3-current-4": {
+      "steps": [
+        {
+          "text_md": "التوازي: $\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "1/Req = 1/R1 + 1/R2",
+          "accept": "كتابة قانون التوازي بالمقلوبات."
+        },
+        {
+          "text_md": "$\\frac{1}{R_{eq}} = \\frac{1}{6} + \\frac{1}{3}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1/6 + 1/3",
+              "rhs": "1/2"
+            }
+          ],
+          "key": "1/6 + 1/3",
+          "accept": "التعويض الصحيح."
+        },
+        {
+          "text_md": "$\\frac{1}{R_{eq}} = \\frac{1+2}{6} = \\frac{1}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "1/6 + 1/3",
+                "3/6",
+                "1/2"
+              ]
+            }
+          ],
+          "key": "1/2",
+          "accept": "توحيد المقامات والحصول على $1/2$."
+        },
+        {
+          "text_md": "$R_{eq} = 2\\,\\Omega$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(6*ohm)+1/(3*ohm))",
+              "result": "2*ohm"
+            }
+          ],
+          "key": "2",
+          "accept": "الناتج $2\\,\\Omega$، ويُقبل $R_1R_2/(R_1+R_2) = 18/9$.",
+          "unit": "ohm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "ohm"
+      },
+      "confidence": "high",
+      "hints": [
+        "في التوازي تكون المقاومة المكافئة أصغر من أصغر مقاومة.",
+        "استخدم مجموع مقلوبات المقاومات.",
+        "اجمع $1/6 + 1/3$ ثم اقلب الناتج."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "كتابة $0.5\\,\\Omega$ دون قلب",
+          "why": "$1/2$ هو مقلوب المقاومة المكافئة."
+        },
+        {
+          "step": 1,
+          "error": "جمع المقاومتين $9\\,\\Omega$",
+          "why": "الجمع المباشر قانون التوالي."
+        }
+      ]
+    },
+    "g9phy-c3-current-5": {
+      "steps": [
+        {
+          "text_md": "$P = I\\,\\Delta V$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "P = I*V",
+              "units": {
+                "P": "W",
+                "I": "A",
+                "V": "V"
+              }
+            }
+          ],
+          "key": "P = I*V",
+          "accept": "كتابة قانون القدرة."
+        },
+        {
+          "text_md": "$P = 0.5\\times220 = 110\\,W$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.5*A*220*V",
+              "result": "110*W"
+            }
+          ],
+          "key": "110",
+          "accept": "الناتج 110 W.",
+          "unit": "W"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "110",
+        "unit": "W"
+      },
+      "confidence": "high",
+      "hints": [
+        "القدرة الكهربائية تعتمد على التيار وفرق الجهد.",
+        "القدرة = التيار × فرق الجهد.",
+        "اضرب 0.5 في 220."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة الجهد على التيار",
+          "why": "هذا يعطي المقاومة (440 أوم) لا القدرة."
+        }
+      ]
+    },
+    "g9phy-c4-magnetism-1": {
+      "steps": [
+        {
+          "text_md": "$F = B I L \\sin\\theta$ و $\\theta = 90^\\circ$ فإن $\\sin 90^\\circ = 1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "sin(pi/2)",
+              "rhs": "1"
+            }
+          ],
+          "key": "F = B*I*L",
+          "accept": "كتابة القانون مع $\\sin 90^\\circ = 1$."
+        },
+        {
+          "text_md": "$F = 0.5\\times4\\times0.2 = 0.4\\,N$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.5*T*4*A*0.2*m",
+              "result": "0.4*N"
+            }
+          ],
+          "key": "0.4",
+          "accept": "الناتج 0.4 N.",
+          "unit": "N"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "N"
+      },
+      "confidence": "high",
+      "hints": [
+        "القوة على سلك يحمل تياراً في مجال مغناطيسي تعتمد على ثلاثة مقادير.",
+        "استخدم $F = BIL\\sin\\theta$.",
+        "السلك عمودي على المجال فالجيب يساوي 1."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "جمع المقادير بدل ضربها",
+          "why": "القوة حاصل ضرب كثافة الفيض في التيار في الطول."
+        }
+      ]
+    },
+    "g9phy-c4-magnetism-2": {
+      "steps": [
+        {
+          "text_md": "$F = B I L \\sin\\theta$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "F = B*I*L",
+              "units": {
+                "F": "N",
+                "B": "T",
+                "I": "A",
+                "L": "m"
+              }
+            }
+          ],
+          "key": "F = B*I*L*sin(theta)",
+          "accept": "كتابة القانون مع جيب الزاوية."
+        },
+        {
+          "text_md": "$F = 0.2\\times5\\times0.5\\times\\sin 30^\\circ$ و $\\sin30^\\circ = 0.5$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "sin(pi/6)",
+              "rhs": "1/2"
+            }
+          ],
+          "key": "0.2*5*0.5*sin(pi/6)",
+          "accept": "التعويض الصحيح مع $\\sin 30^\\circ = 0.5$."
+        },
+        {
+          "text_md": "$F = 0.5\\times0.5 = 0.25\\,N$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.2*T*5*A*0.5*m*sin(pi/6)",
+              "result": "0.25*N"
+            }
+          ],
+          "key": "0.25",
+          "accept": "الناتج 0.25 N.",
+          "unit": "N"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.25",
+        "unit": "N"
+      },
+      "confidence": "high",
+      "hints": [
+        "الزاوية بين السلك والمجال ليست قائمة.",
+        "القوة تتناسب مع جيب الزاوية بين السلك والمجال.",
+        "احسب $BIL$ ثم اضربه في $\\sin 30^\\circ$."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "استخدام $\\cos 30^\\circ$",
+          "why": "القانون يستخدم جيب الزاوية بين السلك والمجال فيعطي 0.433 خطأ."
+        },
+        {
+          "step": 3,
+          "error": "إهمال الزاوية وكتابة 0.5 N",
+          "why": "السلك ليس عمودياً على المجال."
+        }
+      ]
+    },
+    "g9phy-c4-magnetism-3": {
+      "steps": [
+        {
+          "text_md": "$F = B I L$ (عمودي) ومنه $I = \\frac{F}{B L}$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "I = F/(B*L)",
+              "units": {
+                "I": "A",
+                "F": "N",
+                "B": "T",
+                "L": "m"
+              }
+            }
+          ],
+          "key": "I = F/(B*L)",
+          "accept": "كتابة القانون وجعل التيار موضوعاً."
+        },
+        {
+          "text_md": "$I = \\frac{0.6}{0.3\\times0.4} = \\frac{0.6}{0.12} = 5\\,A$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.6*N/(0.3*T*0.4*m)",
+              "result": "5*A"
+            }
+          ],
+          "key": "5",
+          "accept": "الناتج 5 A.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "القانون نفسه للقوة على سلك، لكن المجهول هنا التيار.",
+        "من $F = BIL$ اجعل $I$ موضوع القانون.",
+        "اقسم القوة على حاصل ضرب $B$ في $L$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب $0.6\\times0.3\\times0.4$",
+          "why": "التيار يُحسب بقسمة القوة على $BL$ لا بضربها."
+        },
+        {
+          "step": 2,
+          "error": "قسمة 0.6 على 0.3 ثم ضرب 0.4",
+          "why": "يجب القسمة على حاصل الضرب 0.12 كاملاً."
+        }
+      ]
+    },
+    "g9phy-c4-magnetism-4": {
+      "steps": [
+        {
+          "text_md": "$F = q v B \\sin\\theta$ و $\\sin 90^\\circ = 1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "F = q*v*B",
+              "units": {
+                "F": "N",
+                "q": "C",
+                "v": "m/s",
+                "B": "T"
+              }
+            }
+          ],
+          "key": "F = q*v*B",
+          "accept": "كتابة القانون."
+        },
+        {
+          "text_md": "$F = 2\\times10^{-6}\\times3\\times10^{5}\\times0.4$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2*10**(-6)*3*10**5*0.4",
+              "result": "0.24"
+            }
+          ],
+          "key": "2*10**(-6)*3*10**5*0.4",
+          "accept": "تعويض الشحنة بالكولوم."
+        },
+        {
+          "text_md": "$F = 0.6\\times0.4 = 0.24\\,N$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*uC*3*10**5*m/s*0.4*T",
+              "result": "0.24*N"
+            }
+          ],
+          "key": "0.24",
+          "accept": "الناتج 0.24 N.",
+          "unit": "N"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.24",
+        "unit": "N"
+      },
+      "confidence": "high",
+      "hints": [
+        "القوة المغناطيسية على شحنة متحركة تعتمد على الشحنة والسرعة والمجال.",
+        "استخدم $F = qvB\\sin\\theta$.",
+        "حوّل $2\\,\\mu C$ إلى كولوم ثم اضرب المقادير الثلاثة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "عدم تحويل المايكروكولوم",
+          "why": "يعطي ناتجاً أكبر بمليون مرة."
+        },
+        {
+          "step": 3,
+          "error": "خطأ في جمع الأسس $-6 + 5$",
+          "why": "الأس الصحيح $-1$ فيكون $2\\times3\\times10^{-1} = 0.6$."
+        }
+      ]
+    },
+    "g9phy-c5-induction-1": {
+      "steps": [
+        {
+          "text_md": "$\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "Vs/Vp = Ns/Np",
+          "accept": "كتابة نسبة المحولة."
+        },
+        {
+          "text_md": "$V_s = 220\\times\\frac{50}{1000} = 11\\,V$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "220*V*50/1000",
+              "result": "11*V"
+            }
+          ],
+          "key": "11",
+          "accept": "الناتج 11 V.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "11",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "في المحولة المثالية نسبة الجهدين تساوي نسبة عددي اللفات.",
+        "اكتب $V_s/V_p = N_s/N_p$.",
+        "اضرب 220 في $50/1000$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قلب النسبة فيكون الناتج 4400 V",
+          "why": "المحولة خافضة لأن لفات الثانوي أقل فالجهد يقل."
+        }
+      ]
+    },
+    "g9phy-c5-induction-2": {
+      "steps": [
+        {
+          "text_md": "$\\frac{V_p}{V_s} = \\frac{N_p}{N_s}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "Vp/Vs = Np/Ns",
+          "accept": "كتابة نسبة المحولة."
+        },
+        {
+          "text_md": "$N_p = 40\\times\\frac{240}{12} = 40\\times20 = 800$ لفة",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "40*240/12",
+                "40*20",
+                "800"
+              ]
+            }
+          ],
+          "key": "800",
+          "accept": "الناتج 800 لفة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "800"
+      },
+      "confidence": "high",
+      "hints": [
+        "المحولة خافضة فعدد لفات الابتدائي أكبر.",
+        "نسبة الجهدين تساوي نسبة عددي اللفات.",
+        "احسب $240/12$ ثم اضربه في 40."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قلب النسبة فيكون الناتج 2 لفة",
+          "why": "المحولة الخافضة ملفها الابتدائي أكثر لفات من الثانوي."
+        }
+      ]
+    },
+    "g9phy-c5-induction-3": {
+      "steps": [
+        {
+          "text_md": "المحولة مثالية: $V_p I_p = V_s I_s$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "Vp*Ip = Vs*Is",
+              "units": {
+                "Vp": "V",
+                "Ip": "A",
+                "Vs": "V",
+                "Is": "A"
+              }
+            }
+          ],
+          "key": "Vp*Ip = Vs*Is",
+          "accept": "كتابة تساوي القدرتين أو $I_p/I_s = V_s/V_p$."
+        },
+        {
+          "text_md": "$I_p = \\frac{11\\times10}{220} = \\frac{110}{220} = 0.5\\,A$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "11*V*10*A/(220*V)",
+              "result": "0.5*A"
+            }
+          ],
+          "key": "0.5",
+          "accept": "الناتج 0.5 A.",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.5",
+        "unit": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "المحولة المثالية لا تفقد طاقة.",
+        "القدرة في الابتدائي تساوي القدرة في الثانوي.",
+        "من $V_pI_p = V_sI_s$ اجعل $I_p$ موضوع القانون."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة 200 A",
+          "why": "التيار يتناسب عكسياً مع الجهد فالملف ذو الجهد الأعلى تياره أقل."
+        }
+      ]
+    },
+    "g9phy-c5-induction-4": {
+      "steps": [
+        {
+          "text_md": "قانون فاراداي: $\\varepsilon = N\\frac{\\Delta\\Phi}{\\Delta t}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "E = N*Phi/t",
+              "units": {
+                "E": "V",
+                "N": "1",
+                "Phi": "Wb",
+                "t": "s"
+              }
+            }
+          ],
+          "key": "emf = N*dPhi/dt",
+          "accept": "كتابة قانون فاراداي (الإشارة السالبة مقبولة)."
+        },
+        {
+          "text_md": "$\\varepsilon = 100\\times\\frac{0.02}{0.1}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "100*0.02/0.1",
+              "result": "20"
+            }
+          ],
+          "key": "100*0.02/0.1",
+          "accept": "التعويض الصحيح."
+        },
+        {
+          "text_md": "$\\varepsilon = 100\\times0.2 = 20\\,V$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*0.02*Wb/(0.1*s)",
+              "result": "20*V"
+            }
+          ],
+          "key": "20",
+          "accept": "الناتج 20 V.",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "20",
+        "unit": "V"
+      },
+      "confidence": "high",
+      "hints": [
+        "القوة الدافعة المحتثة تعتمد على سرعة تغير الفيض وعدد اللفات.",
+        "استخدم قانون فاراداي.",
+        "احسب $\\Delta\\Phi/\\Delta t$ ثم اضربه في عدد اللفات."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "نسيان الضرب في عدد اللفات",
+          "why": "يعطي 0.2 V وهو قيمة اللفة الواحدة فقط."
+        }
+      ]
+    },
+    "g9phy-c6-waves-1": {
+      "steps": [
+        {
+          "text_md": "$v = f\\lambda$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "v = f*lam",
+              "units": {
+                "v": "m/s",
+                "f": "Hz",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "v = f*lambda",
+          "accept": "كتابة $v = f\\lambda$."
+        },
+        {
+          "text_md": "$v = 500\\times0.68 = 340\\,m/s$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "500*Hz*0.68*m",
+              "result": "340*m/s"
+            }
+          ],
+          "key": "340",
+          "accept": "الناتج 340 m/s.",
+          "unit": "m/s"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "340",
+        "unit": "m/s"
+      },
+      "confidence": "high",
+      "hints": [
+        "سرعة الموجة تربط ترددها بطولها الموجي.",
+        "السرعة = التردد × الطول الموجي.",
+        "اضرب 500 في 0.68."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة التردد على الطول الموجي",
+          "why": "العلاقة ضرب لا قسمة."
+        }
+      ]
+    },
+    "g9phy-c6-waves-2": {
+      "steps": [
+        {
+          "text_md": "الصوت يقطع المسافة ذهاباً وإياباً: $2d = v\\,t$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "2*d = v*t",
+          "accept": "إدراك أن الصوت يقطع ضعف البعد."
+        },
+        {
+          "text_md": "$d = \\frac{v\\,t}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "d = v*t/2",
+              "units": {
+                "d": "m",
+                "v": "m/s",
+                "t": "s"
+              }
+            }
+          ],
+          "key": "d = v*t/2",
+          "accept": "كتابة $d = vt/2$."
+        },
+        {
+          "text_md": "$d = \\frac{340\\times2}{2} = 340\\,m$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "340*m/s*2*s/2",
+              "result": "340*m"
+            }
+          ],
+          "key": "340",
+          "accept": "الناتج 340 m، ويُقبل حساب الزمن ذهاباً 1 s ثم $d = 340\\times1$.",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "340",
+        "unit": "m"
+      },
+      "confidence": "high",
+      "hints": [
+        "الصدى صوت ينعكس ويعود إلى الشخص.",
+        "زمن الصدى يشمل الذهاب والعودة.",
+        "المسافة الكلية $v\\times t$ والبعد عن الجدار نصفها."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة 680 m",
+          "why": "هذه المسافة الكلية ذهاباً وإياباً وليست البعد عن الجدار."
+        }
+      ]
+    },
+    "g9phy-c6-waves-3": {
+      "steps": [
+        {
+          "text_md": "$T = \\frac{1}{f}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "T = 1/f",
+              "units": {
+                "T": "s",
+                "f": "Hz"
+              }
+            }
+          ],
+          "key": "T = 1/f",
+          "accept": "كتابة $T = 1/f$."
+        },
+        {
+          "text_md": "$T = \\frac{1}{50} = 0.02\\,s$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(50*Hz)",
+              "result": "0.02*s"
+            }
+          ],
+          "key": "0.02",
+          "accept": "الناتج 0.02 s.",
+          "unit": "s"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.02",
+        "unit": "s"
+      },
+      "confidence": "high",
+      "hints": [
+        "الزمن الدوري والتردد مقداران متعاكسان.",
+        "الزمن الدوري مقلوب التردد.",
+        "اقسم 1 على 50."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة 50 s أو 0.5 s",
+          "why": "الزمن الدوري مقلوب التردد: $1/50 = 0.02$."
+        }
+      ]
+    },
+    "g9phy-c6-waves-4": {
+      "steps": [
+        {
+          "text_md": "$v = f\\lambda \\Rightarrow \\lambda = \\frac{v}{f}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "lam = v/f",
+              "units": {
+                "v": "m/s",
+                "f": "Hz",
+                "lam": "m"
+              }
+            }
+          ],
+          "key": "lambda = v/f",
+          "accept": "كتابة القانون وجعل الطول الموجي موضوعاً."
+        },
+        {
+          "text_md": "$\\lambda = \\frac{1500}{3000} = 0.5\\,m$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1500*m/s/(3000*Hz)",
+              "result": "0.5*m"
+            }
+          ],
+          "key": "0.5",
+          "accept": "الناتج 0.5 m.",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.5",
+        "unit": "m"
+      },
+      "confidence": "high",
+      "hints": [
+        "الطول الموجي يرتبط بالسرعة والتردد.",
+        "من $v = f\\lambda$ اجعل $\\lambda$ موضوع القانون.",
+        "اقسم السرعة على التردد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة التردد على السرعة فيكون 2 m",
+          "why": "الطول الموجي = السرعة ÷ التردد."
+        }
+      ]
+    },
+    "g9phy-c7-reflection-1": {
+      "steps": [
+        {
+          "text_md": "زاوية السقوط تقاس مع العمود المقام: $\\theta_i = 90^\\circ - 30^\\circ = 60^\\circ$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "90 - 30",
+              "rhs": "60"
+            }
+          ],
+          "key": "60",
+          "accept": "حساب زاوية السقوط 60 درجة من العمود المقام."
+        },
+        {
+          "text_md": "قانون الانعكاس: $\\theta_r = \\theta_i = 60^\\circ$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "60",
+              "rhs": "60"
+            }
+          ],
+          "key": "60",
+          "accept": "زاوية الانعكاس 60 درجة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "60"
+      },
+      "confidence": "high",
+      "hints": [
+        "زوايا السقوط والانعكاس تقاس من العمود المقام لا من سطح المرآة.",
+        "احسب زاوية السقوط أولاً بطرح 30 من 90.",
+        "طبق قانون الانعكاس: زاوية الانعكاس تساوي زاوية السقوط."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 30 درجة مباشرة",
+          "why": "الزاوية 30 مقيسة مع السطح لا مع العمود المقام."
+        }
+      ]
+    },
+    "g9phy-c7-reflection-2": {
+      "steps": [
+        {
+          "text_md": "$f = \\frac{R}{2}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "f = R/2",
+              "units": {
+                "f": "cm",
+                "R": "cm"
+              }
+            }
+          ],
+          "key": "f = R/2",
+          "accept": "كتابة $f = R/2$."
+        },
+        {
+          "text_md": "$f = \\frac{40}{2} = 20\\,cm$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "40*cm/2",
+              "result": "20*cm"
+            }
+          ],
+          "key": "20",
+          "accept": "الناتج 20 cm.",
+          "unit": "cm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "20",
+        "unit": "cm"
+      },
+      "confidence": "high",
+      "hints": [
+        "البؤرة تقع بين المرآة ومركز التكور.",
+        "البعد البؤري نصف نصف قطر التكور.",
+        "اقسم 40 على 2."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة 80 cm",
+          "why": "البعد البؤري نصف نصف القطر لا ضعفه."
+        }
+      ]
+    },
+    "g9phy-c7-reflection-3": {
+      "steps": [
+        {
+          "text_md": "قانون المرايا: $\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "1/f = 1/u + 1/v",
+          "accept": "كتابة قانون المرايا (يُقبل بأي رموز للبعدين)."
+        },
+        {
+          "text_md": "$\\frac{1}{10} = \\frac{1}{30} + \\frac{1}{v}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "1/10 = 1/30 + 1/v",
+              "var": "v",
+              "solutions": [
+                "15"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "1/10 = 1/30 + 1/v",
+          "accept": "التعويض الصحيح."
+        },
+        {
+          "text_md": "$\\frac{1}{v} = \\frac{1}{10} - \\frac{1}{30} = \\frac{3-1}{30} = \\frac{2}{30}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "1/10 - 1/30",
+                "2/30"
+              ]
+            }
+          ],
+          "key": "2/30",
+          "accept": "الحصول على $1/v = 2/30 = 1/15$."
+        },
+        {
+          "text_md": "$v = 15\\,cm$ (صورة حقيقية)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(10*cm)-1/(30*cm))",
+              "result": "15*cm"
+            }
+          ],
+          "key": "15",
+          "accept": "الناتج 15 cm.",
+          "unit": "cm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "15",
+        "unit": "cm"
+      },
+      "confidence": "high",
+      "hints": [
+        "استخدم القانون الذي يربط بعد الجسم وبعد الصورة بالبعد البؤري.",
+        "$\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}$ ثم اعزل $\\frac{1}{v}$.",
+        "احسب $\\frac{1}{10} - \\frac{1}{30}$ ثم اقلب الناتج."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "جمع المقلوبين بدل طرحهما",
+          "why": "$1/v = 1/f - 1/u$ فيكون الناتج 7.5 cm خطأ."
+        },
+        {
+          "step": 4,
+          "error": "نسيان القلب وكتابة 2/30 أو 0.067",
+          "why": "هذا مقلوب بعد الصورة لا البعد نفسه."
+        }
+      ]
+    },
+    "g9phy-c7-reflection-4": {
+      "steps": [
+        {
+          "text_md": "$M = \\frac{v}{u}$ (مقداراً)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "M = v/u",
+          "accept": "كتابة قانون التكبير بالأبعاد أو بالأطوال."
+        },
+        {
+          "text_md": "$M = \\frac{60}{20} = 3$ (الصورة مكبرة ومقلوبة)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "60/20",
+              "rhs": "3"
+            }
+          ],
+          "key": "3",
+          "accept": "الناتج 3، ويُقبل $-3$ مع اصطلاح الإشارة للصورة المقلوبة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3"
+      },
+      "confidence": "high",
+      "hints": [
+        "التكبير يقارن حجم الصورة بحجم الجسم.",
+        "التكبير يساوي نسبة بعد الصورة إلى بعد الجسم.",
+        "اقسم 60 على 20."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قسمة 20 على 60",
+          "why": "التكبير بعد الصورة ÷ بعد الجسم فيكون 3 لا 1/3."
+        }
+      ]
+    },
+    "g9phy-c8-refraction-1": {
+      "steps": [
+        {
+          "text_md": "$n = \\frac{c}{v}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "n = c/v",
+              "units": {
+                "n": "1",
+                "c": "m/s",
+                "v": "m/s"
+              }
+            }
+          ],
+          "key": "n = c/v",
+          "accept": "كتابة $n = c/v$."
+        },
+        {
+          "text_md": "$n = \\frac{3\\times10^{8}}{2\\times10^{8}} = 1.5$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "3*10**8/(2*10**8)",
+              "rhs": "3/2"
+            }
+          ],
+          "key": "1.5",
+          "accept": "الناتج 1.5 بلا وحدة."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.5"
+      },
+      "confidence": "high",
+      "hints": [
+        "معامل الانكسار يقارن سرعة الضوء في الفراغ بسرعته في الوسط.",
+        "$n$ = سرعة الضوء في الفراغ ÷ سرعته في الوسط.",
+        "اقسم $3\\times10^8$ على $2\\times10^8$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قلب النسبة فيكون 0.67",
+          "why": "معامل الانكسار لأي وسط أكبر من 1."
+        },
+        {
+          "step": 2,
+          "error": "كتابة وحدة m/s للناتج",
+          "why": "معامل الانكسار نسبة بلا وحدة."
+        }
+      ]
+    },
+    "g9phy-c8-refraction-2": {
+      "steps": [
+        {
+          "text_md": "قانون سنل: $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "n1*sin(theta1) = n2*sin(theta2)",
+          "accept": "كتابة قانون سنل."
+        },
+        {
+          "text_md": "$1\\times\\sin60^\\circ = n\\times\\sin30^\\circ$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "sin(pi/3) = n*sin(pi/6)",
+              "var": "n",
+              "solutions": [
+                "sqrt(3)"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "sin(pi/3) = n*sin(pi/6)",
+          "accept": "التعويض الصحيح."
+        },
+        {
+          "text_md": "$n = \\frac{\\sin60^\\circ}{\\sin30^\\circ} = \\frac{0.866}{0.5} \\approx 1.73$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "sin(pi/3)/sin(pi/6)",
+              "result": "1.73"
+            }
+          ],
+          "key": "1.73",
+          "accept": "الناتج 1.73 أو $\\sqrt{3}$."
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.73"
+      },
+      "confidence": "high",
+      "hints": [
+        "استخدم القانون الذي يربط زاويتي السقوط والانكسار بمعاملي الانكسار.",
+        "قانون سنل: $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$.",
+        "اقسم $\\sin 60^\\circ$ على $\\sin 30^\\circ$."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قسمة الزاويتين مباشرة $60/30 = 2$",
+          "why": "القانون يستخدم جيوب الزوايا لا الزوايا نفسها."
+        },
+        {
+          "step": 3,
+          "error": "قلب النسبة فيكون 0.577",
+          "why": "الضوء ينكسر مقترباً من العمود فمعامل الوسط أكبر من 1."
+        }
+      ]
+    },
+    "g9phy-c8-refraction-3": {
+      "steps": [
+        {
+          "text_md": "$n = \\frac{c}{v} \\Rightarrow v = \\frac{c}{n}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "dimensions",
+              "formula": "v = c/n",
+              "units": {
+                "n": "1",
+                "c": "m/s",
+                "v": "m/s"
+              }
+            }
+          ],
+          "key": "v = c/n",
+          "accept": "كتابة القانون وجعل السرعة موضوعاً."
+        },
+        {
+          "text_md": "$v = \\frac{3\\times10^{8}}{1.5} = 2\\times10^{8}\\,m/s$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/1.5",
+              "result": "2*10**8*m/s"
+            }
+          ],
+          "key": "2*10**8",
+          "accept": "الناتج $2\\times10^8\\,m/s$.",
+          "unit": "m/s"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2*10**8",
+        "unit": "m/s"
+      },
+      "confidence": "high",
+      "hints": [
+        "سرعة الضوء في الوسط أقل من سرعته في الفراغ.",
+        "من $n = c/v$ اجعل $v$ موضوع القانون.",
+        "اقسم $3\\times10^8$ على 1.5."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب $c$ في 1.5",
+          "why": "السرعة في الزجاج لا يمكن أن تزيد على سرعة الضوء في الفراغ."
+        }
+      ]
+    },
+    "g9phy-c8-refraction-4": {
+      "steps": [
+        {
+          "text_md": "قانون العدسات: $\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "1/f = 1/u + 1/v",
+          "accept": "كتابة قانون العدسات."
+        },
+        {
+          "text_md": "$\\frac{1}{20} = \\frac{1}{30} + \\frac{1}{v}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "1/20 = 1/30 + 1/v",
+              "var": "v",
+              "solutions": [
+                "60"
+              ],
+              "domain": "real"
+            }
+          ],
+          "key": "1/20 = 1/30 + 1/v",
+          "accept": "التعويض الصحيح."
+        },
+        {
+          "text_md": "$\\frac{1}{v} = \\frac{1}{20} - \\frac{1}{30} = \\frac{3-2}{60} = \\frac{1}{60}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "1/20 - 1/30",
+                "1/60"
+              ]
+            }
+          ],
+          "key": "1/60",
+          "accept": "الحصول على $1/v = 1/60$."
+        },
+        {
+          "text_md": "$v = 60\\,cm$ (صورة حقيقية)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(20*cm)-1/(30*cm))",
+              "result": "60*cm"
+            }
+          ],
+          "key": "60",
+          "accept": "الناتج 60 cm.",
+          "unit": "cm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "60",
+        "unit": "cm"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجسم بين البؤرة وضعف البعد البؤري.",
+        "استخدم قانون العدسات واعزل $\\frac{1}{v}$.",
+        "احسب $\\frac{1}{20} - \\frac{1}{30}$ بمقام 60 ثم اقلب."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "جمع المقلوبين",
+          "why": "يعطي 12 cm خطأ لأن $1/v = 1/f - 1/u$."
+        },
+        {
+          "step": 4,
+          "error": "كتابة 1/60 cm",
+          "why": "هذا مقلوب بعد الصورة."
+        }
+      ]
+    },
+    "g9phy-c8-refraction-5": {
+      "steps": [
+        {
+          "text_md": "$\\frac{h'}{h} = \\frac{v}{u}$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "h2/h1 = v/u",
+          "accept": "كتابة نسبة التكبير بالأطوال والأبعاد."
+        },
+        {
+          "text_md": "$M = \\frac{60}{30} = 2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "60/30",
+              "rhs": "2"
+            }
+          ],
+          "key": "2",
+          "accept": "حساب التكبير 2."
+        },
+        {
+          "text_md": "$h' = M\\times h = 2\\times4 = 8\\,cm$ (مقلوبة)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*cm*60/30",
+              "result": "8*cm"
+            }
+          ],
+          "key": "8",
+          "accept": "الناتج 8 cm، ويُقبل $-8\\,cm$ مع اصطلاح الإشارة للصورة المقلوبة.",
+          "unit": "cm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "8",
+        "unit": "cm"
+      },
+      "confidence": "high",
+      "hints": [
+        "قارن طول الصورة بطول الجسم عن طريق التكبير.",
+        "التكبير = بعد الصورة ÷ بعد الجسم = طول الصورة ÷ طول الجسم.",
+        "احسب $60/30$ ثم اضربه في طول الجسم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قسمة طول الجسم على التكبير فيكون 2 cm",
+          "why": "الصورة أبعد من الجسم فهي مكبرة."
+        },
+        {
+          "step": 2,
+          "error": "قلب النسبة $30/60$",
+          "why": "التكبير بعد الصورة على بعد الجسم."
+        }
+      ]
+    }
+  }
+}

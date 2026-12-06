@@ -1,0 +1,594 @@
+{
+ "schema": "wizary.pipeline.solutions/1",
+ "solver": "B",
+ "model": "claude-sonnet-5-5",
+ "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+ "paper_id": "practice-g6-islamic",
+ "created_at": "2026-12-06",
+ "solutions": {
+  "g6isl-c1-quran-1": {
+   "steps": [
+    {
+     "text_md": "السورة تتحدث عن وحدانية الله تعالى وأنه لا شبيه له ولا ولد ولا والد.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c1-quran-2": {
+   "steps": [
+    {
+     "text_md": "الصمد هو الله الذي يلجأ إليه الناس في كل حاجاتهم، وهو غني عنهم.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الذي يقصده الخلق في حاجاتهم وهو لا يحتاج إلى أحد",
+    "alternates": [
+     "السيد الذي يُقصد في الحوائج",
+     "الذي لا يحتاج إلى أحد"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c1-quran-3": {
+   "steps": [
+    {
+     "text_md": "الكوثر هو الخير الكثير الذي أعطاه الله لنبيه صلى الله عليه وآله وسلم.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c1-quran-4": {
+   "steps": [
+    {
+     "text_md": "من صفات الناجين: الإيمان بالله، والعمل الصالح. وأيضا التواصي بالحق والتواصي بالصبر.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الإيمان؛ العمل الصالح",
+    "alternates": [
+     "التواصي بالحق؛ التواصي بالصبر",
+     "الإيمان؛ التواصي بالحق"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c1-quran-5": {
+   "steps": [
+    {
+     "text_md": "السورة تحكي أن أبرهة جاء بجيشه ومعه الفيل ليهدم الكعبة، فأهلكه الله.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c1-quran-6": {
+   "steps": [
+    {
+     "text_md": "وصفت السورة المكذب بالدين بأنه يقسو على اليتيم، ولا يحث على إطعام المسكين.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "يعامل اليتيم بقسوة ويبعده بعنف؛ لا يشجع على إطعام المسكين",
+    "alternates": [
+     "يقهر اليتيم؛ لا يطعم المسكين ولا يحث على إطعامه"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-1": {
+   "steps": [
+    {
+     "text_md": "أركان الإيمان ستة: الإيمان بالله، والإيمان بالملائكة، والإيمان بالكتب السماوية، والإيمان بالرسل، والإيمان باليوم الآخر، والإيمان بالقدر خيره وشره.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-2": {
+   "steps": [
+    {
+     "text_md": "الإيمان بأن الله واحد لا شريك له اسمه التوحيد.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "التوحيد",
+    "alternates": [
+     "توحيد الله",
+     "الوحدانية"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-3": {
+   "steps": [
+    {
+     "text_md": "أنزل الله التوراة على موسى. الإنجيل لعيسى والزبور لداود والقرآن لمحمد.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-4": {
+   "steps": [
+    {
+     "text_md": "جبريل هو الملك الذي ينزل بالوحي من الله إلى الأنبياء.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "جبريل عليه السلام",
+    "alternates": [
+     "جبريل",
+     "الروح الأمين"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-5": {
+   "steps": [
+    {
+     "text_md": "الله يعلم كل ما نفعله ونقوله ونخفيه، ولا يغيب عن علمه شيء أبداً.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "لأن الله عليم بكل شيء، يعلم السر والعلن، وهو رقيب علينا",
+    "alternates": [
+     "لأنه سبحانه عالم بكل شيء ومطّلع على أعمالنا"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c2-aqeedah-6": {
+   "steps": [
+    {
+     "text_md": "محمد صلى الله عليه وآله وسلم خاتم الأنبياء والمرسلين، ولا نبي بعده.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-1": {
+   "steps": [
+    {
+     "text_md": "صلاة المغرب ثلاث ركعات.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-2": {
+   "steps": [
+    {
+     "text_md": "يصلي المسلمون الجمعة جماعة في وقت الظهر، وتسبقها خطبة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "صلاة الجمعة",
+    "alternates": [
+     "الجمعة"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-3": {
+   "steps": [
+    {
+     "text_md": "الصيام الواجب في شهر رمضان المبارك.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-4": {
+   "steps": [
+    {
+     "text_md": "يتجه المسلم في صلاته نحو الكعبة المشرفة في مكة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "القبلة (الكعبة المشرفة في مكة المكرمة)",
+    "alternates": [
+     "الكعبة",
+     "الكعبة المشرفة",
+     "جهة القبلة"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-5": {
+   "steps": [
+    {
+     "text_md": "الزكاة فرض من الله، نعطيها للفقراء والمحتاجين، وهي تطهر مالنا ونفوسنا من البخل.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "طاعة لله تعالى ومساعدة للفقراء وتطهير للمال والنفس",
+    "alternates": [
+     "لأنها فرض من الله وفيها عون للفقراء"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c3-ibadat-6": {
+   "steps": [
+    {
+     "text_md": "الحج فرض مرة واحدة في العمر على من استطاع إليه سبيلا.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-1": {
+   "steps": [
+    {
+     "text_md": "وُلد النبي صلى الله عليه وآله وسلم في مكة المكرمة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-2": {
+   "steps": [
+    {
+     "text_md": "أبوه عبد الله بن عبد المطلب، وقد مات قبل ولادة النبي.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "عبد الله بن عبد المطلب",
+    "alternates": [
+     "عبد الله"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-3": {
+   "steps": [
+    {
+     "text_md": "كان النبي يتعبد في غار حراء، ونزل عليه الوحي فيه أول مرة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-4": {
+   "steps": [
+    {
+     "text_md": "لقبه أهل مكة الصادق الأمين لأنه كان لا يكذب ويحفظ الأمانات.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الصادق الأمين",
+    "alternates": [
+     "الأمين",
+     "الصادق"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-5": {
+   "steps": [
+    {
+     "text_md": "هاجر النبي من مكة إلى يثرب، وسميت بعدها المدينة المنورة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "A"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c4-seerah-6": {
+   "steps": [
+    {
+     "text_md": "أول عمل للنبي في المدينة هو بناء المسجد، ثم آخى بين المهاجرين والأنصار.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "بناء المسجد (المسجد النبوي)",
+    "alternates": [
+     "بناء مسجد قباء",
+     "بناء المسجد النبوي"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c5-akhlaq-1": {
+   "steps": [
+    {
+     "text_md": "قول الحق ومطابقة الكلام للواقع هو الصدق.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "D"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c5-akhlaq-2": {
+   "steps": [
+    {
+     "text_md": "حفظ ما يعطى لنا وإرجاعه إلى أصحابه هو الأمانة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "الأمانة",
+    "alternates": [
+     "أداء الأمانة"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c5-akhlaq-3": {
+   "steps": [
+    {
+     "text_md": "برّ الوالدين أن نطيعهما في الخير وندعو لهما. الخيارات الأخرى إساءة لهما.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "B"
+   },
+   "confidence": "high"
+  },
+  "g6isl-c5-akhlaq-4": {
+   "steps": [
+    {
+     "text_md": "يقول المسلم بسم الله قبل الطعام.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "text",
+    "value": "بسم الله",
+    "alternates": [
+     "بسم الله الرحمن الرحيم"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g6isl-c5-akhlaq-5": {
+   "steps": [
+    {
+     "text_md": "إماطة الأذى عن الطريق من الإيمان، فيرفع الحجر ويبعده حتى لا يتأذى المارة.",
+     "marks": 2,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "choice",
+    "value": "C"
+   },
+   "confidence": "high"
+  }
+ },
+ "post_edits": [
+  {
+   "question": "g6isl-c2-aqeedah-1",
+   "step": 1,
+   "why": "reworded after solving: the step restated verse words by hand (the Quran check flags any 5-word run of a verse); verses only come from their reference (content/quran)"
+  },
+  {
+   "question": "g6isl-c2-aqeedah-5",
+   "step": 1,
+   "why": "reworded after solving: the step restated verse words by hand (the Quran check flags any 5-word run of a verse); verses only come from their reference (content/quran)"
+  }
+ ]
+}

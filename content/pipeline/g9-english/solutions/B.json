@@ -1,0 +1,619 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g9-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9en-c1-tenses-1": {
+      "steps": [
+        {
+          "text_md": "Since 2020 needs the present perfect: has lived.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-tenses-2": {
+      "steps": [
+        {
+          "text_md": "A longer action in progress interrupted by another: past continuous, was doing.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-tenses-3": {
+      "steps": [
+        {
+          "text_md": "Yesterday needs the past simple; buy is irregular: bought.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "bought"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-tenses-4": {
+      "steps": [
+        {
+          "text_md": "Since last summer needs the present perfect negative: have not seen.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "have not seen",
+        "alternates": [
+          "haven't seen"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-passive-1": {
+      "steps": [
+        {
+          "text_md": "Past passive with a past date: was built.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-passive-2": {
+      "steps": [
+        {
+          "text_md": "Present simple passive for a general fact: is served.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-passive-3": {
+      "steps": [
+        {
+          "text_md": "Past simple passive: object + was/were + past participle + by agent.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "The windows were cleaned by Ali.",
+        "alternates": [
+          "The windows were cleaned by Ali"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-passive-4": {
+      "steps": [
+        {
+          "text_md": "Present simple passive: are grown, agent by farmers.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Many dates are grown in Iraq by farmers.",
+        "alternates": [
+          "Many dates are grown by farmers in Iraq."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-conditionals-1": {
+      "steps": [
+        {
+          "text_md": "First conditional: if + present simple, will + verb.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-conditionals-2": {
+      "steps": [
+        {
+          "text_md": "Second conditional: if + past (were for all persons), would + verb.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-conditionals-3": {
+      "steps": [
+        {
+          "text_md": "Zero conditional (general truth): if + present simple, so heat.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "heat"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-conditionals-4": {
+      "steps": [
+        {
+          "text_md": "Second conditional: if + past simple, so had.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "had"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reported-1": {
+      "steps": [
+        {
+          "text_md": "Present continuous backshifts to past continuous: was watching.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reported-2": {
+      "steps": [
+        {
+          "text_md": "A reported command uses told + object + to-infinitive: to open.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reported-3": {
+      "steps": [
+        {
+          "text_md": "I becomes she; can backshifts to could.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Zainab said that she could swim.",
+        "alternates": [
+          "Zainab said that she could swim"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reported-4": {
+      "steps": [
+        {
+          "text_md": "Wh-question reported: asked + wh-word + statement order, you becomes I, are going becomes was going.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "My father asked me where I was going.",
+        "alternates": [
+          "My father asked me where I was going"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-relative-1": {
+      "steps": [
+        {
+          "text_md": "Whose shows possession (the man's car).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-relative-2": {
+      "steps": [
+        {
+          "text_md": "Where is used for a place (village).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-relative-3": {
+      "steps": [
+        {
+          "text_md": "Who refers to a person as subject.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "who",
+        "alternates": [
+          "that"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-relative-4": {
+      "steps": [
+        {
+          "text_md": "Which replaces It (the book) and joins the sentences.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I read a book which was very interesting.",
+        "alternates": [
+          "I read a book, which was very interesting."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-vocab-1": {
+      "steps": [
+        {
+          "text_md": "Ancient means very old; the opposite is modern.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-vocab-2": {
+      "steps": [
+        {
+          "text_md": "A dictionary gives word meanings.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-vocab-3": {
+      "steps": [
+        {
+          "text_md": "Correct spelling: receive (i before e except after c).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-vocab-4": {
+      "steps": [
+        {
+          "text_md": "Correct spelling ends -ful, one l.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "beautiful"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-functions-1": {
+      "steps": [
+        {
+          "text_md": "Accepting an offer politely: Yes, please.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-functions-2": {
+      "steps": [
+        {
+          "text_md": "Reply to thanks: You're welcome.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-functions-3": {
+      "steps": [
+        {
+          "text_md": "Could I ... please? asks for permission.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-functions-4": {
+      "steps": [
+        {
+          "text_md": "The answer gives the time, so the question asks the time.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "What time is it?",
+        "alternates": [
+          "What's the time?",
+          "What time is it now?",
+          "What is the time?"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reading-1": {
+      "steps": [
+        {
+          "text_md": "The passage says they travelled by bus for two hours.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reading-2": {
+      "steps": [
+        {
+          "text_md": "The passage calls a mudhif a large reed guest house.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reading-3": {
+      "steps": [
+        {
+          "text_md": "They build their houses from reeds.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "reeds",
+        "alternates": [
+          "They build their houses from reeds."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9en-c1-reading-4": {
+      "steps": [
+        {
+          "text_md": "They travelled by bus for two hours.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "two hours",
+        "alternates": [
+          "For two hours.",
+          "2 hours"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}
