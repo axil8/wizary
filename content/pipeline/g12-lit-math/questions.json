@@ -1,0 +1,525 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-lit-math",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary maths practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 (sixth preparatory) literary-branch ministerial maths paper. Not a past paper, no year, no round. Every answer is computed by the CAS from the item's cas_task. Chapter list (6 chapters: sequences, matrices and determinants, limits and continuity, the derivative, applications of differentiation, integration) is our best reading of the current literary-branch book and has not been checked against the printed edition; it must be checked against the current edition (in particular whether matrices/determinants, limits at infinity, the chain rule and areas are in the current literary syllabus)."
+  },
+  "questions": [
+    {
+      "id": "g12litm-c1-seq-1",
+      "bank_id": "g12litm-c1-seq-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12litm-c1-seq",
+      "difficulty": 1,
+      "text_md": "متتابعة حسابية حدها الأول $3$ وأساسها $4$، جد حدها العاشر.",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "3+(10-1)*4"
+      }
+    },
+    {
+      "id": "g12litm-c1-seq-2",
+      "bank_id": "g12litm-c1-seq-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12litm-c1-seq",
+      "difficulty": 2,
+      "text_md": "جد مجموع العشرين حداً الأولى من المتتابعة الحسابية: $5, 8, 11, \\dots$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "20*(2*5+(20-1)*3)/2"
+      }
+    },
+    {
+      "id": "g12litm-c1-seq-3",
+      "bank_id": "g12litm-c1-seq-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12litm-c1-seq",
+      "difficulty": 2,
+      "text_md": "كم عدد حدود المتتابعة الحسابية $5, 8, 11, \\dots, 62$؟",
+      "marks": 3,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "5+(n-1)*3=62",
+        "var": "n"
+      }
+    },
+    {
+      "id": "g12litm-c1-seq-4",
+      "bank_id": "g12litm-c1-seq-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12litm-c1-seq",
+      "difficulty": 1,
+      "text_md": "جد الحد السادس من المتتابعة الهندسية: $2, 6, 18, \\dots$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "2*3**5"
+      }
+    },
+    {
+      "id": "g12litm-c1-seq-5",
+      "bank_id": "g12litm-c1-seq-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12litm-c1-seq",
+      "difficulty": 3,
+      "text_md": "متتابعة حسابية حدها الثالث $11$ وحدها الثامن $26$، جد حدها الأول $a$ وأساسها $d$.",
+      "marks": 5,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve_system",
+        "equations": [
+          "a+2*k=11",
+          "a+7*k=26"
+        ],
+        "vars": [
+          "a",
+          "k"
+        ]
+      }
+    },
+    {
+      "id": "g12litm-c2-matrix-1",
+      "bank_id": "g12litm-c2-matrix-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12litm-c2-matrix",
+      "difficulty": 1,
+      "text_md": "جد قيمة المحدد: $\\begin{vmatrix} 3 & -2 \\\\ 4 & 5 \\end{vmatrix}$",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "det(Matrix([[3,-2],[4,5]]))"
+      }
+    },
+    {
+      "id": "g12litm-c2-matrix-2",
+      "bank_id": "g12litm-c2-matrix-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12litm-c2-matrix",
+      "difficulty": 2,
+      "text_md": "جد قيمة المحدد: $\\begin{vmatrix} 1 & 2 & 0 \\\\ 3 & -1 & 4 \\\\ 2 & 1 & 1 \\end{vmatrix}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "det(Matrix([[1,2,0],[3,-1,4],[2,1,1]]))"
+      }
+    },
+    {
+      "id": "g12litm-c2-matrix-3",
+      "bank_id": "g12litm-c2-matrix-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12litm-c2-matrix",
+      "difficulty": 2,
+      "text_md": "جد قيم $x \\in \\mathbb{R}$ التي تحقق: $\\begin{vmatrix} x & 2 \\\\ 3 & x \\end{vmatrix} = 10$",
+      "marks": 3,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x*x-2*3=10",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c2-matrix-4",
+      "bank_id": "g12litm-c2-matrix-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12litm-c2-matrix",
+      "difficulty": 2,
+      "text_md": "حل المعادلتين الآتيتين باستعمال المحددات (قاعدة كرامر): $2x + 3y = 7$ ، $x - y = 1$",
+      "marks": 4,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve_system",
+        "equations": [
+          "2*x+3*y=7",
+          "x-y=1"
+        ],
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "g12litm-c2-matrix-5",
+      "bank_id": "g12litm-c2-matrix-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12litm-c2-matrix",
+      "difficulty": 3,
+      "text_md": "حل النظام الآتي باستعمال المحددات (قاعدة كرامر): $x + y + z = 6$ ، $2x - y + z = 3$ ، $x + 2y - z = 2$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve_system",
+        "equations": [
+          "x+y+z=6",
+          "2*x-y+z=3",
+          "x+2*y-z=2"
+        ],
+        "vars": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "g12litm-c3-limit-1",
+      "bank_id": "g12litm-c3-limit-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12litm-c3-limit",
+      "difficulty": 1,
+      "text_md": "جد: $\\displaystyle\\lim_{x \\to 2} (x^2 + 3x - 1)$",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "limit",
+        "f": "x**2+3*x-1",
+        "var": "x",
+        "to": "2"
+      }
+    },
+    {
+      "id": "g12litm-c3-limit-2",
+      "bank_id": "g12litm-c3-limit-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12litm-c3-limit",
+      "difficulty": 1,
+      "text_md": "جد: $\\displaystyle\\lim_{x \\to 3} \\dfrac{x^2 - 9}{x - 3}$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "limit",
+        "f": "(x**2-9)/(x-3)",
+        "var": "x",
+        "to": "3"
+      }
+    },
+    {
+      "id": "g12litm-c3-limit-3",
+      "bank_id": "g12litm-c3-limit-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12litm-c3-limit",
+      "difficulty": 2,
+      "text_md": "جد: $\\displaystyle\\lim_{x \\to 1} \\dfrac{x^3 - 1}{x^2 + 2x - 3}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "limit",
+        "f": "(x**3-1)/(x**2+2*x-3)",
+        "var": "x",
+        "to": "1"
+      }
+    },
+    {
+      "id": "g12litm-c3-limit-4",
+      "bank_id": "g12litm-c3-limit-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12litm-c3-limit",
+      "difficulty": 2,
+      "text_md": "جد: $\\displaystyle\\lim_{x \\to \\infty} \\dfrac{3x^2 - 2x + 1}{2x^2 + 5}$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "limit",
+        "f": "(3*x**2-2*x+1)/(2*x**2+5)",
+        "var": "x",
+        "to": "oo"
+      }
+    },
+    {
+      "id": "g12litm-c3-limit-5",
+      "bank_id": "g12litm-c3-limit-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12litm-c3-limit",
+      "difficulty": 3,
+      "text_md": "لتكن $f(x) = \\begin{cases} kx + 1 & x < 2 \\\\ x^2 - 1 & x \\ge 2 \\end{cases}$. جد قيمة الثابت $k$ التي تجعل الدالة $f$ مستمرة عند $x = 2$.",
+      "marks": 5,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "2*k+1=2**2-1",
+        "var": "k"
+      }
+    },
+    {
+      "id": "g12litm-c4-deriv-1",
+      "bank_id": "g12litm-c4-deriv-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12litm-c4-deriv",
+      "difficulty": 1,
+      "text_md": "جد $\\dfrac{dy}{dx}$ إذا كانت: $y = 4x^3 - 5x^2 + 7x - 2$",
+      "marks": 2,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "derivative",
+        "f": "4*x**3-5*x**2+7*x-2",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c4-deriv-2",
+      "bank_id": "g12litm-c4-deriv-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12litm-c4-deriv",
+      "difficulty": 2,
+      "text_md": "جد $f'(x)$ إذا كانت: $f(x) = (2x + 1)(x^2 - 3)$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "derivative",
+        "f": "(2*x+1)*(x**2-3)",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c4-deriv-3",
+      "bank_id": "g12litm-c4-deriv-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12litm-c4-deriv",
+      "difficulty": 2,
+      "text_md": "جد $f'(x)$ إذا كانت: $f(x) = \\dfrac{x^2 + 1}{x - 2}$ ، $x \\ne 2$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "derivative",
+        "f": "(x**2+1)/(x-2)",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c4-deriv-4",
+      "bank_id": "g12litm-c4-deriv-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12litm-c4-deriv",
+      "difficulty": 3,
+      "text_md": "جد $\\dfrac{dy}{dx}$ إذا كانت: $y = (3x^2 - 1)^4$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "derivative",
+        "f": "(3*x**2-1)**4",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c4-deriv-5",
+      "bank_id": "g12litm-c4-deriv-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12litm-c4-deriv",
+      "difficulty": 2,
+      "text_md": "إذا كانت $f(x) = x^3 - 2x^2 + 5x$ فجد $f'(1)$.",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "diff(x**3-2*x**2+5*x, x)",
+        "subs": {
+          "x": "1"
+        }
+      }
+    },
+    {
+      "id": "g12litm-c5-diffapp-1",
+      "bank_id": "g12litm-c5-diffapp-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12litm-c5-diffapp",
+      "difficulty": 1,
+      "text_md": "جد النقطة الحرجة للدالة $f(x) = x^2 - 6x + 4$ وبيّن نوعها (نهاية عظمى أو صغرى محلية).",
+      "marks": 3,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "extrema",
+        "f": "x**2-6*x+4",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c5-diffapp-2",
+      "bank_id": "g12litm-c5-diffapp-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12litm-c5-diffapp",
+      "difficulty": 2,
+      "text_md": "جد النقاط الحرجة للدالة $f(x) = x^3 - 3x^2 - 9x + 5$ وبيّن نوع كل منها (نهاية عظمى أو صغرى محلية).",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "extrema",
+        "f": "x**3-3*x**2-9*x+5",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c5-diffapp-3",
+      "bank_id": "g12litm-c5-diffapp-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12litm-c5-diffapp",
+      "difficulty": 2,
+      "text_md": "جد مجموعة قيم $x$ التي تكون فيها الدالة $f(x) = x^3 - 12x$ متزايدة.",
+      "marks": 4,
+      "answer_kind": "interval",
+      "cas_task": {
+        "type": "inequality",
+        "ineq": "3*x**2-12 > 0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c5-diffapp-4",
+      "bank_id": "g12litm-c5-diffapp-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12litm-c5-diffapp",
+      "difficulty": 2,
+      "text_md": "يتحرك جسم على خط مستقيم بحيث إن المسافة المقطوعة بالأمتار بعد $t$ ثانية هي $s(t) = t^3 - 6t^2 + 9t$. جد سرعته عندما $t = 4$ (بوحدة m/s).",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "diff(t**3-6*t**2+9*t, t)",
+        "subs": {
+          "t": "4"
+        }
+      }
+    },
+    {
+      "id": "g12litm-c5-diffapp-5",
+      "bank_id": "g12litm-c5-diffapp-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12litm-c5-diffapp",
+      "difficulty": 3,
+      "text_md": "مستطيل محيطه $40\\,cm$. جد أكبر مساحة ممكنة له (بوحدة $cm^2$).",
+      "marks": 5,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "maximum(x*(20-x), x, Interval(0, 20))"
+      }
+    },
+    {
+      "id": "g12litm-c6-integral-1",
+      "bank_id": "g12litm-c6-integral-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g12litm-c6-integral",
+      "difficulty": 1,
+      "text_md": "جد: $\\displaystyle\\int (6x^2 - 4x + 3)\\,dx$",
+      "marks": 3,
+      "answer_kind": "antiderivative",
+      "cas_task": {
+        "type": "integral",
+        "f": "6*x**2-4*x+3",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g12litm-c6-integral-2",
+      "bank_id": "g12litm-c6-integral-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g12litm-c6-integral",
+      "difficulty": 1,
+      "text_md": "جد قيمة التكامل: $\\displaystyle\\int_{1}^{3} (2x + 1)\\,dx$",
+      "marks": 3,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "integral",
+        "f": "2*x+1",
+        "var": "x",
+        "lower": "1",
+        "upper": "3"
+      }
+    },
+    {
+      "id": "g12litm-c6-integral-3",
+      "bank_id": "g12litm-c6-integral-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g12litm-c6-integral",
+      "difficulty": 2,
+      "text_md": "جد قيمة التكامل: $\\displaystyle\\int_{0}^{2} (3x^2 - 2x)\\,dx$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "integral",
+        "f": "3*x**2-2*x",
+        "var": "x",
+        "lower": "0",
+        "upper": "2"
+      }
+    },
+    {
+      "id": "g12litm-c6-integral-4",
+      "bank_id": "g12litm-c6-integral-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g12litm-c6-integral",
+      "difficulty": 2,
+      "text_md": "جد قيمة التكامل: $\\displaystyle\\int_{1}^{4} \\sqrt{x}\\,dx$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "integral",
+        "f": "sqrt(x)",
+        "var": "x",
+        "lower": "1",
+        "upper": "4"
+      }
+    },
+    {
+      "id": "g12litm-c6-integral-5",
+      "bank_id": "g12litm-c6-integral-5",
+      "number": "ف6 س5",
+      "chapter": 6,
+      "topic": "g12litm-c6-integral",
+      "difficulty": 3,
+      "text_md": "جد مساحة المنطقة المحددة بمنحني الدالة $f(x) = x^2 - 4$ ومحور السينات.",
+      "marks": 5,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "area_between",
+        "f": "x**2-4",
+        "g": "0",
+        "var": "x",
+        "lower": "-2",
+        "upper": "2"
+      }
+    }
+  ]
+}

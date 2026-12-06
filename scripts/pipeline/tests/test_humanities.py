@@ -71,3 +71,14 @@ class TestVerdict(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SetKeyText(unittest.TestCase):
+    """Z24: a solver may write a set key as text ("{-4, 4}") instead of a list; both give the same numbers."""
+
+    def test_text_set_equals_list_set(self):
+        from wz_pipeline import rubric
+        a = rubric.fingerprint("{4, -4}")
+        b = rubric.fingerprint(["-4", "4"])
+        self.assertEqual(a["kind"], "set")
+        self.assertEqual([i["values"] for i in a["items"]], [i["values"] for i in b["items"]])

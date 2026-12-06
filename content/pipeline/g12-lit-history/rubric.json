@@ -1,0 +1,1611 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-lit-history",
+    "kind": "sample",
+    "subject": "history",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary history practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary history (التاريخ للصف السادس الإعدادي الأدبي) ministerial paper, four per chapter. Not a past paper, no year. No computer proof exists for this subject, so Zaid reviews every item before anything is shown. We take the book to be the modern and contemporary history of the Arab homeland (Ottoman rule to the independence movements); the eight-chapter list (Ottoman rule, the Arab awakening, World War I, Iraq, Syria and Lebanon, Palestine, Egypt and Sudan, the Arab Maghreb) is our best reading of the current book, not confirmed from its pages, and must be checked against the current edition (the book may also include European/world history units we did not cover). Dates use the Iraqi month names the book uses."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12hist-c1-ottoman-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "معركة مرج دابق (1516) قرب حلب، انتصر فيها السلطان سليم الأول على السلطان المملوكي قانصوه الغوري ففتحت للعثمانيين بلاد الشام. أما الريدانية فكانت سنة 1517 وفتحت مصر.",
+          "accept": "اختيار مرج دابق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في المعركة التي وقعت في شمال الشام لا في مصر.",
+        "وقعت المعركة قرب مدينة حلب وقُتل فيها السلطان المملوكي قانصوه الغوري.",
+        "هي المعركة الأولى من معركتين أنهتا دولة المماليك، والثانية كانت في مصر سنة 1517."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الريدانية.",
+          "why": "الريدانية سنة 1517 وفتحت مصر لا الشام."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الريدانية",
+          "جالديران",
+          "مرج دابق",
+          "ميسلون"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c1-ottoman-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الريدانية",
+          "alternates": [
+            "معركة الريدانية",
+            "الريدانيّة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "معركة الريدانية سنة 1517 قرب القاهرة، انتصر فيها سليم الأول على طومان باي فدخل العثمانيون مصر وانتهى حكم المماليك فيها.",
+          "accept": "ذكر معركة الريدانية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المعركة وقعت قرب القاهرة بعد سنة من مرج دابق.",
+        "قاد المماليك فيها طومان باي آخر سلاطينهم.",
+        "اسمها مأخوذ من موضع على أطراف القاهرة يبدأ بحرف الراء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة مرج دابق.",
+          "why": "مرج دابق فتحت الشام سنة 1516، والسؤال عن دخول مصر سنة 1517."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c1-ottoman-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الامتيازات الأجنبية: حقوق وإعفاءات (قضائية وتجارية وضريبية) منحتها الدولة العثمانية لرعايا الدول الأوربية المقيمين فيها. أما التنظيمات فهي إصلاحات داخلية.",
+          "accept": "اختيار الامتيازات الأجنبية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المستفيد منها أجانب لا رعايا عثمانيون.",
+        "بدأت بمعاهدة بين السلطان سليمان القانوني وملك فرنسا.",
+        "الاسم يدل على امتياز يُعطى لغير العثمانيين."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التنظيمات.",
+          "why": "التنظيمات إصلاحات إدارية داخلية لا حقوق للأجانب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الامتيازات الأجنبية",
+          "التنظيمات",
+          "الالتزام",
+          "الإقطاع العسكري"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c1-ottoman-4",
+      "number": "ف1 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1831",
+          "alternates": [
+            "سنة 1831"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "انتهى حكم المماليك في العراق سنة 1831 حين أرسل السلطان محمود الثاني علي رضا باشا اللاز فعزل داود باشا آخر ولاتهم، وعادت بغداد للحكم العثماني المباشر.",
+          "accept": "كتابة سنة 1831.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "داود باشا آخر ولاة المماليك في بغداد.",
+        "عزله علي رضا باشا اللاز بأمر السلطان محمود الثاني.",
+        "السنة في الثلث الأول من القرن التاسع عشر، بعد 1830 بسنة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1750 أو 1817.",
+          "why": "1750 بداية حكم المماليك و1817 بداية ولاية داود، لا نهايته."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c2-awakening-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1805",
+          "alternates": [
+            "سنة 1805"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تولّى محمد علي باشا حكم مصر سنة 1805 بعد أن اختاره زعماء مصر ووافق السلطان العثماني على تعيينه واليًا.",
+          "accept": "كتابة سنة 1805.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "جاء بعد خروج الحملة الفرنسية من مصر سنة 1801.",
+        "اختاره زعماء مصر ثم أقرّه السلطان العثماني.",
+        "السنة في بداية القرن التاسع عشر، بعد 1800 بخمس سنوات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1811.",
+          "why": "1811 سنة مذبحة القلعة وليست سنة توليه الحكم."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c2-awakening-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "جمعية العربية الفتاة أسسها طلاب عرب في باريس سنة 1911 (جمعية سرية). أما العهد فأسسها ضباط عرب في إسطنبول، والقحطانية جمعية سرية في إسطنبول.",
+          "accept": "اختيار العربية الفتاة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ميّز بين جمعيات الطلاب وجمعيات الضباط.",
+        "هذه الجمعية هي التي دعت إلى المؤتمر العربي الأول.",
+        "اسمها يدل على الشباب العربي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العهد.",
+          "why": "العهد أسسها ضباط في إسطنبول لا طلاب في باريس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "القحطانية",
+          "العهد",
+          "الإصلاح",
+          "العربية الفتاة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c2-awakening-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عُقد المؤتمر العربي الأول سنة 1913 في باريس بدعوة من جمعية العربية الفتاة وحزب اللامركزية، وطالب بالإصلاح وحقوق العرب في الدولة العثمانية.",
+          "accept": "اختيار باريس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "عُقد المؤتمر خارج أراضي الدولة العثمانية.",
+        "دعت إليه جمعية أسسها طلاب عرب في المدينة نفسها.",
+        "هي عاصمة فرنسا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار القاهرة.",
+          "why": "القاهرة مقر حزب اللامركزية، لكن المؤتمر عُقد في باريس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "القاهرة",
+          "باريس",
+          "لندن",
+          "إسطنبول"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c2-awakening-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "جمعية العهد",
+          "alternates": [
+            "العهد"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 4,
+          "text_md": "جمعية العهد: جمعية سرية أسسها عزيز علي المصري سنة 1913 في إسطنبول، وأغلب أعضائها من الضباط العرب في الجيش العثماني، ولا سيما العراقيون.",
+          "accept": "ذكر جمعية العهد.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي جمعية عسكرية سرية لا جمعية طلاب.",
+        "كان أكثر أعضائها من الضباط العراقيين.",
+        "اسمها كلمة واحدة تعني الميثاق والوعد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة العربية الفتاة.",
+          "why": "العربية الفتاة أسسها طلاب في باريس، والعهد أسسها ضباط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c3-ww1-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أعلن الشريف حسين الثورة العربية الكبرى في مكة في حزيران 1916، في أثناء الحرب العالمية الأولى، بعد مراسلاته مع مكماهون.",
+          "accept": "اختيار 1916.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الثورة قامت في أثناء الحرب العالمية الأولى لا في بدايتها ولا بعد نهايتها.",
+        "جاءت بعد مراسلات حسين ومكماهون (1915-1916).",
+        "هي السنة نفسها التي عُقدت فيها اتفاقية سايكس بيكو."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 1914.",
+          "why": "1914 بداية الحرب العالمية الأولى لا الثورة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "1914",
+          "1918",
+          "1916",
+          "1920"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c3-ww1-2",
+      "number": "ف3 س2",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "سايكس بيكو",
+          "alternates": [
+            "اتفاقية سايكس بيكو",
+            "سايكس-بيكو",
+            "Sykes-Picot"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "اتفاقية سايكس بيكو (1916): اتفاقية سرية بين بريطانيا وفرنسا (وبموافقة روسيا) لتقسيم المشرق العربي بينهما، وكشفها البلاشفة بعد ثورة 1917.",
+          "accept": "ذكر اتفاقية سايكس بيكو.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "سُمّيت باسمي المندوبين اللذين تفاوضا عليها.",
+        "أحدهما بريطاني والآخر فرنسي.",
+        "كشفتها الحكومة الروسية الجديدة بعد ثورة 1917."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة وعد بلفور.",
+          "why": "وعد بلفور تصريح بريطاني عن فلسطين سنة 1917 لا اتفاقية تقسيم."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c3-ww1-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "وعد بلفور: تصريح أصدره وزير الخارجية البريطاني بلفور في 2 تشرين الثاني 1917 بتأييد إنشاء وطن قومي لليهود في فلسطين.",
+          "accept": "اختيار وعد بلفور.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "التاريخ في أثناء الحرب العالمية الأولى.",
+        "صدر في رسالة من وزير الخارجية البريطاني.",
+        "يُسمّى باسم ذلك الوزير."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الكتاب الأبيض.",
+          "why": "الكتاب الأبيض صدر لاحقًا (1939) وليس في 1917."
+        }
+      ],
+      "choice": {
+        "options": [
+          "وعد بلفور",
+          "الكتاب الأبيض",
+          "تصريح 28 شباط",
+          "قرار التقسيم"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c3-ww1-4",
+      "number": "ف3 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مؤتمر سان ريمو",
+          "alternates": [
+            "سان ريمو",
+            "San Remo"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "مؤتمر سان ريمو (نيسان 1920) في إيطاليا: قرّر الحلفاء فيه وضع العراق وفلسطين تحت الانتداب البريطاني، وسوريا ولبنان تحت الانتداب الفرنسي.",
+          "accept": "ذكر مؤتمر سان ريمو.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو مؤتمر للحلفاء بعد الحرب العالمية الأولى لا مؤتمر الصلح في باريس.",
+        "عُقد في مدينة إيطالية.",
+        "قراراته كانت سببًا مباشرًا لثورة العشرين في العراق."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة مؤتمر الصلح في باريس (فرساي).",
+          "why": "مؤتمر باريس 1919 أقرّ مبدأ الانتداب، أما توزيعه فكان في سان ريمو."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c4-iraq-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "نزلت القوات البريطانية أولًا في الفاو في تشرين الثاني 1914، ثم تقدّمت فاحتلت البصرة ثم القرنة.",
+          "accept": "اختيار الفاو.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن أقرب نقطة عراقية إلى الخليج العربي.",
+        "البصرة احتُلّت بعد النزول الأول بأيام.",
+        "هي بلدة عند رأس الخليج على شط العرب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البصرة.",
+          "why": "البصرة احتُلّت بعد النزول في الفاو، فهي ليست أول منطقة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البصرة",
+          "الفاو",
+          "الكوت",
+          "القرنة"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c4-iraq-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1920",
+          "alternates": [
+            "سنة 1920"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "اندلعت ثورة العشرين سنة 1920 (حزيران 1920) ضد الاحتلال البريطاني، ومن أسبابها قرار الانتداب في سان ريمو.",
+          "accept": "كتابة سنة 1920.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم الثورة نفسه يدل على السنة.",
+        "قامت بعد مؤتمر سان ريمو بأشهر.",
+        "هي سنة من عشرينيات القرن العشرين، أولها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1921.",
+          "why": "1921 سنة تتويج فيصل الأول لا سنة الثورة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c4-iraq-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تُوِّج فيصل الأول ملكًا على العراق في 23 آب 1921 بعد مؤتمر القاهرة 1921.",
+          "accept": "اختيار 1921.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "التتويج جاء بعد ثورة العشرين.",
+        "سبقه مؤتمر القاهرة في السنة نفسها.",
+        "بعد ثورة العشرين بسنة واحدة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 1920.",
+          "why": "1920 سنة ثورة العشرين، والتتويج بعدها بسنة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "1920",
+          "1930",
+          "1932",
+          "1921"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c4-iraq-4",
+      "number": "ف4 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "عصبة الأمم",
+          "alternates": [
+            "عصبة الامم",
+            "League of Nations"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "عصبة الأمم: دخلها العراق في 3 تشرين الأول 1932 فانتهى الانتداب البريطاني وأصبح دولة مستقلة.",
+          "accept": "ذكر عصبة الأمم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المنظمة غير الأمم المتحدة، لأن الأمم المتحدة لم تكن موجودة بعد.",
+        "أُسّست بعد الحرب العالمية الأولى.",
+        "هي المنظمة التي أشرفت على نظام الانتداب نفسه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الأمم المتحدة.",
+          "why": "الأمم المتحدة تأسست سنة 1945، بعد 1932."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c5-sham-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "يوسف العظمة",
+          "alternates": [
+            "يوسف العظمه"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يوسف العظمة وزير الحربية السوري، استُشهد في معركة ميسلون في 24 تموز 1920 وهو يقاوم تقدّم القوات الفرنسية نحو دمشق.",
+          "accept": "ذكر يوسف العظمة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كان وزيرًا في حكومة الملك فيصل في دمشق.",
+        "رفض إنذار غورو وخرج للقتال.",
+        "اسمه الأول يوسف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة سلطان باشا الأطرش.",
+          "why": "الأطرش قاد ثورة 1925 ولم يُستشهد في ميسلون."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c5-sham-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "وقعت معركة ميسلون (1920) بين الجيش العربي السوري والقوات الفرنسية بقيادة غورو، فاحتلت فرنسا دمشق.",
+          "accept": "اختيار الفرنسية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر لأي دولة صار الانتداب على سوريا.",
+        "قاد القوات الغازية الجنرال غورو.",
+        "هي الدولة نفسها التي انتدبت على لبنان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البريطانية.",
+          "why": "بريطانيا انتدبت على العراق وفلسطين لا على سوريا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "البريطانية",
+          "الإيطالية",
+          "الفرنسية",
+          "العثمانية"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c5-sham-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قاد سلطان باشا الأطرش الثورة السورية الكبرى سنة 1925 ضد الانتداب الفرنسي، وبدأت من جبل العرب (جبل الدروز). أما يوسف العظمة فاستُشهد سنة 1920.",
+          "accept": "اختيار سلطان باشا الأطرش.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "استبعد من استُشهد قبل 1925.",
+        "بدأت الثورة من جبل العرب في جنوب سوريا.",
+        "قائدها يحمل لقب باشا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار إبراهيم هنانو.",
+          "why": "هنانو قاد ثورة الشمال 1919-1921، لا ثورة 1925."
+        }
+      ],
+      "choice": {
+        "options": [
+          "سلطان باشا الأطرش",
+          "يوسف العظمة",
+          "إبراهيم هنانو",
+          "فيصل بن الحسين"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c5-sham-4",
+      "number": "ف5 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1943",
+          "alternates": [
+            "سنة 1943"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "نال لبنان استقلاله سنة 1943 (22 تشرين الثاني 1943) بعد أن أطلقت فرنسا سراح الزعماء اللبنانيين، ثم اكتمل جلاء القوات الفرنسية سنة 1946.",
+          "accept": "كتابة سنة 1943.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الاستقلال كان في أثناء الحرب العالمية الثانية.",
+        "يحتفل لبنان به في 22 تشرين الثاني.",
+        "السنة قبل نهاية الحرب العالمية الثانية بسنتين."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1946.",
+          "why": "1946 سنة جلاء القوات الفرنسية، والاستقلال أُعلن سنة 1943."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c6-palestine-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عز الدين القسام استُشهد سنة 1935 في أحراش يعبد قرب جنين وهو يقاوم الإنكليز. أما عبد القادر الحسيني فاستُشهد سنة 1948 في القسطل.",
+          "accept": "اختيار عز الدين القسام.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "استبعد القادة الذين قاوموا في ليبيا ومصر.",
+        "كان أصله من جبلة في سوريا وعمل في حيفا.",
+        "استشهاده كان من أسباب ثورة 1936."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار عبد القادر الحسيني.",
+          "why": "الحسيني استُشهد سنة 1948 في معركة القسطل لا في يعبد 1935."
+        }
+      ],
+      "choice": {
+        "options": [
+          "عبد القادر الحسيني",
+          "عمر المختار",
+          "عز الدين القسام",
+          "سعد زغلول"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c6-palestine-2",
+      "number": "ف6 س2",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الإضراب الكبير",
+          "alternates": [
+            "الإضراب العام 1936",
+            "إضراب 1936",
+            "الإضراب الستيني"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "الإضراب الكبير (الإضراب العام سنة 1936): أعلنته اللجنة العربية العليا في فلسطين ودام نحو ستة أشهر احتجاجًا على الهجرة اليهودية وسياسة الانتداب.",
+          "accept": "ذكر الإضراب الكبير، أو إضراب 1936 العام، أو الإضراب الستّيني (ثورة 1936).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "سُمّي بوصف يدل على حجمه وطول مدته.",
+        "أعلنته اللجنة العربية العليا.",
+        "صفته في اسمه تعني العظيم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة ثورة البراق.",
+          "why": "ثورة البراق كانت سنة 1929 لا 1936."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c6-palestine-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1947",
+          "alternates": [
+            "سنة 1947"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أصدرت الجمعية العامة للأمم المتحدة قرار تقسيم فلسطين (القرار 181) في 29 تشرين الثاني 1947.",
+          "accept": "كتابة سنة 1947.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "القرار صدر قبل إعلان قيام الكيان الصهيوني.",
+        "رقم القرار 181.",
+        "السنة قبل نكبة 1948 بسنة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1948.",
+          "why": "1948 سنة النكبة والحرب، والقرار سبقها بسنة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c6-palestine-4",
+      "number": "ف6 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "تأسست جامعة الدول العربية في القاهرة في 22 آذار 1945 بعد بروتوكول الإسكندرية 1944.",
+          "accept": "اختيار 1945.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تأسست قرب نهاية الحرب العالمية الثانية.",
+        "سبقها بروتوكول الإسكندرية سنة 1944.",
+        "هي سنة تأسيس الأمم المتحدة نفسها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 1948.",
+          "why": "1948 سنة حرب فلسطين، والجامعة تأسست قبلها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "1948",
+          "1945",
+          "1950",
+          "1939"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c7-egypt-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "السبب المباشر لثورة 1919 نفي الإنكليز سعد زغلول ورفاقه إلى مالطة بعد مطالبتهم باستقلال مصر.",
+          "accept": "اختيار سعد زغلول.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الزعيم قاد الوفد المصري بعد الحرب العالمية الأولى.",
+        "نُفي إلى جزيرة مالطة.",
+        "أسس حزب الوفد."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار أحمد عرابي.",
+          "why": "عرابي قاد ثورة 1881-1882 لا 1919."
+        }
+      ],
+      "choice": {
+        "options": [
+          "مصطفى كامل",
+          "أحمد عرابي",
+          "سعد زغلول",
+          "جمال عبد الناصر"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c7-egypt-2",
+      "number": "ف7 س2",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تصريح 28 شباط",
+          "alternates": [
+            "تصريح 28 شباط 1922",
+            "تصريح 28 فبراير"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "تصريح 28 شباط 1922: أعلنت فيه بريطانيا إنهاء الحماية والاعتراف باستقلال مصر مع أربعة تحفظات.",
+          "accept": "ذكر تصريح 28 شباط 1922.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم التصريح تاريخ صدوره.",
+        "صدر في الشهر الثاني من السنة.",
+        "جاء فيه أربعة تحفظات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة معاهدة 1936.",
+          "why": "معاهدة 1936 جاءت بعده بسنوات وليست تصريحًا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c7-egypt-3",
+      "number": "ف7 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في 26 تموز 1956 أعلن جمال عبد الناصر تأميم شركة قناة السويس، وكان ذلك سبب العدوان الثلاثي.",
+          "accept": "اختيار تأميم قناة السويس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الحدث أدى إلى العدوان على مصر في السنة نفسها.",
+        "أعلنه عبد الناصر في خطاب في الإسكندرية.",
+        "يتعلق بممر مائي مهم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الوحدة مع سوريا.",
+          "why": "الوحدة كانت سنة 1958."
+        }
+      ],
+      "choice": {
+        "options": [
+          "إلغاء معاهدة 1936",
+          "تأميم قناة السويس",
+          "قيام الجمهورية",
+          "الوحدة مع سوريا"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c7-egypt-4",
+      "number": "ف7 س4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "بريطانيا؛ فرنسا؛ الكيان الصهيوني",
+          "alternates": [
+            "إنكلترا؛ فرنسا؛ إسرائيل"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "بريطانيا.",
+          "accept": "ذكر بريطانيا (إنكلترا).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "فرنسا.",
+          "accept": "ذكر فرنسا.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "الكيان الصهيوني (إسرائيل)، وسُمّي العدوان الثلاثي ردًّا على تأميم القناة.",
+          "accept": "ذكر الكيان الصهيوني أو إسرائيل.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "سُمّي العدوان باسم عدد الدول المشاركة.",
+        "دولتان منها كانتا تملكان أسهم شركة القناة.",
+        "الدولة الثالثة جارة لمصر من جهة سيناء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر الولايات المتحدة.",
+          "why": "أمريكا عارضت العدوان ولم تشترك فيه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c8-maghreb-1",
+      "number": "ف8 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "1830",
+          "alternates": [
+            "سنة 1830"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "احتلت فرنسا الجزائر سنة 1830 بحجة حادثة المروحة.",
+          "accept": "كتابة سنة 1830.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الاحتلال جاء بعد حادثة المروحة سنة 1827.",
+        "قاومه الأمير عبد القادر في السنوات التالية.",
+        "السنة في بداية العقد الرابع من القرن التاسع عشر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة 1881.",
+          "why": "1881 سنة احتلال فرنسا لتونس لا الجزائر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c8-maghreb-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قاد الأمير عبد القادر الجزائري المقاومة ضد الاحتلال الفرنسي (1832-1847). أما الخطابي فقاد المقاومة في المغرب وعمر المختار في ليبيا.",
+          "accept": "اختيار الأمير عبد القادر الجزائري.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اختر قائدًا من الجزائر نفسها.",
+        "بويع أميرًا بعد الاحتلال بسنتين.",
+        "لقبه نسبة إلى بلده."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار عبد الكريم الخطابي.",
+          "why": "الخطابي قاد ثورة الريف في المغرب في العشرينيات."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الأمير عبد القادر الجزائري",
+          "عمر المختار",
+          "عبد الكريم الخطابي",
+          "الحبيب بورقيبة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c8-maghreb-3",
+      "number": "ف8 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عمر المختار قاد المقاومة الليبية ضد الاحتلال الإيطالي وأعدمه الإيطاليون سنة 1931.",
+          "accept": "اختيار عمر المختار.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المحتل هنا إيطاليا، فابحث عن قائد ليبي.",
+        "لُقّب بشيخ الشهداء.",
+        "قاد المقاومة في الجبل الأخضر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأمير عبد القادر.",
+          "why": "الأمير عبد القادر قاوم الفرنسيين في الجزائر في القرن التاسع عشر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الأمير عبد القادر",
+          "عبد الكريم الخطابي",
+          "سلطان باشا الأطرش",
+          "عمر المختار"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12hist-c8-maghreb-4",
+      "number": "ف8 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for history: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "جبهة التحرير الوطني",
+          "alternates": [
+            "جبهة التحرير الوطني الجزائرية",
+            "جبهة التحرير",
+            "FLN"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 3,
+          "text_md": "جبهة التحرير الوطني الجزائرية أعلنت الثورة في 1 تشرين الثاني 1954، وجناحها العسكري جيش التحرير الوطني.",
+          "accept": "ذكر جبهة التحرير الوطني، ويُقبل جيش التحرير الوطني.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي تنظيم سياسي عسكري لا حزب قديم.",
+        "اسمها يحمل هدف تحرير الوطن.",
+        "كلمتها الأولى تعني الجبهة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة جمعية العلماء المسلمين.",
+          "why": "جمعية العلماء جمعية إصلاحية ولم تُعلن الثورة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

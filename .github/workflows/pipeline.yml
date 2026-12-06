@@ -2,10 +2,10 @@ name: Content pipeline
 
 on:
   pull_request:
-    paths: ['scripts/pipeline/**', 'content/pipeline/**', '.github/workflows/pipeline.yml']
+    paths: ['scripts/pipeline/**', 'content/pipeline/**', 'content/factory/**', '.github/workflows/pipeline.yml']
   push:
     branches: [main]
-    paths: ['scripts/pipeline/**', 'content/pipeline/**']
+    paths: ['scripts/pipeline/**', 'content/pipeline/**', 'content/factory/**']
 
 permissions:
   contents: read

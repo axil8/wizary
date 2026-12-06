@@ -1,0 +1,674 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g12-lit-economics",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12eco-c1-basics-1": {
+      "steps": [
+        {
+          "text_md": "أساس المشكلة الاقتصادية هو الندرة النسبية للموارد مقابل تعدد الحاجات وتزايدها؛ أما وفرة الموارد فلا تولّد مشكلة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c1-basics-2": {
+      "steps": [
+        {
+          "text_md": "الحاجة: شعور الإنسان بالحرمان مع الرغبة في إزالته.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الحاجة",
+        "alternates": [
+          "الحاجة الإنسانية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c1-basics-3": {
+      "steps": [
+        {
+          "text_md": "المنفعة: قدرة السلعة أو الخدمة على إشباع حاجة إنسانية.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "المنفعة",
+        "alternates": [
+          "المنفعة الاقتصادية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c1-basics-4": {
+      "steps": [
+        {
+          "text_md": "السلع الحرة توجد في الطبيعة بكميات كبيرة ولا ثمن لها كالهواء، أما الاقتصادية فلها ثمن لندرتها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c2-systems-1": {
+      "steps": [
+        {
+          "text_md": "النظام الرأسمالي يقوم على الملكية الخاصة وحرية النشاط الاقتصادي وجهاز الأثمان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c2-systems-2": {
+      "steps": [
+        {
+          "text_md": "يعتمد النظام الاشتراكي على التخطيط المركزي الذي تضعه الدولة بدلاً من جهاز الأثمان.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "التخطيط المركزي",
+        "alternates": [
+          "التخطيط",
+          "الخطة المركزية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c2-systems-3": {
+      "steps": [
+        {
+          "text_md": "الدافع الأساسي للمنتجين في النظام الرأسمالي هو تحقيق أقصى ربح (دافع الربح).",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الربح",
+        "alternates": [
+          "دافع الربح",
+          "تحقيق أقصى ربح",
+          "المنفعة الشخصية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c2-systems-4": {
+      "steps": [
+        {
+          "text_md": "النظام المختلط يجمع بين نشاط القطاع العام والقطاع الخاص.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c3-production-1": {
+      "steps": [
+        {
+          "text_md": "الأرض.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "العمل.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "رأس المال.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "التنظيم.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الأرض؛ العمل؛ رأس المال؛ التنظيم",
+        "alternates": [
+          "الأرض؛ العمل؛ رأس المال؛ المنظّم"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c3-production-2": {
+      "steps": [
+        {
+          "text_md": "عائد المنظِّم هو الربح؛ الريع للأرض والأجر للعمل والفائدة لرأس المال.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c3-production-3": {
+      "steps": [
+        {
+          "text_md": "رأس المال هو الأموال المنتَجة التي تُستخدم في إنتاج سلع أخرى (آلات ومعدات ومبانٍ)، لا النقود المكتنزة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c3-production-4": {
+      "steps": [
+        {
+          "text_md": "تقسيم العمل: تجزئة العملية الإنتاجية إلى عمليات جزئية يتخصص كل عامل في واحدة منها.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تقسيم العمل",
+        "alternates": [
+          "التخصص وتقسيم العمل"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c4-market-1": {
+      "steps": [
+        {
+          "text_md": "قانون الطلب: علاقة عكسية بين الثمن والكمية المطلوبة، فعند ارتفاع الثمن تقلّ الكمية المطلوبة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c4-market-2": {
+      "steps": [
+        {
+          "text_md": "قانون العرض: علاقة طردية بين الثمن والكمية المعروضة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c4-market-3": {
+      "steps": [
+        {
+          "text_md": "ثمن التوازن هو الثمن الذي تتساوى عنده الكمية المطلوبة مع الكمية المعروضة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ثمن التوازن",
+        "alternates": [
+          "السعر التوازني",
+          "سعر التوازن",
+          "الثمن التوازني"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c4-market-4": {
+      "steps": [
+        {
+          "text_md": "الاحتكار (احتكار البيع): بائع واحد للسلعة ولا بدائل قريبة لها.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الاحتكار",
+        "alternates": [
+          "احتكار البيع",
+          "الاحتكار التام",
+          "سوق الاحتكار"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c5-money-1": {
+      "steps": [
+        {
+          "text_md": "المقايضة هي مبادلة سلعة بسلعة مباشرة دون نقود.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c5-money-2": {
+      "steps": [
+        {
+          "text_md": "وظيفتها وسيط للتبادل (وسيلة للتبادل)، فتزيل صعوبات المقايضة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "وسيط للتبادل",
+        "alternates": [
+          "وسيلة للتبادل",
+          "وسيط في التبادل",
+          "أداة للتبادل"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c5-money-3": {
+      "steps": [
+        {
+          "text_md": "النقود الورقية الإلزامية يستمد قبولها من قوة القانون (الإلزام القانوني) لا من قيمتها الذاتية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c5-money-4": {
+      "steps": [
+        {
+          "text_md": "التضخم: ارتفاع مستمر في المستوى العام للأسعار.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "التضخم",
+        "alternates": [
+          "التضخم النقدي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c6-banks-1": {
+      "steps": [
+        {
+          "text_md": "المصرف المركزي يصدر العملة وهو مصرف الحكومة ومصرف المصارف.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "المصرف المركزي",
+        "alternates": [
+          "البنك المركزي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c6-banks-2": {
+      "steps": [
+        {
+          "text_md": "من وظائف المصارف التجارية قبول الودائع ومنح القروض؛ أما الإصدار ورسم السياسة النقدية فللمصرف المركزي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c6-banks-3": {
+      "steps": [
+        {
+          "text_md": "المصرف الزراعي يقدّم القروض لتمويل النشاط الزراعي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c6-banks-4": {
+      "steps": [
+        {
+          "text_md": "الوديعة الجارية (تحت الطلب) يسحبها صاحبها في أي وقت دون إشعار مسبق.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الوديعة الجارية",
+        "alternates": [
+          "الودائع تحت الطلب",
+          "الوديعة تحت الطلب",
+          "الحساب الجاري"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c7-trade-1": {
+      "steps": [
+        {
+          "text_md": "ميزان المدفوعات سجل منظّم لجميع المعاملات الاقتصادية بين البلد والعالم الخارجي خلال سنة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ميزان المدفوعات",
+        "alternates": [
+          "ميزان المدفوعات الدولي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c7-trade-2": {
+      "steps": [
+        {
+          "text_md": "الميزان التجاري هو الفرق بين قيمة الصادرات السلعية والاستيرادات السلعية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c7-trade-3": {
+      "steps": [
+        {
+          "text_md": "سعر الصرف: ثمن وحدة من عملة بلد مقدَّراً بعملة بلد آخر.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "سعر الصرف",
+        "alternates": [
+          "سعر الصرف الأجنبي",
+          "أسعار الصرف"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c7-trade-4": {
+      "steps": [
+        {
+          "text_md": "إذا زادت الصادرات على الاستيرادات يكون الميزان التجاري في فائض.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c8-public-1": {
+      "steps": [
+        {
+          "text_md": "الموازنة العامة بيان تقديري لنفقات الدولة وإيراداتها لمدة مقبلة عادةً سنة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الموازنة العامة",
+        "alternates": [
+          "الميزانية العامة",
+          "الموازنة العامة للدولة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eco-c8-public-2": {
+      "steps": [
+        {
+          "text_md": "الضريبة المباشرة تُفرض على دخل الفرد أو ثروته مباشرةً.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c8-public-3": {
+      "steps": [
+        {
+          "text_md": "الضريبة الكمركية تُفرض على السلع المستوردة عند إنفاقها فهي ضريبة غير مباشرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eco-c8-public-4": {
+      "steps": [
+        {
+          "text_md": "الرسم مبلغ يدفعه الفرد للدولة مقابل خدمة خاصة تقدّمها له كجواز السفر.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الرسم",
+        "alternates": [
+          "الرسوم"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

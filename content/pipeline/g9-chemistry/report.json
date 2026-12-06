@@ -24,10 +24,10 @@
   "generated_on": "2026-12-06",
   "metrics": {
     "questions": 30,
-    "verified": 29,
-    "needs_review": 1,
+    "verified": 30,
+    "needs_review": 0,
     "sampled_for_review": 6,
-    "review_queue": 7,
+    "review_queue": 6,
     "g1": {
       "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
       "confirmed": 30,
@@ -61,7 +61,7 @@
     "steps_A": {
       "total": 108,
       "machine_checked": 73,
-      "failed": 1,
+      "failed": 0,
       "coverage_percent": 67.6
     },
     "rubric_A": {
@@ -377,10 +377,8 @@
       "number": "ف1 س3",
       "marks": 3,
       "answer_kind": "quantity",
-      "verdict": "needs-review",
-      "reasons": [
-        "1 of A's steps fail the CAS check"
-      ],
+      "verdict": "verified",
+      "reasons": [],
       "sampled_for_review": false,
       "generated": false,
       "finals": {
@@ -418,8 +416,8 @@
         "A": {
           "steps": 4,
           "checked": 3,
-          "passed": 2,
-          "failed": 1,
+          "passed": 3,
+          "failed": 0,
           "undecided": 0,
           "numeric_only": 0
         },
@@ -480,9 +478,8 @@
                   },
                   "result": "20"
                 },
-                "ok": false,
-                "method": "numeric",
-                "note": "0.5*M ≠ 20"
+                "ok": true,
+                "method": "symbolic"
               }
             ]
           },

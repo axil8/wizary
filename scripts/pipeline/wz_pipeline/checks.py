@@ -34,7 +34,8 @@ from .cas import P, Result, local_names
 
 
 def _var(name: str | None, names: dict[str, Any]) -> sp.Symbol:
-    return names.get(name or "x") or sp.Symbol(name or "x", real=True)
+    # the same symbol the parser makes for a name it does not know (no assumptions), so subs and solve find it
+    return names.get(name or "x") or sp.Symbol(name or "x")
 
 
 def _solve_set(equation: str, var: str | None, domain: str, names: dict[str, Any]) -> list[sp.Basic]:
