@@ -1,0 +1,3501 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g12-lit-economics",
+    "kind": "sample",
+    "subject": "economics",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary economics practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary economics (الاقتصاد للصف السادس الإعدادي الأدبي) ministerial paper, four per chapter. Not a past paper, no year. No computer proof exists for this subject, so Zaid reviews every item before anything is shown. The eight-chapter list (economics and the economic problem, economic systems, production, demand supply and price, money, banks, foreign trade, public finance) is our best reading of the current book and must be checked against the current edition; the book may also have chapters (for example national income or economic development) not covered here, or group these topics differently."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format_text.md@8c474b4de7",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+      "created_at": "2026-12-06"
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 32,
+    "verified": 0,
+    "needs_review": 32,
+    "sampled_for_review": 3,
+    "review_queue": 32,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 32,
+      "of": 32,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 0,
+      "of": 0,
+      "percent": null
+    },
+    "a_vs_b": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 35,
+      "machine_checked": 0,
+      "failed": 0,
+      "coverage_percent": 0.0
+    },
+    "rubric_A": {
+      "marked_steps": 35,
+      "with_key": 0,
+      "percent": 0.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g12eco-c1-basics-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-2",
+      "number": "ف1 س2",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الحاجة",
+          "alternates": [
+            "الحاجة الاقتصادية",
+            "الحاجات"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الحاجة",
+          "alternates": [
+            "الحاجة الإنسانية"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الحاجة",
+          "alternates": [
+            "الحاجة الاقتصادية"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-3",
+      "number": "ف1 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "المنفعة",
+          "alternates": [
+            "المنفعة الاقتصادية"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "المنفعة",
+          "alternates": [
+            "المنفعة الاقتصادية"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "المنفعة",
+          "alternates": [
+            "المنفعة الاقتصادية"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-2",
+      "number": "ف2 س2",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "التخطيط الاقتصادي",
+          "alternates": [
+            "التخطيط المركزي",
+            "الخطة الاقتصادية",
+            "التخطيط"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "التخطيط المركزي",
+          "alternates": [
+            "التخطيط",
+            "الخطة المركزية"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "التخطيط المركزي",
+          "alternates": [
+            "التخطيط",
+            "التخطيط الاقتصادي الشامل"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-3",
+      "number": "ف2 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "دافع الربح",
+          "alternates": [
+            "الربح",
+            "تحقيق أقصى ربح",
+            "الحافز الفردي"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الربح",
+          "alternates": [
+            "دافع الربح",
+            "تحقيق أقصى ربح",
+            "المنفعة الشخصية"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "دافع الربح",
+          "alternates": [
+            "الربح",
+            "تحقيق أقصى ربح",
+            "المصلحة الخاصة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c3-production-1",
+      "number": "ف3 س1",
+      "marks": 4,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الأرض؛ العمل؛ رأس المال؛ التنظيم",
+          "alternates": [
+            "الموارد الطبيعية؛ العمل؛ رأس المال؛ المنظم"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الأرض؛ العمل؛ رأس المال؛ التنظيم",
+          "alternates": [
+            "الأرض؛ العمل؛ رأس المال؛ المنظّم"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الأرض؛ العمل؛ رأس المال؛ التنظيم",
+          "alternates": [
+            "الطبيعة؛ العمل؛ رأس المال؛ التنظيم"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 4,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c3-production-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c3-production-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c3-production-4",
+      "number": "ف3 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "تقسيم العمل",
+          "alternates": [
+            "التخصص",
+            "التخصص وتقسيم العمل"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "تقسيم العمل",
+          "alternates": [
+            "التخصص وتقسيم العمل"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "تقسيم العمل",
+          "alternates": [
+            "التخصص",
+            "التخصص وتقسيم العمل"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-3",
+      "number": "ف4 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "ثمن التوازن",
+          "alternates": [
+            "سعر التوازن",
+            "الثمن التوازني",
+            "سعر السوق التوازني"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "ثمن التوازن",
+          "alternates": [
+            "السعر التوازني",
+            "سعر التوازن",
+            "الثمن التوازني"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "ثمن التوازن",
+          "alternates": [
+            "السعر التوازني",
+            "سعر التوازن",
+            "الثمن التوازني"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-4",
+      "number": "ف4 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "سوق الاحتكار التام",
+          "alternates": [
+            "الاحتكار",
+            "الاحتكار المطلق",
+            "سوق الاحتكار"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الاحتكار",
+          "alternates": [
+            "احتكار البيع",
+            "الاحتكار التام",
+            "سوق الاحتكار"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الاحتكار",
+          "alternates": [
+            "سوق الاحتكار",
+            "الاحتكار التام",
+            "الاحتكار المطلق"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-2",
+      "number": "ف5 س2",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "وسيط للمبادلة",
+          "alternates": [
+            "وسيلة للتبادل",
+            "وسيط للتبادل",
+            "أداة للمبادلة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "وسيط للتبادل",
+          "alternates": [
+            "وسيلة للتبادل",
+            "وسيط في التبادل",
+            "أداة للتبادل"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "وسيط للتبادل",
+          "alternates": [
+            "وسيط للمبادلة",
+            "وسيلة للتبادل"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-4",
+      "number": "ف5 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "التضخم",
+          "alternates": [
+            "التضخم النقدي"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "التضخم",
+          "alternates": [
+            "التضخم النقدي"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "التضخم",
+          "alternates": [
+            "التضخم النقدي"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-1",
+      "number": "ف6 س1",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "المصرف المركزي",
+          "alternates": [
+            "البنك المركزي",
+            "البنك المركزي العراقي"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "المصرف المركزي",
+          "alternates": [
+            "البنك المركزي"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "المصرف المركزي",
+          "alternates": [
+            "البنك المركزي"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-4",
+      "number": "ف6 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الوديعة الجارية",
+          "alternates": [
+            "الوديعة تحت الطلب",
+            "الحساب الجاري"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الوديعة الجارية",
+          "alternates": [
+            "الودائع تحت الطلب",
+            "الوديعة تحت الطلب",
+            "الحساب الجاري"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الوديعة الجارية",
+          "alternates": [
+            "الوديعة تحت الطلب",
+            "الحساب الجاري"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-1",
+      "number": "ف7 س1",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "ميزان المدفوعات",
+          "alternates": [
+            "ميزان المدفوعات الدولية"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "ميزان المدفوعات",
+          "alternates": [
+            "ميزان المدفوعات الدولي"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "ميزان المدفوعات",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-3",
+      "number": "ف7 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "سعر الصرف",
+          "alternates": [
+            "سعر صرف العملة",
+            "سعر الصرف الأجنبي"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "سعر الصرف",
+          "alternates": [
+            "سعر الصرف الأجنبي",
+            "أسعار الصرف"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "سعر الصرف",
+          "alternates": [
+            "سعر صرف العملة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-4",
+      "number": "ف7 س4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c8-public-1",
+      "number": "ف8 س1",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الموازنة العامة",
+          "alternates": [
+            "الميزانية العامة",
+            "موازنة الدولة",
+            "الموازنة العامة للدولة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الموازنة العامة",
+          "alternates": [
+            "الميزانية العامة",
+            "الموازنة العامة للدولة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الموازنة العامة",
+          "alternates": [
+            "الميزانية العامة",
+            "الموازنة العامة للدولة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c8-public-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c8-public-3",
+      "number": "ف8 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c8-public-4",
+      "number": "ف8 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for economics: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الرسم",
+          "alternates": [
+            "الرسوم"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الرسم",
+          "alternates": [
+            "الرسوم"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الرسم",
+          "alternates": [
+            "الرسوم"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

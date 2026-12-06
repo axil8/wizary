@@ -80,6 +80,10 @@ def fingerprint(src: Any) -> dict[str, Any]:
         e = P(s, names)
     except ParseError as exc:
         return {"kind": "none", "sympy": s, "error": str(exc)}
+    if isinstance(e, (set, frozenset, sp.FiniteSet)):
+        # a set written as text, e.g. "{-4, 4}": the same as a list key, item by item in a fixed order
+        items = sorted((sp.sympify(v) for v in e), key=sp.default_sort_key)
+        return {"sympy": s, "kind": "set", "items": [fingerprint(str(v)) for v in items]}
     if isinstance(e, (sp.Tuple, tuple)) or isinstance(e, sp.Point):
         return {"sympy": s, "kind": "tuple", "items": [fingerprint_expr(sp.sympify(v)) for v in e]}
     if isinstance(e, (sp.Rel, sp.And, sp.Or)) and len(e.free_symbols) == 1:

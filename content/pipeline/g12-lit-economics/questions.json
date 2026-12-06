@@ -1,0 +1,615 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-lit-economics",
+    "kind": "sample",
+    "subject": "economics",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary economics practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary economics (الاقتصاد للصف السادس الإعدادي الأدبي) ministerial paper, four per chapter. Not a past paper, no year. No computer proof exists for this subject, so Zaid reviews every item before anything is shown. The eight-chapter list (economics and the economic problem, economic systems, production, demand supply and price, money, banks, foreign trade, public finance) is our best reading of the current book and must be checked against the current edition; the book may also have chapters (for example national income or economic development) not covered here, or group these topics differently."
+  },
+  "questions": [
+    {
+      "id": "g12eco-c1-basics-1",
+      "bank_id": "g12eco-c1-basics-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12eco-c1-basics",
+      "text_md": "أساس المشكلة الاقتصادية التي يدرسها علم الاقتصاد هو:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "وفرة الموارد الطبيعية",
+          "قلة النقود في أيدي الناس",
+          "الندرة النسبية للموارد مقابل تعدد الحاجات",
+          "ارتفاع أسعار السلع"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-2",
+      "bank_id": "g12eco-c1-basics-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12eco-c1-basics",
+      "text_md": "ما المصطلح الذي يدل على شعور الإنسان بالحرمان مع رغبته في إزالة هذا الشعور؟",
+      "difficulty": 1,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الحاجة",
+        "alternates": [
+          "الحاجة الاقتصادية"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-3",
+      "bank_id": "g12eco-c1-basics-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12eco-c1-basics",
+      "text_md": "ما المصطلح الذي يدل على قدرة السلعة أو الخدمة على إشباع حاجة إنسانية؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المنفعة",
+        "alternates": [
+          "المنفعة الاقتصادية"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c1-basics-4",
+      "bank_id": "g12eco-c1-basics-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12eco-c1-basics",
+      "text_md": "السلع التي توجد في الطبيعة بكميات كبيرة ولا يُدفع ثمن للحصول عليها، مثل الهواء، تسمّى:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "السلع الاقتصادية",
+          "السلع الحرة",
+          "السلع الإنتاجية",
+          "السلع المعمّرة"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-1",
+      "bank_id": "g12eco-c2-systems-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12eco-c2-systems",
+      "text_md": "النظام الاقتصادي الذي يقوم على الملكية الخاصة لوسائل الإنتاج وحرية النشاط الاقتصادي وجهاز الأثمان هو:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النظام الاشتراكي",
+          "النظام المختلط",
+          "النظام الإقطاعي",
+          "النظام الرأسمالي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-2",
+      "bank_id": "g12eco-c2-systems-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12eco-c2-systems",
+      "text_md": "ما الأداة التي يعتمد عليها النظام الاشتراكي في توجيه النشاط الاقتصادي بدلاً من جهاز الأثمان؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التخطيط المركزي",
+        "alternates": [
+          "التخطيط",
+          "التخطيط الاقتصادي الشامل"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-3",
+      "bank_id": "g12eco-c2-systems-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12eco-c2-systems",
+      "text_md": "ما الدافع الأساسي الذي يحرّك المنتجين في النظام الرأسمالي؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "دافع الربح",
+        "alternates": [
+          "الربح",
+          "تحقيق أقصى ربح",
+          "المصلحة الخاصة"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c2-systems-4",
+      "bank_id": "g12eco-c2-systems-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12eco-c2-systems",
+      "text_md": "النظام الاقتصادي الذي يجمع بين نشاط القطاع العام ونشاط القطاع الخاص هو:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النظام المختلط",
+          "النظام الرأسمالي الخالص",
+          "النظام الاشتراكي",
+          "نظام المقايضة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eco-c3-production-1",
+      "bank_id": "g12eco-c3-production-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12eco-c3-production",
+      "text_md": "اذكر عناصر الإنتاج الأربعة.",
+      "difficulty": 1,
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الأرض؛ العمل؛ رأس المال؛ التنظيم",
+        "alternates": [
+          "الطبيعة؛ العمل؛ رأس المال؛ التنظيم"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c3-production-2",
+      "bank_id": "g12eco-c3-production-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12eco-c3-production",
+      "text_md": "العائد الذي يحصل عليه المنظِّم مقابل مساهمته في العملية الإنتاجية هو:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الريع",
+          "الأجر",
+          "الفائدة",
+          "الربح"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eco-c3-production-3",
+      "bank_id": "g12eco-c3-production-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12eco-c3-production",
+      "text_md": "يُقصد برأس المال بوصفه عنصراً من عناصر الإنتاج:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النقود المدّخرة في البيوت",
+          "الأموال المنتَجة التي تُستخدم في إنتاج سلع أخرى",
+          "الأرض الزراعية وما فيها من موارد",
+          "الأجور التي تُدفع للعمال"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eco-c3-production-4",
+      "bank_id": "g12eco-c3-production-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12eco-c3-production",
+      "text_md": "ما المصطلح الذي يدل على تجزئة العملية الإنتاجية إلى عمليات جزئية يتخصص كل عامل في واحدة منها؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تقسيم العمل",
+        "alternates": [
+          "التخصص",
+          "التخصص وتقسيم العمل"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-1",
+      "bank_id": "g12eco-c4-market-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12eco-c4-market",
+      "text_md": "وفق قانون الطلب، إذا ارتفع ثمن سلعة مع بقاء العوامل الأخرى ثابتة فإن الكمية المطلوبة منها:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تقلّ",
+          "تزداد",
+          "لا تتغيّر",
+          "تتضاعف"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eco-c4-market-2",
+      "bank_id": "g12eco-c4-market-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12eco-c4-market",
+      "text_md": "العلاقة بين ثمن السلعة والكمية المعروضة منها، مع بقاء العوامل الأخرى ثابتة، هي علاقة:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "عكسية",
+          "طردية",
+          "معدومة",
+          "ثابتة لا تتغيّر"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eco-c4-market-3",
+      "bank_id": "g12eco-c4-market-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12eco-c4-market",
+      "text_md": "ما اسم الثمن الذي تتساوى عنده الكمية المطلوبة مع الكمية المعروضة من السلعة؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ثمن التوازن",
+        "alternates": [
+          "السعر التوازني",
+          "سعر التوازن",
+          "الثمن التوازني"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c4-market-4",
+      "bank_id": "g12eco-c4-market-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12eco-c4-market",
+      "text_md": "ما نوع السوق التي يوجد فيها بائع واحد فقط للسلعة ولا توجد لها بدائل قريبة؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الاحتكار",
+        "alternates": [
+          "سوق الاحتكار",
+          "الاحتكار التام",
+          "الاحتكار المطلق"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-1",
+      "bank_id": "g12eco-c5-money-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12eco-c5-money",
+      "text_md": "مبادلة سلعة بسلعة أخرى مباشرة دون استخدام النقود تسمّى:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المقايضة",
+          "البيع الآجل",
+          "الادخار",
+          "الإقراض"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eco-c5-money-2",
+      "bank_id": "g12eco-c5-money-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12eco-c5-money",
+      "text_md": "ما وظيفة النقود عندما تُستخدم لتسهيل تبادل السلع والخدمات بدلاً من المقايضة؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "وسيط للتبادل",
+        "alternates": [
+          "وسيط للمبادلة",
+          "وسيلة للتبادل"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c5-money-3",
+      "bank_id": "g12eco-c5-money-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12eco-c5-money",
+      "text_md": "النقود التي تستمد قبولها العام من قوة القانون لا من قيمتها الذاتية هي:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النقود السلعية",
+          "النقود الذهبية",
+          "النقود الورقية الإلزامية",
+          "النقود الفضية"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eco-c5-money-4",
+      "bank_id": "g12eco-c5-money-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12eco-c5-money",
+      "text_md": "ما المصطلح الذي يدل على الارتفاع المستمر في المستوى العام للأسعار؟",
+      "difficulty": 1,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التضخم",
+        "alternates": [
+          "التضخم النقدي"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-1",
+      "bank_id": "g12eco-c6-banks-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g12eco-c6-banks",
+      "text_md": "ما المصرف الذي يتولّى إصدار العملة ويُعدّ مصرف الحكومة ومصرف المصارف؟",
+      "difficulty": 1,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المصرف المركزي",
+        "alternates": [
+          "البنك المركزي"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-2",
+      "bank_id": "g12eco-c6-banks-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g12eco-c6-banks",
+      "text_md": "من الوظائف الأساسية للمصارف التجارية:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "إصدار العملة الورقية",
+          "رسم السياسة النقدية للدولة",
+          "إعداد الموازنة العامة للدولة",
+          "قبول الودائع ومنح القروض"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-3",
+      "bank_id": "g12eco-c6-banks-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g12eco-c6-banks",
+      "text_md": "المصرف المتخصص الذي يقدّم القروض لتمويل النشاط الزراعي هو:",
+      "difficulty": 1,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المصرف الصناعي",
+          "المصرف العقاري",
+          "المصرف المركزي",
+          "المصرف الزراعي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12eco-c6-banks-4",
+      "bank_id": "g12eco-c6-banks-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g12eco-c6-banks",
+      "text_md": "ما نوع الوديعة التي يحق لصاحبها سحبها في أي وقت يشاء دون إشعار مسبق؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الوديعة الجارية",
+        "alternates": [
+          "الوديعة تحت الطلب",
+          "الحساب الجاري"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-1",
+      "bank_id": "g12eco-c7-trade-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g12eco-c7-trade",
+      "text_md": "ما اسم السجل المنظَّم لجميع المعاملات الاقتصادية بين البلد والعالم الخارجي خلال مدة معيّنة، عادةً سنة؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ميزان المدفوعات",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-2",
+      "bank_id": "g12eco-c7-trade-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g12eco-c7-trade",
+      "text_md": "الفرق بين قيمة الصادرات السلعية وقيمة الاستيرادات السلعية لبلد ما يسمّى:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الميزان التجاري",
+          "ميزان المدفوعات",
+          "الدخل القومي",
+          "الموازنة العامة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-3",
+      "bank_id": "g12eco-c7-trade-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g12eco-c7-trade",
+      "text_md": "ما المصطلح الذي يدل على ثمن وحدة من عملة بلد ما مقدَّراً بعملة بلد آخر؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "سعر الصرف",
+        "alternates": [
+          "سعر صرف العملة"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c7-trade-4",
+      "bank_id": "g12eco-c7-trade-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g12eco-c7-trade",
+      "text_md": "إذا زادت قيمة صادرات بلد على قيمة استيراداته فإن ميزانه التجاري يكون في حالة:",
+      "difficulty": 3,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "عجز",
+          "توازن تام",
+          "فائض",
+          "تضخم"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12eco-c8-public-1",
+      "bank_id": "g12eco-c8-public-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g12eco-c8-public",
+      "text_md": "ما اسم البيان التقديري لنفقات الدولة وإيراداتها العامة لمدة مقبلة، عادةً سنة؟",
+      "difficulty": 2,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الموازنة العامة",
+        "alternates": [
+          "الميزانية العامة",
+          "الموازنة العامة للدولة"
+        ]
+      }
+    },
+    {
+      "id": "g12eco-c8-public-2",
+      "bank_id": "g12eco-c8-public-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g12eco-c8-public",
+      "text_md": "الضريبة التي تُفرض على دخل الفرد أو ثروته مباشرةً تسمّى:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الضريبة المباشرة",
+          "الضريبة غير المباشرة",
+          "الضريبة الكمركية",
+          "ضريبة المبيعات"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12eco-c8-public-3",
+      "bank_id": "g12eco-c8-public-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g12eco-c8-public",
+      "text_md": "تُعدّ الضريبة الكمركية المفروضة على السلع المستوردة من:",
+      "difficulty": 2,
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الضرائب المباشرة",
+          "الضرائب غير المباشرة",
+          "النفقات العامة",
+          "القروض العامة"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12eco-c8-public-4",
+      "bank_id": "g12eco-c8-public-4",
+      "number": "ف8 س4",
+      "chapter": 8,
+      "topic": "g12eco-c8-public",
+      "text_md": "ما اسم المبلغ الذي يدفعه الفرد للدولة مقابل خدمة خاصة تقدّمها له، مثل إصدار جواز السفر؟",
+      "difficulty": 3,
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الرسم",
+        "alternates": [
+          "الرسوم"
+        ]
+      }
+    }
+  ]
+}

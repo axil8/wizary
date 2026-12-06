@@ -1,0 +1,614 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g12-lit-history",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12hist-c1-ottoman-1": {
+      "steps": [
+        {
+          "text_md": "معركة مرج دابق سنة 1516 هزم فيها السلطان سليم الأول المماليك ففتح الشام؛ الريدانية كانت في مصر 1517، وجالديران ضد الصفويين.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c1-ottoman-2": {
+      "steps": [
+        {
+          "text_md": "معركة الريدانية سنة 1517 قرب القاهرة هزم فيها سليم الأول طومان باي وأنهى حكم المماليك في مصر.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الريدانية"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c1-ottoman-3": {
+      "steps": [
+        {
+          "text_md": "الامتيازات الأجنبية هي الحقوق والإعفاءات التي منحتها الدولة العثمانية للأجانب.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c1-ottoman-4": {
+      "steps": [
+        {
+          "text_md": "انتهى حكم المماليك في العراق سنة 1831 بعزل داود باشا على يد علي رضا اللاظ.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1831"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c2-awakening-1": {
+      "steps": [
+        {
+          "text_md": "تولى محمد علي باشا حكم مصر سنة 1805.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1805"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c2-awakening-2": {
+      "steps": [
+        {
+          "text_md": "جمعية العربية الفتاة أسسها طلاب عرب في باريس سنة 1911.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c2-awakening-3": {
+      "steps": [
+        {
+          "text_md": "عُقد المؤتمر العربي الأول في باريس سنة 1913.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c2-awakening-4": {
+      "steps": [
+        {
+          "text_md": "أسس عزيز علي المصري جمعية العهد سنة 1913 من الضباط العرب في الجيش العثماني.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "جمعية العهد",
+        "alternates": [
+          "العهد"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c3-ww1-1": {
+      "steps": [
+        {
+          "text_md": "أعلن الشريف حسين الثورة العربية الكبرى سنة 1916.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c3-ww1-2": {
+      "steps": [
+        {
+          "text_md": "عقدتها بريطانيا وفرنسا سنة 1916 لتقسيم المشرق العربي.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اتفاقية سايكس بيكو",
+        "alternates": [
+          "سايكس-بيكو",
+          "سايكس بيكو"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c3-ww1-3": {
+      "steps": [
+        {
+          "text_md": "وعد بلفور صدر في 2 تشرين الثاني 1917.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c3-ww1-4": {
+      "steps": [
+        {
+          "text_md": "عُقد في إيطاليا سنة 1920 وقرر توزيع الانتدابات.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مؤتمر سان ريمو",
+        "alternates": [
+          "سان ريمو"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c4-iraq-1": {
+      "steps": [
+        {
+          "text_md": "نزلت القوات البريطانية في الفاو أولاً في تشرين الثاني 1914 ثم احتلت البصرة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c4-iraq-2": {
+      "steps": [
+        {
+          "text_md": "اندلعت ثورة العشرين في العراق سنة 1920.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1920"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c4-iraq-3": {
+      "steps": [
+        {
+          "text_md": "تُوِّج فيصل الأول ملكاً على العراق في 23 آب 1921.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c4-iraq-4": {
+      "steps": [
+        {
+          "text_md": "دخل العراق عصبة الأمم سنة 1932 بعد انتهاء الانتداب.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "عصبة الأمم",
+        "alternates": [
+          "عصبة الأمم المتحدة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c5-sham-1": {
+      "steps": [
+        {
+          "text_md": "وزير الحربية يوسف العظمة استُشهد في ميسلون سنة 1920.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "يوسف العظمة"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c5-sham-2": {
+      "steps": [
+        {
+          "text_md": "معركة ميسلون كانت ضد القوات الفرنسية.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c5-sham-3": {
+      "steps": [
+        {
+          "text_md": "قاد سلطان باشا الأطرش الثورة السورية الكبرى سنة 1925.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c5-sham-4": {
+      "steps": [
+        {
+          "text_md": "نال لبنان استقلاله سنة 1943 (وخرجت القوات الفرنسية 1946).",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1943",
+        "alternates": [
+          "1946"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c6-palestine-1": {
+      "steps": [
+        {
+          "text_md": "استُشهد عز الدين القسام في أحراش يعبد سنة 1935.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c6-palestine-2": {
+      "steps": [
+        {
+          "text_md": "بدأ الإضراب العام سنة 1936 ودام نحو ستة أشهر.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الإضراب الكبير (إضراب 1936)",
+        "alternates": [
+          "إضراب الستة أشهر",
+          "الإضراب العام"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c6-palestine-3": {
+      "steps": [
+        {
+          "text_md": "صدر قرار التقسيم رقم 181 في 29 تشرين الثاني 1947.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1947"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c6-palestine-4": {
+      "steps": [
+        {
+          "text_md": "تأسست جامعة الدول العربية في القاهرة سنة 1945.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c7-egypt-1": {
+      "steps": [
+        {
+          "text_md": "نفي سعد زغلول في آذار 1919 فاندلعت الثورة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c7-egypt-2": {
+      "steps": [
+        {
+          "text_md": "أعلنته بريطانيا لإنهاء الحماية مع أربعة تحفظات.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تصريح 28 شباط 1922",
+        "alternates": [
+          "تصريح 28 شباط",
+          "تصريح فبراير 1922"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12hist-c7-egypt-3": {
+      "steps": [
+        {
+          "text_md": "أعلن جمال عبد الناصر تأميم شركة قناة السويس في 26 تموز 1956.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c7-egypt-4": {
+      "steps": [
+        {
+          "text_md": "العدوان الثلاثي على مصر سنة 1956 اشتركت فيه بريطانيا وفرنسا وإسرائيل.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "بريطانيا؛ فرنسا؛ إسرائيل"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c8-maghreb-1": {
+      "steps": [
+        {
+          "text_md": "احتلت فرنسا الجزائر سنة 1830.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1830"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c8-maghreb-2": {
+      "steps": [
+        {
+          "text_md": "قاد الأمير عبد القادر الجزائري المقاومة في أول الاحتلال.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c8-maghreb-3": {
+      "steps": [
+        {
+          "text_md": "عمر المختار أعدمه الإيطاليون سنة 1931.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12hist-c8-maghreb-4": {
+      "steps": [
+        {
+          "text_md": "أعلنت جبهة التحرير الوطني الثورة في 1 تشرين الثاني 1954.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "جبهة التحرير الوطني",
+        "alternates": [
+          "جبهة التحرير الوطني الجزائرية",
+          "FLN"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

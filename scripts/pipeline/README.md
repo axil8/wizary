@@ -27,6 +27,24 @@ Exit code 1 only on a schema error. A low G1 never fails the run; it shows in th
 
 `prompts/writer.md` is the brief for the model that writes a subject's questions (samples only, every chapter, the writer's hidden key). Solvers then get only `run.py prompt` output, never the folder.
 
+## The factory lane (Z24)
+
+`factory.py` runs the pipeline as a standing lane, one empty subject after another, in `content/factory/queue.json`
+order:
+
+```
+python3 scripts/pipeline/factory.py status            # every subject: items, proven by code, waiting for Zaid
+python3 scripts/pipeline/factory.py next --n 4        # the next empty subjects, each with its writer brief
+python3 scripts/pipeline/factory.py judge-prompt content/pipeline/<id>          # short answers code could not match
+python3 scripts/pipeline/factory.py judge-wrap content/pipeline/<id> out.json --model <m>   # → solutions/judge.json
+python3 scripts/pipeline/factory.py report content/pipeline/<id> ...            # → content/factory/runs/
+```
+
+One run: a writer session per subject (`prompts/writer.md` + the brief), then `run.py prompt` for solver A (Opus)
+and solver B (Sonnet) in separate sessions that see only the prompt, `run.py wrap`, `run.py`, the judge for
+short answers (Haiku), `report`, and `load.mjs` into the local database. All $0 (Claude Code sessions). Loading on the
+live site (`--remote`) and approving items stay Zaid's.
+
 ## Getting solutions at $0 (default)
 
 Solutions are drafted in Claude Code, not through the paid API:
