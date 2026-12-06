@@ -1,7 +1,7 @@
 # Question writer: one practice bank for one subject
 
-You write our own practice questions for one Iraqi ministerial subject (grade 6, 9 or 12), in the style of its
-ministerial paper. They are **samples**, never past papers: no year, no round, never called predicted or leaked
+You write our own practice questions for one Iraqi school subject (any grade 1 to 12), in the style of its ministerial
+paper (grades 6, 9 and 12) or of a class test (the other grades). `factory.py next` prints your subject's brief. They are **samples**, never past papers: no year, no round, never called predicted or leaked
 (never the words "predicted", "مرشحات", "توقعات", "leaks"). Two other models will later solve your questions
 without seeing your answers, and Zaid approves every item before a student sees it.
 
@@ -35,8 +35,8 @@ topic ids you are told to reuse). Every question's `topic` is one of them.
   term, short computations. Each question has one clear correct answer that a ministry marker would accept.
 - `difficulty` 1 (recall) to 3 (hardest the paper asks). Mix them.
 - `marks`: a whole number, usually 2 to 6.
-- **Subjects with no computer proof** (biology, Arabic, English, Islamic education, social studies, grade-6
-  science): only `choice` (4 options, `correct` is the 0-based index; spread the right answer's position) and
+- **Subjects with no computer proof** (biology, Arabic, English, Islamic education, social studies, history,
+  geography, economics, general science of grades 1-6): only `choice` (4 options, `correct` is the 0-based index; spread the right answer's position) and
   `text` (a short answer: a term, a name, a reason in one sentence, a grammatical case; several items separated by
   `؛`). No essays, no open opinions, nothing a marker could argue about. Put the answer in `expected.value` as
   briefly as possible and other accepted wordings in `alternates`.
@@ -48,7 +48,8 @@ topic ids you are told to reuse). Every question's `topic` is one of them.
   `prompts/format.md`. Give the constants and atomic masses the question needs in the question text.
 - Arabic text in fully readable modern standard Arabic; English questions in English. Maths in `$...$` LaTeX.
   **English digits 0-9 only**, never ٠-٩.
-- **Grade 6**: the reader is 12 years old. Short sentences, everyday words, one idea per question.
+- **Grades 1 to 6**: the reader is 6 to 12 years old. Short sentences, everyday words (`content/wordlists/young-ar.txt`),
+  one idea per question; grades 1-3 the plainest, whole numbers only in maths.
 - **The Quran**: never type a verse or any part of one, not even a few words. To show a verse, write only its
   reference `{{quran:surah:verse}}` (or `{{quran:2:183-185}}`); the pipeline puts in the exact licensed text. No
   "complete the verse" items and no answer that is verse text. Hadith only by meaning («ما معناه»), never quoted.

@@ -1,6 +1,6 @@
 # Pipeline summary: pipeline
 
-**G1: 98.6%** of final answers confirmed (728 of 738); target ≥ 98%: passes.
+**G1: 98.2%** of final answers confirmed (849 of 865); target ≥ 98%: passes.
 
 | Paper | Kind | Questions | G1 | A = CAS | A = B | Verified | Review queue |
 |---|---|---|---|---|---|---|---|
@@ -9,6 +9,10 @@
 | `practice-g12-chemistry` | sample | 42 | 100.0% | 40/40 | 42/42 | 37 | 12 |
 | `practice-g12-english` | sample | 40 | 100.0% | 0/0 | 40/40 | 0 | 40 |
 | `practice-g12-islamic` | sample | 35 | 94.3% | 0/0 | 33/35 | 0 | 35 |
+| `practice-g12-lit-economics` | sample | 32 | 100.0% | 0/0 | 32/32 | 0 | 32 |
+| `practice-g12-lit-geography` | sample | 33 | 81.8% | 0/0 | 28/33 | 0 | 33 |
+| `practice-g12-lit-history` | sample | 32 | 100.0% | 0/0 | 32/32 | 0 | 32 |
+| `practice-g12-lit-math` | sample | 30 | 100.0% | 30/30 | 27/30 | 27 | 6 |
 | `practice-g12-physics` | sample | 41 | 100.0% | 40/40 | 41/41 | 41 | 4 |
 | `practice-g6-arabic` | sample | 31 | 100.0% | 0/0 | 31/31 | 0 | 31 |
 | `practice-g6-english` | sample | 32 | 100.0% | 0/0 | 32/32 | 0 | 32 |
@@ -18,7 +22,7 @@
 | `practice-g6-social` | sample | 33 | 100.0% | 0/0 | 33/33 | 0 | 33 |
 | `practice-g9-arabic` | sample | 33 | 100.0% | 0/0 | 33/33 | 0 | 33 |
 | `practice-g9-biology` | sample | 32 | 100.0% | 0/0 | 32/32 | 0 | 32 |
-| `practice-g9-chemistry` | sample | 30 | 100.0% | 30/30 | 30/30 | 29 | 7 |
+| `practice-g9-chemistry` | sample | 30 | 100.0% | 30/30 | 30/30 | 30 | 6 |
 | `practice-g9-english` | sample | 32 | 100.0% | 0/0 | 32/32 | 0 | 32 |
 | `practice-g9-islamic` | sample | 31 | 96.8% | 0/0 | 31/31 | 0 | 31 |
 | `practice-g9-math` | sample | 28 | 100.0% | 27/27 | 28/28 | 27 | 3 |

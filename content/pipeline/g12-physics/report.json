@@ -46,6 +46,18 @@
       "of": 41,
       "percent": 100.0
     },
+    "a_vs_key": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
     "steps_A": {
       "total": 142,
       "machine_checked": 125,

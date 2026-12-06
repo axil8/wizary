@@ -1,0 +1,635 @@
+{
+ "schema": "wizary.pipeline.questions/1",
+ "paper": {
+  "id": "practice-g12-lit-geography",
+  "kind": "sample",
+  "subject": "geography",
+  "stage": 12,
+  "branch": "literary",
+  "title": "Our own grade-12 literary geography practice items, by chapter",
+  "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary geography (الجغرافية للصف السادس الإعدادي الأدبي) ministerial paper, five or six per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The chapter list (geography of the Arab homeland: location; natural features; water resources; population; agriculture, livestock, minerals and oil; industry, transport, trade and Arab economic integration) is our best reading of the current book and must be checked against the current edition: chapter titles, order and number may differ."
+ },
+ "questions": [
+  {
+   "id": "g12geo-c1-loc-1",
+   "bank_id": "g12geo-c1-loc-1",
+   "number": "ف1 س1",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 1,
+   "text_md": "يقع الوطن العربي في قارتين هما:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "آسيا وأوروبا",
+     "أفريقيا وأوروبا",
+     "آسيا وأفريقيا",
+     "آسيا وأستراليا"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12geo-c1-loc-2",
+   "bank_id": "g12geo-c1-loc-2",
+   "number": "ف1 س2",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 1,
+   "text_md": "ما المضيق الذي يصل البحر الأحمر بخليج عدن والمحيط الهندي؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مضيق باب المندب",
+    "alternates": [
+     "باب المندب"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c1-loc-3",
+   "bank_id": "g12geo-c1-loc-3",
+   "number": "ف1 س3",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 1,
+   "text_md": "المضيق الذي يتحكم في مدخل الخليج العربي هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "مضيق هرمز",
+     "مضيق جبل طارق",
+     "مضيق باب المندب",
+     "مضيق البوسفور"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12geo-c1-loc-4",
+   "bank_id": "g12geo-c1-loc-4",
+   "number": "ف1 س4",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 2,
+   "text_md": "تصل قناة السويس بين:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "البحر الأحمر والمحيط الهندي",
+     "البحر المتوسط والمحيط الأطلسي",
+     "الخليج العربي وبحر العرب",
+     "البحر المتوسط والبحر الأحمر"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12geo-c1-loc-5",
+   "bank_id": "g12geo-c1-loc-5",
+   "number": "ف1 س5",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 2,
+   "text_md": "ما المضيق الذي يفصل المغرب عن إسبانيا ويصل البحر المتوسط بالمحيط الأطلسي؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مضيق جبل طارق",
+    "alternates": [
+     "جبل طارق"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c1-loc-6",
+   "bank_id": "g12geo-c1-loc-6",
+   "number": "ف1 س6",
+   "chapter": 1,
+   "topic": "g12geo-c1-loc",
+   "difficulty": 3,
+   "text_md": "علّل: للموقع الجغرافي للوطن العربي أهمية كبيرة.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لتوسّطه قارات العالم القديم الثلاث آسيا وأفريقيا وأوروبا",
+    "alternates": [
+     "لأنه يتوسط قارات العالم القديم",
+     "لأنه يقع في وسط العالم القديم ويتحكم بممراته المائية المهمة"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c2-nat-1",
+   "bank_id": "g12geo-c2-nat-1",
+   "number": "ف2 س1",
+   "chapter": 2,
+   "topic": "g12geo-c2-nat",
+   "difficulty": 1,
+   "text_md": "السلاسل الجبلية التي تمتد في شمال غرب الوطن العربي (المغرب العربي) هي جبال:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "زاغروس",
+     "أطلس",
+     "طوروس",
+     "الحجاز"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12geo-c2-nat-2",
+   "bank_id": "g12geo-c2-nat-2",
+   "number": "ف2 س2",
+   "chapter": 2,
+   "topic": "g12geo-c2-nat",
+   "difficulty": 1,
+   "text_md": "ما أكبر صحراء في الوطن العربي، تمتد في شمال أفريقيا من المحيط الأطلسي إلى البحر الأحمر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الصحراء الكبرى",
+    "alternates": [
+     "الصحراء الأفريقية الكبرى"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c2-nat-3",
+   "bank_id": "g12geo-c2-nat-3",
+   "number": "ف2 س3",
+   "chapter": 2,
+   "topic": "g12geo-c2-nat",
+   "difficulty": 1,
+   "text_md": "الصحراء الواسعة التي تقع في جنوب شبه جزيرة العرب هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "صحراء النفود",
+     "الصحراء الغربية",
+     "الربع الخالي",
+     "صحراء سيناء"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12geo-c2-nat-4",
+   "bank_id": "g12geo-c2-nat-4",
+   "number": "ف2 س4",
+   "chapter": 2,
+   "topic": "g12geo-c2-nat",
+   "difficulty": 2,
+   "text_md": "يتميز مناخ البحر المتوسط في الأجزاء الساحلية الشمالية من الوطن العربي بأنه:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "حار ممطر طوال السنة",
+     "حار جاف صيفًا دافئ ممطر شتاءً",
+     "بارد ممطر صيفًا جاف شتاءً",
+     "جاف طوال السنة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12geo-c2-nat-5",
+   "bank_id": "g12geo-c2-nat-5",
+   "number": "ف2 س5",
+   "chapter": 2,
+   "topic": "g12geo-c2-nat",
+   "difficulty": 3,
+   "text_md": "علّل: يسود المناخ الجاف معظم أراضي الوطن العربي.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لوقوع معظمه في نطاق الضغط المرتفع شبه المداري",
+    "alternates": [
+     "لوقوع معظمه في العروض المدارية الجافة",
+     "لوقوعه في نطاق الضغط العالي شبه المداري"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c3-water-1",
+   "bank_id": "g12geo-c3-water-1",
+   "number": "ف3 س1",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 1,
+   "text_md": "أطول نهر في الوطن العربي هو نهر:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "دجلة",
+     "الفرات",
+     "النيل",
+     "الأردن"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12geo-c3-water-2",
+   "bank_id": "g12geo-c3-water-2",
+   "number": "ف3 س2",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 2,
+   "text_md": "ينبع نهرا دجلة والفرات من:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "هضبة الحبشة",
+     "هضبة الأناضول في تركيا",
+     "جبال أطلس",
+     "هضبة نجد"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12geo-c3-water-3",
+   "bank_id": "g12geo-c3-water-3",
+   "number": "ف3 س3",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 2,
+   "text_md": "ما اسم البئر التي تتدفق مياهها إلى سطح الأرض بفعل الضغط من دون حاجة إلى ضخّ؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "البئر الارتوازية",
+    "alternates": [
+     "الآبار الارتوازية",
+     "بئر ارتوازي"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c3-water-4",
+   "bank_id": "g12geo-c3-water-4",
+   "number": "ف3 س4",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 1,
+   "text_md": "ما الوسيلة التي تعتمد عليها دول الخليج العربي في توفير مياه الشرب لقلّة الأنهار فيها؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "تحلية مياه البحر",
+    "alternates": [
+     "تحلية المياه",
+     "محطات تحلية مياه البحر"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c3-water-5",
+   "bank_id": "g12geo-c3-water-5",
+   "number": "ف3 س5",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 3,
+   "text_md": "علّل: يُعدّ الأمن المائي العربي من المشكلات المهمة.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لأن منابع أهم الأنهار العربية تقع خارج الوطن العربي",
+    "alternates": [
+     "لأن منابع النيل ودجلة والفرات تقع خارج الوطن العربي",
+     "لوقوع منابع الأنهار الكبرى خارج حدوده"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c3-water-6",
+   "bank_id": "g12geo-c3-water-6",
+   "number": "ف3 س6",
+   "chapter": 3,
+   "topic": "g12geo-c3-water",
+   "difficulty": 1,
+   "text_md": "ما المصطلح الذي يطلق على بقعة خضراء في الصحراء تظهر فيها المياه الجوفية فتقوم عليها الزراعة والسكن؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الواحة",
+    "alternates": [
+     "الواحات"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c4-pop-1",
+   "bank_id": "g12geo-c4-pop-1",
+   "number": "ف4 س1",
+   "chapter": 4,
+   "topic": "g12geo-c4-pop",
+   "difficulty": 1,
+   "text_md": "أكثر الدول العربية سكانًا هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الجزائر",
+     "العراق",
+     "السعودية",
+     "مصر"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12geo-c4-pop-2",
+   "bank_id": "g12geo-c4-pop-2",
+   "number": "ف4 س2",
+   "chapter": 4,
+   "topic": "g12geo-c4-pop",
+   "difficulty": 1,
+   "text_md": "ما المصطلح الدال على عدد السكان في الكيلومتر المربع الواحد؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الكثافة السكانية",
+    "alternates": [
+     "كثافة السكان"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c4-pop-3",
+   "bank_id": "g12geo-c4-pop-3",
+   "number": "ف4 س3",
+   "chapter": 4,
+   "topic": "g12geo-c4-pop",
+   "difficulty": 2,
+   "text_md": "ما المصطلح الدال على الفرق بين عدد المواليد وعدد الوفيات في السنة؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الزيادة الطبيعية",
+    "alternates": [
+     "النمو الطبيعي",
+     "الزيادة الطبيعية للسكان"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c4-pop-4",
+   "bank_id": "g12geo-c4-pop-4",
+   "number": "ف4 س4",
+   "chapter": 4,
+   "topic": "g12geo-c4-pop",
+   "difficulty": 2,
+   "text_md": "من أهم أسباب الهجرة من الريف إلى المدن في الوطن العربي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "البحث عن فرص العمل والخدمات",
+     "وفرة الأراضي الزراعية في المدن",
+     "انخفاض أجور العمل في المدن",
+     "قلّة السكان في المدن"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12geo-c4-pop-5",
+   "bank_id": "g12geo-c4-pop-5",
+   "number": "ف4 س5",
+   "chapter": 4,
+   "topic": "g12geo-c4-pop",
+   "difficulty": 3,
+   "text_md": "علّل: يتركّز السكان في وادي النيل ودلتاه.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لتوافر المياه والتربة الخصبة",
+    "alternates": [
+     "لوفرة مياه النيل وخصوبة التربة",
+     "لتوفر المياه والأرض الصالحة للزراعة"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c5-res-1",
+   "bank_id": "g12geo-c5-res-1",
+   "number": "ف5 س1",
+   "chapter": 5,
+   "topic": "g12geo-c5-res",
+   "difficulty": 1,
+   "text_md": "محصول الألياف الذي تشتهر بزراعته مصر والسودان هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الكتان",
+     "القطن",
+     "الجوت",
+     "القنّب"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12geo-c5-res-2",
+   "bank_id": "g12geo-c5-res-2",
+   "number": "ف5 س2",
+   "chapter": 5,
+   "topic": "g12geo-c5-res",
+   "difficulty": 1,
+   "text_md": "الشجرة التي تنتشر زراعتها في الواحات والمناطق الحارة الجافة من الوطن العربي هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الزيتون",
+     "البرتقال",
+     "نخيل التمر",
+     "التفاح"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12geo-c5-res-3",
+   "bank_id": "g12geo-c5-res-3",
+   "number": "ف5 س3",
+   "chapter": 5,
+   "topic": "g12geo-c5-res",
+   "difficulty": 2,
+   "text_md": "الدولة العربية التي تُعدّ الأولى عربيًا في إنتاج الفوسفات واحتياطيه هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "المغرب",
+     "العراق",
+     "ليبيا",
+     "اليمن"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12geo-c5-res-4",
+   "bank_id": "g12geo-c5-res-4",
+   "number": "ف5 س4",
+   "chapter": 5,
+   "topic": "g12geo-c5-res",
+   "difficulty": 2,
+   "text_md": "ما اسم الرعي الذي ينتقل فيه الرعاة بحيواناتهم من مكان إلى آخر بحثًا عن الماء والكلأ؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الرعي المتنقل",
+    "alternates": [
+     "الرعي المتنقّل (البداوة)",
+     "البداوة",
+     "الرعي البدوي"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c5-res-5",
+   "bank_id": "g12geo-c5-res-5",
+   "number": "ف5 س5",
+   "chapter": 5,
+   "topic": "g12geo-c5-res",
+   "difficulty": 3,
+   "text_md": "علّل: للنفط العربي أهمية كبيرة في الاقتصاد العالمي.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لضخامة احتياطيه وكثرة إنتاجه",
+    "alternates": [
+     "لضخامة الاحتياطي وسهولة الاستخراج وقربه من موانئ التصدير",
+     "لأن الوطن العربي يملك احتياطيًا كبيرًا من نفط العالم"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-1",
+   "bank_id": "g12geo-c6-ind-1",
+   "number": "ف6 س1",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 1,
+   "text_md": "الصناعات التي تعتمد على النفط والغاز الطبيعي مادةً خامًا تُسمّى الصناعات:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الغذائية",
+     "النسيجية",
+     "البتروكيمياوية",
+     "الإنشائية"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-2",
+   "bank_id": "g12geo-c6-ind-2",
+   "number": "ف6 س2",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 2,
+   "text_md": "في أي عام افتُتحت قناة السويس للملاحة؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1869",
+    "alternates": [
+     "عام 1869",
+     "سنة 1869"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-3",
+   "bank_id": "g12geo-c6-ind-3",
+   "number": "ف6 س3",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 1,
+   "text_md": "أرخص وسائل النقل لنقل البضائع الثقيلة لمسافات طويلة هي النقل:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الجوي",
+     "بالشاحنات",
+     "بالسكك الحديد",
+     "البحري"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-4",
+   "bank_id": "g12geo-c6-ind-4",
+   "number": "ف6 س4",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 1,
+   "text_md": "الميناء العراقي الرئيس على الخليج العربي هو ميناء:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "أم قصر",
+     "العقبة",
+     "طرطوس",
+     "جدة"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-5",
+   "bank_id": "g12geo-c6-ind-5",
+   "number": "ف6 س5",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 3,
+   "text_md": "علّل: ضعف التبادل التجاري بين الدول العربية.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لتشابه منتجاتها وصادراتها",
+    "alternates": [
+     "لأن معظم صادراتها مواد خام متشابهة",
+     "لتشابه الإنتاج في الدول العربية"
+    ]
+   }
+  },
+  {
+   "id": "g12geo-c6-ind-6",
+   "bank_id": "g12geo-c6-ind-6",
+   "number": "ف6 س6",
+   "chapter": 6,
+   "topic": "g12geo-c6-ind",
+   "difficulty": 2,
+   "text_md": "ما المصطلح الذي يعني تعاون الدول العربية وتنسيق خططها الاقتصادية حتى يكمّل بعضها بعضًا؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "التكامل الاقتصادي العربي",
+    "alternates": [
+     "التكامل الاقتصادي"
+    ]
+   }
+  }
+ ]
+}

@@ -21,7 +21,7 @@
       "created_at": "2026-12-05"
     }
   },
-  "generated_on": "2026-12-05",
+  "generated_on": "2026-12-06",
   "metrics": {
     "questions": 22,
     "verified": 22,
@@ -45,6 +45,18 @@
       "agree": 21,
       "of": 21,
       "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
     },
     "steps_A": {
       "total": 90,

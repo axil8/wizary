@@ -1,0 +1,4748 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-lit-math",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 12,
+    "branch": "literary",
+    "title": "Our own grade-12 literary maths practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 (sixth preparatory) literary-branch ministerial maths paper. Not a past paper, no year, no round. Every answer is computed by the CAS from the item's cas_task. Chapter list (6 chapters: sequences, matrices and determinants, limits and continuity, the derivative, applications of differentiation, integration) is our best reading of the current literary-branch book and has not been checked against the printed edition; it must be checked against the current edition (in particular whether matrices/determinants, limits at infinity, the chain rule and areas are in the current literary syllabus)."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12litm-c1-seq-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "39"
+        },
+        "check": {
+          "sympy": "39",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              39.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "قانون الحد العام: $a_n = a + (n-1)d$",
+          "accept": "كتابة قانون الحد العام للمتتابعة الحسابية أو التعويض فيه مباشرة.",
+          "key": {
+            "sympy": "a_n = a + (n - 1)*d",
+            "kind": "equation",
+            "vars": [
+              "a",
+              "a_n",
+              "d",
+              "n"
+            ],
+            "points": [
+              {
+                "a": 0.5,
+                "a_n": 1.3,
+                "d": 2.1,
+                "n": 0.5
+              },
+              {
+                "a": 1.3,
+                "a_n": 2.1,
+                "d": 0.5,
+                "n": 1.3
+              },
+              {
+                "a": 2.1,
+                "a_n": 0.5,
+                "d": 1.3,
+                "n": 2.1
+              }
+            ],
+            "values": [
+              [
+                1.85,
+                0.0
+              ],
+              [
+                0.65,
+                0.0
+              ],
+              [
+                -3.03,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$a_{10} = 3 + (10-1)\\times 4 = 3 + 36 = 39$",
+          "accept": "الوصول إلى الحد العاشر 39 بأي طريقة صحيحة.",
+          "key": {
+            "sympy": "39",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                39.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر أن كل حد يزيد على الذي قبله بمقدار الأساس.",
+        "استعمل قانون الحد العام للمتتابعة الحسابية.",
+        "عوّض $a = 3$ و $d = 4$ و $n = 10$ في $a + (n-1)d$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "حساب $3 + 10\\times 4 = 43$",
+          "why": "عدد الزيادات من الحد الأول إلى العاشر تسع لا عشر، فالقانون فيه $(n-1)$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c1-seq-2",
+      "number": "ف1 س2",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "670"
+        },
+        "check": {
+          "sympy": "670",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              670.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$a = 5$ ، $d = 8 - 5 = 3$ ، $n = 20$",
+          "accept": "تحديد الحد الأول 5 والأساس 3.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "قانون المجموع: $S_n = \\dfrac{n}{2}\\left[2a + (n-1)d\\right]$",
+          "accept": "كتابة قانون مجموع n حداً، أو استعمال $S_n = \\frac{n}{2}(a + a_n)$ بعد إيجاد $a_{20} = 62$.",
+          "key": {
+            "sympy": "S_n = n/2*(2*a + (n - 1)*d)",
+            "kind": "equation",
+            "vars": [
+              "S_n",
+              "a",
+              "d",
+              "n"
+            ],
+            "points": [
+              {
+                "S_n": 0.5,
+                "a": 1.3,
+                "d": 2.1,
+                "n": 0.5
+              },
+              {
+                "S_n": 1.3,
+                "a": 2.1,
+                "d": 0.5,
+                "n": 1.3
+              },
+              {
+                "S_n": 2.1,
+                "a": 0.5,
+                "d": 1.3,
+                "n": 2.1
+              }
+            ],
+            "values": [
+              [
+                0.1125,
+                0.0
+              ],
+              [
+                -1.5275,
+                0.0
+              ],
+              [
+                -0.4515,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$S_{20} = \\dfrac{20}{2}\\left[2\\times 5 + 19\\times 3\\right] = 10\\,[10 + 57]$",
+          "accept": "التعويض الصحيح في القانون.",
+          "key": {
+            "sympy": "10*(10 + 57)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                670.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$S_{20} = 10 \\times 67 = 670$",
+          "accept": "الناتج النهائي 670.",
+          "key": {
+            "sympy": "670",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                670.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "حدّد الحد الأول والأساس من الحدود المعطاة.",
+        "استعمل قانون مجموع n حداً الأولى من متتابعة حسابية.",
+        "عوّض $n = 20$ في $\\frac{n}{2}[2a + (n-1)d]$."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة $20\\times 3$ بدل $19\\times 3$",
+          "why": "القانون فيه $(n-1)d$ وليس $nd$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c1-seq-3",
+      "number": "ف1 س3",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            "20"
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "sympy": "20",
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  20.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$a = 5$ ، $d = 3$ ، $a_n = 62$",
+          "accept": "تحديد الحد الأول والأساس والحد الأخير.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$62 = 5 + (n-1)\\times 3 \\Rightarrow 57 = 3(n-1) \\Rightarrow n - 1 = 19$",
+          "accept": "تكوين معادلة الحد العام وتبسيطها بشكل صحيح.",
+          "key": {
+            "sympy": "62 = 5 + 3*(n - 1)",
+            "kind": "equation",
+            "vars": [
+              "n"
+            ],
+            "points": [
+              {
+                "n": 0.5
+              },
+              {
+                "n": 1.3
+              },
+              {
+                "n": 2.1
+              }
+            ],
+            "values": [
+              [
+                58.5,
+                0.0
+              ],
+              [
+                56.1,
+                0.0
+              ],
+              [
+                53.7,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$n = 20$ حداً",
+          "accept": "عدد الحدود 20.",
+          "key": {
+            "sympy": "20",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                20.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الحد الأخير 62 هو الحد النوني للمتتابعة.",
+        "عوّض في قانون الحد العام واجعل n هو المجهول.",
+        "حلّ $5 + (n-1)\\times 3 = 62$ بالنسبة إلى n."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الاكتفاء بـ $n - 1 = 19$ والإجابة 19",
+          "why": "المطلوب n وليس n-1، فيجب إضافة 1."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c1-seq-4",
+      "number": "ف1 س4",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "486"
+        },
+        "check": {
+          "sympy": "486",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              486.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$a = 2$ ، $r = \\dfrac{6}{2} = 3$",
+          "accept": "إيجاد الأساس 3.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$a_n = a\\,r^{n-1} \\Rightarrow a_6 = 2\\times 3^{5}$",
+          "accept": "كتابة قانون الحد العام للهندسية والتعويض فيه.",
+          "key": {
+            "sympy": "2*3**5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                486.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$a_6 = 2\\times 243 = 486$",
+          "accept": "الناتج 486.",
+          "key": {
+            "sympy": "486",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                486.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "في المتتابعة الهندسية تقسم كل حد على الذي قبله لتجد الأساس.",
+        "قانون الحد العام هو $a\\,r^{n-1}$.",
+        "عوّض $a = 2$ و $r = 3$ و $n = 6$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "حساب $2\\times 3^6$",
+          "why": "الأس هو $n-1 = 5$ وليس n."
+        },
+        {
+          "step": 2,
+          "error": "حساب $(2\\times 3)^5$",
+          "why": "الأس يخص الأساس r وحده لا حاصل الضرب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c1-seq-5",
+      "number": "ف1 س5",
+      "marks": 5,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "B's final answer does not match the CAS (2 values vs 1)",
+        "A and B disagree on the final answer (1 values vs 2)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            [
+              "5",
+              "3"
+            ]
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "5",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      5.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "3",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      3.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$a_3 = a + 2d = 11$",
+          "accept": "تكوين معادلة الحد الثالث.",
+          "key": {
+            "sympy": "a + 2*d = 11",
+            "kind": "equation",
+            "vars": [
+              "a",
+              "d"
+            ],
+            "points": [
+              {
+                "a": 0.5,
+                "d": 1.3
+              },
+              {
+                "a": 1.3,
+                "d": 2.1
+              },
+              {
+                "a": 2.1,
+                "d": 0.5
+              }
+            ],
+            "values": [
+              [
+                -7.9,
+                0.0
+              ],
+              [
+                -5.5,
+                0.0
+              ],
+              [
+                -7.9,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$a_8 = a + 7d = 26$",
+          "accept": "تكوين معادلة الحد الثامن.",
+          "key": {
+            "sympy": "a + 7*d = 26",
+            "kind": "equation",
+            "vars": [
+              "a",
+              "d"
+            ],
+            "points": [
+              {
+                "a": 0.5,
+                "d": 1.3
+              },
+              {
+                "a": 1.3,
+                "d": 2.1
+              },
+              {
+                "a": 2.1,
+                "d": 0.5
+              }
+            ],
+            "values": [
+              [
+                -16.4,
+                0.0
+              ],
+              [
+                -10.0,
+                0.0
+              ],
+              [
+                -20.4,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "بالطرح: $5d = 15 \\Rightarrow d = 3$",
+          "accept": "إيجاد الأساس 3 بالطرح أو التعويض.",
+          "key": {
+            "sympy": "d = 3",
+            "kind": "equation",
+            "vars": [
+              "d"
+            ],
+            "points": [
+              {
+                "d": 0.5
+              },
+              {
+                "d": 1.3
+              },
+              {
+                "d": 2.1
+              }
+            ],
+            "values": [
+              [
+                -2.5,
+                0.0
+              ],
+              [
+                -1.7,
+                0.0
+              ],
+              [
+                -0.9,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$a + 2\\times 3 = 11 \\Rightarrow a = 5$",
+          "accept": "إيجاد الحد الأول 5.",
+          "key": {
+            "sympy": "a = 5",
+            "kind": "equation",
+            "vars": [
+              "a"
+            ],
+            "points": [
+              {
+                "a": 0.5
+              },
+              {
+                "a": 1.3
+              },
+              {
+                "a": 2.1
+              }
+            ],
+            "values": [
+              [
+                -4.5,
+                0.0
+              ],
+              [
+                -3.7,
+                0.0
+              ],
+              [
+                -2.9,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "إذن $a = 5$ ، $d = 3$ (تحقق: $a_8 = 5 + 21 = 26$)",
+          "accept": "كتابة الجواب النهائي a = 5 و d = 3.",
+          "key": {
+            "sympy": "(5, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "اكتب كل حد معطى بدلالة a و d.",
+        "ستحصل على معادلتين بمجهولين، فحلّهما معاً.",
+        "اطرح معادلة الحد الثالث من معادلة الحد الثامن لتتخلص من a."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة $a_3 = a + 3d$",
+          "why": "الحد الثالث يبعد خطوتين عن الأول، فهو $a + 2d$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c2-matrix-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "23"
+        },
+        "check": {
+          "sympy": "23",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              23.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\begin{vmatrix} 3 & -2 \\\\ 4 & 5 \\end{vmatrix} = (3)(5) - (-2)(4)$",
+          "accept": "ضرب القطر الرئيس مطروحاً منه ضرب القطر الآخر.",
+          "key": {
+            "sympy": "3*5 - (-2)*4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                23.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 15 + 8 = 23$",
+          "accept": "الناتج 23.",
+          "key": {
+            "sympy": "23",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                23.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "المحدد من الرتبة الثانية يُحسب بالأقطار.",
+        "اضرب عناصر القطر الرئيس ثم اطرح منه ضرب عناصر القطر الثانوي.",
+        "انتبه إلى إشارة $-2$ عند الطرح."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة $15 - 8 = 7$",
+          "why": "طرح عدد سالب يصبح جمعاً: $-(-8) = +8$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c2-matrix-2",
+      "number": "ف2 س2",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "5"
+        },
+        "check": {
+          "sympy": "5",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "بالنشر حسب الصف الأول: $= 1\\begin{vmatrix} -1 & 4 \\\\ 1 & 1 \\end{vmatrix} - 2\\begin{vmatrix} 3 & 4 \\\\ 2 & 1 \\end{vmatrix} + 0$",
+          "accept": "النشر الصحيح مع إشارات المواقع (+ - +)، أو أي طريقة صحيحة كطريقة الأقطار.",
+          "key": {
+            "sympy": "1*((-1)*1 - 4*1) - 2*(3*1 - 4*2)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 1\\,(-1 - 4) - 2\\,(3 - 8)$",
+          "accept": "حساب المحددين الصغيرين $-5$ و $-5$.",
+          "key": {
+            "sympy": "1*(-5) - 2*(-5)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= -5 + 10$",
+          "accept": "التبسيط الصحيح للإشارات.",
+          "key": {
+            "sympy": "-5 + 10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$= 5$",
+          "accept": "قيمة المحدد 5.",
+          "key": {
+            "sympy": "5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "انشر المحدد حسب صف أو عمود، ويفضّل الذي فيه صفر.",
+        "تذكّر إشارات المواقع $+\\,-\\,+$ في الصف الأول.",
+        "كل عنصر يُضرب في المحدد الثنائي الناتج عن حذف صفه وعموده."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان الإشارة السالبة للعنصر الثاني في الصف الأول",
+          "why": "إشارة الموقع (1,2) سالبة، وإهمالها يعطي $-15$ بدل 5."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c2-matrix-3",
+      "number": "ف2 س3",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            "4",
+            "-4"
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "sympy": "4",
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  4.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "sympy": "-4",
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  -4.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$x\\cdot x - 2\\times 3 = 10 \\Rightarrow x^2 - 6 = 10$",
+          "accept": "فك المحدد إلى $x^2 - 6$ ومساواته بـ 10.",
+          "key": {
+            "sympy": "x**2 - 6 = 10",
+            "kind": "equation",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -15.75,
+                0.0
+              ],
+              [
+                -14.31,
+                0.0
+              ],
+              [
+                -11.59,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$x^2 = 16$",
+          "accept": "الوصول إلى $x^2 = 16$.",
+          "key": {
+            "sympy": "x**2 = 16",
+            "kind": "equation",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -15.75,
+                0.0
+              ],
+              [
+                -14.31,
+                0.0
+              ],
+              [
+                -11.59,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$x = \\pm 4$ ، أي $\\{4, -4\\}$",
+          "accept": "ذكر القيمتين 4 و $-4$ معاً.",
+          "key": {
+            "sympy": "{-4, 4}",
+            "kind": "set",
+            "items": [
+              {
+                "sympy": "-4",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -4.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "sympy": "4",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "احسب المحدد أولاً بدلالة x.",
+        "ستحصل على معادلة من الدرجة الثانية.",
+        "عند أخذ الجذر لا تنسَ الإشارتين."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "كتابة $x = 4$ فقط",
+          "why": "المعادلة $x^2 = 16$ لها حلان، وإهمال $-4$ يفقد الدرجة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c2-matrix-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            [
+              "2",
+              "1"
+            ]
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "2",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      2.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "1",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      1.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\Delta = \\begin{vmatrix} 2 & 3 \\\\ 1 & -1 \\end{vmatrix} = -2 - 3 = -5$",
+          "accept": "محدد المعاملات $-5$.",
+          "key": {
+            "sympy": "-5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -5.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\Delta_x = \\begin{vmatrix} 7 & 3 \\\\ 1 & -1 \\end{vmatrix} = -7 - 3 = -10$",
+          "accept": "محدد x يساوي $-10$.",
+          "key": {
+            "sympy": "-10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -10.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\Delta_y = \\begin{vmatrix} 2 & 7 \\\\ 1 & 1 \\end{vmatrix} = 2 - 7 = -5$",
+          "accept": "محدد y يساوي $-5$.",
+          "key": {
+            "sympy": "-5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -5.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$x = \\dfrac{\\Delta_x}{\\Delta} = \\dfrac{-10}{-5} = 2$ ، $y = \\dfrac{\\Delta_y}{\\Delta} = \\dfrac{-5}{-5} = 1$ ، الحل $\\{(2, 1)\\}$",
+          "accept": "الحل x = 2 و y = 1.",
+          "key": {
+            "sympy": "(2, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "كوّن محدد المعاملات من معاملات x و y.",
+        "لإيجاد $\\Delta_x$ ضع الثوابت مكان عمود معاملات x.",
+        "قسّم كل محدد متغير على محدد المعاملات."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "وضع الثوابت مكان عمود y عند حساب $\\Delta_x$",
+          "why": "في $\\Delta_x$ يُستبدل عمود معاملات x فقط بعمود الثوابت."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c2-matrix-5",
+      "number": "ف2 س5",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            [
+              "1",
+              "2",
+              "3"
+            ]
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "1",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      1.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "2",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      2.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "3",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      3.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & -1 & 1 \\\\ 1 & 2 & -1 \\end{vmatrix} = 1(1 - 2) - 1(-2 - 1) + 1(4 + 1) = -1 + 3 + 5 = 7$",
+          "accept": "محدد المعاملات 7 بأي طريقة نشر صحيحة.",
+          "key": {
+            "sympy": "7",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                7.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\Delta_x = \\begin{vmatrix} 6 & 1 & 1 \\\\ 3 & -1 & 1 \\\\ 2 & 2 & -1 \\end{vmatrix} = 6(1-2) - 1(-3-2) + 1(6+2) = -6 + 5 + 8 = 7$",
+          "accept": "محدد x يساوي 7.",
+          "key": {
+            "sympy": "7",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                7.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\Delta_y = \\begin{vmatrix} 1 & 6 & 1 \\\\ 2 & 3 & 1 \\\\ 1 & 2 & -1 \\end{vmatrix} = 1(-3-2) - 6(-2-1) + 1(4-3) = -5 + 18 + 1 = 14$",
+          "accept": "محدد y يساوي 14.",
+          "key": {
+            "sympy": "14",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                14.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\Delta_z = \\begin{vmatrix} 1 & 1 & 6 \\\\ 2 & -1 & 3 \\\\ 1 & 2 & 2 \\end{vmatrix} = 1(-2-6) - 1(4-3) + 6(4+1) = -8 - 1 + 30 = 21$",
+          "accept": "محدد z يساوي 21.",
+          "key": {
+            "sympy": "21",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                21.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$x = \\dfrac{7}{7} = 1$ ، $y = \\dfrac{14}{7} = 2$ ، $z = \\dfrac{21}{7} = 3$ ، الحل $\\{(1, 2, 3)\\}$",
+          "accept": "الحل x = 1 و y = 2 و z = 3.",
+          "key": {
+            "sympy": "(1, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بمحدد المعاملات من الرتبة الثالثة.",
+        "كوّن $\\Delta_x$ و $\\Delta_y$ و $\\Delta_z$ باستبدال عمود المتغير بعمود الثوابت.",
+        "كل متغير يساوي محدده مقسوماً على محدد المعاملات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إهمال إشارة الموقع السالبة للعنصر الأوسط في الصف الأول",
+          "why": "إشارات المواقع $+\\,-\\,+$، وإهمالها يغيّر قيمة المحدد فتفسد كل القيم."
+        },
+        {
+          "step": 5,
+          "error": "عدم التحقق والتعويض في المعادلات",
+          "why": "التحقق يكشف خطأ الحساب قبل كتابة الجواب النهائي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c3-limit-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "9"
+        },
+        "check": {
+          "sympy": "9",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              9.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "بالتعويض المباشر: $= (2)^2 + 3(2) - 1$",
+          "accept": "التعويض المباشر لأن الدالة كثيرة حدود.",
+          "key": {
+            "sympy": "2**2 + 3*2 - 1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                9.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 4 + 6 - 1 = 9$",
+          "accept": "الناتج 9.",
+          "key": {
+            "sympy": "9",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                9.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة كثيرة حدود، فهي مستمرة عند كل نقطة.",
+        "يكفي التعويض المباشر.",
+        "عوّض $x = 2$ في كل حد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "خطأ حسابي في $3\\times 2$ أو في جمع الحدود",
+          "why": "الجواب النهائي يجب أن يكون 9."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c3-limit-2",
+      "number": "ف3 س2",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "6"
+        },
+        "check": {
+          "sympy": "6",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              6.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "بالتعويض نحصل على $\\dfrac{0}{0}$ (كمية غير معينة)",
+          "accept": "ملاحظة أن التعويض المباشر يعطي $\\frac{0}{0}$.",
+          "key": {
+            "sympy": "0",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= \\lim_{x\\to 3} \\dfrac{(x-3)(x+3)}{x-3} = \\lim_{x\\to 3}(x+3)$",
+          "accept": "التحليل بفرق مربعين والاختصار.",
+          "key": {
+            "sympy": "x + 3",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                3.5,
+                0.0
+              ],
+              [
+                4.3,
+                0.0
+              ],
+              [
+                5.1,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= 3 + 3 = 6$",
+          "accept": "قيمة الغاية 6.",
+          "key": {
+            "sympy": "6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                6.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "جرّب التعويض المباشر وانظر ماذا تحصل.",
+        "البسط فرق بين مربعين.",
+        "حلّل البسط واختصر العامل المشترك ثم عوّض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الجواب $\\frac{0}{0} = 0$ أو «غير موجودة»",
+          "why": "$\\frac{0}{0}$ كمية غير معينة تتطلب تبسيطاً، لا تعني أن الغاية صفر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c3-limit-3",
+      "number": "ف3 س3",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "3/4"
+        },
+        "check": {
+          "sympy": "3/4",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.75,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "بالتعويض نحصل على $\\dfrac{0}{0}$",
+          "accept": "ملاحظة الكمية غير المعينة.",
+          "key": {
+            "sympy": "0",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$x^3 - 1 = (x-1)(x^2 + x + 1)$ ، $x^2 + 2x - 3 = (x-1)(x+3)$",
+          "accept": "تحليل البسط (فرق مكعبين) والمقام تحليلاً صحيحاً.",
+          "key": {
+            "sympy": "(x - 1)*(x**2 + x + 1)",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.875,
+                0.0
+              ],
+              [
+                1.197,
+                0.0
+              ],
+              [
+                8.261,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= \\lim_{x\\to 1} \\dfrac{x^2 + x + 1}{x + 3}$",
+          "accept": "اختصار العامل $(x-1)$.",
+          "key": {
+            "sympy": "(x**2 + x + 1)/(x + 3)",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.9279069767,
+                0.0
+              ],
+              [
+                1.4725490196,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$= \\dfrac{1 + 1 + 1}{1 + 3} = \\dfrac{3}{4}$",
+          "accept": "قيمة الغاية $\\frac{3}{4}$.",
+          "key": {
+            "sympy": "3/4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.75,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "التعويض المباشر يعطي كمية غير معينة.",
+        "البسط فرق بين مكعبين والمقام ثلاثي حدود يتحلل.",
+        "العامل المشترك هو $(x-1)$؛ اختصره ثم عوّض."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تحليل $x^3 - 1$ إلى $(x-1)(x^2 - x + 1)$",
+          "why": "فرق المكعبين: $a^3 - b^3 = (a-b)(a^2 + ab + b^2)$ والإشارة الوسطى موجبة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c3-limit-4",
+      "number": "ف3 س4",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "3/2"
+        },
+        "check": {
+          "sympy": "3/2",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              1.5,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نقسم البسط والمقام على $x^2$: $= \\lim_{x\\to\\infty} \\dfrac{3 - \\frac{2}{x} + \\frac{1}{x^2}}{2 + \\frac{5}{x^2}}$",
+          "accept": "القسمة على أعلى قوة $x^2$، أو المقارنة بين معاملات أعلى قوة.",
+          "key": {
+            "sympy": "(3 - 2/x + 1/x**2)/(2 + 5/x**2)",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                0.1363636364,
+                0.0
+              ],
+              [
+                0.4140811456,
+                0.0
+              ],
+              [
+                0.7257597685,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "عندما $x \\to \\infty$ فإن $\\frac{2}{x}, \\frac{1}{x^2}, \\frac{5}{x^2} \\to 0$: $= \\dfrac{3 - 0 + 0}{2 + 0}$",
+          "accept": "جعل الحدود التي في مقامها x تؤول إلى صفر.",
+          "key": {
+            "sympy": "3/2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.5,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= \\dfrac{3}{2}$",
+          "accept": "قيمة الغاية $\\frac{3}{2}$.",
+          "key": {
+            "sympy": "3/2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                1.5,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "درجة البسط تساوي درجة المقام.",
+        "اقسم البسط والمقام على أعلى قوة لـ x.",
+        "كل حد بالشكل $\\frac{c}{x^n}$ يؤول إلى صفر عند اللانهاية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الجواب $\\infty$ أو $\\frac{3}{5}$",
+          "why": "عند تساوي الدرجتين الغاية هي نسبة معاملي أعلى قوة، والثابت 5 يؤول أثره إلى صفر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c3-limit-5",
+      "number": "ف3 س5",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            "1"
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "sympy": "1",
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$f(2) = 2^2 - 1 = 3$ (معرفة)",
+          "accept": "حساب قيمة الدالة عند 2 من القاعدة الثانية.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\lim_{x\\to 2^+} f(x) = \\lim_{x\\to 2^+}(x^2 - 1) = 3$",
+          "accept": "الغاية من اليمين 3.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\lim_{x\\to 2^-} f(x) = \\lim_{x\\to 2^-}(kx + 1) = 2k + 1$",
+          "accept": "الغاية من اليسار $2k + 1$.",
+          "key": {
+            "sympy": "2*k + 1",
+            "kind": "expr",
+            "vars": [
+              "k"
+            ],
+            "points": [
+              {
+                "k": 0.5
+              },
+              {
+                "k": 1.3
+              },
+              {
+                "k": 2.1
+              }
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ],
+              [
+                3.6,
+                0.0
+              ],
+              [
+                5.2,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "شرط الاستمرارية: $2k + 1 = 3$",
+          "accept": "مساواة الغايتين بقيمة الدالة.",
+          "key": {
+            "sympy": "2*k + 1 = 3",
+            "kind": "equation",
+            "vars": [
+              "k"
+            ],
+            "points": [
+              {
+                "k": 0.5
+              },
+              {
+                "k": 1.3
+              },
+              {
+                "k": 2.1
+              }
+            ],
+            "values": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                0.6,
+                0.0
+              ],
+              [
+                2.2,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$2k = 2 \\Rightarrow k = 1$",
+          "accept": "قيمة الثابت k = 1.",
+          "key": {
+            "sympy": "k = 1",
+            "kind": "equation",
+            "vars": [
+              "k"
+            ],
+            "points": [
+              {
+                "k": 0.5
+              },
+              {
+                "k": 1.3
+              },
+              {
+                "k": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.5,
+                0.0
+              ],
+              [
+                0.3,
+                0.0
+              ],
+              [
+                1.1,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة مستمرة عند نقطة إذا كانت معرفة وغايتها موجودة وتساوي قيمتها.",
+        "احسب الغاية من اليمين ومن اليسار عند $x = 2$.",
+        "ساوِ الغاية من اليسار $2k + 1$ بقيمة الدالة 3."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "التعويض بـ $x = 2$ في القاعدة الخطأ",
+          "why": "الغاية من اليسار تؤخذ من القاعدة المعرفة عند $x < 2$ وهي $kx + 1$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c4-deriv-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "12*x**2 - 10*x + 7"
+        },
+        "check": {
+          "sympy": "12*x**2 - 10*x + 7",
+          "kind": "expr",
+          "vars": [
+            "x"
+          ],
+          "points": [
+            {
+              "x": 0.5
+            },
+            {
+              "x": 1.3
+            },
+            {
+              "x": 2.1
+            }
+          ],
+          "values": [
+            [
+              5.0,
+              0.0
+            ],
+            [
+              14.28,
+              0.0
+            ],
+            [
+              38.92,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\dfrac{dy}{dx} = 4(3x^2) - 5(2x) + 7 - 0$",
+          "accept": "اشتقاق كل حد بقاعدة القوة ومشتقة الثابت صفر.",
+          "key": {
+            "sympy": "4*3*x**2 - 5*2*x + 7",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ],
+              [
+                14.28,
+                0.0
+              ],
+              [
+                38.92,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\dfrac{dy}{dx} = 12x^2 - 10x + 7$",
+          "accept": "المشتقة النهائية $12x^2 - 10x + 7$.",
+          "key": {
+            "sympy": "12*x**2 - 10*x + 7",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                5.0,
+                0.0
+              ],
+              [
+                14.28,
+                0.0
+              ],
+              [
+                38.92,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "اشتق كل حد على حدة.",
+        "قاعدة القوة: مشتقة $x^n$ هي $n x^{n-1}$.",
+        "مشتقة الثابت $-2$ تساوي صفراً."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إبقاء الثابت $-2$ في المشتقة",
+          "why": "مشتقة أي عدد ثابت صفر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c4-deriv-2",
+      "number": "ف4 س2",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "6*x**2 + 2*x - 6"
+        },
+        "check": {
+          "sympy": "6*x**2 + 2*x - 6",
+          "kind": "expr",
+          "vars": [
+            "x"
+          ],
+          "points": [
+            {
+              "x": 0.5
+            },
+            {
+              "x": 1.3
+            },
+            {
+              "x": 2.1
+            }
+          ],
+          "values": [
+            [
+              -3.5,
+              0.0
+            ],
+            [
+              6.74,
+              0.0
+            ],
+            [
+              24.66,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "مشتقة حاصل ضرب: $f'(x) = (2x + 1)\\cdot(2x) + (x^2 - 3)\\cdot 2$",
+          "accept": "تطبيق قاعدة الضرب، أو فك الأقواس أولاً $2x^3 + x^2 - 6x - 3$ ثم الاشتقاق.",
+          "key": {
+            "sympy": "(2*x + 1)*2*x + 2*(x**2 - 3)",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -3.5,
+                0.0
+              ],
+              [
+                6.74,
+                0.0
+              ],
+              [
+                24.66,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 4x^2 + 2x + 2x^2 - 6$",
+          "accept": "فك الأقواس بشكل صحيح.",
+          "key": {
+            "sympy": "4*x**2 + 2*x + 2*x**2 - 6",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -3.5,
+                0.0
+              ],
+              [
+                6.74,
+                0.0
+              ],
+              [
+                24.66,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$f'(x) = 6x^2 + 2x - 6$",
+          "accept": "المشتقة النهائية $6x^2 + 2x - 6$.",
+          "key": {
+            "sympy": "6*x**2 + 2*x - 6",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -3.5,
+                0.0
+              ],
+              [
+                6.74,
+                0.0
+              ],
+              [
+                24.66,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة حاصل ضرب دالتين.",
+        "مشتقة الضرب: الأولى × مشتقة الثانية + الثانية × مشتقة الأولى.",
+        "يمكنك أيضاً فك الأقواس أولاً ثم الاشتقاق حداً حداً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة $f'(x) = 2 \\cdot 2x$ (ضرب المشتقتين)",
+          "why": "مشتقة حاصل الضرب ليست حاصل ضرب المشتقتين."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c4-deriv-3",
+      "number": "ف4 س3",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "(x**2 - 4*x - 1)/(x - 2)**2"
+        },
+        "check": {
+          "sympy": "(x**2 - 4*x - 1)/(x - 2)**2",
+          "kind": "expr",
+          "vars": [
+            "x"
+          ],
+          "points": [
+            {
+              "x": 0.5
+            },
+            {
+              "x": 1.3
+            },
+            {
+              "x": 2.1
+            }
+          ],
+          "values": [
+            [
+              -1.2222222222,
+              0.0
+            ],
+            [
+              -9.2040816327,
+              0.0
+            ],
+            [
+              -499.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "مشتقة القسمة: $f'(x) = \\dfrac{(x-2)\\cdot 2x - (x^2 + 1)\\cdot 1}{(x-2)^2}$",
+          "accept": "تطبيق قاعدة القسمة بالترتيب الصحيح: المقام × مشتقة البسط − البسط × مشتقة المقام، على مربع المقام.",
+          "key": {
+            "sympy": "((x - 2)*2*x - (x**2 + 1))/(x - 2)**2",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -1.2222222222,
+                0.0
+              ],
+              [
+                -9.2040816327,
+                0.0
+              ],
+              [
+                -499.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= \\dfrac{2x^2 - 4x - x^2 - 1}{(x-2)^2}$",
+          "accept": "فك الأقواس في البسط مع توزيع الإشارة السالبة.",
+          "key": {
+            "sympy": "(2*x**2 - 4*x - x**2 - 1)/(x - 2)**2",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -1.2222222222,
+                0.0
+              ],
+              [
+                -9.2040816327,
+                0.0
+              ],
+              [
+                -499.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$f'(x) = \\dfrac{x^2 - 4x - 1}{(x-2)^2}$",
+          "accept": "المشتقة النهائية مبسطة.",
+          "key": {
+            "sympy": "(x**2 - 4*x - 1)/(x - 2)**2",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -1.2222222222,
+                0.0
+              ],
+              [
+                -9.2040816327,
+                0.0
+              ],
+              [
+                -499.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة خارج قسمة دالتين.",
+        "قاعدة القسمة: (المقام × مشتقة البسط − البسط × مشتقة المقام) ÷ مربع المقام.",
+        "انتبه إلى توزيع الإشارة السالبة على $(x^2 + 1)$."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عكس الترتيب في البسط",
+          "why": "قاعدة القسمة فيها طرح، فعكس الترتيب يعكس إشارة الناتج كله."
+        },
+        {
+          "step": 2,
+          "error": "كتابة $-x^2 + 1$ بدل $-x^2 - 1$",
+          "why": "الإشارة السالبة تُوزّع على كل حدود البسط $(x^2 + 1)$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c4-deriv-4",
+      "number": "ف4 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "24*x*(3*x**2 - 1)**3"
+        },
+        "check": {
+          "sympy": "24*x*(3*x**2 - 1)**3",
+          "kind": "expr",
+          "vars": [
+            "x"
+          ],
+          "points": [
+            {
+              "x": 0.5
+            },
+            {
+              "x": 1.3
+            },
+            {
+              "x": 2.1
+            }
+          ],
+          "values": [
+            [
+              -0.1875,
+              0.0
+            ],
+            [
+              2103.4772616,
+              0.0
+            ],
+            [
+              92195.5389768,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "قاعدة السلسلة: $\\dfrac{dy}{dx} = 4(3x^2 - 1)^3 \\cdot \\dfrac{d}{dx}(3x^2 - 1)$",
+          "accept": "إنزال الأس وطرح واحد منه مع إبقاء ما داخل القوس كما هو.",
+          "key": {
+            "sympy": "4*(3*x**2 - 1)**3",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.0625,
+                0.0
+              ],
+              [
+                269.676572,
+                0.0
+              ],
+              [
+                7317.106268,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\dfrac{d}{dx}(3x^2 - 1) = 6x$",
+          "accept": "مشتقة ما داخل القوس $6x$.",
+          "key": {
+            "sympy": "6*x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ],
+              [
+                7.8,
+                0.0
+              ],
+              [
+                12.6,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\dfrac{dy}{dx} = 4(3x^2 - 1)^3 \\cdot 6x$",
+          "accept": "ضرب مشتقة القوس في مشتقة ما داخله.",
+          "key": {
+            "sympy": "4*(3*x**2 - 1)**3*6*x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.1875,
+                0.0
+              ],
+              [
+                2103.4772616,
+                0.0
+              ],
+              [
+                92195.5389768,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\dfrac{dy}{dx} = 24x(3x^2 - 1)^3$",
+          "accept": "الناتج النهائي مبسطاً.",
+          "key": {
+            "sympy": "24*x*(3*x**2 - 1)**3",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.1875,
+                0.0
+              ],
+              [
+                2103.4772616,
+                0.0
+              ],
+              [
+                92195.5389768,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة قوس مرفوع إلى قوة.",
+        "اشتق القوس كأنه متغير واحد ثم اضرب في مشتقة ما داخله.",
+        "مشتقة $3x^2 - 1$ هي ما تحتاج ضربه في الآخر."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان الضرب في مشتقة ما داخل القوس وكتابة $4(3x^2 - 1)^3$ فقط",
+          "why": "قاعدة السلسلة تتطلب الضرب في مشتقة الدالة الداخلية $6x$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c4-deriv-5",
+      "number": "ف4 س5",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "4"
+        },
+        "check": {
+          "sympy": "4",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              4.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$f'(x) = 3x^2 - 4x + 5$",
+          "accept": "إيجاد المشتقة الأولى بقاعدة القوة.",
+          "key": {
+            "sympy": "3*x**2 - 4*x + 5",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                3.75,
+                0.0
+              ],
+              [
+                4.87,
+                0.0
+              ],
+              [
+                9.83,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$f'(1) = 3(1)^2 - 4(1) + 5$",
+          "accept": "التعويض بـ $x = 1$ في المشتقة لا في الدالة.",
+          "key": {
+            "sympy": "3 - 4 + 5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$f'(1) = 4$",
+          "accept": "الناتج 4.",
+          "key": {
+            "sympy": "4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "أوجد المشتقة الأولى أولاً.",
+        "استعمل قاعدة القوة لكل حد.",
+        "عوّض $x = 1$ في المشتقة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "التعويض في الدالة الأصلية $f(1) = 4$ ثم الاكتفاء به",
+          "why": "المطلوب قيمة المشتقة عند 1، ووقوع الرقم نفسه صدفة لا يمنح درجة الاشتقاق."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c5-diffapp-1",
+      "number": "ف5 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            [
+              "3",
+              "-5"
+            ]
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "3",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      3.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "-5",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      -5.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$f'(x) = 2x - 6 = 0 \\Rightarrow x = 3$",
+          "accept": "إيجاد المشتقة ومساواتها بالصفر للحصول على $x = 3$.",
+          "key": {
+            "sympy": "x = 3",
+            "kind": "equation",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -2.5,
+                0.0
+              ],
+              [
+                -1.7,
+                0.0
+              ],
+              [
+                -0.9,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$f(3) = 9 - 18 + 4 = -5$ ، النقطة الحرجة $(3, -5)$",
+          "accept": "حساب الإحداثي الصادي والنقطة $(3, -5)$.",
+          "key": {
+            "sympy": "(3, -5)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -5.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$f''(x) = 2 > 0$ إذن $(3, -5)$ نقطة نهاية صغرى محلية",
+          "accept": "الحكم بأنها صغرى محلية باختبار المشتقة الثانية أو بتغير إشارة $f'$ من سالب إلى موجب.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "النقطة الحرجة حيث المشتقة الأولى تساوي صفراً.",
+        "بعد إيجاد x عوّض في الدالة لتجد الصادي.",
+        "استعمل إشارة المشتقة الثانية لتحديد النوع."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "الاكتفاء بـ $x = 3$ دون حساب $f(3)$",
+          "why": "النقطة الحرجة زوج مرتب، ويُطلب إحداثيها الصادي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c5-diffapp-2",
+      "number": "ف5 س2",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "set",
+          "values": [
+            [
+              "-1",
+              "10"
+            ],
+            [
+              "3",
+              "-22"
+            ]
+          ]
+        },
+        "check": {
+          "kind": "set",
+          "items": [
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "-1",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      -1.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "10",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      10.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "tuple",
+              "items": [
+                {
+                  "sympy": "3",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      3.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "sympy": "-22",
+                  "kind": "expr",
+                  "vars": [],
+                  "points": [
+                    {}
+                  ],
+                  "values": [
+                    [
+                      -22.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$f'(x) = 3x^2 - 6x - 9$",
+          "accept": "المشتقة الأولى صحيحة.",
+          "key": {
+            "sympy": "3*x**2 - 6*x - 9",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -11.25,
+                0.0
+              ],
+              [
+                -11.73,
+                0.0
+              ],
+              [
+                -8.37,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$3(x^2 - 2x - 3) = 0 \\Rightarrow 3(x - 3)(x + 1) = 0$",
+          "accept": "مساواة المشتقة بالصفر وتحليلها.",
+          "key": {
+            "sympy": "3*(x - 3)*(x + 1)",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -11.25,
+                0.0
+              ],
+              [
+                -11.73,
+                0.0
+              ],
+              [
+                -8.37,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$x = 3$ أو $x = -1$",
+          "accept": "القيمتان 3 و $-1$.",
+          "key": {
+            "sympy": "{-1, 3}",
+            "kind": "set",
+            "items": [
+              {
+                "sympy": "-1",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -1.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "sympy": "3",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$f(-1) = -1 - 3 + 9 + 5 = 10$ ، $f(3) = 27 - 27 - 27 + 5 = -22$",
+          "accept": "حساب الصادي للنقطتين: $(-1, 10)$ و $(3, -22)$.",
+          "key": {
+            "sympy": "(10, -22)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    10.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -22.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$f''(x) = 6x - 6$ ، $f''(-1) = -12 < 0$ إذن $(-1, 10)$ نهاية عظمى محلية",
+          "accept": "الحكم بأن $(-1, 10)$ عظمى محلية بالمشتقة الثانية أو بتغير إشارة $f'$ من موجب إلى سالب.",
+          "key": {
+            "sympy": "-12",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -12.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 6,
+          "marks": 1,
+          "text_md": "$f''(3) = 12 > 0$ إذن $(3, -22)$ نهاية صغرى محلية",
+          "accept": "الحكم بأن $(3, -22)$ صغرى محلية.",
+          "key": {
+            "sympy": "12",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                12.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "أوجد المشتقة الأولى وساوِها بالصفر.",
+        "أخرج العامل المشترك 3 ثم حلّل ثلاثي الحدود.",
+        "عوّض كل قيمة في المشتقة الثانية: السالبة تعني عظمى والموجبة تعني صغرى."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "خطأ في إشارة $(-1)^3$ أو $-3(-1)^2$ عند حساب $f(-1)$",
+          "why": "$(-1)^3 = -1$ و $-3(-1)^2 = -3$، والخطأ فيهما يغيّر الصادي."
+        },
+        {
+          "step": 5,
+          "error": "عكس الحكم: سالب المشتقة الثانية صغرى",
+          "why": "المشتقة الثانية السالبة تعني تقعراً للأسفل أي نهاية عظمى."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c5-diffapp-3",
+      "number": "ف5 س3",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "interval",
+          "value": "Union(Interval.open(-oo, -2), Interval.open(2, oo))"
+        },
+        "check": {
+          "sympy": "Union(Interval.open(-oo, -2), Interval.open(2, oo))",
+          "kind": "interval",
+          "parts": [
+            {
+              "lo": "-inf",
+              "hi": -2.0,
+              "lo_open": true,
+              "hi_open": true
+            },
+            {
+              "lo": 2.0,
+              "hi": "inf",
+              "lo_open": true,
+              "hi_open": true
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$f'(x) = 3x^2 - 12$",
+          "accept": "المشتقة الأولى صحيحة.",
+          "key": {
+            "sympy": "3*x**2 - 12",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -11.25,
+                0.0
+              ],
+              [
+                -6.93,
+                0.0
+              ],
+              [
+                1.23,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$3x^2 - 12 = 0 \\Rightarrow 3(x - 2)(x + 2) = 0 \\Rightarrow x = \\pm 2$",
+          "accept": "إيجاد النقاط الحرجة $x = 2$ و $x = -2$.",
+          "key": {
+            "sympy": "{-2, 2}",
+            "kind": "set",
+            "items": [
+              {
+                "sympy": "-2",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -2.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "sympy": "2",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "إشارة $f'$: موجبة عند $x < -2$ ، سالبة عند $-2 < x < 2$ ، موجبة عند $x > 2$",
+          "accept": "دراسة إشارة المشتقة على خط الأعداد بشكل صحيح.",
+          "key": {
+            "sympy": "3*x**2 - 12 > 0",
+            "kind": "interval",
+            "parts": [
+              {
+                "lo": "-inf",
+                "hi": -2.0,
+                "lo_open": true,
+                "hi_open": true
+              },
+              {
+                "lo": 2.0,
+                "hi": "inf",
+                "lo_open": true,
+                "hi_open": true
+              }
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "الدالة متزايدة في $\\{x : x < -2\\} \\cup \\{x : x > 2\\}$",
+          "accept": "مجموعة التزايد $x < -2$ أو $x > 2$ (تقبل الفترات المغلقة عند $\\pm 2$).",
+          "key": {
+            "sympy": "Union(Interval.open(-oo, -2), Interval.open(2, oo))",
+            "kind": "interval",
+            "parts": [
+              {
+                "lo": "-inf",
+                "hi": -2.0,
+                "lo_open": true,
+                "hi_open": true
+              },
+              {
+                "lo": 2.0,
+                "hi": "inf",
+                "lo_open": true,
+                "hi_open": true
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "الدالة متزايدة حيث مشتقتها الأولى موجبة.",
+        "أوجد أصفار المشتقة لتقسيم خط الأعداد.",
+        "اختبر إشارة $3x^2 - 12$ في كل فترة."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "كتابة $-2 < x < 2$",
+          "why": "هذه فترة التناقص لأن المشتقة سالبة فيها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c5-diffapp-4",
+      "number": "ف5 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "B's final answer does not match the CAS (different units or dimensions: (9)*(m/s) vs 9)",
+        "A and B disagree on the final answer (different units or dimensions: 9 vs (9)*(m/s))"
+      ],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "9"
+        },
+        "check": {
+          "sympy": "9",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              9.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "السرعة هي مشتقة المسافة: $v(t) = s'(t) = 3t^2 - 12t + 9$",
+          "accept": "اشتقاق دالة المسافة للحصول على السرعة.",
+          "key": {
+            "sympy": "3*t**2 - 12*t + 9",
+            "kind": "expr",
+            "vars": [
+              "t"
+            ],
+            "points": [
+              {
+                "t": 0.5
+              },
+              {
+                "t": 1.3
+              },
+              {
+                "t": 2.1
+              }
+            ],
+            "values": [
+              [
+                3.75,
+                0.0
+              ],
+              [
+                -1.53,
+                0.0
+              ],
+              [
+                -2.97,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$v(4) = 3(16) - 12(4) + 9 = 48 - 48 + 9$",
+          "accept": "التعويض بـ $t = 4$ في دالة السرعة.",
+          "key": {
+            "sympy": "48 - 48 + 9",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                9.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$v(4) = 9\\ m/s$",
+          "accept": "السرعة 9 m/s.",
+          "key": {
+            "sympy": "9",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                9.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "السرعة هي معدل تغير المسافة بالنسبة للزمن.",
+        "اشتق $s(t)$ بالنسبة إلى t.",
+        "عوّض $t = 4$ في المشتقة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "التعويض في $s(t)$ بدل $v(t)$ والإجابة 4",
+          "why": "$s(4) = 4$ هي المسافة لا السرعة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c5-diffapp-5",
+      "number": "ف5 س5",
+      "marks": 5,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "B's final answer does not match the CAS (different units or dimensions: (100)*(cm^2) vs 100)",
+        "A and B disagree on the final answer (different units or dimensions: 100 vs (100)*(cm^2))"
+      ],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "100"
+        },
+        "check": {
+          "sympy": "100",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              100.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "ليكن البعدان $x$ و $y$: $2x + 2y = 40 \\Rightarrow y = 20 - x$",
+          "accept": "التعبير عن البعد الثاني بدلالة الأول من المحيط.",
+          "key": {
+            "sympy": "y = 20 - x",
+            "kind": "equation",
+            "vars": [
+              "x",
+              "y"
+            ],
+            "points": [
+              {
+                "x": 0.5,
+                "y": 1.3
+              },
+              {
+                "x": 1.3,
+                "y": 2.1
+              },
+              {
+                "x": 2.1,
+                "y": 0.5
+              }
+            ],
+            "values": [
+              [
+                -18.2,
+                0.0
+              ],
+              [
+                -16.6,
+                0.0
+              ],
+              [
+                -17.4,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$A = x\\,y = x(20 - x) = 20x - x^2$",
+          "accept": "دالة المساحة بمتغير واحد.",
+          "key": {
+            "sympy": "20*x - x**2",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                9.75,
+                0.0
+              ],
+              [
+                24.31,
+                0.0
+              ],
+              [
+                37.59,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$A'(x) = 20 - 2x = 0 \\Rightarrow x = 10$",
+          "accept": "الاشتقاق والمساواة بالصفر للحصول على $x = 10$.",
+          "key": {
+            "sympy": "x = 10",
+            "kind": "equation",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -9.5,
+                0.0
+              ],
+              [
+                -8.7,
+                0.0
+              ],
+              [
+                -7.9,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$A''(x) = -2 < 0$ إذن عظمى، و $y = 20 - 10 = 10$",
+          "accept": "التحقق من أنها عظمى وإيجاد البعد الآخر 10.",
+          "key": {
+            "sympy": "-2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -2.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "أكبر مساحة $A = 10 \\times 10 = 100\\ cm^2$",
+          "accept": "أكبر مساحة 100.",
+          "key": {
+            "sympy": "100",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                100.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "اكتب المحيط بدلالة الطول والعرض وعبّر عن أحدهما بدلالة الآخر.",
+        "اكتب المساحة دالة بمتغير واحد.",
+        "اشتق دالة المساحة وساوِ المشتقة بالصفر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة $x + y = 40$",
+          "why": "المحيط ضعف مجموع البعدين: $2x + 2y = 40$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c6-integral-1",
+      "number": "ف6 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "antiderivative",
+          "value": "2*x**3 - 2*x**2 + 3*x + C",
+          "var": "x"
+        },
+        "check": {
+          "sympy": "2*x**3 - 2*x**2 + 3*x + C",
+          "kind": "expr",
+          "vars": [
+            "x"
+          ],
+          "points": [
+            {
+              "x": 0.5
+            },
+            {
+              "x": 1.3
+            },
+            {
+              "x": 2.1
+            }
+          ],
+          "values": [
+            [
+              1.25,
+              0.0
+            ],
+            [
+              4.914,
+              0.0
+            ],
+            [
+              16.002,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$\\int (6x^2 - 4x + 3)\\,dx = 6\\cdot\\dfrac{x^3}{3} - 4\\cdot\\dfrac{x^2}{2} + 3x + c$",
+          "accept": "تكامل كل حد بقاعدة القوة (رفع الأس واحداً والقسمة على الأس الجديد).",
+          "key": {
+            "sympy": "6*x**3/3 - 4*x**2/2 + 3*x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                1.25,
+                0.0
+              ],
+              [
+                4.914,
+                0.0
+              ],
+              [
+                16.002,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 2x^3 - 2x^2 + 3x + c$",
+          "accept": "الناتج المبسط مع ثابت التكامل c.",
+          "key": {
+            "sympy": "2*x**3 - 2*x**2 + 3*x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                1.25,
+                0.0
+              ],
+              [
+                4.914,
+                0.0
+              ],
+              [
+                16.002,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "كامل كل حد على حدة.",
+        "تكامل $x^n$ هو $\\frac{x^{n+1}}{n+1}$.",
+        "لا تنسَ ثابت التكامل في التكامل غير المحدد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "نسيان ثابت التكامل c",
+          "why": "التكامل غير المحدد عائلة من الدوال تختلف بثابت."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c6-integral-2",
+      "number": "ف6 س2",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "10"
+        },
+        "check": {
+          "sympy": "10",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              10.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$\\int_{1}^{3} (2x + 1)\\,dx = \\left[x^2 + x\\right]_{1}^{3}$",
+          "accept": "إيجاد الدالة المقابلة $x^2 + x$.",
+          "key": {
+            "sympy": "x**2 + x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                0.75,
+                0.0
+              ],
+              [
+                2.99,
+                0.0
+              ],
+              [
+                6.51,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= (9 + 3) - (1 + 1)$",
+          "accept": "التعويض بالحد الأعلى ثم طرح التعويض بالحد الأدنى.",
+          "key": {
+            "sympy": "12 - 2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= 12 - 2 = 10$",
+          "accept": "قيمة التكامل 10.",
+          "key": {
+            "sympy": "10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "أوجد الدالة المقابلة أولاً.",
+        "عوّض الحد الأعلى ثم اطرح منه ناتج تعويض الحد الأدنى.",
+        "الدالة المقابلة لـ $2x + 1$ هي $x^2 + x$."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "الطرح بالعكس (الأدنى − الأعلى)",
+          "why": "قانون التكامل المحدد $F(b) - F(a)$، والعكس يغيّر الإشارة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c6-integral-3",
+      "number": "ف6 س3",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "4"
+        },
+        "check": {
+          "sympy": "4",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              4.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$\\int_{0}^{2} (3x^2 - 2x)\\,dx = \\left[x^3 - x^2\\right]_{0}^{2}$",
+          "accept": "الدالة المقابلة $x^3 - x^2$.",
+          "key": {
+            "sympy": "x**3 - x**2",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -0.125,
+                0.0
+              ],
+              [
+                0.507,
+                0.0
+              ],
+              [
+                4.851,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= (8 - 4) - (0 - 0)$",
+          "accept": "التعويض الصحيح بالحدين.",
+          "key": {
+            "sympy": "8 - 4 - 0",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= 4$",
+          "accept": "قيمة التكامل 4.",
+          "key": {
+            "sympy": "4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "كامل كل حد بقاعدة القوة.",
+        "الدالة المقابلة لـ $3x^2$ هي $x^3$.",
+        "عوّض 2 ثم 0 واطرح."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الدالة المقابلة لـ $2x$ على أنها $2x^2$",
+          "why": "تكامل $2x$ هو $\\frac{2x^2}{2} = x^2$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c6-integral-4",
+      "number": "ف6 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "14/3"
+        },
+        "check": {
+          "sympy": "14/3",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              4.6666666667,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$\\int_{1}^{4} x^{\\frac{1}{2}}\\,dx = \\left[\\dfrac{2}{3}x^{\\frac{3}{2}}\\right]_{1}^{4}$",
+          "accept": "كتابة الجذر أساً كسرياً وإيجاد الدالة المقابلة $\\frac{2}{3}x^{3/2}$.",
+          "key": {
+            "sympy": "2*x**(3/2)/3",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                0.2357022604,
+                0.0
+              ],
+              [
+                0.9881520351,
+                0.0
+              ],
+              [
+                2.0287927445,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= \\dfrac{2}{3}\\left(4^{\\frac{3}{2}} - 1^{\\frac{3}{2}}\\right) = \\dfrac{2}{3}(8 - 1)$",
+          "accept": "التعويض وحساب $4^{3/2} = 8$.",
+          "key": {
+            "sympy": "2*(8 - 1)/3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.6666666667,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= \\dfrac{14}{3}$",
+          "accept": "قيمة التكامل $\\frac{14}{3}$.",
+          "key": {
+            "sympy": "14/3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.6666666667,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "اكتب $\\sqrt{x}$ على صورة قوة.",
+        "$\\sqrt{x} = x^{1/2}$، فارفع الأس واحداً واقسم على الأس الجديد.",
+        "تذكّر أن $4^{3/2} = (\\sqrt{4})^3$."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة الدالة المقابلة $\\frac{3}{2}x^{3/2}$",
+          "why": "القسمة على $\\frac{3}{2}$ تعني الضرب في $\\frac{2}{3}$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12litm-c6-integral-5",
+      "number": "ف6 س5",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "value",
+          "value": "32/3"
+        },
+        "check": {
+          "sympy": "32/3",
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              10.6666666667,
+              0.0
+            ]
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نقاط التقاطع مع محور السينات: $x^2 - 4 = 0 \\Rightarrow x = \\pm 2$",
+          "accept": "إيجاد حدود التكامل $-2$ و 2.",
+          "key": {
+            "sympy": "{-2, 2}",
+            "kind": "set",
+            "items": [
+              {
+                "sympy": "-2",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    -2.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "sympy": "2",
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$\\int_{-2}^{2} (x^2 - 4)\\,dx = \\left[\\dfrac{x^3}{3} - 4x\\right]_{-2}^{2}$",
+          "accept": "الدالة المقابلة $\\frac{x^3}{3} - 4x$ مع الحدود الصحيحة.",
+          "key": {
+            "sympy": "x**3/3 - 4*x",
+            "kind": "expr",
+            "vars": [
+              "x"
+            ],
+            "points": [
+              {
+                "x": 0.5
+              },
+              {
+                "x": 1.3
+              },
+              {
+                "x": 2.1
+              }
+            ],
+            "values": [
+              [
+                -1.9583333333,
+                0.0
+              ],
+              [
+                -4.4676666667,
+                0.0
+              ],
+              [
+                -5.313,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= \\left(\\dfrac{8}{3} - 8\\right) - \\left(-\\dfrac{8}{3} + 8\\right) = -\\dfrac{16}{3} - \\dfrac{16}{3}$",
+          "accept": "التعويض الصحيح بالحدين.",
+          "key": {
+            "sympy": "-16/3 - 16/3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -10.6666666667,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$= -\\dfrac{32}{3}$",
+          "accept": "قيمة التكامل $-\\frac{32}{3}$ (سالبة لأن المنحني تحت المحور).",
+          "key": {
+            "sympy": "-32/3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                -10.6666666667,
+                0.0
+              ]
+            ]
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "المساحة $A = \\left|-\\dfrac{32}{3}\\right| = \\dfrac{32}{3}$ وحدة مربعة",
+          "accept": "المساحة $\\frac{32}{3}$ بأخذ القيمة المطلقة.",
+          "key": {
+            "sympy": "32/3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.6666666667,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بإيجاد نقاط تقاطع المنحني مع محور السينات.",
+        "هذه النقاط هي حدود التكامل.",
+        "المنحني بين الحدين تحت المحور، فخذ القيمة المطلقة للتكامل."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "كتابة المساحة $-\\frac{32}{3}$",
+          "why": "المساحة لا تكون سالبة؛ يؤخذ مطلق التكامل عندما يكون المنحني تحت محور السينات."
+        },
+        {
+          "step": 3,
+          "error": "خطأ إشارة عند التعويض بـ $x = -2$",
+          "why": "$\\frac{(-2)^3}{3} - 4(-2) = -\\frac{8}{3} + 8$، وإهمال الإشارات يعطي صفراً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 - Paper: `samples-g9` (sample), source: none (sample content)
 - Solver A: claude-opus-5-5 (Claude Code subagent); solver B: claude-sonnet-5-5 (Claude Code subagent)
-- Generated 2026-12-05 by `python3 scripts/pipeline/run.py`
+- Generated 2026-12-06 by `python3 scripts/pipeline/run.py`
 
 ## Numbers
 

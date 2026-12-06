@@ -9,17 +9,11 @@
 - **G1 (target ≥ 98%): 100.0%**, 30 of 30 final answers confirmed (passes).
 - Solver A vs the CAS's own answer: 30 of 30 (100.0%).
 - Solver A vs solver B: 30 of 30 (100.0%).
-- Solver A's steps: 73 of 108 machine-checked (67.6%), 1 failed.
+- Solver A's steps: 73 of 108 machine-checked (67.6%), 0 failed.
 - Cheap-marking rubric: 88 of 88 marked steps have a CAS key (100.0%).
-- Verdicts: 29 verified, 1 need review; 6 sampled at random (10%). Zaid's queue: **7**.
+- Verdicts: 30 verified, 0 need review; 6 sampled at random (10%). Zaid's queue: **6**.
 
 ## For Zaid: items to review
-
-### ف1 س3 (`g9chem-c1-mole-3`, 3 marks): needs-review
-
-- Why: 1 of A's steps fail the CAS check
-- A: `20` · B: `20` · CAS: `20.0000000000*g`
-- A step 3: 0.5*M ≠ 20
 
 ### ف2 س4 (`g9chem-c2-solutions-4`, 4 marks): verified
 
@@ -57,7 +51,7 @@
 |---|---|---|---|---|---|---|
 | ف1 س1 | 3 | verified | `98` | `98` | `98.0*g/mol` | 3/4 |
 | ف1 س2 | 2 | verified | `2` | `2` | `2.00000000000*mol` | 2/3 |
-| ف1 س3 | 3 | needs-review | `20` | `20` | `20.0000000000*g` | 3/4 |
+| ف1 س3 | 3 | verified | `20` | `20` | `20.0000000000*g` | 3/4 |
 | ف1 س4 | 3 | verified | `4Fe + 3O2 -> 2Fe2O3` | `4Fe + 3O2 -> 2Fe2O3` | `4Fe + 3O2 -> 2Fe2O3` | 1/3 |
 | ف1 س5 | 5 | verified | `36` | `36` | `36.0000000000*g` | 4/5 |
 | ف2 س1 | 4 | verified | `0.4` | `0.4` | `0.400000000000*M` | 4/5 |

@@ -1,0 +1,608 @@
+{
+ "schema": "wizary.pipeline.questions/1",
+ "paper": {
+  "id": "practice-g12-lit-history",
+  "kind": "sample",
+  "subject": "history",
+  "stage": 12,
+  "branch": "literary",
+  "title": "Our own grade-12 literary history practice items, by chapter",
+  "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 literary history (التاريخ للصف السادس الإعدادي الأدبي) ministerial paper, four per chapter. Not a past paper, no year. No computer proof exists for this subject, so Zaid reviews every item before anything is shown. We take the book to be the modern and contemporary history of the Arab homeland (Ottoman rule to the independence movements); the eight-chapter list (Ottoman rule, the Arab awakening, World War I, Iraq, Syria and Lebanon, Palestine, Egypt and Sudan, the Arab Maghreb) is our best reading of the current book, not confirmed from its pages, and must be checked against the current edition (the book may also include European/world history units we did not cover). Dates use the Iraqi month names the book uses."
+ },
+ "questions": [
+  {
+   "id": "g12hist-c1-ottoman-1",
+   "bank_id": "g12hist-c1-ottoman-1",
+   "number": "ف1 س1",
+   "chapter": 1,
+   "topic": "g12hist-c1-ottoman",
+   "difficulty": 1,
+   "text_md": "المعركة التي انتصر فيها العثمانيون على المماليك سنة 1516 ففتحت لهم بلاد الشام هي معركة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الريدانية",
+     "جالديران",
+     "مرج دابق",
+     "ميسلون"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12hist-c1-ottoman-2",
+   "bank_id": "g12hist-c1-ottoman-2",
+   "number": "ف1 س2",
+   "chapter": 1,
+   "topic": "g12hist-c1-ottoman",
+   "difficulty": 1,
+   "text_md": "ما اسم المعركة التي دخل العثمانيون بعدها مصر سنة 1517 وأنهوا حكم المماليك فيها؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "معركة الريدانية",
+    "alternates": [
+     "الريدانية"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c1-ottoman-3",
+   "bank_id": "g12hist-c1-ottoman-3",
+   "number": "ف1 س3",
+   "chapter": 1,
+   "topic": "g12hist-c1-ottoman",
+   "difficulty": 2,
+   "text_md": "الحقوق والإعفاءات التي منحتها الدولة العثمانية لرعايا الدول الأوربية المقيمين في أراضيها تُسمّى:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الامتيازات الأجنبية",
+     "التنظيمات",
+     "الالتزام",
+     "الإقطاع العسكري"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12hist-c1-ottoman-4",
+   "bank_id": "g12hist-c1-ottoman-4",
+   "number": "ف1 س4",
+   "chapter": 1,
+   "topic": "g12hist-c1-ottoman",
+   "difficulty": 2,
+   "text_md": "في أيّ سنة انتهى حكم المماليك في العراق بعزل داود باشا؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1831",
+    "alternates": [
+     "سنة 1831"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c2-awakening-1",
+   "bank_id": "g12hist-c2-awakening-1",
+   "number": "ف2 س1",
+   "chapter": 2,
+   "topic": "g12hist-c2-awakening",
+   "difficulty": 1,
+   "text_md": "في أيّ سنة تولّى محمد علي باشا حكم مصر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1805",
+    "alternates": [
+     "سنة 1805"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c2-awakening-2",
+   "bank_id": "g12hist-c2-awakening-2",
+   "number": "ف2 س2",
+   "chapter": 2,
+   "topic": "g12hist-c2-awakening",
+   "difficulty": 2,
+   "text_md": "الجمعية العربية السرية التي أسّسها طلاب عرب في باريس هي جمعية:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "القحطانية",
+     "العهد",
+     "الإصلاح",
+     "العربية الفتاة"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12hist-c2-awakening-3",
+   "bank_id": "g12hist-c2-awakening-3",
+   "number": "ف2 س3",
+   "chapter": 2,
+   "topic": "g12hist-c2-awakening",
+   "difficulty": 1,
+   "text_md": "عُقد المؤتمر العربي الأول سنة 1913 في مدينة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "القاهرة",
+     "باريس",
+     "لندن",
+     "إسطنبول"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12hist-c2-awakening-4",
+   "bank_id": "g12hist-c2-awakening-4",
+   "number": "ف2 س4",
+   "chapter": 2,
+   "topic": "g12hist-c2-awakening",
+   "difficulty": 3,
+   "text_md": "ما الجمعية العربية التي أسّسها ضباط عرب في الجيش العثماني سنة 1913 بقيادة عزيز علي المصري؟",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "جمعية العهد",
+    "alternates": [
+     "العهد"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c3-ww1-1",
+   "bank_id": "g12hist-c3-ww1-1",
+   "number": "ف3 س1",
+   "chapter": 3,
+   "topic": "g12hist-c3-ww1",
+   "difficulty": 1,
+   "text_md": "أعلن الشريف حسين بن علي الثورة العربية الكبرى من مكة سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1914",
+     "1918",
+     "1916",
+     "1920"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12hist-c3-ww1-2",
+   "bank_id": "g12hist-c3-ww1-2",
+   "number": "ف3 س2",
+   "chapter": 3,
+   "topic": "g12hist-c3-ww1",
+   "difficulty": 1,
+   "text_md": "ما اسم الاتفاقية السرية التي عقدتها بريطانيا وفرنسا سنة 1916 لتقسيم المشرق العربي بينهما؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "اتفاقية سايكس بيكو",
+    "alternates": [
+     "سايكس بيكو",
+     "سايكس - بيكو"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c3-ww1-3",
+   "bank_id": "g12hist-c3-ww1-3",
+   "number": "ف3 س3",
+   "chapter": 3,
+   "topic": "g12hist-c3-ww1",
+   "difficulty": 1,
+   "text_md": "التصريح الذي أصدرته الحكومة البريطانية في 2 تشرين الثاني 1917 بشأن فلسطين يُعرف بـ:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "وعد بلفور",
+     "الكتاب الأبيض",
+     "تصريح 28 شباط",
+     "قرار التقسيم"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12hist-c3-ww1-4",
+   "bank_id": "g12hist-c3-ww1-4",
+   "number": "ف3 س4",
+   "chapter": 3,
+   "topic": "g12hist-c3-ww1",
+   "difficulty": 2,
+   "text_md": "ما المؤتمر الذي عُقد سنة 1920 وقرّر وضع العراق وفلسطين تحت الانتداب البريطاني وسوريا ولبنان تحت الانتداب الفرنسي؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مؤتمر سان ريمو",
+    "alternates": [
+     "سان ريمو"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c4-iraq-1",
+   "bank_id": "g12hist-c4-iraq-1",
+   "number": "ف4 س1",
+   "chapter": 4,
+   "topic": "g12hist-c4-iraq",
+   "difficulty": 2,
+   "text_md": "أول منطقة عراقية نزلت فيها القوات البريطانية سنة 1914 هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "البصرة",
+     "الفاو",
+     "الكوت",
+     "القرنة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12hist-c4-iraq-2",
+   "bank_id": "g12hist-c4-iraq-2",
+   "number": "ف4 س2",
+   "chapter": 4,
+   "topic": "g12hist-c4-iraq",
+   "difficulty": 1,
+   "text_md": "في أيّ سنة اندلعت ثورة العشرين في العراق ضد الاحتلال البريطاني؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1920",
+    "alternates": [
+     "سنة 1920"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c4-iraq-3",
+   "bank_id": "g12hist-c4-iraq-3",
+   "number": "ف4 س3",
+   "chapter": 4,
+   "topic": "g12hist-c4-iraq",
+   "difficulty": 1,
+   "text_md": "تُوِّج فيصل الأول ملكًا على العراق في 23 آب من سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1920",
+     "1930",
+     "1932",
+     "1921"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12hist-c4-iraq-4",
+   "bank_id": "g12hist-c4-iraq-4",
+   "number": "ف4 س4",
+   "chapter": 4,
+   "topic": "g12hist-c4-iraq",
+   "difficulty": 2,
+   "text_md": "ما المنظمة الدولية التي دخلها العراق سنة 1932 فانتهى بدخوله الانتداب البريطاني عليه؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "عصبة الأمم",
+    "alternates": [
+     "عصبة الامم"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c5-sham-1",
+   "bank_id": "g12hist-c5-sham-1",
+   "number": "ف5 س1",
+   "chapter": 5,
+   "topic": "g12hist-c5-sham",
+   "difficulty": 1,
+   "text_md": "مَن وزير الحربية السوري الذي استُشهد في معركة ميسلون سنة 1920؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "يوسف العظمة",
+    "alternates": []
+   }
+  },
+  {
+   "id": "g12hist-c5-sham-2",
+   "bank_id": "g12hist-c5-sham-2",
+   "number": "ف5 س2",
+   "chapter": 5,
+   "topic": "g12hist-c5-sham",
+   "difficulty": 1,
+   "text_md": "وقعت معركة ميسلون بين الجيش العربي السوري والقوات:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "البريطانية",
+     "الإيطالية",
+     "الفرنسية",
+     "العثمانية"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12hist-c5-sham-3",
+   "bank_id": "g12hist-c5-sham-3",
+   "number": "ف5 س3",
+   "chapter": 5,
+   "topic": "g12hist-c5-sham",
+   "difficulty": 2,
+   "text_md": "قاد الثورة السورية الكبرى التي اندلعت سنة 1925:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "سلطان باشا الأطرش",
+     "يوسف العظمة",
+     "إبراهيم هنانو",
+     "فيصل بن الحسين"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12hist-c5-sham-4",
+   "bank_id": "g12hist-c5-sham-4",
+   "number": "ف5 س4",
+   "chapter": 5,
+   "topic": "g12hist-c5-sham",
+   "difficulty": 3,
+   "text_md": "في أيّ سنة نال لبنان استقلاله عن الانتداب الفرنسي؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1943",
+    "alternates": [
+     "سنة 1943"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c6-palestine-1",
+   "bank_id": "g12hist-c6-palestine-1",
+   "number": "ف6 س1",
+   "chapter": 6,
+   "topic": "g12hist-c6-palestine",
+   "difficulty": 2,
+   "text_md": "القائد الذي استُشهد سنة 1935 في أحراش يَعْبَد وهو يقاوم الانتداب البريطاني في فلسطين هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "عبد القادر الحسيني",
+     "عمر المختار",
+     "عز الدين القسام",
+     "سعد زغلول"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12hist-c6-palestine-2",
+   "bank_id": "g12hist-c6-palestine-2",
+   "number": "ف6 س2",
+   "chapter": 6,
+   "topic": "g12hist-c6-palestine",
+   "difficulty": 2,
+   "text_md": "ما اسم الإضراب العام الذي بدأ في فلسطين سنة 1936 ودام نحو ستة أشهر؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الإضراب الكبير",
+    "alternates": [
+     "الإضراب العام",
+     "إضراب 1936"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c6-palestine-3",
+   "bank_id": "g12hist-c6-palestine-3",
+   "number": "ف6 س3",
+   "chapter": 6,
+   "topic": "g12hist-c6-palestine",
+   "difficulty": 1,
+   "text_md": "في أيّ سنة أصدرت الجمعية العامة للأمم المتحدة قرار تقسيم فلسطين؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1947",
+    "alternates": [
+     "سنة 1947"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c6-palestine-4",
+   "bank_id": "g12hist-c6-palestine-4",
+   "number": "ف6 س4",
+   "chapter": 6,
+   "topic": "g12hist-c6-palestine",
+   "difficulty": 1,
+   "text_md": "تأسّست جامعة الدول العربية في القاهرة سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1948",
+     "1945",
+     "1950",
+     "1939"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12hist-c7-egypt-1",
+   "bank_id": "g12hist-c7-egypt-1",
+   "number": "ف7 س1",
+   "chapter": 7,
+   "topic": "g12hist-c7-egypt",
+   "difficulty": 1,
+   "text_md": "كان السبب المباشر لثورة 1919 في مصر نفي الزعيم:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "مصطفى كامل",
+     "أحمد عرابي",
+     "سعد زغلول",
+     "جمال عبد الناصر"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g12hist-c7-egypt-2",
+   "bank_id": "g12hist-c7-egypt-2",
+   "number": "ف7 س2",
+   "chapter": 7,
+   "topic": "g12hist-c7-egypt",
+   "difficulty": 2,
+   "text_md": "ما التصريح الذي أعلنت فيه بريطانيا سنة 1922 إنهاء الحماية على مصر مع تحفّظات؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "تصريح 28 شباط 1922",
+    "alternates": [
+     "تصريح 28 شباط",
+     "تصريح 28 فبراير"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c7-egypt-3",
+   "bank_id": "g12hist-c7-egypt-3",
+   "number": "ف7 س3",
+   "chapter": 7,
+   "topic": "g12hist-c7-egypt",
+   "difficulty": 2,
+   "text_md": "في 26 تموز 1956 أعلنت مصر:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "إلغاء معاهدة 1936",
+     "تأميم قناة السويس",
+     "قيام الجمهورية",
+     "الوحدة مع سوريا"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g12hist-c7-egypt-4",
+   "bank_id": "g12hist-c7-egypt-4",
+   "number": "ف7 س4",
+   "chapter": 7,
+   "topic": "g12hist-c7-egypt",
+   "difficulty": 2,
+   "text_md": "ما الدول الثلاث التي اشتركت في العدوان على مصر سنة 1956؟",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "بريطانيا؛ فرنسا؛ إسرائيل",
+    "alternates": [
+     "إنكلترا؛ فرنسا؛ إسرائيل"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c8-maghreb-1",
+   "bank_id": "g12hist-c8-maghreb-1",
+   "number": "ف8 س1",
+   "chapter": 8,
+   "topic": "g12hist-c8-maghreb",
+   "difficulty": 1,
+   "text_md": "في أيّ سنة احتلت فرنسا الجزائر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "1830",
+    "alternates": [
+     "سنة 1830"
+    ]
+   }
+  },
+  {
+   "id": "g12hist-c8-maghreb-2",
+   "bank_id": "g12hist-c8-maghreb-2",
+   "number": "ف8 س2",
+   "chapter": 8,
+   "topic": "g12hist-c8-maghreb",
+   "difficulty": 1,
+   "text_md": "قاد المقاومة الجزائرية ضد الاحتلال الفرنسي في أول عهده:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الأمير عبد القادر الجزائري",
+     "عمر المختار",
+     "عبد الكريم الخطابي",
+     "الحبيب بورقيبة"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g12hist-c8-maghreb-3",
+   "bank_id": "g12hist-c8-maghreb-3",
+   "number": "ف8 س3",
+   "chapter": 8,
+   "topic": "g12hist-c8-maghreb",
+   "difficulty": 1,
+   "text_md": "المجاهد الليبي الذي قاد المقاومة ضد الاحتلال الإيطالي وأعدمه الإيطاليون سنة 1931 هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الأمير عبد القادر",
+     "عبد الكريم الخطابي",
+     "سلطان باشا الأطرش",
+     "عمر المختار"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g12hist-c8-maghreb-4",
+   "bank_id": "g12hist-c8-maghreb-4",
+   "number": "ف8 س4",
+   "chapter": 8,
+   "topic": "g12hist-c8-maghreb",
+   "difficulty": 3,
+   "text_md": "ما الجهة التي أعلنت الثورة الجزائرية في الأول من تشرين الثاني 1954؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "جبهة التحرير الوطني",
+    "alternates": [
+     "جبهة التحرير الوطني الجزائرية",
+     "جبهة التحرير"
+    ]
+   }
+  }
+ ]
+}
