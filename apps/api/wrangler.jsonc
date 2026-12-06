@@ -35,6 +35,9 @@
     // "1" turns the live AI tutor on. Off: students get the stored hint ladder and mistake notes (no model call).
     "TUTOR_LIVE": "0"
   },
+  // Workers AI, for photo reading only (Z25). Free plan: 10,000 neurons a day, then calls stop until 00:00 UTC;
+  // nothing is billed. Unused until PHOTO_MARKING is "1" and the photo_marking switch is on.
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
   // Secrets (wrangler secret put): PIN_PEPPER, URL_SIGNING_KEY, ADMIN_TOKEN,
   // ANTHROPIC_API_KEY, TURNSTILE_SECRET, WAYL_WEBHOOK_SECRET.

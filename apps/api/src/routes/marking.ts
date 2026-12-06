@@ -18,9 +18,10 @@ const bad = (r: { success: boolean }) => {
   if (!r.success) fail(400, 'bad_request');
 };
 
-// Photo marking is the `photo_marking` module (lib/modules.ts): off unless PHOTO_MARKING=1 and its switch is on
-// (Zaid, 2026-12-05: the free self-check replaces paid AI marking; photo reading returns later as a cheap paid
-// extra). Off, /uploads, /img and /mark answer 404 from the module gate before reaching these routes.
+// Photo reading is the `photo_marking` module (lib/modules.ts): off unless PHOTO_MARKING=1 and its switch is on
+// (Zaid, 2026-12-05: the free self-check is the marking for everyone; photo reading is the cheap paid extra).
+// Off, /uploads, /img and /mark answer 404 from the module gate before reaching these routes.
+// Engine (Z25, ai/pick.ts): the cheap Workers AI model reads the photo and compares it with the stored steps.
 
 type UploadToken = { exp: number; ct: string; max: number; own: string };
 type ImageToken = { exp: number; key: string };
@@ -132,12 +133,14 @@ marking.post('/mark', vValidator('json', MarkRequestSchema, bad), async (c) => {
   const ipH = await ipHash(c);
   const reservation = await reserveMarking(c.env, caller, ipH, now);
   if (!reservation.ok) fail(429, reservation.code);
-  if (!(await reserveGlobalAi(c.env, now))) {
+  const ai = c.get('ai')();
+  // Workers AI (Z25): stay inside the free plan's daily neurons, so a busy day says "try later" instead of failing.
+  const overPhotoCap = async () => ai.engine.startsWith('@cf/') && (await bump(c.env.DB, 'ai:photo', dayStart(now))) > LIMITS.photoReadsPerDay;
+  if (!(await reserveGlobalAi(c.env, now)) || (await overPhotoCap())) {
     await reservation.refund?.();
     fail(503, 'service_busy');
   }
 
-  const ai = c.get('ai')();
   let imageUrl: string | undefined;
   if (c.env.PUBLIC_ORIGIN && ai.engine !== 'mock') {
     const t = await signToken(secret(c.env, 'URL_SIGNING_KEY'), { exp: now + 120_000, key: imageKey } satisfies ImageToken);

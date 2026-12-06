@@ -59,6 +59,9 @@ beforeAll(async () => {
   ({ env, dispose } = await bootEnv({ seed: true }));
   // TUTOR_LIVE: the entitlement test below also covers the live tutor, which is off by default.
   env = { ...env, ADMIN_TOKEN: 'admin-token-for-tests-only-0001', TUTOR_LIVE: '1', PHOTO_MARKING: '1' };
+
+  // Z25: photo reading is off by default (switch and server setting); these tests need it on.
+  await env.DB.prepare("INSERT INTO feature_switch (key, is_on, updated_at, updated_by) VALUES ('module:photo_marking', 1, 0, 'test') ON CONFLICT (key) DO UPDATE SET is_on = 1").run();
   await addGrade12();
 });
 afterAll(() => dispose());
@@ -206,7 +209,7 @@ describe('entitlements', () => {
   it('the free tier may try any subject; short-answer subjects are not photo-marked yet', async () => {
     const free = makeClient(env, { now: () => NOW }, ip());
     expect((await markAs(free, 'g12-s-001', 5)).status).toBe(200);
-    const r = await markAs(free, 'g12-bio-s-001', 6);
+    const r = await markAs(makeClient(env, { now: () => NOW }, ip()), 'g12-bio-s-001', 6); // a second device: one free reading a day
     expect(r.status).toBe(422);
     expect(r.json.code).toBe('marking_kind_unsupported');
   });
@@ -246,7 +249,7 @@ describe('entitlements', () => {
 describe('migration 0003 on a live grade-9 database', () => {
   it('moves topics, papers and questions under g9-math and gives existing PINs all of grade 9', async () => {
     const root = join(import.meta.dirname, '..');
-    const proxy = await getPlatformProxy<Env>({ configPath: join(root, 'wrangler.jsonc'), persist: false });
+    const proxy = await getPlatformProxy<Env>({ configPath: join(root, 'wrangler.jsonc'), persist: false, remoteBindings: false });
     const db = proxy.env.DB;
     try {
       const run = async (file: string) => {

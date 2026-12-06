@@ -327,6 +327,17 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
 
+### 7a. Photo reading on a cheap model (Z25, 2026-12-06)
+
+- **Off**: module `photo_marking` is `defaultOn: false` and still needs `PHOTO_MARKING=1`. Switching on is Zaid's call after he has seen prices and a test on real handwriting.
+- **Engine** (`apps/api/src/ai/pick.ts`): with the Workers AI binding (`"ai": {"binding": "AI"}` in `wrangler.jsonc`) photo reading uses `@cf/google/gemma-4-26b-a4b-it`, thinking off, temperature 0 (`apps/api/src/ai/workers.ts`, prompt word for word from the X1 test, `tools/vision-eval/`). `PHOTO_ENGINE=claude` switches back to Sonnet. The tutor keeps its own engine (Claude or mock).
+- **The model only reads and compares**: it returns, per stored step, what it read and the marks; the server clamps marks, converts digits to English and writes the Arabic notes itself from the stored steps (the model's summary is dropped). The "fix" is always our stored step.
+- **Quality (X1, synthetic handwriting)**: 96.1% of steps marked right on clean photos (3 identical runs), 92.1% on messy ones; refused both bad photos; ignored a cheating note. Real student handwriting untested.
+- **Cost**: about 11 neurons a photo ≈ **$0.00012** (logged as 121 micro-USD in `ai_usage`), about 4 s. The free plan's 10,000 neurons a day ≈ 900 photos; `LIMITS.photoReadsPerDay` (800, counter `ai:photo`) answers 503 `service_busy` past it and refunds the student. More than that needs Workers Paid ($5 a month + $0.011 per 1,000 neurons): Zaid's yes.
+- **Who gets it**: photo reading is the paid extra. PIN and pass holders: 20 a day, 400 a season. Free devices: `freeMarkingsPerDay` = 1 try a day (assumption) plus referral extras.
+- **App**: `/q/:id/photo` (`apps/web/src/modules/photo/`), linked from the free self-check of `steps` questions; the link disappears while the module is off. Browser walk: `scripts/e2e/photo.cjs`.
+- **Local dev**: `npm run dev` runs `wrangler dev --local` (the AI binding is remote-only, so it stays unbound locally and the mock answers); tests boot with `remoteBindings: false`.
+
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
 - Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
 - Output is JSON constrained by `output_config.format` (json_schema) and validated again with Valibot; the server clamps every step to its maximum and recomputes the total. The model never decides the total.
@@ -410,3 +421,4 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 | 2026-12-06 | قبول shows only published minimums with year and source, never an estimate | Sprint rule: history, never a forecast; minimums move with applicants and seats every year |
 | 2026-12-06 | Referral pays in extra photo markings, only while photo marking is on; holder paid after the friend solves a question, max 5 | PLAN-2027 §H.11 recommendation (markings, not cash) taken as an assumption until Zaid decides; rewarding on entry alone would pay for cookie-cleared fake friends |
 | 2026-12-06 | Family card counts questions, not minutes; parent review stores no attempt | No time tracking exists and a guessed minute count would mislead; oral answers to a parent are not the student's written work |
+| 2026-12-06 | Photo reading on Workers AI Gemma 4 (thinking off), notes written by the server, 1 free try a day | X1: strongest model tested at ≈ $0.00012 a photo, ~90× cheaper than Sonnet; model text never reaches students except what it read; one try lets a student see it before paying |

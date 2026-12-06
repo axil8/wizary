@@ -82,6 +82,7 @@ describe('share card', () => {
 
 describe('referral', () => {
   const allOn = () => ({ ...env, PHOTO_MARKING: '1' }) as Env;
+  beforeAll(() => switchOn('photo_marking', true)); // Z25: photo reading is off by default
 
   it('is off by default, and stays closed while photo marking is off', async () => {
     const c = phone();

@@ -6,8 +6,11 @@ export const LIMITS = {
   /** Failed PIN redeems allowed per IP per window before we refuse. */
   pinFailsPerIp: 5,
   pinFailWindowSec: 600,
-  /** Free tier: photo markings per device per UTC day, without a PIN. */
-  freeMarkingsPerDay: 3,
+  /**
+   * Free tier: photo readings per device per UTC day, without a PIN. Photo reading is the paid extra (Zaid,
+   * 2026-12-05); one free try a day lets a student see it work before paying. ASSUMED (Z25): 0 = subscribers only.
+   */
+  freeMarkingsPerDay: 1,
   /** Free tier, second line of defence when cookies are cleared: per IP per day. */
   freeMarkingsPerIpPerDay: 10,
   /** PIN holders: photo markings per UTC day and per season. */
@@ -17,6 +20,11 @@ export const LIMITS = {
   pinTutorTurnsPerDay: 30,
   /** Hard global cap on paid AI calls per UTC day (a spend ceiling). */
   globalAiCallsPerDay: 3000,
+  /**
+   * Photo readings per UTC day on the Workers AI engine (Z25). The free plan gives 10,000 neurons a day and a
+   * photo uses about 11, so 800 keeps a margin; past it students see "busy, try later" instead of an error.
+   */
+  photoReadsPerDay: 800,
   /** Upload size cap for a marking photo after client-side compression. */
   maxImageBytes: 1_500_000,
   /** Longest image edge the client sends (Claude's sweet spot). */

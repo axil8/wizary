@@ -56,6 +56,14 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z25 — photo reading on a cheap model (2026-12-06)
+
+**Done:** a student photographs a worked answer; Gemma 4 on Cloudflare Workers AI reads each step and compares it with the stored solution; the app shows marks per step, what it read, and the correct step. About $0.00012 a photo, ~900 a day free. Module `photo_marking` stays **off** (switch default off and `PHOTO_MARKING` unset). Screens: project files `wizary/photo-reading/`.
+
+**Assumptions:** one free try a day per device; subscribers 20 a day / 400 a season (unchanged); 800 photos a day cap to stay on the free plan.
+
+**For Zaid before switching on:** a test on real handwriting (write 15-20 answers, upload phone photos); yes to the free-try rule; Workers Paid ($5/month) only if more than ~800 photos a day.
+
 ## Z11 — grade-9 and grade-6 practice for every ministerial subject (2026-12-06)
 
 - 440 practice items of our own, labelled «نموذج تجريبي», no years: **grade 9** (252): maths 28, physics 34, chemistry 30, biology 32, Arabic 33, English 32, Islamic education 31, social studies 32. **Grade 6** (188): maths 33, science 30, Arabic 31, English 32, Islamic education 29, social studies 33. Every chapter of each book is covered; grade-6 wording is written for a 12-year-old.

@@ -27,7 +27,7 @@ export async function applySqlFile(db: D1Database, path: string) {
 }
 
 export async function bootEnv(opts: { seed?: boolean } = {}) {
-  const proxy = await getPlatformProxy<Env>({ configPath: join(root, 'wrangler.jsonc'), persist: false });
+  const proxy = await getPlatformProxy<Env>({ configPath: join(root, 'wrangler.jsonc'), persist: false, remoteBindings: false });
   const env = proxy.env as Env;
   const dir = join(root, 'migrations');
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) await applySqlFile(env.DB, join(dir, f));
