@@ -25,6 +25,8 @@ export const MODULE_IDS = [
   'companion',
   'admission',
   'exam_history',
+  'share_cards',
+  'referral',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -72,6 +74,10 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   admission: { id: 'admission', nameAr: 'قبول: دليل القبول الجامعي', descAr: 'لطلاب السادس الإعدادي: حاسبة المعدّل، والحدود الدنيا للقبول في السنوات الماضية مع مصدر كل رقم، وخطوات التقديم. مجاني.', defaultOn: false, screens: ['/qabool'] },
   // Z16. Off until Zaid has approved real past papers: with none approved, every subject shows its empty state.
   exam_history: { id: 'exam_history', nameAr: 'سجل الأدوار', descAr: 'لكل مادة: أي موضوع جاء في أي سنة وأي دور، مع تاريخ الامتحان ورابط الورقة. سجل لما مضى فقط، من الأوراق الوزارية المعتمدة.', defaultOn: false, screens: ['/history', '/history/:exam'] },
+  // Z26. Off until Zaid has seen the card. Costs nothing: the card is drawn on the student's phone.
+  share_cards: { id: 'share_cards', nameAr: 'بطاقة المشاركة', descAr: 'صورة لأسبوع الطالب يرسلها لأصدقائه: الدرجات التي استرجعها والأسئلة التي حلّها. بلا اسم وبلا درجة من 100.', defaultOn: false, screens: ['/share'] },
+  // Z26. Off until Zaid decides PLAN-2027 §H.11. The extras are photo markings, so it also waits for photo_marking.
+  referral: { id: 'referral', nameAr: 'رمز الدعوة', descAr: 'رمز يعطيه الطالب لصديقه: الصديق يأخذ 3 تصحيحات بالصورة مجاناً، وصاحب الرمز 3 بعد أن يحل صديقه سؤالاً (حتى 5 أصدقاء). يعمل فقط والتصحيح بالصورة مشغّل.', defaultOn: false, screens: ['/invite', '/r/:code'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);

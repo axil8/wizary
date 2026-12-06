@@ -24,6 +24,7 @@ import { screenOn, useModules } from './lib/modules';
 import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
+import { InviteScreen, RedeemScreen, ShareScreen } from './modules/share';
 
 export function App() {
   const { path, search } = useLocation();
@@ -42,6 +43,9 @@ export function App() {
   else if (path === '/passes') screen = <Passes />;
   else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
   else if ((m = match('/family/:token', path))) screen = <FamilyScreen token={m.token!} />;
+  else if (path === '/share') screen = <ShareScreen />;
+  else if (path === '/invite') screen = <InviteScreen />;
+  else if ((m = match('/r/:code', path))) screen = <RedeemScreen code={m.code!} />;
   else if (path === '/review') screen = <Review />;
   else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
@@ -59,7 +63,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/') && !path.startsWith('/r/');
   return (
     <main className="screen">
       {screen}

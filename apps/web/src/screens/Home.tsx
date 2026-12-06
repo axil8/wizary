@@ -1,6 +1,7 @@
 import type { QuestionSummary } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
+import { ShareLinks } from '../modules/share';
 import { useSession } from '../lib/session';
 import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
@@ -91,6 +92,8 @@ export function Home() {
             </div>
           )}
         </section>
+
+        <ShareLinks />
 
         {paperOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>

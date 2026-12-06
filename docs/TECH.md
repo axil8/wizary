@@ -315,6 +315,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Abuse brake:** 120 card or review requests per IP per hour (`rate_limit`), on top of unguessable tokens. A parent's phone keeps the links it opened in `localStorage` (`wz_family_links`, max 6) to switch between children; the server never links them.
 - **Not built:** minutes studied (the app does not track time; the prototype's minutes became questions), and any push or message to the parent.
 
+### Share and referral (Z26, migration 0013)
+Two modules, both **off** by default (`share_cards`, `referral` in `packages/shared/src/modules.ts`).
+- **Share card** (`/share`): `GET /api/share/week` returns the caller's own week (Baghdad days): questions marked, days active, the subject worked most, and marks won back (a full-marks attempt this week whose previous attempt lost marks: its marks minus that earlier score). `shareCardText` (shared/share.ts) turns it into good news only (marks won back first, else questions solved); a week with nothing has no card. The picture (1080×1350 PNG, `apps/web/src/modules/share/card.ts`) is drawn on the phone and sent with the share sheet or saved; nothing about it reaches the server. No name, PIN, school, grade out of 100 or rank.
+- **Referral** (`/invite`, friend's link `/r/<code>`): one 6-character code per owner (`referral_code`, plain: it is a public coupon, not a credential). A friend enters it once per device, ever (`referral_use` PK on invitee) and gets `REFERRAL.inviteeBonus` (3) extra photo markings at once. The holder gets `holderBonus` (3) per friend only after that friend has an attempt, at most `holderRewardsMax` (5) friends; settled lazily (`lib/referral.ts settleRewards`) with the cap re-checked inside each UPDATE. A code takes at most 30 friends; entries (right or wrong) are capped at 5 per IP hash per day. PIN holders can share a code but cannot enter one.
+- **Extras** are photo markings: earned is counted from `referral_use`, spent is `bonus_use.used`. `reserveMarking` spends one only once a free device is past its daily free markings; the per-IP daily line and the global AI cap still apply, and a refund gives it back. Because extras are worth nothing while photo marking is off, the referral routes answer `open: false` / 409 `referral_closed` until `photo_marking` is effectively on (switch + `PHOTO_MARKING=1`).
+- Delete my data removes the device's code (its friends' entries go with it), the code it entered and its extras.
+- Tests: `apps/api/test/share.test.ts` (no personal data in the payload or the tables, caps under repeat and parallel calls, IP brake, spending, delete).
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -400,4 +408,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |
 | 2026-12-06 | قبول data is a static file in the API bundle, not D1 | A few dozen rows that change once a year; a reviewed commit is the audit trail, and the page costs no database read |
 | 2026-12-06 | قبول shows only published minimums with year and source, never an estimate | Sprint rule: history, never a forecast; minimums move with applicants and seats every year |
+| 2026-12-06 | Referral pays in extra photo markings, only while photo marking is on; holder paid after the friend solves a question, max 5 | PLAN-2027 §H.11 recommendation (markings, not cash) taken as an assumption until Zaid decides; rewarding on entry alone would pay for cookie-cleared fake friends |
 | 2026-12-06 | Family card counts questions, not minutes; parent review stores no attempt | No time tracking exists and a guessed minute count would mislead; oral answers to a parent are not the student's written work |

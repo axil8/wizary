@@ -89,6 +89,10 @@ access.post('/data/delete', async (c) => {
     c.env.DB.prepare('DELETE FROM help_state WHERE owner = ?1').bind(caller.owner),
     // A parent's link stops showing anything once the record is gone (Z21).
     c.env.DB.prepare('DELETE FROM family_link WHERE owner = ?1').bind(caller.owner),
+    // Referral (Z26): the code (friends' entries go with it), the code this device entered, and its extras.
+    c.env.DB.prepare('DELETE FROM referral_use WHERE invitee = ?1').bind(caller.owner),
+    c.env.DB.prepare('DELETE FROM referral_code WHERE owner = ?1').bind(caller.owner),
+    c.env.DB.prepare('DELETE FROM bonus_use WHERE owner = ?1').bind(caller.owner),
   ]);
   return c.json({ ok: true });
 });

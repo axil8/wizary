@@ -6,6 +6,7 @@ import { encryptText, hmacHex, randomBytes, randomToken, sha256Hex } from './cry
 import { bump, peek, windowStart } from './ratelimit';
 import { dayStart } from './http';
 import type { Caller } from './caller';
+import { bonusBalance, refundBonus, spendBonus } from './referral';
 
 export async function pinHash(env: Env, normalizedCode: string): Promise<string> {
   return hmacHex(secret(env, 'PIN_PEPPER'), `pin:${normalizedCode}`);
@@ -155,8 +156,11 @@ export async function markingAllowance(env: Env, caller: Caller, ipH: string, no
     .all<{ subject_hash: string; count: number }>();
   const dev = results.find((r) => r.subject_hash.startsWith('d:'))?.count ?? 0;
   const ip = results.find((r) => r.subject_hash.startsWith('ip:'))?.count ?? 0;
-  if (dev >= LIMITS.freeMarkingsPerDay || ip >= LIMITS.freeMarkingsPerIpPerDay) return { ok: false, code: 'free_limit' };
-  return { ok: true, leftToday: Math.min(LIMITS.freeMarkingsPerDay - dev, LIMITS.freeMarkingsPerIpPerDay - ip), leftSeason: null };
+  // Referral extras (Z26) go past the device's daily limit, never past the per-IP line or the global cap.
+  const bonus = (await bonusBalance(env.DB, caller.owner, now)).left;
+  const devLeft = Math.max(0, LIMITS.freeMarkingsPerDay - dev) + bonus;
+  if (devLeft <= 0 || ip >= LIMITS.freeMarkingsPerIpPerDay) return { ok: false, code: 'free_limit' };
+  return { ok: true, leftToday: Math.min(devLeft, LIMITS.freeMarkingsPerIpPerDay - ip), leftSeason: null };
 }
 
 /**
@@ -192,16 +196,29 @@ export async function reserveMarking(env: Env, caller: Caller, ipH: string, now:
   const [d, i] = await env.DB.batch<{ count: number }>([up(`d:${caller.anonHash}`), up(`ip:${ipH}`)]);
   const dev = d?.results[0]?.count ?? 1;
   const ip = i?.results[0]?.count ?? 1;
-  const refund = async () => {
+  const refundCounters = async () => {
     await env.DB.prepare('UPDATE free_use SET count = count - 1 WHERE day = ?1 AND subject_hash IN (?2, ?3) AND count > 0')
       .bind(dayKey, `d:${caller.anonHash}`, `ip:${ipH}`)
       .run();
   };
-  if (dev > LIMITS.freeMarkingsPerDay || ip > LIMITS.freeMarkingsPerIpPerDay) {
-    await refund();
+  if (ip > LIMITS.freeMarkingsPerIpPerDay) {
+    await refundCounters();
     return { ok: false, code: 'free_limit' };
   }
-  return { ok: true, leftToday: Math.min(LIMITS.freeMarkingsPerDay - dev, LIMITS.freeMarkingsPerIpPerDay - ip), leftSeason: null, refund };
+  if (dev > LIMITS.freeMarkingsPerDay) {
+    // Past the device's free markings for today: a referral extra (Z26) pays for this one, if any is left.
+    if (!(await spendBonus(env.DB, caller.owner, now))) {
+      await refundCounters();
+      return { ok: false, code: 'free_limit' };
+    }
+    const refund = async () => {
+      await refundCounters();
+      await refundBonus(env.DB, caller.owner);
+    };
+    const left = (await bonusBalance(env.DB, caller.owner, now)).left;
+    return { ok: true, leftToday: Math.min(left, LIMITS.freeMarkingsPerIpPerDay - ip), leftSeason: null, refund };
+  }
+  return { ok: true, leftToday: Math.min(LIMITS.freeMarkingsPerDay - dev, LIMITS.freeMarkingsPerIpPerDay - ip), leftSeason: null, refund: refundCounters };
 }
 
 /** Global spend ceiling on AI calls per UTC day. */
