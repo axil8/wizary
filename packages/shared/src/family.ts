@@ -1,9 +1,8 @@
 // The family card (Z21, module `family`): a parent-facing weekly view of a student's effort, opened from a
 // link the student shares. Effort only: days, questions worked, mistakes fixed, subjects touched. Never a
 // rank, a predicted grade or a name. Everything here is computed from stored attempts: no AI.
+// Baghdad days: `baghdadDay` and `baghdadDayStart` in season.ts.
 
-/** Baghdad is UTC+3 all year (no daylight saving). Days on the card are Baghdad days. */
-export const FAMILY_TZ_MS = 3 * 3_600_000;
 export const FAMILY_DAYS = 7;
 /** Questions in one "review together" session (younger students, a parent reading aloud). */
 export const FAMILY_REVIEW_SIZE = 5;
@@ -80,14 +79,3 @@ export const familyStageAr = (stage: number | null, branch?: string | null): str
   if (stage === 6) return 'السادس الابتدائي';
   return 'طالب';
 };
-
-/** Baghdad date (YYYY-MM-DD) of a UTC ms time. */
-export function baghdadDate(ms: number): string {
-  return new Date(ms + FAMILY_TZ_MS).toISOString().slice(0, 10);
-}
-
-/** UTC ms at which the Baghdad day containing `ms` starts. */
-export function baghdadDayStart(ms: number): number {
-  const day = 86_400_000;
-  return Math.floor((ms + FAMILY_TZ_MS) / day) * day - FAMILY_TZ_MS;
-}

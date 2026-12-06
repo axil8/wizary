@@ -22,6 +22,7 @@ export const MODULE_IDS = [
   'tutor',
   'weekly_paper',
   'family',
+  'companion',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -62,6 +63,9 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   weekly_paper: { id: 'weekly_paper', nameAr: 'ورقة الأسبوع وبدون نت', descAr: 'ورقة كاملة بوقت الامتحان كل أسبوع، وحفظ المادة والحلول على الجهاز لوضع الطيران.', defaultOn: true, screens: ['/paper'] },
   family: { id: 'family', nameAr: 'بطاقة الأهل', descAr: 'الطالب يشارك رابطاً مع أهله يعرض جهد الأسبوع ومراجعة معاً للصغار. بلا حساب وبلا أسماء.', defaultOn: false, screens: ['/family/:token'] },
   tutor: { id: 'tutor', nameAr: 'المعلّم الذكي (مدفوع)', descAr: 'محادثة ذكاء اصطناعي حول السؤال. له كلفة لكل رسالة.', defaultOn: true, needsEnv: 'TUTOR_LIVE', screens: [] },
+  // Z20. Off until Zaid has seen it and accepts the assumed 2027 exam dates (season.ts EXAM_DATES). It needs
+  // `progress` too: the companion replaces the home screen, which belongs to progress.
+  companion: { id: 'companion', nameAr: 'رفيق السنة الوزارية', descAr: 'الرئيسية تصير رفيق السنة: العدّ للامتحان، جاهزية كل مادة، خطة اليوم، والمعدّل الذي تستهدفه. إذا أُطفئ تعود الرئيسية القديمة.', defaultOn: false, screens: ['/goal'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);

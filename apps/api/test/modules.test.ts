@@ -33,6 +33,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   tutor: [['POST', '/api/tutor', { questionId: 's-001', message: 'ليش؟', history: [] }]],
   weekly_paper: [['GET', '/api/offline/pack'], ['GET', '/api/paper/weekly'], ['POST', '/api/paper/submit', {}]],
   family: [['GET', '/api/family/link'], ['POST', '/api/family/link'], ['DELETE', '/api/family/link'], ['GET', '/api/family/card/abc'], ['GET', '/api/family/review/abc'], ['POST', '/api/family/review/abc/later', { questionId: 's-001' }]],
+  companion: [['GET', '/api/companion']],
 };
 
 const setSwitch = (key: string, on: boolean) => makeClient(env).call('POST', '/api/admin/switches', { key, on }, auth);
@@ -62,6 +63,8 @@ describe('module registry', () => {
     expect(moduleForScreen('/map/backtest')).toBe('map');
     expect(moduleForScreen('/teacher/tok')).toBe('teacher_packs');
     expect(moduleForScreen('/pass/tok')).toBe('passes');
+    expect(moduleForScreen('/goal')).toBe('companion');
+    expect(moduleForScreen('/home')).toBe('progress');
     for (const core of ['/', '/about', '/start', '/pin', '/settings', '/review', '/switches']) expect(moduleForScreen(core), core).toBeNull();
   });
 
@@ -77,10 +80,9 @@ describe('module registry', () => {
 describe.each(MODULE_IDS)('module %s', (id) => {
   it('is reachable while on, 404 everywhere while off, and back when switched on', async () => {
     const c = makeClient(env, {}, `198.51.100.${MODULE_IDS.indexOf(id) + 10}`);
+    // A module that starts off (unfinished or waiting for Zaid) is switched on first, then tested the same way.
     if (!MODULES[id].defaultOn) {
-      // An unfinished module starts off: closed until Zaid switches it on.
-      const [m0, p0, b0] = PROBES[id][0]!;
-      expect((await c.call(m0, p0, b0)).json?.code, `${p0} before it is switched on`).toBe('module_off');
+      expect(isClosed(await c.call(...(PROBES[id][0]! as [string, string, unknown?])), true)).toBe(true);
       expect((await setSwitch(`module:${id}`, true)).status).toBe(200);
     }
     for (const [method, path, body] of PROBES[id]) {
@@ -99,6 +101,8 @@ describe.each(MODULE_IDS)('module %s', (id) => {
     expect((await c.call('GET', '/api/modules')).json.modules[id]).toBe(true);
     const [method, path, body] = PROBES[id][0]!;
     expect((await c.call(method, path, body)).json?.code).not.toBe('module_off');
+    // Back to its default, so the next module's "others untouched" check holds.
+    if (!MODULES[id].defaultOn) expect((await setSwitch(`module:${id}`, false)).status).toBe(200);
   });
 });
 

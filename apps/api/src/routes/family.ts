@@ -4,7 +4,7 @@ import { Hono, type Context } from 'hono';
 import { vValidator } from '@hono/valibot-validator';
 import * as v from 'valibot';
 import {
-  FAMILY_DAYS, FAMILY_REVIEW_SIZE, FAMILY_REVIEW_STAGES, baghdadDate, baghdadDayStart, parseChoice,
+  FAMILY_DAYS, FAMILY_REVIEW_SIZE, FAMILY_REVIEW_STAGES, baghdadDay, baghdadDayStart, parseChoice,
   type FamilyCard, type FamilyLinkCreated, type FamilyLinkStatus, type FamilyReviewQuestion,
 } from '@wizary/shared';
 import type { AppEnv } from '../app';
@@ -104,7 +104,7 @@ family.get('/family/card/:token', async (c) => {
     db.prepare('SELECT MAX(created_at) AS at FROM attempt WHERE owner = ?1').bind(owner).first<{ at: number | null }>(),
   ]);
 
-  const days = Array.from({ length: FAMILY_DAYS }, (_, i) => ({ date: baghdadDate(start + i * DAY_MS), questions: 0 }));
+  const days = Array.from({ length: FAMILY_DAYS }, (_, i) => ({ date: baghdadDay(start + i * DAY_MS), questions: 0 }));
   const touched = new Map<string, string>();
   const questions = new Set<string>();
   for (const r of week.results) {
