@@ -23,7 +23,7 @@
 
 ### ف1 س2 (`g9isl-c1-quran-2`, 2 marks): needs-review
 
-- Why: no machine check for islamic: every item is reviewed by Zaid; A's final answer does not match the question writer's key (Z يذكر الإحسان إلى الوالدين وشكرهما فقط، ولا يذكر شكر الله تعالى وهو الأمر الأول في الآية (أن اشكر لي ولوالديك)، أما X وY فيذكران الأمرين. بديل Z «شكر الله وشكر الوالدين» يذكر الشكر وحده دون الإحسان، فلا يكمل الجواب الأساسي.)
+- Why: no machine check for islamic: every item is reviewed by Zaid; A's final answer does not match the question writer's key (جواب الكاتب يذكر الإحسان إلى الوالدين وشكرهما فقط، ولا يذكر شكر الله تعالى وهو الأمر الأول في الآية، أما الحل (ب) والحل (أ) فيذكران الأمرين. بديل جواب الكاتب «شكر الله وشكر الوالدين» يذكر الشكر وحده دون الإحسان، فلا يكمل الجواب الأساسي.)
 - A: `بالوالدين (الإحسان إليهما)؛ شكر الله والوالدين` · B: `الإحسان إلى الوالدين وبرّهما وشكر الله تعالى وشكرهما` · CAS: `none` · writer: `بالإحسان إلى والديه وشكرهما`
 
 ### ف1 س3 (`g9isl-c1-quran-3`, 2 marks): needs-review
