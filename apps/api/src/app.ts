@@ -20,6 +20,7 @@ import { publicPages } from './routes/public';
 import { passes } from './routes/passes';
 import { catalog } from './routes/catalog';
 import { paper } from './routes/paper';
+import { admission } from './routes/admission';
 import { noWayl, type WaylClient } from './lib/wayl';
 import { moduleGate, moduleState } from './lib/modules';
 
@@ -90,6 +91,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', catalog);
   // Weekly paper and offline pack (Z13), module weekly_paper.
   app.route('/api', paper);
+  app.route('/api', admission);
   app.route('/api/admin', admin);
   // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
   app.route('/', publicPages);

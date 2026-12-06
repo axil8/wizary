@@ -22,6 +22,7 @@ export const MODULE_IDS = [
   'tutor',
   'weekly_paper',
   'companion',
+  'admission',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -64,6 +65,8 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   // Z20. Off until Zaid has seen it and accepts the assumed 2027 exam dates (season.ts EXAM_DATES). It needs
   // `progress` too: the companion replaces the home screen, which belongs to progress.
   companion: { id: 'companion', nameAr: 'رفيق السنة الوزارية', descAr: 'الرئيسية تصير رفيق السنة: العدّ للامتحان، جاهزية كل مادة، خطة اليوم، والمعدّل الذي تستهدفه. إذا أُطفئ تعود الرئيسية القديمة.', defaultOn: false, screens: ['/goal'] },
+  // Z22. Off until Zaid has checked the published minimums against their sources (admission-data.ts).
+  admission: { id: 'admission', nameAr: 'قبول: دليل القبول الجامعي', descAr: 'لطلاب السادس الإعدادي: حاسبة المعدّل، والحدود الدنيا للقبول في السنوات الماضية مع مصدر كل رقم، وخطوات التقديم. مجاني.', defaultOn: false, screens: ['/qabool'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);
