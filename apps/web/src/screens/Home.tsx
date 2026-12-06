@@ -2,12 +2,13 @@ import type { QuestionSummary } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSession } from '../lib/session';
+import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Footer, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 
 interface Progress {
-  chapters: { no: number; name: string; total: number; done: number; score: number; max: number }[];
+  chapters: { exam: string; no: number; name: string; total: number; done: number; score: number; max: number; readiness: number | null }[];
   today: (QuestionSummary & { reason: 'review' | 'new' })[];
   lastQuestionId: string | null;
 }
@@ -20,7 +21,7 @@ export function Home() {
   return (
     <>
       <AppBar
-        title="وزاري"
+        title={S.appName}
         end={
           <Link to="/settings" className="icon-btn" aria-label="الإعدادات">
             <Icon name="settings" />
@@ -66,18 +67,21 @@ export function Home() {
 
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-section" style={{ margin: 0 }}>تقدّمك بالفصول</h2>
+          <p className="type-meta" style={{ margin: 0 }}>الجاهزية تُحسب فقط من الحلول التي صحّحتها، لا من فتح الأسئلة أو التلميحات.</p>
           {p.state === 'loading' && <SkeletonRows rows={3} />}
           {p.state === 'ready' && (
             <div className="card divided" style={{ padding: 0, overflow: 'hidden' }}>
               {p.data.chapters.map((c) => (
-                <Link key={c.no} to={`/bank?chapter=${c.no}`} className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 'var(--space-2)' }}>
+                <Link key={`${c.exam}-${c.no}`} to={`/bank?chapter=${c.no}`} className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 'var(--space-2)' }}>
                   <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'baseline' }}>
                     <span className="type-body" style={{ flex: 1 }}>{c.name}</span>
                     <span className="type-meta num">{c.done} / {c.total}</span>
                   </div>
                   <div className="progress"><i style={{ inlineSize: `${c.total ? (c.done / c.total) * 100 : 0}%` }} /></div>
                   <span className="type-meta">
-                    {c.max ? (<>درجاتك فيه <Num>{c.score} / {c.max}</Num></>) : 'ما حلّيت شيئاً منه بعد'}
+                    {c.readiness !== null
+                      ? (<>جاهزيتك <Num>{c.readiness}%</Num> · درجاتك فيه <Num>{c.score} / {c.max}</Num></>)
+                      : 'ما صحّحت شيئاً منه بعد'}
                   </span>
                 </Link>
               ))}

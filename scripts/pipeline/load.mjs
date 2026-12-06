@@ -7,7 +7,8 @@
 //
 // What it writes, per question: the question, its steps with marks, each step's checkable result
 // (solution_step.check_json, Z5's StepKey) and `accept` line, the three-rung hint ladder (hint_rung),
-// the "why this loses marks" notes (step_mistake), and a pipeline_item row with both solvers' answers,
+// the "why this loses marks" notes (step_mistake), the parent link of a generated variant (question_variant,
+// from variants.json, Z7), and a pipeline_item row with both solvers' answers,
 // what the maths check proved and why it was flagged. Nothing it loads is served until Zaid approves it.
 //
 // Loading the same folder twice changes nothing: every write is skipped when the item's content hash is
@@ -70,7 +71,9 @@ export function readRun(dir) {
   }
   if (errs.length) throw new Error(`${dir}:\n  ${[...new Set(errs)].join('\n  ')}`);
   const topics = existsSync(join(dir, 'topics.json')) ? readJson(join(dir, 'topics.json')) : [];
-  return { dir, paper: p, questions: q.questions, rub, rep, topics, solutions: { A: sol('A'), B: sol('B') }, solvers: report.solvers ?? {} };
+  // Z7: a generated set (scripts/pipeline/variants.py) names each item's parent question and template.
+  const variants = existsSync(join(dir, 'variants.json')) ? readJson(join(dir, 'variants.json')).items ?? [] : [];
+  return { dir, paper: p, questions: q.questions, rub, rep, topics, variants, solutions: { A: sol('A'), B: sol('B') }, solvers: report.solvers ?? {} };
 }
 
 /** Plain Arabic for the pipeline's (English) reasons, for Zaid's review page. */
@@ -199,6 +202,15 @@ export function buildLoad(run, { now = Date.now() } = {}) {
     const review = JSON.stringify(reviewOf(run, x));
     out.push(
       `UPDATE pipeline_item SET run_id = ${lit(p.id)}, run_title = ${lit(p.title ?? p.id)}, content_hash = ${lit(hash)}, verdict = ${lit(rp.verdict === 'verified' ? 'verified' : 'needs-review')}, queue_why = ${lit(why)}, review_json = ${lit(review)}, loaded_at = ${now} WHERE question_id = ${Q} AND content_hash != ${lit(hash)};`,
+    );
+  }
+  // Z7: link each generated variant to its parent (similar questions), only where the parent is in the bank.
+  const bankId = new Map(run.questions.map((x) => [x.id, x.bank_id ?? slug(`${past ? paperId : p.id}-${x.id}`)]));
+  for (const v of run.variants ?? []) {
+    if (!v.parent || !bankId.has(v.id)) continue;
+    const vid = bankId.get(v.id);
+    out.push(
+      `INSERT INTO question_variant (question_id, parent_id, template, seed) SELECT ${[vid, v.parent, v.template, v.seed].map(lit).join(', ')} WHERE EXISTS (SELECT 1 FROM question WHERE id = ${lit(v.parent)}) ON CONFLICT (question_id) DO UPDATE SET parent_id = excluded.parent_id, template = excluded.template, seed = excluded.seed;`,
     );
   }
   return { sql: out, summary: { run: p.id, kind: p.kind, exam, paperId, questions: ids.length, ids, queue } };

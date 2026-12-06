@@ -1,5 +1,9 @@
 # Status
 
+**Landing and welcome (Z12, 2026-12-05):** the front page now covers all three years (السادس الإعدادي، الثالث المتوسط، السادس الابتدائي), shows which subjects have reviewed questions (none yet, so each year says so and lists what is being prepared), promises the free self-check and links to the solved past papers. A new student is asked their year, branch and subjects, one question per screen; the answer stays on their phone. The product name is one setting (still وزاري). Details: `docs/TECH.md` "Landing, welcome flow and product name".
+
+**Public question pages (Z6, 2026-12-05):** every approved past-paper question gets its own public page at `/solution/<id>` with the question, three hints, the worked solution with marks, and a button to the free self-check; `/papers` lists them by subject and paper, and `sitemap.xml` tells search engines. Samples and anything not approved never appear. Nothing shows yet, because no real paper is approved yet. Details: `docs/TECH.md` "Public question pages".
+
 **Free self-check (Z5, 2026-12-05):** every question can now be marked for free with no AI: the student types each step's result on a maths keypad (or ticks prose steps), code checks it and stops at the first wrong step; short answers are a key-point checklist and multiple choice is instant. Photo marking with Claude is switched off and unlinked. All 22 grade-9 samples have step results. Details: `docs/TECH.md` "Free self-check".
 
 ## For Zaid (2026-12-05, the 2027 plan: three stages, solo, AI only)
@@ -47,6 +51,15 @@
 - New computer checks: units and dimensions (physics), balanced equations with charges, molar mass, amounts through the equation and the limiting reagent (chemistry). Rounded answers are accepted within 2% in the student's self-check.
 - Loaded into the local review queue only, nothing published: physics 4 spot checks, chemistry 5 flagged (a step with no checkable result) + 7 spot checks. The rest wait for "approve the rest". Loading on the live site needs Zaid's yes.
 - Limits: the questions and the computer's formulas are both ours, so the check proves arithmetic and units, not that the physics was set up right; the two solvers agreeing is the independent part. The chapter lists follow our reading of the books and should be checked against the current edition.
+
+## Z7 — similar questions and the mistakes notebook (2026-12-05)
+
+- When a student loses marks, they can say which step went wrong, and the app offers a similar question straight away: first the same question with other numbers, then another from the same topic.
+- «أخطائي» now shows each lost step with its stored "why it loses marks" note, and brings the question back after 3 days, then 7, then 14. Solved in full the last time, it leaves the notebook.
+- Chapter readiness on the home screen counts only marked work, never opening a question or reading hints.
+- New practice questions, all written by code (no AI) and every step proven by the maths check: 24 grade-9 "same method, other numbers" questions and 20 grade-12 scientific maths questions for chapters 1 to 5 (complex numbers, conics, uses of derivatives, integration, differential equations). Both go into your review queue like any other content; students see them only after you approve. All labelled «نموذج تجريبي», never with a year. Chapter 6 (space geometry) is proofs, which the check can't prove, so none were made.
+- To confirm: the grade-12 chapter names follow the current ministry book as best known.
+- $0 per use. Details: `docs/TECH.md` "Practice" and §8c.
 
 ## Z4 — question loader and Zaid's review page (2026-12-05)
 

@@ -1,0 +1,379 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "variants-g9",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 9,
+    "branch": "general",
+    "title": "Similar questions: CAS-proven variants of the grade-9 samples",
+    "source_note": "Our own SAMPLE questions made by scripts/pipeline/variants.py from the grade-9 sample questions: same method, other numbers. Not a past paper, no year. Every step and answer is proven by the CAS.",
+    "generator": "variants.py"
+  },
+  "questions": [
+    {
+      "id": "g9v-roots-1",
+      "bank_id": "g9v-roots-1",
+      "number": "roots 1",
+      "chapter": 1,
+      "topic": "c1-roots",
+      "difficulty": 1,
+      "text_md": "بسّط المقدار الآتي: $\\sqrt{125} + 3\\sqrt{80} - \\sqrt{45}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "sqrt(125)+3*sqrt(80)-sqrt(45)"
+      }
+    },
+    {
+      "id": "g9v-roots-2",
+      "bank_id": "g9v-roots-2",
+      "number": "roots 2",
+      "chapter": 1,
+      "topic": "c1-roots",
+      "difficulty": 1,
+      "text_md": "بسّط المقدار الآتي: $\\sqrt{48} + 3\\sqrt{27} - \\sqrt{75}$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "simplify",
+        "expr": "sqrt(48)+3*sqrt(27)-sqrt(75)"
+      }
+    },
+    {
+      "id": "g9v-linear-ineq-1",
+      "bank_id": "g9v-linear-ineq-1",
+      "number": "linear-ineq 1",
+      "chapter": 1,
+      "topic": "c1-ineq",
+      "difficulty": 1,
+      "text_md": "حل المتباينة الآتية في $\\mathbb{R}$: $2x - 2 < 6x + 14$",
+      "marks": 4,
+      "answer_kind": "interval",
+      "cas_task": {
+        "type": "inequality",
+        "ineq": "2*x - 2 < 6*x + (14)",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-linear-ineq-2",
+      "bank_id": "g9v-linear-ineq-2",
+      "number": "linear-ineq 2",
+      "chapter": 1,
+      "topic": "c1-ineq",
+      "difficulty": 1,
+      "text_md": "حل المتباينة الآتية في $\\mathbb{R}$: $4x - 2 < 7x + 13$",
+      "marks": 4,
+      "answer_kind": "interval",
+      "cas_task": {
+        "type": "inequality",
+        "ineq": "4*x - 2 < 7*x + (13)",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-factor-squares-1",
+      "bank_id": "g9v-factor-squares-1",
+      "number": "factor-squares 1",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "difficulty": 1,
+      "text_md": "حلّل المقدار الآتي تحليلاً تاماً: $5x^2 - 125$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "factor",
+        "expr": "5*x**2 - 125"
+      }
+    },
+    {
+      "id": "g9v-factor-squares-2",
+      "bank_id": "g9v-factor-squares-2",
+      "number": "factor-squares 2",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "difficulty": 1,
+      "text_md": "حلّل المقدار الآتي تحليلاً تاماً: $2x^2 - 50$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "factor",
+        "expr": "2*x**2 - 50"
+      }
+    },
+    {
+      "id": "g9v-factor-trinomial-1",
+      "bank_id": "g9v-factor-trinomial-1",
+      "number": "factor-trinomial 1",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "difficulty": 1,
+      "text_md": "حلّل المقدار الثلاثي الآتي: $x^2 - 5x + 4$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "factor",
+        "expr": "x**2 - 5*x + 4"
+      }
+    },
+    {
+      "id": "g9v-factor-trinomial-2",
+      "bank_id": "g9v-factor-trinomial-2",
+      "number": "factor-trinomial 2",
+      "chapter": 2,
+      "topic": "c2-factor",
+      "difficulty": 1,
+      "text_md": "حلّل المقدار الثلاثي الآتي: $x^2 - 7x + 10$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "factor",
+        "expr": "x**2 - 7*x + 10"
+      }
+    },
+    {
+      "id": "g9v-quadratic-factor-1",
+      "bank_id": "g9v-quadratic-factor-1",
+      "number": "quadratic-factor 1",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "difficulty": 1,
+      "text_md": "حل المعادلة الآتية بالتحليل: $x^2 - 4x + 3 = 0$",
+      "marks": 5,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x**2 - 4*x + 3 = 0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-quadratic-factor-2",
+      "bank_id": "g9v-quadratic-factor-2",
+      "number": "quadratic-factor 2",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "difficulty": 1,
+      "text_md": "حل المعادلة الآتية بالتحليل: $x^2 - 6x + 8 = 0$",
+      "marks": 5,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "x**2 - 6*x + 8 = 0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-quadratic-formula-1",
+      "bank_id": "g9v-quadratic-formula-1",
+      "number": "quadratic-formula 1",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "difficulty": 2,
+      "text_md": "حل المعادلة الآتية باستخدام الدستور: $2x^2 + 4x - 4 = 0$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "2*x**2 + (4)*x + (-4) = 0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-quadratic-formula-2",
+      "bank_id": "g9v-quadratic-formula-2",
+      "number": "quadratic-formula 2",
+      "chapter": 3,
+      "topic": "c3-quadratic",
+      "difficulty": 2,
+      "text_md": "حل المعادلة الآتية باستخدام الدستور: $3x^2 + 4x - 5 = 0$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve",
+        "equation": "3*x**2 + (4)*x + (-5) = 0",
+        "var": "x"
+      }
+    },
+    {
+      "id": "g9v-simultaneous-1",
+      "bank_id": "g9v-simultaneous-1",
+      "number": "simultaneous 1",
+      "chapter": 3,
+      "topic": "c3-simul",
+      "difficulty": 1,
+      "text_md": "حل المعادلتين الآتيتين آنياً: $x + y = 4$ ، $3x - y = 8$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve_system",
+        "equations": [
+          "x + y = 4",
+          "3*x - y = 8"
+        ],
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "g9v-simultaneous-2",
+      "bank_id": "g9v-simultaneous-2",
+      "number": "simultaneous 2",
+      "chapter": 3,
+      "topic": "c3-simul",
+      "difficulty": 1,
+      "text_md": "حل المعادلتين الآتيتين آنياً: $x + y = 9$ ، $2x - y = 9$",
+      "marks": 6,
+      "answer_kind": "set",
+      "cas_task": {
+        "type": "solve_system",
+        "equations": [
+          "x + y = 9",
+          "2*x - y = 9"
+        ],
+        "vars": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "g9v-distance-1",
+      "bank_id": "g9v-distance-1",
+      "number": "distance 1",
+      "chapter": 4,
+      "topic": "c4-distance",
+      "difficulty": 1,
+      "text_md": "جد المسافة بين النقطتين $A(2, -1)$ و $B(5, 3)$.",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sqrt((5-(2))**2+(3-(-1))**2)"
+      }
+    },
+    {
+      "id": "g9v-distance-2",
+      "bank_id": "g9v-distance-2",
+      "number": "distance 2",
+      "chapter": 4,
+      "topic": "c4-distance",
+      "difficulty": 1,
+      "text_md": "جد المسافة بين النقطتين $A(-2, -3)$ و $B(6, 3)$.",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sqrt((6-(-2))**2+(3-(-3))**2)"
+      }
+    },
+    {
+      "id": "g9v-line-1",
+      "bank_id": "g9v-line-1",
+      "number": "line 1",
+      "chapter": 4,
+      "topic": "c4-line",
+      "difficulty": 2,
+      "text_md": "جد معادلة المستقيم المار بالنقطتين $(1, -1)$ و $(2, 2)$.",
+      "marks": 5,
+      "answer_kind": "equation"
+    },
+    {
+      "id": "g9v-line-2",
+      "bank_id": "g9v-line-2",
+      "number": "line 2",
+      "chapter": 4,
+      "topic": "c4-line",
+      "difficulty": 2,
+      "text_md": "جد معادلة المستقيم المار بالنقطتين $(-1, -6)$ و $(1, -2)$.",
+      "marks": 5,
+      "answer_kind": "equation"
+    },
+    {
+      "id": "g9v-cylinder-1",
+      "bank_id": "g9v-cylinder-1",
+      "number": "cylinder 1",
+      "chapter": 5,
+      "topic": "c5-volume",
+      "difficulty": 1,
+      "text_md": "أسطوانة دائرية قائمة طول نصف قطر قاعدتها 5 سم وارتفاعها 8 سم. جد حجمها بدلالة $\\pi$.",
+      "marks": 5,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "pi*5**2*8"
+      }
+    },
+    {
+      "id": "g9v-cylinder-2",
+      "bank_id": "g9v-cylinder-2",
+      "number": "cylinder 2",
+      "chapter": 5,
+      "topic": "c5-volume",
+      "difficulty": 1,
+      "text_md": "أسطوانة دائرية قائمة طول نصف قطر قاعدتها 2 سم وارتفاعها 8 سم. جد حجمها بدلالة $\\pi$.",
+      "marks": 5,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "pi*2**2*8"
+      }
+    },
+    {
+      "id": "g9v-trig-values-1",
+      "bank_id": "g9v-trig-values-1",
+      "number": "trig-values 1",
+      "chapter": 6,
+      "topic": "c6-trig",
+      "difficulty": 1,
+      "text_md": "جد قيمة المقدار: $\\sin^2 45^\\circ + \\tan^2 60^\\circ + \\sin^2 30^\\circ$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sin(pi/4)**2+tan(pi/3)**2+sin(pi/6)**2"
+      }
+    },
+    {
+      "id": "g9v-trig-values-2",
+      "bank_id": "g9v-trig-values-2",
+      "number": "trig-values 2",
+      "chapter": 6,
+      "topic": "c6-trig",
+      "difficulty": 1,
+      "text_md": "جد قيمة المقدار: $\\sin^2 45^\\circ + \\sin^2 30^\\circ + \\tan 45^\\circ$",
+      "marks": 4,
+      "answer_kind": "value",
+      "cas_task": {
+        "type": "eval",
+        "expr": "sin(pi/4)**2+sin(pi/6)**2+tan(pi/4)"
+      }
+    },
+    {
+      "id": "g9v-mean-median-1",
+      "bank_id": "g9v-mean-median-1",
+      "number": "mean-median 1",
+      "chapter": 7,
+      "topic": "c7-stats",
+      "difficulty": 1,
+      "text_md": "جد الوسط الحسابي والوسيط للقيم الآتية: 5 ، 12 ، 13 ، 7 ، 3",
+      "marks": 4,
+      "answer_kind": "tuple"
+    },
+    {
+      "id": "g9v-mean-median-2",
+      "bank_id": "g9v-mean-median-2",
+      "number": "mean-median 2",
+      "chapter": 7,
+      "topic": "c7-stats",
+      "difficulty": 1,
+      "text_md": "جد الوسط الحسابي والوسيط للقيم الآتية: 9 ، 3 ، 11 ، 5 ، 2",
+      "marks": 4,
+      "answer_kind": "tuple"
+    }
+  ]
+}

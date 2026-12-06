@@ -68,6 +68,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -221,6 +222,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -389,6 +391,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -608,6 +611,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -778,6 +782,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1012,6 +1017,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1166,6 +1172,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1360,6 +1367,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1537,6 +1545,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1690,6 +1699,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1839,6 +1849,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1965,6 +1976,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2111,6 +2123,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2279,6 +2292,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2533,6 +2547,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2724,6 +2739,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2877,6 +2893,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3092,6 +3109,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3245,6 +3263,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3436,6 +3455,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3625,6 +3645,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3779,6 +3800,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3933,6 +3955,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4131,6 +4154,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4324,6 +4348,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4466,6 +4491,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4650,6 +4676,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4894,6 +4921,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5067,6 +5095,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5250,6 +5279,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5401,6 +5431,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5526,6 +5557,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5637,6 +5669,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5765,6 +5798,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5891,6 +5925,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6001,6 +6036,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6160,6 +6196,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6339,6 +6376,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6477,6 +6515,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6597,6 +6636,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6745,6 +6785,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "tuple",

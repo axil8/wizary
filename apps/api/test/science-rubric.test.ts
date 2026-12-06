@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, parseStepKey } from '../src';
+import { checkAnswer, parseStepKey } from '@wizary/shared';
 
 const root = fileURLToPath(new URL('../../../content/pipeline/', import.meta.url));
 
@@ -26,7 +26,7 @@ for (const set of ['g12-physics', 'g12-chemistry']) {
     it('almost every final answer is checkable', () => {
       expect(items.length).toBeGreaterThanOrEqual(rubric.items.length - 2);
     });
-    it.each(items.map((i: { question_id: string }) => [i.question_id, i]))('%s', (_id, item: any) => {
+    for (const item of items as any[]) it(item.question_id, () => {
       const key = parseStepKey(JSON.stringify(item.final.check));
       expect(key).not.toBeNull();
       const t = typed(item.final.answer, item.final.check);

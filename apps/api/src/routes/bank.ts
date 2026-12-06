@@ -4,6 +4,7 @@ import { HintNextSchema } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import { getCaller } from '../lib/caller';
 import { fail } from '../lib/http';
+import { NOT_VARIANT } from '../lib/practice';
 import { forCaller, isBankQuestion, loadHelp, markAttempted, openRung } from '../lib/help';
 import {
   QUESTION_SELECT, applyExamFilter, loadExamSubjects, loadQuestion, loadTopics, parseExamFilter, toSummary, visibleWhere,
@@ -16,7 +17,7 @@ export const bank = new Hono<AppEnv>();
 bank.get('/exams', async (c) => {
   const exams = await loadExamSubjects(c.env.DB);
   const { results } = await c.env.DB.prepare(
-    `SELECT t.exam_subject_id AS e, COUNT(*) AS n FROM question q JOIN topic t ON t.id = q.topic_id WHERE ${visibleWhere(c.env)} GROUP BY t.exam_subject_id`,
+    `SELECT t.exam_subject_id AS e, COUNT(*) AS n FROM question q JOIN topic t ON t.id = q.topic_id WHERE ${visibleWhere(c.env)} AND ${NOT_VARIANT()} GROUP BY t.exam_subject_id`,
   ).all<{ e: string; n: number }>();
   const counts = Object.fromEntries(results.map((r) => [r.e, r.n]));
   return c.json({ exams: exams.map((e) => ({ ...e, questionCount: counts[e.id] ?? 0 })) });
@@ -27,7 +28,7 @@ bank.get('/topics', async (c) => {
   if (!filter) fail(400, 'bad_request');
   const topics = await loadTopics(c.env.DB, filter);
   const { results } = await c.env.DB.prepare(
-    `SELECT q.topic_id AS topic_id, COUNT(*) AS n FROM question q WHERE ${visibleWhere(c.env)} GROUP BY q.topic_id`,
+    `SELECT q.topic_id AS topic_id, COUNT(*) AS n FROM question q WHERE ${visibleWhere(c.env)} AND ${NOT_VARIANT()} GROUP BY q.topic_id`,
   ).all<{ topic_id: string; n: number }>();
   const counts = Object.fromEntries(results.map((r) => [r.topic_id, r.n]));
   return c.json({ topics: topics.map((t) => ({ ...t, questionCount: counts[t.id] ?? 0 })) });
@@ -36,7 +37,8 @@ bank.get('/topics', async (c) => {
 bank.get('/questions', async (c) => {
   const filter = parseExamFilter((k) => c.req.query(k));
   if (!filter) fail(400, 'bad_request');
-  const where = [visibleWhere(c.env)];
+  // Generated variants (Z7) are offered as similar questions after a lost step, not listed in the bank.
+  const where = [visibleWhere(c.env), NOT_VARIANT()];
   const args: (string | number)[] = [];
   applyExamFilter(filter, where, args);
   const topic = c.req.query('topic');

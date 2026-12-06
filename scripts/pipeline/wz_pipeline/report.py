@@ -6,6 +6,10 @@ Verdict per question:
                 add up to the question's marks.
   needs-review  anything else; the reasons are listed. These go to Zaid's review queue.
 Independently, a deterministic 10% of questions is sampled for Zaid's spot check.
+
+Generated sets (paper.generator == "variants.py", always samples) have no second solver: the steps come from
+code, not a model. They are held to a different bar instead: the question must have a cas_task, the CAS's own
+answer must equal A's, and every marked step must carry a machine check that passes (no note-only steps).
 """
 from __future__ import annotations
 
@@ -59,14 +63,20 @@ def _step_summary(steps: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, Any] | None, paper_id: str,
-                      paper_subject: str | None = None) -> dict[str, Any]:
+                      generated: bool = False, paper_subject: str | None = None) -> dict[str, Any]:
     reasons: list[str] = []
     sci = (paper_subject or "") in ("physics", "chemistry")
     a_steps, b_steps = _run_steps(a, sci), _run_steps(b, sci)
     a_sum, b_sum = _step_summary(a_steps), _step_summary(b_steps)
     if a is None:
         reasons.append("solver A has no solution")
-    if b is None:
+    if generated:
+        if not q.get("cas_task") and q.get("answer_kind") not in ("equation", "tuple"):
+            reasons.append("generated question without a cas_task: the CAS cannot confirm its answer")
+        unproven = [st["step"] for st in a_steps if st["marks"] > 0 and not any(r["ok"] is True for r in st["results"])]
+        if unproven:
+            reasons.append(f"generated question: marked steps {unproven} have no passing machine check")
+    elif b is None:
         reasons.append("solver B has no solution")
 
     marks_a = sum(st.get("marks", 0) for st in (a or {}).get("steps") or [])
@@ -119,6 +129,7 @@ def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, 
         "verdict": verdict,
         "reasons": reasons,
         "sampled_for_review": sampled(paper_id, q["id"]),
+        "generated": generated,
         "finals": {"A": (a or {}).get("final"), "B": (b or {}).get("final"), "CAS": cas_final},
         "agreement": {
             "A_vs_B": ab.as_dict() if ab else None,
@@ -139,6 +150,9 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
 
     def confirmed(i: dict[str, Any]) -> bool:
         cas_r = i["agreement"]["A_vs_CAS"]
+        if i.get("generated") and cas_r is None:
+            # A generated equation or pair: proven by its own marked steps (the point checks), all of which passed.
+            return i["verdict"] == "verified"
         if cas_r is not None:
             return cas_r["ok"] is True
         ab_r = i["agreement"]["A_vs_B"]
@@ -178,8 +192,9 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[s
     pid = questions["paper"]["id"]
     sa = (sol_a or {}).get("solutions") or {}
     sb = (sol_b or {}).get("solutions") or {}
+    generated = questions["paper"].get("generator") == "variants.py" and questions["paper"].get("kind") == "sample"
     subj = questions["paper"].get("subject")
-    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, subj) for q in questions["questions"]]
+    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj) for q in questions["questions"]]
     return {
         "schema": "wizary.pipeline.report/1",
         "paper": questions["paper"],

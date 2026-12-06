@@ -68,6 +68,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -222,6 +223,7 @@
         "A's marked steps [3] have no key, so the self-check can't mark them"
       ],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -388,6 +390,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -571,6 +574,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -756,6 +760,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -916,6 +921,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1099,6 +1105,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1227,6 +1234,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1469,6 +1477,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1647,6 +1656,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1775,6 +1785,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -1949,6 +1960,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2072,6 +2084,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2216,6 +2229,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2393,6 +2407,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2555,6 +2570,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2702,6 +2718,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -2906,6 +2923,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3107,6 +3125,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3247,6 +3266,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "chem_equation",
@@ -3448,6 +3468,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3676,6 +3697,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -3901,6 +3923,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4074,6 +4097,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4307,6 +4331,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4461,6 +4486,7 @@
         "A's marked steps [1] have no key, so the self-check can't mark them"
       ],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4579,6 +4605,7 @@
         "A's marked steps [1] have no key, so the self-check can't mark them"
       ],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4748,6 +4775,7 @@
         "A's marked steps [1] have no key, so the self-check can't mark them"
       ],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -4917,6 +4945,7 @@
         "A's marked steps [1] have no key, so the self-check can't mark them"
       ],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5080,6 +5109,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "chem_equation",
@@ -5259,6 +5289,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "chem_equation",
@@ -5428,6 +5459,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -5696,6 +5728,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "text",
@@ -5965,6 +5998,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": true,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6160,6 +6194,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6388,6 +6423,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6588,6 +6624,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -6885,6 +6922,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -7097,6 +7135,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -7270,6 +7309,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "quantity",
@@ -7568,6 +7608,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "chem_equation",
@@ -7735,6 +7776,7 @@
       "verdict": "verified",
       "reasons": [],
       "sampled_for_review": false,
+      "generated": false,
       "finals": {
         "A": {
           "kind": "chem_equation",
