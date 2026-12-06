@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../lib/api';
+import { clearPrefs } from '../lib/companion';
 import { Link, navigate } from '../lib/router';
 import { refreshSession, useSession } from '../lib/session';
 import { AppBar, Footer, Num } from '../components/ui';
@@ -23,6 +24,7 @@ export function Settings() {
 
   async function run(kind: 'release' | 'delete') {
     await api(kind === 'release' ? '/api/device/release' : '/api/data/delete', { method: 'POST' });
+    if (kind === 'delete') clearPrefs();
     setConfirm(null);
     setDone(kind === 'release' ? 'حرّرنا هذا الجهاز. تقدر تستعمل الرمز على جهاز آخر.' : 'حذفنا سجل تدريبك من هذا الجهاز.');
     await refreshSession();

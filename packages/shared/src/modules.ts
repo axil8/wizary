@@ -20,6 +20,7 @@ export const MODULE_IDS = [
   'passes',
   'photo_marking',
   'tutor',
+  'companion',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -58,6 +59,9 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   passes: { id: 'passes', nameAr: 'اشتراك الطالب', descAr: 'الطالب يشترك بنفسه بمادة أو بالسنة كاملة.', defaultOn: true, screens: ['/passes', '/pass/:token'] },
   photo_marking: { id: 'photo_marking', nameAr: 'تصحيح بالصورة (مدفوع)', descAr: 'يصوّر الطالب حلّه ويصحّحه ذكاء اصطناعي. له كلفة لكل صورة.', defaultOn: true, needsEnv: 'PHOTO_MARKING', screens: [] },
   tutor: { id: 'tutor', nameAr: 'المعلّم الذكي (مدفوع)', descAr: 'محادثة ذكاء اصطناعي حول السؤال. له كلفة لكل رسالة.', defaultOn: true, needsEnv: 'TUTOR_LIVE', screens: [] },
+  // Z20. Off until Zaid has seen it and accepts the assumed 2027 exam dates (season.ts EXAM_DATES). It needs
+  // `progress` too: the companion replaces the home screen, which belongs to progress.
+  companion: { id: 'companion', nameAr: 'رفيق السنة الوزارية', descAr: 'الرئيسية تصير رفيق السنة: العدّ للامتحان، جاهزية كل مادة، خطة اليوم، والمعدّل الذي تستهدفه. إذا أُطفئ تعود الرئيسية القديمة.', defaultOn: false, screens: ['/goal'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);

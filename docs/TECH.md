@@ -146,12 +146,21 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (13 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (14 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `companion`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
 - **Web:** `lib/modules.ts` loads `/api/modules` once per page load (defaults until it answers). `Link` renders nothing for a switched-off screen, so tabs and buttons disappear by themselves; `App` shows `ModuleOff` for a direct visit; sections that call a module's API inline (similar questions, report, the mock card, the self-check button) check `useModuleOn`. `/switches` is Zaid's phone page (admin token in `sessionStorage`, shared with `/review`).
 - **Tests:** `apps/api/test/modules.test.ts`: for each module, every path family answers while on, 404 while off, and again when back on; the registry test fails if a module path has no probe.
+
+### Exam-year companion (Z20, no migration)
+
+- **Module `companion`, default off** (waits for Zaid, and for him to accept the assumed 2027 exam dates). On: `/home` renders `screens/Companion.tsx` instead of `Home.tsx`; off: the earlier home comes back. It also owns `/goal` (`screens/Goal.tsx`). `/home` itself still belongs to `progress`, so switching `progress` off closes both.
+- **API:** `GET /api/companion?stage&branch&since` (`routes/companion.ts`): every exam subject of the stage and branch (open or not), with questions available, marked, latest-attempt score/max, readiness, last attempt time and the next two unattempted questions (weakest topic, then easiest); due mistakes (up to 5); question ids marked since `since` (at most 2 days back; the app sends Baghdad midnight). Stored data only, `visibleWhere` + `NOT_VARIANT` on every question query.
+- **Pure logic** in `packages/shared/src/season.ts`: `EXAM_DATES` (round 1 per stage, ASSUMED 2027 until the ministry announces: change the date and set `confirmed`), Baghdad-day helpers (UTC+3, no DST), `average` / `marksToTarget` (every subject out of 100), `buildPlan` (up to two due mistakes, then new questions one per subject per round, subjects ordered: untouched for 7 days, lowest readiness, most room to the expected mark; inside the daily minutes but never empty when work exists; ties rotate by day).
+- **On the device only** (`lib/companion.ts`, key `wz.companion`): target average, expected mark per subject, daily minutes (15/25/40/60), and today's plan frozen per Baghdad day so it does not reshuffle. Ticks come from the server (`doneSince`). "Delete my data" in settings clears it.
+- **Not here:** admission minimums (Z22 قبول, dated history only), and no live AI.
+- **Tests:** `packages/shared/test/season.test.ts` (dates, average, plan order and budget), `apps/api/test/companion.test.ts` (off by default, per-subject counts, today's ticks, due mistakes, other device sees nothing, stage/subject switches, bad filters), plus the `companion` row in `modules.test.ts`.
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -327,6 +336,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
 | 2026-12-06 | Module registry in code, only overrides in D1; subject switch = `exam_subject.live` | A new module needs no migration; one switch per subject instead of two that can disagree |
+| 2026-12-06 | Companion's target and expected marks stay on the device; the plan is built in the browser from one API read | Students have no accounts; nothing personal leaves the phone, and the server stays one cheap read |
+| 2026-12-06 | Countdown uses the earliest assumed 2027 date (grade 12: 2 June) until the timetable is announced | A countdown that is a little short is safer than one that is too long |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
 | 2026-12-06 | Science keys carry a 2% rounding allowance and a unit label | Physics and chemistry answers are rounded in the books; a wrong formula or power of ten is far outside 2% |
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |

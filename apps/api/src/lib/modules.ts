@@ -23,6 +23,7 @@ export const MODULE_ROUTES: Record<ModuleId, RegExp[]> = {
   passes: [/^\/api\/passes$/, /^\/api\/pass(\/.*)?$/],
   photo_marking: [/^\/api\/uploads(\/.*)?$/, /^\/api\/mark$/, /^\/api\/img(\/.*)?$/],
   tutor: [/^\/api\/tutor$/],
+  companion: [/^\/api\/companion$/],
 };
 
 export function moduleForPath(path: string): ModuleId | null {
