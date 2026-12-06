@@ -30,11 +30,15 @@ async function openExams(env: Env, ids: string[]): Promise<OpenExam[]> {
 learn.get('/learn', async (c) => {
   const withLessons = LEARN_FILES.filter((f) => f.lessons.some((l) => lessonVisible(c.env, l)));
   const exams = await openExams(c.env, withLessons.map((f) => f.examSubjectId));
+  // A lesson counts only once its topic is in the database (a subject's topics arrive with its question bank).
+  const topics = exams.length
+    ? await c.env.DB.prepare(`SELECT id FROM topic WHERE exam_subject_id IN (${exams.map((_, i) => `?${i + 1}`).join(', ')})`).bind(...exams.map((e) => e.id)).all<{ id: string }>()
+    : { results: [] };
+  const have = new Set(topics.results.map((t) => t.id));
   return c.json({
-    subjects: exams.map((e) => {
-      const f = learnFileFor(e.id)!;
-      return { id: e.id, stage: e.stage, branch: e.branch, nameAr: e.name_ar, lessons: f.lessons.filter((l) => lessonVisible(c.env, l)).length };
-    }),
+    subjects: exams
+      .map((e) => ({ id: e.id, stage: e.stage, branch: e.branch, nameAr: e.name_ar, lessons: learnFileFor(e.id)!.lessons.filter((l) => lessonVisible(c.env, l) && have.has(l.topicId)).length }))
+      .filter((s) => s.lessons > 0),
   });
 });
 
@@ -52,6 +56,7 @@ learn.get('/learn/subject/:exam', async (c) => {
   ]);
   const n = new Map(counts.results.map((r) => [r.t, r.n]));
   const lessons = new Map(f!.lessons.filter((l) => lessonVisible(c.env, l)).map((l) => [l.topicId, l]));
+  if (!topics.results.some((t) => lessons.has(t.id))) fail(404, 'not_found'); // its topics are not loaded yet
   return c.json({
     exam: { id: open.id, stage: open.stage, branch: open.branch, nameAr: open.name_ar },
     topics: topics.results.map((t) => {

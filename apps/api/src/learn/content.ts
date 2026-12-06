@@ -3,8 +3,9 @@
 // this list in step with the folder.
 import type { LearnFile, Lesson } from '@wizary/shared';
 import g9Math from '../../../../content/learn/g9-math.json';
+import g12SciMath from '../../../../content/learn/g12-sci-math.json';
 
-export const LEARN_FILES: LearnFile[] = [g9Math as LearnFile];
+export const LEARN_FILES: LearnFile[] = [g9Math as LearnFile, g12SciMath as LearnFile];
 
 const byTopic = new Map<string, { lesson: Lesson; file: LearnFile }>();
 for (const file of LEARN_FILES) for (const lesson of file.lessons) byTopic.set(lesson.topicId, { lesson, file });

@@ -24,8 +24,15 @@ describe('learn content files', () => {
     expect(files.map((f) => f.replace('.json', '')).sort()).toEqual(LEARN_FILES.map((f) => f.examSubjectId).sort());
     for (const name of files) {
       const f = JSON.parse(readFileSync(join(root, 'content', 'learn', name), 'utf8')) as LearnFile;
+      // Topics come from the seed and from the pipeline banks (a subject's topics are loaded with its questions).
       const { results } = await env.DB.prepare('SELECT id FROM topic WHERE exam_subject_id = ?1').bind(f.examSubjectId).all<{ id: string }>();
-      expect(validateLearnFile(f, new Set(results.map((r) => r.id))), name).toEqual([]);
+      const topics = new Set(results.map((r) => r.id));
+      for (const dir of readdirSync(join(root, 'content', 'pipeline'))) {
+        try {
+          for (const t of JSON.parse(readFileSync(join(root, 'content', 'pipeline', dir, 'topics.json'), 'utf8'))) topics.add(t.id);
+        } catch { /* no topics.json */ }
+      }
+      expect(validateLearnFile(f, topics), name).toEqual([]);
     }
   });
 
