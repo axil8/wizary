@@ -46,6 +46,8 @@ apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, sr
 apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
   public/concepts/   static product-concept prototypes (not the app): index.html, a/, b/, c/, assets/, shots/
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
+apps/web/src/modules/ one folder per switchable module (paper/: weekly paper + offline mode)
+apps/web/sw.template.js  service worker source; vite.config.ts fills in the file list at build
 scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
@@ -121,6 +123,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/mistakes` | anyone | notebook: cards with box of `boxes` (3), due date, last score, `lostSteps` (step number + first stored why note) |
 | GET | `/api/mock?exam` | anyone | one exam subject (the given one, else the first with questions), one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
+| GET | `/api/offline/pack?exam` | anyone (module `MODULE_WEEKLY_PAPER`, on unless `"0"`) | one exam subject's whole visible bank (not variants): questions, worked steps with check keys and key points, why notes, hint ladder, choices, topics; `ETag` = SHA-256 of the content, `If-None-Match` → 304; 404 `no_questions` |
+| GET | `/api/paper/weekly?exam` | anyone (same module) | this week's paper as the server builds it (same function as the device): `week`, `questionIds`, `marks`, `minutes`, `questions` |
+| POST | `/api/paper/submit` | anyone (same module) | `{examSubjectId, week, finishedAt, questions:[{questionId, answers, choice?}]}` → re-marked from our keys (unreadable = 0 once time is over), recorded as `mock` attempts at `finishedAt` (clamped to the last 30 days); a resend of the same paper records nothing (`recorded: 0`); 400 for a future or 6+ weeks old `week` |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
 | GET | `/api/passes` | anyone | `{open, prices}` (per stage, `null` = not sold): `open` only when `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` are both set |
@@ -240,6 +245,16 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Landing `/`**: all three stages; per stage the subjects with approved questions (linking to `/papers/<exam>` when published), samples labelled «نموذج تجريبي», and the rest as «قيد التحضير». Promises the free self-check only, never photo marking. Links to `/papers` with a plain `<a>` (server-rendered, not the SPA router). Teacher packs are no longer advertised there.
 - **Welcome `/start`**: one question per screen: stage, branch (grade 12 only), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
 
+### Weekly paper and offline mode (Z13)
+
+- **One module, one switch.** Worker: `apps/api/src/routes/paper.ts`, all of it 404 when `MODULE_WEEKLY_PAPER = "0"` (default on). App: `apps/web/src/modules/paper/` (`index.ts` exports the screen, the Settings card, start-up sync and the service worker). Shared rules: `packages/shared/src/paper.ts` (`WEEKLY_PAPER_MODULE`). The module system (ZF) can wrap these three entry points.
+- **Same marks everywhere.** The free self-check's rules moved from `routes/check.ts` into `markSelfCheck` (shared, unchanged behaviour; `/api/check` uses it via `lib/selfcheck.ts`), so the phone marks offline exactly as the server would. A test compares the two.
+- **The paper** (`buildWeeklyPaper`): seeded by subject and week, so everyone gets the same paper that week and a new one each Sunday 00:00 Baghdad. Questions are taken chapter by chapter in turn (each chapter shuffled by the seed) until 100 marks or the bank runs out, then ordered by chapter and difficulty. Time = full paper time × marks / 100, between 20 minutes and the full time. **Assumed** full times (`PAPER_MINUTES`): grade 12 180, grade 9 150, grade 6 120 minutes; not checked against this year's ministry instructions. It uses whatever the bank shows (`visibleWhere`): approved questions, plus samples labelled «نموذج تجريبي» while `SHOW_SAMPLES=1`.
+- **Taking it** (`/paper`): typed step results and choices while the timer runs (nothing stored is shown); after the time, prose steps and short-answer key points are ticked against the stored solution; then marks per question, step by step. Progress is saved in `localStorage` (`wz.paper.<exam>.<week>`), so closing the app loses nothing. The result is sent to `/api/paper/submit`; offline it waits in the outbox.
+- **Airplane mode.** (1) `public/sw.js` is generated at build (`vite.config.ts`, from `apps/web/sw.template.js`) with every built file except `.woff`/`.ttf` fallbacks (about 1.2 MB, once); it never touches `/api/*` or the Worker's own pages. (2) Packs live in the Cache API (`wz-packs-v1`), listed in `localStorage` `wz.packs`; saved from Settings «بدون نت» or automatically when the paper opens; refreshed at start-up when older than 12 hours (304 when unchanged; g9 sample pack ≈ 50 KB). (3) `lib/api.ts`: when `fetch` fails for lack of network, `modules/paper/answer.ts` answers from the packs in the Worker's own shapes: `/api/exams` (only saved subjects), `/api/topics`, `/api/questions`, `/api/questions/:id` (locked until an attempt, as online), hints, «حليته على الورقة», `/api/check/:id`, `POST /api/check`, `/api/attempts`, `/api/similar/:id`. Writes go to an outbox (`wz.outbox`, max 200) sent in order when the phone is back online; the server re-marks every one.
+- **Not offline:** home progress, the map, the notebook, passes and PIN entry still need the network and show their usual "no internet" state.
+- **Privacy:** the pack holds bank content only. "Delete my practice" in Settings also clears the outbox, hint state and any paper in progress on the phone. The solutions sit on the phone in the pack; the app still hides them until an attempt, but a determined student could read them from storage (the same solutions are public on `/solution/<id>` for past papers).
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -312,3 +327,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
+| 2026-12-06 | Weekly paper built on the device from the offline pack, not served by the API | One code path online and in airplane mode; the server re-marks every hand-in from its own keys, so a tampered device gains nothing on the server |
+| 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |

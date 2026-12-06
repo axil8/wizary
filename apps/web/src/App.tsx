@@ -14,6 +14,7 @@ import { Landing } from './screens/Landing';
 import { TeacherPack, Teachers } from './screens/Teachers';
 import { Review } from './screens/Review';
 import { PassPage, Passes } from './screens/Passes';
+import { WeeklyPaper } from './modules/paper';
 
 export function App() {
   const { path, search } = useLocation();
@@ -32,6 +33,7 @@ export function App() {
   else if (path === '/home') screen = <Home />;
   else if (path === '/mistakes') screen = <Mistakes />;
   else if (path === '/mock') screen = <MockExam />;
+  else if (path === '/paper') screen = <WeeklyPaper search={search} />;
   else if (path === '/map') screen = <MapScreen />;
   else if (path === '/map/backtest') screen = <BacktestScreen />;
   else if (path === '/pin') screen = <Pin />;
