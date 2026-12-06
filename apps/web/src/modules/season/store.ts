@@ -13,9 +13,11 @@ export interface SeasonStore {
   results: DeviceResults;
   /** Last list per screen and Baghdad day: 'quiet:<exam>' or 'retake'. */
   lists: Record<string, { day: string; tasks: SeasonTask[] }>;
+  /** Names of the student's exam subjects, kept for offline (no personal data). */
+  names: Record<string, string>;
 }
 
-const EMPTY: SeasonStore = { results: {}, lists: {} };
+const EMPTY: SeasonStore = { results: {}, lists: {}, names: {} };
 
 const cleanResult = (r: unknown): RoundResult | null => {
   if (!r || typeof r !== 'object') return null;
@@ -35,13 +37,15 @@ export function readSeason(): SeasonStore {
       const r = cleanResult(v);
       if (r && /^\d{4}-[1-4]$/.test(k)) results[k] = r;
     }
-    return { results, lists: raw.lists && typeof raw.lists === 'object' ? raw.lists : {} };
+    const names: Record<string, string> = {};
+    for (const [k, v] of Object.entries(raw.names ?? {})) if (typeof v === 'string') names[k] = v;
+    return { results, lists: raw.lists && typeof raw.lists === 'object' ? raw.lists : {}, names };
   } catch {
     return EMPTY;
   }
 }
 
-function writeSeason(s: SeasonStore) {
+export function writeSeason(s: SeasonStore) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
