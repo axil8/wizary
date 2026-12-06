@@ -7,6 +7,7 @@ import { AppBar, Footer, Num } from '../components/ui';
 import { S } from '../lib/strings';
 import { StudyChoiceRow } from './Welcome';
 import { OfflineCard, clearLocalPractice } from '../modules/paper';
+import { ShareCard } from '../modules/family';
 import { isoDate } from '@wizary/shared';
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
@@ -79,6 +80,8 @@ export function Settings() {
         </section>
 
         <OfflineCard />
+
+        <ShareCard />
 
         <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-section" style={{ margin: 0 }}>عن {S.appName}</h2>

@@ -32,6 +32,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   photo_marking: [['POST', '/api/uploads', { contentType: 'image/jpeg', bytes: 1000 }], ['POST', '/api/mark', { questionId: 's-001', imageKey: 'x' }], ['GET', '/api/img/abc']],
   tutor: [['POST', '/api/tutor', { questionId: 's-001', message: 'ليش؟', history: [] }]],
   weekly_paper: [['GET', '/api/offline/pack'], ['GET', '/api/paper/weekly'], ['POST', '/api/paper/submit', {}]],
+  family: [['GET', '/api/family/link'], ['POST', '/api/family/link'], ['DELETE', '/api/family/link'], ['GET', '/api/family/card/abc'], ['GET', '/api/family/review/abc'], ['POST', '/api/family/review/abc/later', { questionId: 's-001' }]],
   companion: [['GET', '/api/companion']],
 };
 
@@ -100,6 +101,8 @@ describe.each(MODULE_IDS)('module %s', (id) => {
     expect((await c.call('GET', '/api/modules')).json.modules[id]).toBe(true);
     const [method, path, body] = PROBES[id][0]!;
     expect((await c.call(method, path, body)).json?.code).not.toBe('module_off');
+    // Back to its default, so the next module's "others untouched" check holds.
+    if (!MODULES[id].defaultOn) expect((await setSwitch(`module:${id}`, false)).status).toBe(200);
   });
 });
 
