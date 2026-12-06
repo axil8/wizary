@@ -30,6 +30,8 @@ export interface TutorInput {
   /** Earlier turns of this question's tutor chat, oldest first. */
   history: { role: 'user' | 'assistant'; text: string }[];
   message: string;
+  /** From the server's record of this student (hints opened, attempt made), never from the chat. */
+  policy: import('./socratic').TutorPolicy;
 }
 
 export interface Usage {

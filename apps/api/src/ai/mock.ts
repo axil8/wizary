@@ -37,11 +37,7 @@ export class MockAiClient implements AiClient {
     const usage = { engine: this.engine, inputTokens: 0, outputTokens: 0, costMicroUsd: 0 };
     const offTopic = /(نكتة|اغنية|أغنية|فلم|game|joke)/i.test(input.message);
     if (offTopic) return { text: 'أقدر أساعدك بهذا السؤال فقط. شنو الخطوة اللي ما واضحة؟', offTopic: true, usage };
-    const first = input.steps[0];
-    return {
-      text: first ? `نبدأ من الخطوة الأولى: ${first.textMd} — لأننا نحتاجها حتى نكمل الحل.` : 'راجع نص السؤال أولاً.',
-      offTopic: false,
-      usage,
-    };
+    // Socratic: asks, never tells.
+    return { text: 'شنو جرّبت لحد الآن، ووين وقفت بالضبط؟', offTopic: false, usage };
   }
 }

@@ -1,10 +1,12 @@
 // Real Claude client. Only constructed when ANTHROPIC_API_KEY is set (see pick.ts).
 // Routing: photo marking → Sonnet (vision + careful multi-step judgement); tutor → Haiku (cheap, short).
+// Both are fallbacks now: photo reading and the tutor run on Workers AI unless PHOTO_ENGINE / TUTOR_ENGINE = "claude".
 // Model IDs and prices checked against the Claude API reference on 2026-12-03.
 import Anthropic from '@anthropic-ai/sdk';
 import * as v from 'valibot';
 import type { AiClient, MarkInput, TutorInput, Usage } from './client';
-import { MARKING_SCHEMA, MARKING_SYSTEM, TUTOR_SCHEMA, TUTOR_SYSTEM, renderReference } from './prompts';
+import { MARKING_SCHEMA, MARKING_SYSTEM, TUTOR_SCHEMA, renderReference } from './prompts';
+import { SOCRATIC_SYSTEM, renderTutorContext } from './socratic';
 
 export const MODELS = {
   marking: 'claude-sonnet-5-5',
@@ -88,7 +90,7 @@ export class AnthropicAiClient implements AiClient {
 
   async tutor(input: TutorInput) {
     const messages: Anthropic.MessageParam[] = [
-      { role: 'user', content: [{ type: 'text', text: renderReference(input.questionMd, 0, input.steps), cache_control: { type: 'ephemeral' } }] },
+      { role: 'user', content: [{ type: 'text', text: renderTutorContext(input.questionMd, input.steps, input.policy) }] },
       { role: 'assistant', content: 'فهمت السؤال والحل. شنو سؤالك؟' },
     ];
     for (const t of input.history.slice(-6)) messages.push({ role: t.role, content: t.text });
@@ -97,7 +99,7 @@ export class AnthropicAiClient implements AiClient {
       model: MODELS.tutor,
       max_tokens: 1200,
       output_config: { effort: 'low', format: { type: 'json_schema', schema: TUTOR_SCHEMA as unknown as Record<string, unknown> } },
-      system: [{ type: 'text', text: TUTOR_SYSTEM, cache_control: { type: 'ephemeral' } }],
+      system: [{ type: 'text', text: SOCRATIC_SYSTEM, cache_control: { type: 'ephemeral' } }],
       messages,
     });
     const out = v.parse(TutorOut, jsonText(msg));

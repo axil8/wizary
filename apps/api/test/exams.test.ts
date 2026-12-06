@@ -62,6 +62,8 @@ beforeAll(async () => {
 
   // Z25: photo reading is off by default (switch and server setting); these tests need it on.
   await env.DB.prepare("INSERT INTO feature_switch (key, is_on, updated_at, updated_by) VALUES ('module:photo_marking', 1, 0, 'test') ON CONFLICT (key) DO UPDATE SET is_on = 1").run();
+  // Z28: the Socratic tutor is off by default too.
+  await env.DB.prepare("INSERT INTO feature_switch (key, is_on, updated_at, updated_by) VALUES ('module:tutor', 1, 0, 'test') ON CONFLICT (key) DO UPDATE SET is_on = 1").run();
   await addGrade12();
 });
 afterAll(() => dispose());

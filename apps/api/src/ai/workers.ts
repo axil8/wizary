@@ -135,10 +135,10 @@ export class WorkersAiPhotoReader implements Pick<AiClient, 'engine' | 'mark'> {
   }
 }
 
-/** Photo reading from one engine, the tutor from another (the tutor stays Claude or the mock). */
+/** Photo reading from one engine, the tutor from another. `engine` names the photo engine. */
 export class SplitAiClient implements AiClient {
   readonly engine: string;
-  constructor(private marker: Pick<AiClient, 'engine' | 'mark'>, private talker: AiClient) {
+  constructor(private marker: Pick<AiClient, 'engine' | 'mark'>, private talker: Pick<AiClient, 'engine' | 'tutor'>) {
     this.engine = marker.engine;
   }
   mark(input: MarkInput) {

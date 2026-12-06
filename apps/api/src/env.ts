@@ -1,7 +1,7 @@
 export interface Env {
   DB: D1Database;
   UPLOADS: R2Bucket;
-  /** Workers AI (free tier: 10,000 neurons a day, then it stops; never billed on the free plan). Used only by photo reading. */
+  /** Workers AI (free tier: 10,000 neurons a day, then it stops; never billed on the free plan). Used by photo reading and the tutor. */
   AI?: import('./ai/workers').WorkersAi;
   /** Photo reading engine: unset = the cheap Workers AI model (Z25); "claude" = Claude Sonnet (about 50× the price). */
   PHOTO_ENGINE?: string;
@@ -10,8 +10,10 @@ export interface Env {
   AI_MODE?: string;
   /** '1' turns on the paid photo-marking path (/api/uploads, /api/mark, /api/img). Off by default: the free self-check is the marking. */
   PHOTO_MARKING?: string;
-  /** "1" turns the live AI tutor (POST /api/tutor) on. Off by default: the stored hint ladder replaces it. */
+  /** "1" turns the live Socratic tutor (POST /api/tutor) on. Off by default: the stored hint ladder replaces it. */
   TUTOR_LIVE?: string;
+  /** Tutor engine: unset = the cheap Workers AI model (Z28); "claude" = Claude Haiku. */
+  TUTOR_ENGINE?: string;
   /** Public origin Claude can fetch images from (production only). Without it images go inline. */
   PUBLIC_ORIGIN?: string;
   /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */

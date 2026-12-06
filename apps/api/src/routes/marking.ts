@@ -12,6 +12,9 @@ import { bump } from '../lib/ratelimit';
 import { loadQuestion } from '../lib/bank';
 import { recordAttempt } from '../lib/practice';
 import type { RawMarking } from '../ai/client';
+import { GUARDED_REPLY, endsWithQuestion, givenAwayStep } from '../ai/socratic';
+import { tutorOnWorkersAi } from '../ai/pick';
+import { loadHelp } from '../lib/help';
 
 export const marking = new Hono<AppEnv>();
 const bad = (r: { success: boolean }) => {
@@ -203,16 +206,32 @@ marking.post('/tutor', vValidator('json', TutorSchema, bad), async (c) => {
   const q = await loadQuestion(c.env, questionId);
   if (!q) fail(404, 'question_not_found');
   if (!(await isEntitled(c.env.DB, caller.pinId, q.examSubjectId))) fail(403, 'subject_not_entitled');
+  // How much help is allowed comes from the server's record (hints opened, attempt made), never from the chat.
+  const help = await loadHelp(c.env, caller.owner, questionId);
+  const policy = { solutionUnlocked: help.solutionUnlocked, openedHints: help.rungs.map((r) => r.textMd), hintTotal: help.rungTotal };
   const n = await bump(c.env.DB, `tutor:p:${caller.pinId}`, dayStart(now));
   if (n > LIMITS.pinTutorTurnsPerDay) fail(429, 'tutor_limit');
   if (!(await reserveGlobalAi(c.env, now))) fail(503, 'service_busy');
+  // On Workers AI the tutor shares the free daily allowance with photo reading: its own cap keeps room for photos.
+  if (tutorOnWorkersAi(c.env) && (await bump(c.env.DB, 'ai:tutor', dayStart(now))) > LIMITS.tutorTurnsPerDay) fail(503, 'service_busy');
   const ai = c.get('ai')();
   try {
-    const out = await ai.tutor({ questionMd: q.textMd, steps: q.steps, history, message });
+    const out = await ai.tutor({ questionMd: q.textMd, steps: q.steps, history, message, policy });
+    let reply = out.text.slice(0, 2000);
+    // The answer guard: while the solution is locked, a reply that states a step's result is replaced by our own line.
+    const gaveAway = policy.solutionUnlocked ? null : givenAwayStep(reply, q.steps, [q.textMd, ...policy.openedHints]);
+    if (gaveAway !== null) reply = GUARDED_REPLY;
     await c.env.DB.prepare('INSERT INTO ai_usage (owner, kind, engine, input_tokens, output_tokens, cost_micro_usd, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
       .bind(caller.owner, 'tutor', out.usage.engine, out.usage.inputTokens, out.usage.outputTokens, out.usage.costMicroUsd, now)
       .run();
-    return c.json({ reply: out.text.slice(0, 2000), offTopic: out.offTopic, leftToday: LIMITS.pinTutorTurnsPerDay - n });
+    return c.json({
+      reply,
+      offTopic: out.offTopic,
+      guarded: gaveAway !== null,
+      asks: endsWithQuestion(reply),
+      solutionUnlocked: policy.solutionUnlocked,
+      leftToday: LIMITS.pinTutorTurnsPerDay - n,
+    });
   } catch (e) {
     console.error('tutor failed', e instanceof Error ? e.message : e);
     fail(502, 'marking_failed');

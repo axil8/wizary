@@ -16,7 +16,7 @@ export const LIMITS = {
   /** PIN holders: photo markings per UTC day and per season. */
   pinMarkingsPerDay: 20,
   pinMarkingsPerSeason: 400,
-  /** Tutor ("ask why") turns per PIN per day. Free users get none. */
+  /** Socratic tutor turns per PIN per day. Free users get none (the stored hints and self-check are free). */
   pinTutorTurnsPerDay: 30,
   /** Hard global cap on paid AI calls per UTC day (a spend ceiling). */
   globalAiCallsPerDay: 3000,
@@ -25,6 +25,12 @@ export const LIMITS = {
    * photo uses about 11, so 800 keeps a margin; past it students see "busy, try later" instead of an error.
    */
   photoReadsPerDay: 800,
+  /**
+   * Socratic tutor turns per UTC day on the Workers AI engine (Z28), all students together. A turn uses about
+   * 20 neurons, so 250 turns ≈ 5,000. ASSUMED split of the free 10,000: with both on, photo reading's 800 would
+   * not fit; lower photoReadsPerDay to about 400 then, or move to Workers Paid ($5/month + use) with Zaid's yes.
+   */
+  tutorTurnsPerDay: 250,
   /** Upload size cap for a marking photo after client-side compression. */
   maxImageBytes: 1_500_000,
   /** Longest image edge the client sends (Claude's sweet spot). */
