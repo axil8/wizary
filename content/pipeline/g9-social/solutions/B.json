@@ -1,0 +1,678 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g9-social",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9soc-c1-phys-1": {
+      "steps": [
+        {
+          "text_md": "يطل العراق على الخليج العربي في الجنوب عبر ساحل قصير.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c1-phys-2": {
+      "steps": [
+        {
+          "text_md": "تركيا تحد العراق من الشمال، وإيران من الشرق وسوريا والأردن من الغرب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c1-phys-3": {
+      "steps": [
+        {
+          "text_md": "يسمى النهر الناتج من التقاء دجلة والفرات شط العرب.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "شط العرب",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c1-phys-4": {
+      "steps": [
+        {
+          "text_md": "أقيم مشروع سدة سامراء لتحويل مياه الفيضان إلى منخفض الثرثار.",
+          "marks": 4,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مشروع الثرثار (سدة سامراء)",
+        "alternates": [
+          "منخفض الثرثار",
+          "مشروع ري الثرثار",
+          "سدة سامراء"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c2-pop-1": {
+      "steps": [
+        {
+          "text_md": "الفرق بين المواليد والوفيات هو الزيادة الطبيعية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c2-pop-2": {
+      "steps": [
+        {
+          "text_md": "الهضبة الصحراوية الغربية قليلة المياه وجافة فقل سكانها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c2-pop-3": {
+      "steps": [
+        {
+          "text_md": "الكثافة السكانية هي معدل عدد السكان في كل كيلومتر مربع من المساحة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "عدد السكان الذين يعيشون على وحدة المساحة (كم²)",
+        "alternates": [
+          "معدل عدد السكان إلى المساحة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c2-pop-4": {
+      "steps": [
+        {
+          "text_md": "لوجود نهري دجلة والفرات ووفرة المياه.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "لخصوبة تربته الرسوبية وصلاحيتها للزراعة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "لانبساط سطحه وسهولة المواصلات.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "لتوفر فرص العمل والخدمات والمدن الكبيرة فيه.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لخصوبة التربة ووفرة المياه وانبساط السطح وتوفر فرص العمل",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c3-econ-1": {
+      "steps": [
+        {
+          "text_md": "اكتشف النفط في بابا كركر قرب كركوك سنة 1927.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c3-econ-2": {
+      "steps": [
+        {
+          "text_md": "يستخرج الكبريت من المشراق جنوب الموصل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c3-econ-3": {
+      "steps": [
+        {
+          "text_md": "القمح والشعير محصولان شتويان، والبقية صيفية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c3-econ-4": {
+      "steps": [
+        {
+          "text_md": "يقع ميناء أم قصر في محافظة البصرة على خور عبد الله قرب الخليج العربي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "في جنوب العراق على الخليج العربي (خور عبد الله) في محافظة البصرة",
+        "alternates": [
+          "البصرة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c4-ottoman-1": {
+      "steps": [
+        {
+          "text_md": "الولايات الثلاث هي بغداد والبصرة والموصل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c4-ottoman-2": {
+      "steps": [
+        {
+          "text_md": "علي رضا باشا أنهى حكم المماليك سنة 1831.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c4-ottoman-3": {
+      "steps": [
+        {
+          "text_md": "أول صحيفة في بغداد هي جريدة الزوراء سنة 1869.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الزوراء",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c4-ottoman-4": {
+      "steps": [
+        {
+          "text_md": "آخر ولاة المماليك هو داود باشا.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "داود باشا",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c5-british-1": {
+      "steps": [
+        {
+          "text_md": "نزلت القوات البريطانية في الفاو في تشرين الثاني 1914.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c5-british-2": {
+      "steps": [
+        {
+          "text_md": "احتل البريطانيون بغداد في 11 آذار 1917.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c5-british-3": {
+      "steps": [
+        {
+          "text_md": "بدأت الثورة من الرميثة في 30 حزيران 1920.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c5-british-4": {
+      "steps": [
+        {
+          "text_md": "اعتقل الحاكم السياسي البريطاني الشيخ شعلان أبو الجون فهاجم رجاله السجن وأطلقوه فاندلعت الثورة.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اعتقال الشيخ شعلان أبو الجون من الحاكم السياسي البريطاني",
+        "alternates": [
+          "اعتقال الشيخ شعلان أبو الجون"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c6-kingdom-1": {
+      "steps": [
+        {
+          "text_md": "توج فيصل الأول ملكاً في 23 آب 1921.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c6-kingdom-2": {
+      "steps": [
+        {
+          "text_md": "دخل العراق عصبة الأمم سنة 1932 بعد إنهاء الانتداب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c6-kingdom-3": {
+      "steps": [
+        {
+          "text_md": "سمي أول دستور القانون الأساسي العراقي لسنة 1925.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "القانون الأساسي العراقي",
+        "alternates": [
+          "القانون الأساسي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c6-kingdom-4": {
+      "steps": [
+        {
+          "text_md": "انتهى العهد الملكي بثورة 14 تموز 1958.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "14 تموز 1958",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c7-state-1": {
+      "steps": [
+        {
+          "text_md": "الدستور هو القانون الأعلى الذي ينظم السلطات والحقوق والواجبات.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c7-state-2": {
+      "steps": [
+        {
+          "text_md": "السلطة التشريعية (البرلمان) تسن القوانين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c7-state-3": {
+      "steps": [
+        {
+          "text_md": "الشعب.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الإقليم.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "السلطة السياسية (السيادة).",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الشعب؛ الإقليم؛ السلطة السياسية (السيادة)",
+        "alternates": [
+          "السكان؛ الأرض؛ الحكومة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9soc-c7-state-4": {
+      "steps": [
+        {
+          "text_md": "التشريعية.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "التنفيذية.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "القضائية.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "السلطة التشريعية؛ السلطة التنفيذية؛ السلطة القضائية",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g9soc-c8-rights-1": {
+      "steps": [
+        {
+          "text_md": "صدر الإعلان العالمي لحقوق الإنسان في 10 كانون الأول 1948.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c8-rights-2": {
+      "steps": [
+        {
+          "text_md": "دفع الضرائب والمحافظة على المال العام واجبات على المواطن.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c8-rights-3": {
+      "steps": [
+        {
+          "text_md": "حق الحياة يولد مع الإنسان، أما الترشيح والتصويت والقيادة فتحتاج سناً معينة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9soc-c8-rights-4": {
+      "steps": [
+        {
+          "text_md": "تأسست الأمم المتحدة سنة 1945 لحفظ السلم والأمن الدوليين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "منظمة الأمم المتحدة",
+        "alternates": [
+          "الأمم المتحدة"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g6-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g6en-c1-vocab-1": {
+      "steps": [
+        {
+          "text_md": "A carrot is a vegetable. Apple, banana and orange are fruits.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c1-vocab-2": {
+      "steps": [
+        {
+          "text_md": "A nurse works in a hospital and helps sick people.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c1-vocab-3": {
+      "steps": [
+        {
+          "text_md": "The opposite of hot is cold.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6en-c1-vocab-4": {
+      "steps": [
+        {
+          "text_md": "We borrow and read books in the library.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "library"
+      },
+      "confidence": "high"
+    },
+    "g6en-c1-vocab-5": {
+      "steps": [
+        {
+          "text_md": "Child is an irregular noun. Its plural is children.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "children"
+      },
+      "confidence": "high"
+    },
+    "g6en-c2-present-1": {
+      "steps": [
+        {
+          "text_md": "Present simple with she: add s to the verb, so walks.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c2-present-2": {
+      "steps": [
+        {
+          "text_md": "Look! and now show an action happening now, so present continuous: are playing.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c2-present-3": {
+      "steps": [
+        {
+          "text_md": "Ali is he, so we use doesn't, and the verb stays like.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "doesn't like",
+        "alternates": [
+          "does not like"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6en-c2-present-4": {
+      "steps": [
+        {
+          "text_md": "Three cats is plural, so we say There are.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6en-c3-past-1": {
+      "steps": [
+        {
+          "text_md": "Yesterday shows past time. The past of go is went.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c3-past-2": {
+      "steps": [
+        {
+          "text_md": "Buy is irregular. Its past simple is bought.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "bought"
+      },
+      "confidence": "high"
+    },
+    "g6en-c3-past-3": {
+      "steps": [
+        {
+          "text_md": "Last summer shows past time, so add ed: visited.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "visited"
+      },
+      "confidence": "high"
+    },
+    "g6en-c3-past-4": {
+      "steps": [
+        {
+          "text_md": "Last night is past, so a past question starts with Did.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c4-compare-1": {
+      "steps": [
+        {
+          "text_md": "Than needs a comparative. Big becomes bigger.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6en-c4-compare-2": {
+      "steps": [
+        {
+          "text_md": "After the, we use the superlative: highest.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "highest"
+      },
+      "confidence": "high"
+    },
+    "g6en-c4-compare-3": {
+      "steps": [
+        {
+          "text_md": "Tomorrow is future. We use am going to with I.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6en-c4-compare-4": {
+      "steps": [
+        {
+          "text_md": "Fish can swim, but they can't walk. The first part is positive, so can.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c5-spelling-1": {
+      "steps": [
+        {
+          "text_md": "Wednesday is the correct spelling.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c5-spelling-2": {
+      "steps": [
+        {
+          "text_md": "The word is bird.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "i"
+      },
+      "confidence": "high"
+    },
+    "g6en-c5-spelling-3": {
+      "steps": [
+        {
+          "text_md": "The seventh month is July.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ul",
+        "alternates": [
+          "u l",
+          "ul"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6en-c5-spelling-4": {
+      "steps": [
+        {
+          "text_md": "A sentence starts with a capital letter, and names like Sara start with a capital letter too.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c6-dialogue-1": {
+      "steps": [
+        {
+          "text_md": "How old asks about age, so the answer is I'm twelve years old.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6en-c6-dialogue-2": {
+      "steps": [
+        {
+          "text_md": "The answer gives a day, so the question is When.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6en-c6-dialogue-3": {
+      "steps": [
+        {
+          "text_md": "The answer gives a price, so we ask How much is this pen?",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "How much"
+      },
+      "confidence": "high"
+    },
+    "g6en-c6-dialogue-4": {
+      "steps": [
+        {
+          "text_md": "We answer Thank you with You're welcome.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c6-dialogue-5": {
+      "steps": [
+        {
+          "text_md": "The answer gives a place, so we ask Where do you live?",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Where"
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-1": {
+      "steps": [
+        {
+          "text_md": "The text says he has two sisters, Zainab and Huda.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "two",
+        "alternates": [
+          "2",
+          "two sisters"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-2": {
+      "steps": [
+        {
+          "text_md": "The text says He goes to school by bus.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-3": {
+      "steps": [
+        {
+          "text_md": "The text says his favourite subject is science.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "science",
+        "alternates": [
+          "Science"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-4": {
+      "steps": [
+        {
+          "text_md": "The text says On Fridays, the family visits their grandparents.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-5": {
+      "steps": [
+        {
+          "text_md": "False. Hassan lives in Najaf. His grandparents live in Karbala.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6en-c7-reading-6": {
+      "steps": [
+        {
+          "text_md": "The text says he likes science because he likes doing experiments.",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Because he likes doing experiments.",
+        "alternates": [
+          "He likes doing experiments",
+          "doing experiments"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

@@ -34,6 +34,13 @@ class TestChoice(unittest.TestCase):
         self.assertTrue(h.compare({"kind": "choice", "value": "C"}, {"kind": "choice", "value": 2}).ok)
         self.assertFalse(h.compare({"kind": "choice", "value": "A"}, {"kind": "choice", "value": "B"}).ok)
 
+    def test_key_point_subjects(self):
+        # Z11: social studies and grade-6 science join the subjects with no computer proof
+        for subject in ("biology", "arabic", "english", "islamic", "social", "science"):
+            self.assertTrue(h.is_humanities(subject), subject)
+        for subject in ("math", "physics", "chemistry", None):
+            self.assertFalse(h.is_humanities(subject), subject)
+
     def test_validation(self):
         q = {"answer_kind": "choice", "choice": {"options": ["a", "b", "c"], "correct": 3}}
         self.assertTrue(h.validate_question(q))

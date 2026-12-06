@@ -1,0 +1,93 @@
+[
+  {
+    "id": "c1-roots",
+    "chapter_no": 1,
+    "chapter_name": "العلاقات والمتباينات في الأعداد الحقيقية",
+    "name": "الجذور وتبسيطها",
+    "sort": 1
+  },
+  {
+    "id": "c1-ineq",
+    "chapter_no": 1,
+    "chapter_name": "العلاقات والمتباينات في الأعداد الحقيقية",
+    "name": "المتباينات",
+    "sort": 2
+  },
+  {
+    "id": "c2-factor",
+    "chapter_no": 2,
+    "chapter_name": "المقادير الجبرية",
+    "name": "التحليل",
+    "sort": 1
+  },
+  {
+    "id": "c2-rational",
+    "chapter_no": 2,
+    "chapter_name": "المقادير الجبرية",
+    "name": "المقادير الجبرية النسبية",
+    "sort": 2
+  },
+  {
+    "id": "c3-quadratic",
+    "chapter_no": 3,
+    "chapter_name": "المعادلات",
+    "name": "معادلات الدرجة الثانية",
+    "sort": 1
+  },
+  {
+    "id": "c3-simul",
+    "chapter_no": 3,
+    "chapter_name": "المعادلات",
+    "name": "حل معادلتين آنياً",
+    "sort": 2
+  },
+  {
+    "id": "c4-distance",
+    "chapter_no": 4,
+    "chapter_name": "الهندسة الإحداثية",
+    "name": "المسافة ونقطة المنتصف",
+    "sort": 1
+  },
+  {
+    "id": "c4-line",
+    "chapter_no": 4,
+    "chapter_name": "الهندسة الإحداثية",
+    "name": "الميل ومعادلة المستقيم",
+    "sort": 2
+  },
+  {
+    "id": "c5-circle",
+    "chapter_no": 5,
+    "chapter_name": "الهندسة والقياس",
+    "name": "الدائرة",
+    "sort": 1
+  },
+  {
+    "id": "c5-volume",
+    "chapter_no": 5,
+    "chapter_name": "الهندسة والقياس",
+    "name": "الحجوم والمساحات",
+    "sort": 2
+  },
+  {
+    "id": "c6-trig",
+    "chapter_no": 6,
+    "chapter_name": "حساب المثلثات",
+    "name": "النسب المثلثية",
+    "sort": 1
+  },
+  {
+    "id": "c7-stats",
+    "chapter_no": 7,
+    "chapter_name": "الإحصاء والاحتمالات",
+    "name": "مقاييس النزعة المركزية",
+    "sort": 1
+  },
+  {
+    "id": "c7-prob",
+    "chapter_no": 7,
+    "chapter_name": "الإحصاء والاحتمالات",
+    "name": "الاحتمال",
+    "sort": 2
+  }
+]

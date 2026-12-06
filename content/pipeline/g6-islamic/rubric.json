@@ -1,0 +1,1486 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g6-islamic",
+    "kind": "sample",
+    "subject": "islamic",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 islamic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary Islamic education paper (التربية الإسلامية للصف السادس الابتدائي), organised by area (short surahs and their meanings, creed, worship, the Prophet's life, manners). Not a past paper, no year. Verses are shown by reference only and filled from the Tanzil text. Only points agreed by Sunni and Shia scholars are asked. The surah and lesson list of the current book is UNCONFIRMED (no web check was made); the areas and the short surahs chosen follow our reading and should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g6isl-c1-quran-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "سورة الإخلاص ﴿قُل هُوَ اللَّهُ أَحَدٌ﴾ ﴿اللَّهُ الصَّمَدُ﴾ ﴿لَم يَلِد وَلَم يولَد﴾ ﴿وَلَم يَكُن لَهُ كُفُوًا أَحَدٌ﴾ [الإخلاص: 1-4، نص تنزيل tanzil.net] تتحدث عن وحدانية الله تعالى، وأنه لا يشبهه أحد. هي لا تذكر قصص الأنبياء ولا أحكام الصلاة.",
+          "accept": "اختيار B: وحدانية الله تعالى وأنه لا شبيه له.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اقرأ اسم السورة جيدًا: ماذا يعني «الإخلاص»؟",
+        "السورة تذكر أن الله واحد، وأنه لم يلد ولم يولد.",
+        "ابحث عن الخيار الذي يتكلم عن الله وحده وأنه لا مثيل له."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «قصص الأنبياء السابقين»",
+          "why": "السورة قصيرة ولا تذكر أي نبي، بل تتكلم عن الله وحده."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿قُل هُوَ اللَّهُ أَحَدٌ﴾ ﴿اللَّهُ الصَّمَدُ﴾ ﴿لَم يَلِد وَلَم يولَد﴾ ﴿وَلَم يَكُن لَهُ كُفُوًا أَحَدٌ﴾ [الإخلاص: 1-4، نص تنزيل tanzil.net]\nعن أيّ شيء تتحدّث هذه السورة الكريمة؟",
+      "choice": {
+        "options": [
+          "قصص الأنبياء السابقين",
+          "وحدانية الله تعالى وأنه لا شبيه له",
+          "أحكام الصلاة والصيام",
+          "وصف الجنة والنار"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c1-quran-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الذي يقصده الناس في حاجاتهم ولا يحتاج إلى أحد",
+          "alternates": [
+            "المقصود في الحوائج",
+            "الغني عن كل شيء ويحتاج إليه كل شيء",
+            "السيد الذي يُقصد في الحاجات"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصمد: هو السيد الذي يقصده الناس في حاجاتهم كلها، وهو غني لا يحتاج إلى أحد.",
+          "accept": "ذكر أن الصمد هو الذي يُقصد في الحاجات، أو المستغني عن كل أحد والكل يحتاج إليه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: إلى من نلجأ حين نحتاج شيئًا؟",
+        "كل الناس يحتاجون إلى الله، فهل يحتاج الله إلى أحد؟",
+        "الصمد هو الذي نقصده ونطلب منه حاجاتنا، وهو ..."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الواحد» معنىً للصمد",
+          "why": "الواحد معنى «أحد» في الآية الأولى، أما الصمد فمعناه المقصود في الحاجات."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿اللَّهُ الصَّمَدُ﴾ [الإخلاص: 2، نص تنزيل tanzil.net]\nما معنى اسم الله «الصَّمَد»؟",
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c1-quran-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الكوثر ﴿إِنّا أَعطَينٰكَ الكَوثَرَ﴾ [الكوثر: 1، نص تنزيل tanzil.net] هو الخير الكثير الذي أعطاه الله لنبيه، ومنه نهر في الجنة. ليس جبلًا ولا بئر زمزم.",
+          "accept": "اختيار A: الخير الكثير الذي أعطاه الله لنبيه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كلمة «الكوثر» تشبه كلمة «كثير».",
+        "الله أعطى نبيه شيئًا عظيمًا كثيرًا.",
+        "اختر المعنى الذي فيه كلمة «الخير»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «بئر زمزم»",
+          "why": "زمزم بئر في مكة، أما الكوثر فهو الخير الكثير ونهر في الجنة."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿إِنّا أَعطَينٰكَ الكَوثَرَ﴾ [الكوثر: 1، نص تنزيل tanzil.net]\nما معنى «الكوثر» في الآية الكريمة؟",
+      "choice": {
+        "options": [
+          "الخير الكثير الذي أعطاه الله لنبيّه",
+          "جبل في مكة المكرمة",
+          "اسم من أسماء القرآن",
+          "بئر زمزم"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c1-quran-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الإيمان؛ عمل الصالحات",
+          "alternates": [
+            "التواصي بالحق",
+            "التواصي بالصبر",
+            "الإيمان؛ التواصي بالحق",
+            "عمل الصالحات؛ التواصي بالصبر"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الإيمان بالله.",
+          "accept": "ذكر «الإيمان» أو «الذين آمنوا».",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "عمل الصالحات، أو التواصي بالحق، أو التواصي بالصبر.",
+          "accept": "ذكر صفة ثانية: عمل الصالحات أو التواصي بالحق أو التواصي بالصبر.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اقرأ الآية الثالثة من السورة ﴿إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّٰلِحٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ﴾ [العصر: 3، نص تنزيل tanzil.net].",
+        "الآية تذكر أربع صفات للناجين، اختر اثنتين منها.",
+        "أولها يتعلق بالقلب، وثانيها بالعمل."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة «الوقت» أو «العصر» صفةً",
+          "why": "العصر هو الزمن الذي أقسم الله به، وليس صفة من صفات الناجين."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿وَالعَصرِ﴾ ﴿إِنَّ الإِنسٰنَ لَفى خُسرٍ﴾ ﴿إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّٰلِحٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ﴾ [العصر: 1-3، نص تنزيل tanzil.net]\nاذكر صفتين من صفات الناجين من الخسران كما في سورة العصر.",
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c1-quran-5",
+      "number": "ف1 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "سورة الفيل ﴿أَلَم تَرَ كَيفَ فَعَلَ رَبُّكَ بِأَصحٰبِ الفيلِ﴾ ﴿أَلَم يَجعَل كَيدَهُم فى تَضليلٍ﴾ ﴿وَأَرسَلَ عَلَيهِم طَيرًا أَبابيلَ﴾ ﴿تَرميهِم بِحِجارَةٍ مِن سِجّيلٍ﴾ ﴿فَجَعَلَهُم كَعَصفٍ مَأكولٍ﴾ [الفيل: 1-5، نص تنزيل tanzil.net] تحكي عن أبرهة الذي جاء بجيشه ومعه الفيل ليهدم الكعبة، فأرسل الله عليهم طيرًا أهلكتهم. غزوة بدر كانت بعد ذلك بكثير.",
+          "accept": "اختيار C: محاولة أبرهة هدم الكعبة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم السورة يدلك على الجواب.",
+        "من الذي جاء ومعه الفيل؟",
+        "كان يريد أن يهدم بيت الله في مكة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «بناء إبراهيم للكعبة»",
+          "why": "السورة تتكلم عن من أراد هدم الكعبة، لا عن من بناها."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿أَلَم تَرَ كَيفَ فَعَلَ رَبُّكَ بِأَصحٰبِ الفيلِ﴾ ﴿أَلَم يَجعَل كَيدَهُم فى تَضليلٍ﴾ ﴿وَأَرسَلَ عَلَيهِم طَيرًا أَبابيلَ﴾ ﴿تَرميهِم بِحِجارَةٍ مِن سِجّيلٍ﴾ ﴿فَجَعَلَهُم كَعَصفٍ مَأكولٍ﴾ [الفيل: 1-5، نص تنزيل tanzil.net]\nما الحادثة التي تتحدّث عنها هذه السورة الكريمة؟",
+      "choice": {
+        "options": [
+          "هجرة النبي إلى المدينة",
+          "غزوة بدر",
+          "محاولة أبرهة هدم الكعبة بجيشه ومعه الفيل",
+          "بناء إبراهيم عليه السلام للكعبة"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c1-quran-6",
+      "number": "ف1 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "يدفع اليتيم بقسوة؛ لا يحث على إطعام المسكين",
+          "alternates": [
+            "يقسو على اليتيم؛ لا يطعم المسكين",
+            "يدعّ اليتيم؛ لا يحض على طعام المسكين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "يدفع اليتيم بقسوة ولا يرحمه.",
+          "accept": "ذكر أنه يدفع اليتيم أو يقسو عليه أو يظلمه.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "لا يحث الناس على إطعام المسكين.",
+          "accept": "ذكر أنه لا يحث على طعام المسكين، أو لا يطعم المسكين ولا يدعو إلى إطعامه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الآيتين الثانية والثالثة ﴿فَذٰلِكَ الَّذى يَدُعُّ اليَتيمَ﴾ ﴿وَلا يَحُضُّ عَلىٰ طَعامِ المِسكينِ﴾ [الماعون: 2-3، نص تنزيل tanzil.net].",
+        "العمل الأول مع اليتيم، والثاني مع المسكين.",
+        "ماذا يفعل باليتيم؟ وهل يدعو الناس لإطعام الفقير؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «يكذب بالدين» عملًا",
+          "why": "التكذيب بالدين هو وصف الشخص نفسه، والسؤال يطلب الأعمال السيئة التي يفعلها."
+        }
+      ],
+      "text_md": "قال تعالى: ﴿أَرَءَيتَ الَّذى يُكَذِّبُ بِالدّينِ﴾ ﴿فَذٰلِكَ الَّذى يَدُعُّ اليَتيمَ﴾ ﴿وَلا يَحُضُّ عَلىٰ طَعامِ المِسكينِ﴾ [الماعون: 1-3، نص تنزيل tanzil.net]\nاذكر عملين سيّئين وصفت بهما السورة الكريمة من يكذّب بالدين.",
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أركان الإيمان ستة: الإيمان بالله، والإيمان بالملائكة، والإيمان بالكتب السماوية، والإيمان بالرسل، والإيمان باليوم الآخر، والإيمان بالقدر خيره وشره. لا تخلط بينها وبين أركان الإسلام وهي خمسة.",
+          "accept": "اختيار C: ستة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "عدّ الأشياء التي يجب أن نؤمن بها.",
+        "نؤمن بالله والملائكة والكتب والرسل ...",
+        "لا تنسَ اليوم الآخر والقدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «خمسة»",
+          "why": "خمسة هو عدد أركان الإسلام، أما أركان الإيمان فستة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "التوحيد",
+          "alternates": [
+            "توحيد الله",
+            "الوحدانية"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التوحيد.",
+          "accept": "كتابة «التوحيد» أو «توحيد الله».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة مأخوذة من «واحد».",
+        "نقول إن المسلم «يوحّد» الله.",
+        "الاسم يبدأ بـ «التو...»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الإيمان» فقط",
+          "why": "الإيمان أوسع، أما الإيمان بأن الله واحد فاسمه التوحيد."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أنزل الله التوراة على موسى عليه السلام. الإنجيل أُنزل على عيسى، والزبور على داود، والقرآن على محمد صلى الله عليه وآله وسلم.",
+          "accept": "اختيار D: التوراة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لكل نبي من الكبار كتاب.",
+        "الإنجيل لعيسى، والزبور لداود.",
+        "بقي كتاب واحد لموسى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الإنجيل»",
+          "why": "الإنجيل أُنزل على عيسى عليه السلام، لا على موسى."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الإنجيل",
+          "الزبور",
+          "القرآن الكريم",
+          "التوراة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "جبرائيل",
+          "alternates": [
+            "جبريل",
+            "الروح الأمين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "جبرائيل عليه السلام.",
+          "accept": "كتابة «جبرائيل» أو «جبريل» أو «الروح الأمين».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو من أعظم الملائكة.",
+        "هو الذي نزل على النبي محمد في غار حراء.",
+        "اسمه يبدأ بحرف الجيم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «ميكائيل» أو «عزرائيل»",
+          "why": "ميكائيل موكَّل بالرزق والمطر، وعزرائيل بقبض الأرواح، أما الوحي فجبرائيل."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأن الله عليم يعلم كل شيء ويرانا ويسمعنا",
+          "alternates": [
+            "لأن الله رقيب علينا",
+            "لأن الله يعلم السر والعلن"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لأن الله تعالى عليم يعلم كل شيء، ويرانا ويسمعنا في كل وقت ومكان.",
+          "accept": "ذكر أن الله عليم أو يعلم كل شيء، أو أنه رقيب يرى ويسمع كل شيء.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر صفات الله التي تدل على العلم.",
+        "هل يخفى على الله شيء نفعله في السر؟",
+        "الله يرى ويسمع و... كل شيء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «لأن الملائكة تكتب أعمالنا» فقط",
+          "why": "السؤال عن الله نفسه، والسبب أن الله يعلم كل شيء."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c2-aqeedah-6",
+      "number": "ف2 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النبي محمد صلى الله عليه وآله وسلم هو خاتم الأنبياء والرسل، فلا نبي بعده ﴿ما كانَ مُحَمَّدٌ أَبا أَحَدٍ مِن رِجالِكُم وَلٰكِن رَسولَ اللَّهِ وَخاتَمَ النَّبِيّـۧنَ وَكانَ اللَّهُ بِكُلِّ شَىءٍ عَليمًا﴾ [الأحزاب: 40، نص تنزيل tanzil.net]. عيسى جاء قبله.",
+          "accept": "اختيار A: محمد صلى الله عليه وآله وسلم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "من هو آخر الأنبياء؟",
+        "هو نبينا الذي نزل عليه القرآن.",
+        "يُلقَّب بـ «خاتم الأنبياء»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «عيسى عليه السلام»",
+          "why": "عيسى جاء قبل النبي محمد، فهو ليس آخر الأنبياء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "محمد صلى الله عليه وآله وسلم",
+          "عيسى عليه السلام",
+          "إبراهيم عليه السلام",
+          "نوح عليه السلام"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "صلاة المغرب ثلاث ركعات. الصبح ركعتان، والظهر والعصر والعشاء أربع ركعات.",
+          "accept": "اختيار B: ثلاث ركعات.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر عدد ركعات كل صلاة.",
+        "المغرب هي الصلاة الوحيدة التي عدد ركعاتها فردي غير الواحد.",
+        "أكثر من الصبح وأقل من العشاء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «أربع ركعات»",
+          "why": "أربع ركعات للظهر والعصر والعشاء، أما المغرب فثلاث."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ركعتان",
+          "ثلاث ركعات",
+          "أربع ركعات",
+          "ركعة واحدة"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "صلاة الجمعة",
+          "alternates": [
+            "الجمعة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "صلاة الجمعة.",
+          "accept": "كتابة «صلاة الجمعة».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى اليوم المذكور في السؤال.",
+        "هذه الصلاة تأتي بدل صلاة الظهر في ذلك اليوم.",
+        "اسمها مثل اسم اليوم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «صلاة العيد»",
+          "why": "صلاة العيد تكون صباحًا في العيدين، أما صلاة يوم الجمعة ظهرًا مع خطبة فهي صلاة الجمعة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يصوم المسلمون الصيام الواجب في شهر رمضان ﴿شَهرُ رَمَضانَ الَّذى أُنزِلَ فيهِ القُرءانُ هُدًى لِلنّاسِ وَبَيِّنٰتٍ مِنَ الهُدىٰ وَالفُرقانِ فَمَن شَهِدَ مِنكُمُ الشَّهرَ فَليَصُمهُ وَمَن كانَ مَريضًا أَو عَلىٰ سَفَرٍ فَعِدَّةٌ مِن أَيّامٍ أُخَرَ يُريدُ اللَّهُ بِكُمُ اليُسرَ وَلا يُريدُ بِكُمُ العُسرَ وَلِتُكمِلُوا العِدَّةَ وَلِتُكَبِّرُوا اللَّهَ عَلىٰ ما هَدىٰكُم وَلَعَلَّكُم تَشكُرونَ﴾ [البقرة: 185، نص تنزيل tanzil.net]. ذو الحجة شهر الحج.",
+          "accept": "اختيار C: شهر رمضان.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في أي شهر نفطر عند أذان المغرب كل يوم؟",
+        "بعده يأتي عيد الفطر.",
+        "هو الشهر الذي نزل فيه القرآن."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «شهر ذي الحجة»",
+          "why": "ذو الحجة شهر الحج وعيد الأضحى، والصيام الواجب في رمضان."
+        }
+      ],
+      "choice": {
+        "options": [
+          "شهر شعبان",
+          "شهر ذي الحجة",
+          "شهر رمضان",
+          "شهر محرّم"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "القبلة (الكعبة المشرفة)",
+          "alternates": [
+            "الكعبة",
+            "القبلة",
+            "المسجد الحرام",
+            "جهة مكة المكرمة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "إلى القبلة، وهي الكعبة المشرفة في مكة المكرمة.",
+          "accept": "ذكر «القبلة» أو «الكعبة» أو «المسجد الحرام».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كل المسلمين في العالم يتوجهون إلى مكان واحد.",
+        "هذا المكان في مكة المكرمة.",
+        "نسمي هذه الجهة «القِـ...»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «المسجد الأقصى»",
+          "why": "المسجد الأقصى كان القبلة الأولى، ثم تحولت القبلة إلى الكعبة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-5",
+      "number": "ف3 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنها فريضة من الله؛ تطهّر المال وتساعد الفقراء",
+          "alternates": [
+            "لأنها ركن من أركان الإسلام؛ تساعد الفقراء والمحتاجين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن الزكاة فريضة أمر الله بها، وهي من أركان الإسلام.",
+          "accept": "ذكر أنها واجبة أو فرض أو ركن من أركان الإسلام، أو طاعة لأمر الله.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "لأنها تطهّر المال وتساعد الفقراء والمحتاجين.",
+          "accept": "ذكر أنها تطهر المال والنفس، أو تساعد الفقراء، أو تنشر المحبة بين الناس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: هل الزكاة أمر من الله أم شيء نختاره؟",
+        "من يستفيد من مال الزكاة؟",
+        "الزكاة واجبة، وهي تنفع الفقراء و... المال."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة «لكي يقل ماله»",
+          "why": "الزكاة لا تنقص المال بل تطهره وتباركه، والمطلوب ذكر فائدتها للفقير والمال."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c3-ibadat-6",
+      "number": "ف3 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الحج واجب مرة واحدة في العمر على المسلم المستطيع ﴿فيهِ ءايٰتٌ بَيِّنٰتٌ مَقامُ إِبرٰهيمَ وَمَن دَخَلَهُ كانَ ءامِنًا وَلِلَّهِ عَلَى النّاسِ حِجُّ البَيتِ مَنِ استَطاعَ إِلَيهِ سَبيلًا وَمَن كَفَرَ فَإِنَّ اللَّهَ غَنِىٌّ عَنِ العٰلَمينَ﴾ [آل عمران: 97، نص تنزيل tanzil.net]. ليس كل سنة، وهو على الرجال والنساء.",
+          "accept": "اختيار B: مرة واحدة في العمر لمن استطاع.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل يستطيع كل الناس السفر إلى مكة كل سنة؟",
+        "الحج فيه شرط مهم هو القدرة.",
+        "كم مرة يجب الحج في حياة المسلم؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «كل سنة»",
+          "why": "الصيام يتكرر كل سنة، أما الحج فواجب مرة واحدة في العمر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "كل سنة",
+          "مرة واحدة في العمر لمن استطاع",
+          "مرتين في العمر",
+          "على الرجال فقط دون شرط"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "وُلد النبي صلى الله عليه وآله وسلم في مكة المكرمة في عام الفيل. وهاجر لاحقًا إلى المدينة المنورة.",
+          "accept": "اختيار C: مكة المكرمة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أين تقع الكعبة؟",
+        "النبي هاجر من مدينته إلى مدينة أخرى.",
+        "وُلد في المدينة التي هاجر منها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «المدينة المنورة»",
+          "why": "المدينة هي التي هاجر إليها النبي، أما ولادته فكانت في مكة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المدينة المنورة",
+          "الطائف",
+          "مكة المكرمة",
+          "القدس"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "عبد الله",
+          "alternates": [
+            "عبد الله بن عبد المطلب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "عبد الله بن عبد المطلب.",
+          "accept": "كتابة «عبد الله» أو «عبد الله بن عبد المطلب».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسم النبي الكامل: محمد بن ...",
+        "أبوه مات قبل أن يولد النبي.",
+        "جد النبي اسمه عبد المطلب، فما اسم ابنه أبي النبي؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «عبد المطلب» أو «أبو طالب»",
+          "why": "عبد المطلب جده، وأبو طالب عمه، أما أبوه فعبد الله."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "كان النبي يتعبد في غار حراء، وفيه نزل عليه الوحي أول مرة. أما غار ثور فاختبأ فيه وقت الهجرة.",
+          "accept": "اختيار B: غار حراء.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هناك غاران مشهوران في السيرة.",
+        "أحدهما للعبادة ونزول الوحي، والآخر للاختباء في الهجرة.",
+        "الغار الذي نزل فيه جبرائيل أول مرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «غار ثور»",
+          "why": "غار ثور اختبأ فيه النبي في الهجرة، أما نزول الوحي ففي غار حراء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "غار ثور",
+          "غار حراء",
+          "غار جبل أحد",
+          "غار في الطائف"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الصادق الأمين",
+          "alternates": [
+            "الأمين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لقّبوه بالصادق الأمين.",
+          "accept": "كتابة «الصادق الأمين» أو «الأمين».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اللقب فيه صفتان مذكورتان في السؤال.",
+        "الصفة الأولى من الصدق.",
+        "الصفة الثانية من حفظ الأمانة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «خاتم الأنبياء»",
+          "why": "هذا لقب بعد البعثة، والسؤال عن لقبه عند أهل مكة قبل البعثة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-5",
+      "number": "ف4 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "هاجر النبي من مكة إلى يثرب التي سُميت بعد ذلك المدينة المنورة. أما الحبشة فهاجر إليها بعض المسلمين، لا النبي.",
+          "accept": "اختيار A: يثرب (المدينة المنورة).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما اسم المدينة التي فيها قبر النبي اليوم؟",
+        "كان اسمها القديم يثرب.",
+        "الحبشة هاجر إليها بعض الصحابة فقط."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الحبشة»",
+          "why": "الحبشة هاجر إليها بعض المسلمين، أما النبي فهاجر إلى المدينة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "يثرب (المدينة المنورة)",
+          "الحبشة",
+          "الطائف",
+          "دمشق"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c4-seerah-6",
+      "number": "ف4 س6",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "بناء المسجد النبوي",
+          "alternates": [
+            "بناء المسجد",
+            "بناء مسجد قباء"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "بنى المسجد (المسجد النبوي)، ليجتمع فيه المسلمون للصلاة والتعلّم.",
+          "accept": "ذكر «بناء المسجد» أو «بناء المسجد النبوي»؛ ويُقبل «بناء مسجد قباء» لأنه بُني في طريق الهجرة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في المكان الذي يجتمع فيه المسلمون للصلاة.",
+        "النبي احتاج مكانًا للصلاة والتعليم.",
+        "أول عمل كان بناء ..."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «المؤاخاة بين المهاجرين والأنصار»",
+          "why": "المؤاخاة عمل مهم، لكنها جاءت بعد بناء المسجد."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c5-akhlaq-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قول الحق ومطابقة الكلام لما حدث هو الصدق. الكرم هو العطاء، والصبر هو التحمل.",
+          "accept": "اختيار D: الصدق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما ضد الكذب؟",
+        "من يقول ما حدث فعلًا فهو ...",
+        "لُقّب النبي بالصادق لأنه يتصف بهذا الخلق."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الشجاعة»",
+          "why": "الشجاعة هي عدم الخوف، أما قول الحق كما حدث فهو الصدق."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الكرم",
+          "الصبر",
+          "الشجاعة",
+          "الصدق"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c5-akhlaq-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الأمانة",
+          "alternates": [
+            "أداء الأمانة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الأمانة.",
+          "accept": "كتابة «الأمانة» أو «أداء الأمانة».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لُقّب النبي بلقب فيه هذا الخلق.",
+        "من يحفظ الأشياء ويردها نسميه «أمينًا».",
+        "الخلق مأخوذ من كلمة «أمين»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الصدق»",
+          "why": "الصدق في الكلام، أما حفظ الأشياء وردها فهو الأمانة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c5-akhlaq-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "طاعة الوالدين في الخير والدعاء لهما من برّ الوالدين. أما رفع الصوت وتركهما في المرض فهو عقوق.",
+          "accept": "اختيار B: طاعتهما في الخير والدعاء لهما.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "البر يعني الإحسان والمعاملة الطيبة.",
+        "أي خيار يُفرح الوالدين؟",
+        "ابحث عن الطاعة والدعاء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الخروج دون إذنهما»",
+          "why": "الخروج دون إذن يُحزن الوالدين، فهو ليس من البر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "رفع الصوت عليهما عند الغضب",
+          "طاعتهما في الخير والدعاء لهما",
+          "تركهما وحدهما عند المرض",
+          "الخروج من البيت دون إذنهما"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c5-akhlaq-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "بسم الله",
+          "alternates": [
+            "بسم الله الرحمن الرحيم",
+            "التسمية"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يقول: بسم الله.",
+          "accept": "كتابة «بسم الله» أو «بسم الله الرحمن الرحيم» أو «التسمية».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "نقولها قبل أن نبدأ أي عمل.",
+        "نذكر فيها اسم الله.",
+        "تبدأ بها كل سور القرآن تقريبًا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الحمد لله»",
+          "why": "الحمد لله نقولها بعد الانتهاء من الطعام، أما قبله فنقول بسم الله."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6isl-c5-akhlaq-5",
+      "number": "ف5 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التصرف الصحيح أن يرفع الحجر ويبعده عن الطريق، لأن إماطة الأذى عن الطريق صدقة كما ورد في الحديث ما معناه. تركه قد يؤذي الناس.",
+          "accept": "اختيار C: يرفعه ويبعده عن الطريق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: ماذا يحدث لو بقي الحجر؟",
+        "المسلم يحب الخير للناس.",
+        "أفضل تصرف أن يزيل الأذى من الطريق."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «يتركه ويمضي»",
+          "why": "تركه قد يُسقط المارة، والمسلم يزيل الأذى عن الطريق."
+        }
+      ],
+      "choice": {
+        "options": [
+          "يتركه ويمضي في طريقه",
+          "يرميه على أحد البيوت",
+          "يرفعه ويبعده عن الطريق",
+          "يضعه في وسط الطريق"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

@@ -1,0 +1,3628 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g9-social",
+    "kind": "sample",
+    "subject": "social",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 social studies practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 social studies (الاجتماعيات للصف الثالث المتوسط) paper, four per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The book (Ministry of Education, 2025 edition) has three parts: geography of Iraq, history and national and social education. Geography chapters 1-2 were confirmed from the book's opening pages; the economic-geography chapter and the history and national-education chapter lists are our best reading and should be checked against the current edition."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format_text.md@8c474b4de7",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+      "created_at": "2026-12-06"
+    },
+    "judge": {
+      "model": "claude-haiku-5-5",
+      "created_at": "2026-12-06",
+      "question": "Would a ministry marker give both answers full marks as the same answer? 1 = solver A, 2 = solver B, 3 = the question writer's key. Labels were hidden from the judge."
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 32,
+    "verified": 0,
+    "needs_review": 32,
+    "sampled_for_review": 5,
+    "review_queue": 32,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 32,
+      "of": 32,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 0,
+      "of": 0,
+      "percent": null
+    },
+    "a_vs_b": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 44,
+      "machine_checked": 0,
+      "failed": 0,
+      "coverage_percent": 0.0
+    },
+    "rubric_A": {
+      "marked_steps": 44,
+      "with_key": 0,
+      "percent": 0.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g9soc-c1-phys-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c1-phys-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c1-phys-3",
+      "number": "ف1 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "شط العرب",
+          "alternates": [
+            "شطّ العرب"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "شط العرب",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "شط العرب",
+          "alternates": [
+            "شط العرب"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c1-phys-4",
+      "number": "ف1 س4",
+      "marks": 4,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "مشروع الثرثار",
+          "alternates": [
+            "منخفض الثرثار",
+            "مشروع سدة سامراء والثرثار"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "مشروع الثرثار (سدة سامراء)",
+          "alternates": [
+            "منخفض الثرثار",
+            "مشروع ري الثرثار",
+            "سدة سامراء"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "مشروع الثرثار",
+          "alternates": [
+            "منخفض الثرثار",
+            "سدة سامراء ومنخفض الثرثار"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 4,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c2-pop-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c2-pop-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c2-pop-3",
+      "number": "ف2 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "عدد السكان في الكيلومتر المربع الواحد",
+          "alternates": [
+            "عدد السكان ÷ المساحة",
+            "نسبة عدد السكان إلى المساحة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "عدد السكان الذين يعيشون على وحدة المساحة (كم²)",
+          "alternates": [
+            "معدل عدد السكان إلى المساحة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "عدد السكان في كل كيلومتر مربع من المساحة",
+          "alternates": [
+            "ناتج قسمة عدد السكان على المساحة",
+            "عدد السكان مقسوما على المساحة بالكيلومتر المربع"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c2-pop-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "خصوبة التربة؛ وفرة المياه؛ استواء السطح؛ تركّز المدن والخدمات",
+          "alternates": []
+        },
+        "B": {
+          "kind": "text",
+          "value": "لخصوبة التربة ووفرة المياه وانبساط السطح وتوفر فرص العمل",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "لوفرة المياه وخصوبة التربة واستواء الأرض",
+          "alternates": [
+            "لتوفر مياه دجلة والفرات وخصوبة التربة",
+            "لخصوبة التربة ووفرة المياه"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 4,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c3-econ-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c3-econ-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c3-econ-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c3-econ-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "في محافظة البصرة على الخليج العربي",
+          "alternates": [
+            "محافظة البصرة",
+            "على خور عبد الله",
+            "قضاء الزبير في البصرة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "في جنوب العراق على الخليج العربي (خور عبد الله) في محافظة البصرة",
+          "alternates": [
+            "البصرة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "في محافظة البصرة على الخليج العربي",
+          "alternates": [
+            "البصرة",
+            "محافظة البصرة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c4-ottoman-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c4-ottoman-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c4-ottoman-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الزوراء",
+          "alternates": [
+            "جريدة الزوراء"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الزوراء",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الزوراء",
+          "alternates": [
+            "جريدة الزوراء",
+            "صحيفة الزوراء"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c4-ottoman-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "داود باشا",
+          "alternates": [
+            "داوود باشا"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "داود باشا",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "داود باشا",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c5-british-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c5-british-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c5-british-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c5-british-4",
+      "number": "ف5 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "اعتقال الشيخ شعلان أبو الجون",
+          "alternates": [
+            "القبض على شعلان أبو الجون وتحريره"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "اعتقال الشيخ شعلان أبو الجون من الحاكم السياسي البريطاني",
+          "alternates": [
+            "اعتقال الشيخ شعلان أبو الجون"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "اعتقال الشيخ شعلان أبو الجون",
+          "alternates": [
+            "اعتقال شعلان أبو الجون",
+            "قيام الإنكليز باعتقال شعلان أبو الجون"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c6-kingdom-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c6-kingdom-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c6-kingdom-3",
+      "number": "ف6 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "القانون الأساسي العراقي",
+          "alternates": [
+            "القانون الأساسي"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "القانون الأساسي العراقي",
+          "alternates": [
+            "القانون الأساسي"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "القانون الأساسي",
+          "alternates": [
+            "القانون الأساسي العراقي"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c6-kingdom-4",
+      "number": "ف6 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "14 تموز 1958",
+          "alternates": [
+            "14/7/1958",
+            "ثورة 14 تموز 1958"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "14 تموز 1958",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "14 تموز 1958",
+          "alternates": [
+            "14 تموز سنة 1958",
+            "الرابع عشر من تموز 1958"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c7-state-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c7-state-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c7-state-3",
+      "number": "ف7 س3",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الشعب؛ الإقليم؛ السلطة السياسية",
+          "alternates": [
+            "السكان؛ الأرض؛ الحكومة",
+            "الشعب؛ الإقليم؛ السيادة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الشعب؛ الإقليم؛ السلطة السياسية (السيادة)",
+          "alternates": [
+            "السكان؛ الأرض؛ الحكومة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الشعب؛ الإقليم؛ السلطة السياسية (الحكومة)",
+          "alternates": [
+            "الشعب والإقليم والسلطة",
+            "الشعب؛ الأرض؛ الحكومة",
+            "الشعب والإقليم والسيادة والسلطة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c7-state-4",
+      "number": "ف7 س4",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "التشريعية؛ التنفيذية؛ القضائية",
+          "alternates": []
+        },
+        "B": {
+          "kind": "text",
+          "value": "السلطة التشريعية؛ السلطة التنفيذية؛ السلطة القضائية",
+          "alternates": []
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "التشريعية؛ التنفيذية؛ القضائية",
+          "alternates": [
+            "السلطة التشريعية والتنفيذية والقضائية"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c8-rights-1",
+      "number": "ف8 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c8-rights-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c8-rights-3",
+      "number": "ف8 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9soc-c8-rights-4",
+      "number": "ف8 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for social: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الأمم المتحدة",
+          "alternates": [
+            "هيئة الأمم المتحدة",
+            "منظمة الأمم المتحدة",
+            "UN"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "منظمة الأمم المتحدة",
+          "alternates": [
+            "الأمم المتحدة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الأمم المتحدة",
+          "alternates": [
+            "هيئة الأمم المتحدة",
+            "منظمة الأمم المتحدة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

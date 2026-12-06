@@ -1,0 +1,3143 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g6-islamic",
+    "kind": "sample",
+    "subject": "islamic",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 islamic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary Islamic education paper (التربية الإسلامية للصف السادس الابتدائي), organised by area (short surahs and their meanings, creed, worship, the Prophet's life, manners). Not a past paper, no year. Verses are shown by reference only and filled from the Tanzil text. Only points agreed by Sunni and Shia scholars are asked. The surah and lesson list of the current book is UNCONFIRMED (no web check was made); the areas and the short surahs chosen follow our reading and should be checked against the current edition."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format_text.md@8c474b4de7",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+      "created_at": "2026-12-06"
+    },
+    "judge": {
+      "model": "claude-haiku-5-5",
+      "created_at": "2026-12-06",
+      "question": "Would a ministry marker give both answers full marks as the same answer? 1 = solver A, 2 = solver B, 3 = the question writer's key. Labels were hidden from the judge."
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 29,
+    "verified": 0,
+    "needs_review": 29,
+    "sampled_for_review": 0,
+    "review_queue": 29,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 29,
+      "of": 29,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 0,
+      "of": 0,
+      "percent": null
+    },
+    "a_vs_b": {
+      "agree": 29,
+      "of": 29,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 29,
+      "of": 29,
+      "percent": 100.0,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 29,
+      "of": 29,
+      "percent": 100.0,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 32,
+      "machine_checked": 0,
+      "failed": 0,
+      "coverage_percent": 0.0
+    },
+    "rubric_A": {
+      "marked_steps": 32,
+      "with_key": 0,
+      "percent": 0.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g6isl-c1-quran-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الذي يقصده الناس في حاجاتهم ولا يحتاج إلى أحد",
+          "alternates": [
+            "المقصود في الحوائج",
+            "الغني عن كل شيء ويحتاج إليه كل شيء",
+            "السيد الذي يُقصد في الحاجات"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الذي يقصده الخلق في حاجاتهم وهو لا يحتاج إلى أحد",
+          "alternates": [
+            "السيد الذي يُقصد في الحوائج",
+            "الذي لا يحتاج إلى أحد"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الذي يحتاج إليه الخلق كلّهم وهو لا يحتاج إلى أحد",
+          "alternates": [
+            "السيّد الذي يُقصَد في الحاجات",
+            "الذي يلجأ إليه الناس في حاجاتهم"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الإيمان؛ عمل الصالحات",
+          "alternates": [
+            "التواصي بالحق",
+            "التواصي بالصبر",
+            "الإيمان؛ التواصي بالحق",
+            "عمل الصالحات؛ التواصي بالصبر"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الإيمان؛ العمل الصالح",
+          "alternates": [
+            "التواصي بالحق؛ التواصي بالصبر",
+            "الإيمان؛ التواصي بالحق"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الإيمان؛ العمل الصالح",
+          "alternates": [
+            "الإيمان؛ التواصي بالحق",
+            "العمل الصالح؛ التواصي بالصبر",
+            "الإيمان؛ التواصي بالصبر",
+            "العمل الصالح؛ التواصي بالحق",
+            "الإيمان؛ العمل الصالح؛ التواصي بالحق؛ التواصي بالصبر"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-5",
+      "number": "ف1 س5",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c1-quran-6",
+      "number": "ف1 س6",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "يدفع اليتيم بقسوة؛ لا يحث على إطعام المسكين",
+          "alternates": [
+            "يقسو على اليتيم؛ لا يطعم المسكين",
+            "يدعّ اليتيم؛ لا يحض على طعام المسكين"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "يعامل اليتيم بقسوة ويبعده بعنف؛ لا يشجع على إطعام المسكين",
+          "alternates": [
+            "يقهر اليتيم؛ لا يطعم المسكين ولا يحث على إطعامه"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "يدفع اليتيم بقسوة؛ لا يحثّ على إطعام المسكين",
+          "alternates": [
+            "يقهر اليتيم؛ لا يحضّ على طعام المسكين",
+            "يظلم اليتيم ويطرده؛ لا يدعو إلى إطعام المسكين"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "التوحيد",
+          "alternates": [
+            "توحيد الله",
+            "الوحدانية"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "التوحيد",
+          "alternates": [
+            "توحيد الله",
+            "الوحدانية"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "التوحيد",
+          "alternates": [
+            "توحيد الله"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "جبرائيل",
+          "alternates": [
+            "جبريل",
+            "الروح الأمين"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "جبريل عليه السلام",
+          "alternates": [
+            "جبريل",
+            "الروح الأمين"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "جبريل عليه السلام",
+          "alternates": [
+            "جبرائيل",
+            "جبريل"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "لأن الله عليم يعلم كل شيء ويرانا ويسمعنا",
+          "alternates": [
+            "لأن الله رقيب علينا",
+            "لأن الله يعلم السر والعلن"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "لأن الله عليم بكل شيء، يعلم السر والعلن، وهو رقيب علينا",
+          "alternates": [
+            "لأنه سبحانه عالم بكل شيء ومطّلع على أعمالنا"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "لأن الله عليم بكل شيء يرى ويسمع كل شيء",
+          "alternates": [
+            "لأن الله يعلم السرّ والعلن",
+            "لأن من صفات الله العلم الشامل لكل شيء"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c2-aqeedah-6",
+      "number": "ف2 س6",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "صلاة الجمعة",
+          "alternates": [
+            "الجمعة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "صلاة الجمعة",
+          "alternates": [
+            "الجمعة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "صلاة الجمعة",
+          "alternates": [
+            "الجمعة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "القبلة (الكعبة المشرفة)",
+          "alternates": [
+            "الكعبة",
+            "القبلة",
+            "المسجد الحرام",
+            "جهة مكة المكرمة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "القبلة (الكعبة المشرفة في مكة المكرمة)",
+          "alternates": [
+            "الكعبة",
+            "الكعبة المشرفة",
+            "جهة القبلة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الكعبة المشرّفة في مكة المكرمة",
+          "alternates": [
+            "القبلة",
+            "الكعبة",
+            "المسجد الحرام"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-5",
+      "number": "ف3 س5",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "لأنها فريضة من الله؛ تطهّر المال وتساعد الفقراء",
+          "alternates": [
+            "لأنها ركن من أركان الإسلام؛ تساعد الفقراء والمحتاجين"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "طاعة لله تعالى ومساعدة للفقراء وتطهير للمال والنفس",
+          "alternates": [
+            "لأنها فرض من الله وفيها عون للفقراء"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "لأنها فريضة تطهّر المال وتعين الفقراء والمحتاجين",
+          "alternates": [
+            "لمساعدة الفقراء وتطهير المال",
+            "لأن الله فرضها ليعين بها الأغنياء الفقراء"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "same meaning (third model as marker)"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "judge",
+          "note": "B = A and A = the writer's key, as judged"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c3-ibadat-6",
+      "number": "ف3 س6",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "عبد الله",
+          "alternates": [
+            "عبد الله بن عبد المطلب"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "عبد الله بن عبد المطلب",
+          "alternates": [
+            "عبد الله"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "عبد الله بن عبد المطلب",
+          "alternates": [
+            "عبد الله"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الصادق الأمين",
+          "alternates": [
+            "الأمين"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الصادق الأمين",
+          "alternates": [
+            "الأمين",
+            "الصادق"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الصادق الأمين",
+          "alternates": [
+            "الأمين"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-5",
+      "number": "ف4 س5",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c4-seerah-6",
+      "number": "ف4 س6",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "بناء المسجد النبوي",
+          "alternates": [
+            "بناء المسجد",
+            "بناء مسجد قباء"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "بناء المسجد (المسجد النبوي)",
+          "alternates": [
+            "بناء مسجد قباء",
+            "بناء المسجد النبوي"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "بناء المسجد",
+          "alternates": [
+            "بناء مسجده",
+            "بنى المسجد النبوي",
+            "بناء مسجد قباء"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "الأمانة",
+          "alternates": [
+            "أداء الأمانة"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "الأمانة",
+          "alternates": [
+            "أداء الأمانة"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "الأمانة",
+          "alternates": [
+            "أداء الأمانة"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "بسم الله",
+          "alternates": [
+            "بسم الله الرحمن الرحيم",
+            "التسمية"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "بسم الله",
+          "alternates": [
+            "بسم الله الرحمن الرحيم"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "بسم الله",
+          "alternates": [
+            "يسمّي الله",
+            "التسمية"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6isl-c5-akhlaq-5",
+      "number": "ف5 س5",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for islamic: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3305 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g6-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 english practice items, by skill",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the 6th-primary English paper (English for Iraq, 6th primary): vocabulary, simple grammar, spelling, short dialogues and one short reading passage written by us. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Organised by skill, not by book unit, because the unit list of the current English for Iraq 6th primary edition was not confirmed (no web search used); the skill list should be checked against the current edition."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format_text.md@8c474b4de7",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+      "created_at": "2026-12-06"
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 32,
+    "verified": 0,
+    "needs_review": 32,
+    "sampled_for_review": 4,
+    "review_queue": 32,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 32,
+      "of": 32,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 0,
+      "of": 0,
+      "percent": null
+    },
+    "a_vs_b": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 32,
+      "of": 32,
+      "percent": 100.0,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 32,
+      "machine_checked": 0,
+      "failed": 0,
+      "coverage_percent": 0.0
+    },
+    "rubric_A": {
+      "marked_steps": 32,
+      "with_key": 0,
+      "percent": 0.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g6en-c1-vocab-1",
+      "number": "U1 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-2",
+      "number": "U1 Q2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-3",
+      "number": "U1 Q3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-4",
+      "number": "U1 Q4",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "library",
+          "alternates": [
+            "the library"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "library"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "library",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c1-vocab-5",
+      "number": "U1 Q5",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "children",
+          "alternates": []
+        },
+        "B": {
+          "kind": "text",
+          "value": "children"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "children",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c2-present-1",
+      "number": "U2 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c2-present-2",
+      "number": "U2 Q2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c2-present-3",
+      "number": "U2 Q3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "doesn't like",
+          "alternates": [
+            "does not like"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "doesn't like",
+          "alternates": [
+            "does not like"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "doesn't like",
+          "alternates": [
+            "does not like"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c2-present-4",
+      "number": "U2 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c3-past-1",
+      "number": "U3 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c3-past-2",
+      "number": "U3 Q2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "bought",
+          "alternates": []
+        },
+        "B": {
+          "kind": "text",
+          "value": "bought"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "bought",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c3-past-3",
+      "number": "U3 Q3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "visited",
+          "alternates": []
+        },
+        "B": {
+          "kind": "text",
+          "value": "visited"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "visited",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c3-past-4",
+      "number": "U3 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c4-compare-1",
+      "number": "U4 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c4-compare-2",
+      "number": "U4 Q2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "highest",
+          "alternates": [
+            "the highest"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "highest"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "highest",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c4-compare-3",
+      "number": "U4 Q3",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c4-compare-4",
+      "number": "U4 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-1",
+      "number": "U5 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-2",
+      "number": "U5 Q2",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "i",
+          "alternates": [
+            "bird"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "i"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "i",
+          "alternates": [
+            "bird"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-3",
+      "number": "U5 Q3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "ul",
+          "alternates": [
+            "July",
+            "u l",
+            "u, l"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "ul",
+          "alternates": [
+            "u l",
+            "ul"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "ul",
+          "alternates": [
+            "July"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c5-spelling-4",
+      "number": "U5 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-1",
+      "number": "U6 Q1",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "D"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-2",
+      "number": "U6 Q2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-3",
+      "number": "U6 Q3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "How much",
+          "alternates": [
+            "how much"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "How much"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "How much",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-4",
+      "number": "U6 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c6-dialogue-5",
+      "number": "U6 Q5",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "Where",
+          "alternates": [
+            "where"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "Where"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "Where",
+          "alternates": []
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-1",
+      "number": "U7 Q1",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "two",
+          "alternates": [
+            "2",
+            "two sisters",
+            "He has two sisters."
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "two",
+          "alternates": [
+            "2",
+            "two sisters"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "two",
+          "alternates": [
+            "2",
+            "He has two sisters"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-2",
+      "number": "U7 Q2",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "C"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-3",
+      "number": "U7 Q3",
+      "marks": 2,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "science",
+          "alternates": [
+            "Science",
+            "His favourite subject is science."
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "science",
+          "alternates": [
+            "Science"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "science",
+          "alternates": [
+            "His favourite subject is science"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-4",
+      "number": "U7 Q4",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-5",
+      "number": "U7 Q5",
+      "marks": 2,
+      "answer_kind": "choice",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "B": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "choice",
+          "value": "B"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "choice"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "choice"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g6en-c7-reading-6",
+      "number": "U7 Q6",
+      "marks": 3,
+      "answer_kind": "text",
+      "verdict": "needs-review",
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "text",
+          "value": "because he likes doing experiments",
+          "alternates": [
+            "he likes doing experiments",
+            "he likes experiments",
+            "doing experiments"
+          ]
+        },
+        "B": {
+          "kind": "text",
+          "value": "Because he likes doing experiments.",
+          "alternates": [
+            "He likes doing experiments",
+            "doing experiments"
+          ]
+        },
+        "CAS": null,
+        "KEY": {
+          "kind": "text",
+          "value": "because he likes doing experiments",
+          "alternates": [
+            "he likes doing experiments",
+            "doing experiments",
+            "experiments"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null,
+        "A_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        },
+        "B_vs_KEY": {
+          "ok": true,
+          "method": "text",
+          "note": "same after normalising spelling"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 0,
+          "passed": 0,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 3,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

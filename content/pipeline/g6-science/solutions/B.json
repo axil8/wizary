@@ -1,0 +1,675 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g6-science",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g6sci-c1-living-1": {
+      "steps": [
+        {
+          "text_md": "الخلية هي أصغر وحدة حية في جسم المخلوق الحي، والنسيج والعضو والجهاز تتكون منها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c1-living-2": {
+      "steps": [
+        {
+          "text_md": "الجدار الخلوي يوجد في الخلية النباتية فقط. أما الغشاء والنواة والسايتوبلازم فتوجد في الخليتين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c1-living-3": {
+      "steps": [
+        {
+          "text_md": "النواة تتحكم في جميع أنشطة الخلية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "النواة",
+        "alternates": [
+          "نواة الخلية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c2-plants-1": {
+      "steps": [
+        {
+          "text_md": "الجذر يمتص الماء والأملاح من التربة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c2-plants-2": {
+      "steps": [
+        {
+          "text_md": "النبات يأخذ غاز ثنائي أوكسيد الكربون من الهواء ويصنع به الغذاء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c2-plants-3": {
+      "steps": [
+        {
+          "text_md": "لأن الأوراق تحتوي على مادة الكلوروفيل الخضراء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "والكلوروفيل يمتص ضوء الشمس لصنع الغذاء.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لاحتوائها على مادة الكلوروفيل (اليخضور) الخضراء",
+        "alternates": [
+          "الكلوروفيل",
+          "اليخضور"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c3-body-1": {
+      "steps": [
+        {
+          "text_md": "القلب عضو عضلي يضخ الدم إلى كل أجزاء الجسم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c3-body-2": {
+      "steps": [
+        {
+          "text_md": "الحويصلات الهوائية في الرئتين يدخل منها الأوكسجين إلى الدم ويخرج منها ثنائي أوكسيد الكربون.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c3-body-3": {
+      "steps": [
+        {
+          "text_md": "الجهاز الهضمي يحول الطعام إلى مواد بسيطة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الجهاز الهضمي",
+        "alternates": [
+          "الهضمي"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c4-ecosystems-1": {
+      "steps": [
+        {
+          "text_md": "المنتجات (النباتات الخضراء) تصنع غذاءها بنفسها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c4-ecosystems-2": {
+      "steps": [
+        {
+          "text_md": "المستهلك الأول يأكل النبات، والجرادة تأكل العشب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c4-ecosystems-3": {
+      "steps": [
+        {
+          "text_md": "تحلل بقايا المخلوقات الميتة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "تعيد المواد إلى التربة فتستفيد منها النباتات.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تحلل بقايا المخلوقات الميتة وتعيد موادها إلى التربة",
+        "alternates": [
+          "تحليل الأحياء الميتة وإعادة المواد للتربة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c5-earth-1": {
+      "steps": [
+        {
+          "text_md": "التجوية هي تفتت الصخور إلى قطع صغيرة بفعل الماء والرياح والحرارة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c5-earth-2": {
+      "steps": [
+        {
+          "text_md": "الصخور النارية تتكون من تبرد الصهارة وتصلبها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c5-earth-3": {
+      "steps": [
+        {
+          "text_md": "التجوية: تفتت الصخور إلى قطع صغيرة في مكانها.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "التعرية: نقل المواد المتفتتة من مكان إلى آخر بالماء أو الرياح.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "التجوية تفتيت الصخور، والتعرية نقل المواد المتفتتة",
+        "alternates": [
+          "التجوية تكسير الصخور؛ التعرية نقل الحطام"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c6-weather-1": {
+      "steps": [
+        {
+          "text_md": "المحرار يقيس درجة الحرارة. البارومتر يقيس الضغط الجوي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c6-weather-2": {
+      "steps": [
+        {
+          "text_md": "تحول بخار الماء إلى قطرات صغيرة يسمى التكاثف.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c6-weather-3": {
+      "steps": [
+        {
+          "text_md": "الغلاف الجوي يحيط بالأرض.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الغلاف الجوي",
+        "alternates": [
+          "الغلاف الغازي",
+          "الجو"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c7-space-1": {
+      "steps": [
+        {
+          "text_md": "دوران الأرض حول محورها يجعل نصفها مواجهاً للشمس (نهار) والنصف الآخر مظلماً (ليل).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c7-space-2": {
+      "steps": [
+        {
+          "text_md": "عطارد هو أقرب كوكب إلى الشمس.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c7-space-3": {
+      "steps": [
+        {
+          "text_md": "القمر يدور حول الأرض.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "نرى من القمر الجزء المضاء بالشمس فقط، ويتغير هذا الجزء حسب موقع القمر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "بسبب دوران القمر حول الأرض وتغير الجزء المضاء منه الذي نراه",
+        "alternates": [
+          "لاختلاف الجزء المضاء المواجه للأرض"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c8-matter-1": {
+      "steps": [
+        {
+          "text_md": "صدأ الحديد يكوّن مادة جديدة فهو تغير كيميائي. الباقي تغيرات فيزيائية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c8-matter-2": {
+      "steps": [
+        {
+          "text_md": "العنصر هو مادة من نوع واحد من الذرات ولا تتجزأ إلى أبسط منها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "العنصر",
+        "alternates": [
+          "element"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c8-matter-3": {
+      "steps": [
+        {
+          "text_md": "الصلبة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "السائلة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الغازية.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الصلبة؛ السائلة؛ الغازية",
+        "alternates": [
+          "صلب؛ سائل؛ غاز"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c9-force-1": {
+      "steps": [
+        {
+          "text_md": "الاحتكاك قوة تقاوم انزلاق جسم على سطح آخر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c9-force-2": {
+      "steps": [
+        {
+          "text_md": "قوة الجاذبية الأرضية تسحب الأجسام نحو مركز الأرض.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الجاذبية الأرضية",
+        "alternates": [
+          "الجاذبية",
+          "قوة الجاذبية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c9-force-3": {
+      "steps": [
+        {
+          "text_md": "السرعة = المسافة ÷ الزمن.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "120 ÷ 2 = 60.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "السرعة 60 كم/ساعة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "60 كم/ساعة",
+        "alternates": [
+          "60 km/h",
+          "60"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c10-energy-1": {
+      "steps": [
+        {
+          "text_md": "النحاس فلز يوصل الكهرباء جيداً. الخشب والبلاستيك والمطاط عوازل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g6sci-c10-energy-2": {
+      "steps": [
+        {
+          "text_md": "الدائرة المغلقة يمر فيها التيار الكهربائي.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الدائرة المفتوحة فيها فجوة فلا يمر فيها التيار.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "المغلقة يمر فيها التيار، والمفتوحة لا يمر فيها",
+        "alternates": [
+          "المغلقة: يمر التيار؛ المفتوحة: ينقطع التيار"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g6sci-c10-energy-3": {
+      "steps": [
+        {
+          "text_md": "القطبان المتشابهان يتنافران، فيتباعد المغناطيسان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "يتنافران",
+        "alternates": [
+          "يتنافر المغناطيسان",
+          "يبتعدان"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

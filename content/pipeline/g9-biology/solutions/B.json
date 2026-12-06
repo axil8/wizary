@@ -1,0 +1,704 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@ad3aac9db3",
+  "paper_id": "practice-g9-biology",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9bio-c1-skel-1": {
+      "steps": [
+        {
+          "text_md": "هيكل الإنسان البالغ فيه 206 عظمة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c1-skel-2": {
+      "steps": [
+        {
+          "text_md": "الوتر يربط العضلة بالعظم، أما الرباط فيربط عظماً بعظم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c1-skel-3": {
+      "steps": [
+        {
+          "text_md": "العضلات الهيكلية (المخططة) إرادية، والملساء والقلبية لا إرادية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c1-skel-4": {
+      "steps": [
+        {
+          "text_md": "لأن العضلة تستطيع الانقباض (الشد) فقط ولا تستطيع الدفع.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "فعند انقباض عضلة تتحرك العظمة باتجاه، وتنبسط العضلة المقابلة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "وتعيد العضلة المقابلة العظمة إلى وضعها الأول عند انقباضها.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن العضلة تشد ولا تدفع، فتنقبض إحداهما وتنبسط المقابلة لتحريك العظم في اتجاهين متعاكسين"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c2-digest-1": {
+      "steps": [
+        {
+          "text_md": "يبدأ هضم النشا في الفم بفعل أنزيم الأميليز اللعابي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c2-digest-2": {
+      "steps": [
+        {
+          "text_md": "الحركة الدودية (التموجية) تدفع الطعام على طول القناة الهضمية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الحركة الدودية",
+        "alternates": [
+          "Peristalsis",
+          "الحركة الإنقباضية الموجية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c2-digest-3": {
+      "steps": [
+        {
+          "text_md": "الخملات (مع الثنيات) تزيد مساحة سطح الامتصاص في الأمعاء الدقيقة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c2-digest-4": {
+      "steps": [
+        {
+          "text_md": "الهضم الميكانيكي: تقطيع الطعام وطحنه إلى قطع صغيرة (بالأسنان والحركة العضلية) دون تغيير تركيبه الكيميائي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الهضم الكيميائي: تحويل جزيئات الطعام الكبيرة إلى مواد بسيطة بفعل الأنزيمات الهاضمة، فيتغير تركيبها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الميكانيكي تفتيت الطعام فيزيائياً دون تغيير تركيبه؛ الكيميائي تحويله إلى مواد بسيطة بالأنزيمات"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c3-circ-1": {
+      "steps": [
+        {
+          "text_md": "قلب الإنسان له أربع حجرات: أذينان وبطينان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c3-circ-2": {
+      "steps": [
+        {
+          "text_md": "خلايا الدم البيض تدافع عن الجسم ضد الجراثيم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c3-circ-3": {
+      "steps": [
+        {
+          "text_md": "الشعيرات الدموية رقيقة الجدار يتم عبرها تبادل المواد.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الشعيرات الدموية",
+        "alternates": [
+          "Capillaries"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c3-circ-4": {
+      "steps": [
+        {
+          "text_md": "البطين الأيسر يضخ الدم إلى جميع أجزاء الجسم عبر الأبهر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "فيحتاج إلى ضغط أكبر وعضلة أقوى، بينما يضخ الأيمن الدم إلى الرئتين القريبتين فقط.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنه يضخ الدم إلى كل الجسم فيحتاج قوة وضغطاً أكبر من الأيمن الذي يضخ إلى الرئتين"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c4-resp-1": {
+      "steps": [
+        {
+          "text_md": "تبادل الغازات يتم في الحويصلات الهوائية (الأسناخ) لرقة جدرانها وإحاطة الشعيرات بها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c4-resp-2": {
+      "steps": [
+        {
+          "text_md": "عند الشهيق ينقبض الحجاب الحاجز وينخفض فيتسع القفص الصدري.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c4-resp-3": {
+      "steps": [
+        {
+          "text_md": "لسان المزمار يغلق فتحة الحنجرة عند البلع فيمنع دخول الطعام إلى القصبة الهوائية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لسان المزمار",
+        "alternates": [
+          "Epiglottis",
+          "الغطاء الحنجري"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c4-resp-4": {
+      "steps": [
+        {
+          "text_md": "الأنف فيه شعر ومخاط يحجزان الغبار والجراثيم فينقّيان الهواء.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "ويدفّئ الهواء ويرطّبه قبل وصوله إلى الرئتين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن الأنف ينقّي الهواء ويدفّئه ويرطّبه بالشعر والمخاط"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c5-excr-1": {
+      "steps": [
+        {
+          "text_md": "النفرون هو الوحدة التركيبية والوظيفية في الكلية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c5-excr-2": {
+      "steps": [
+        {
+          "text_md": "الحالب ينقل البول من الكلية إلى المثانة، والإحليل ينقله من المثانة إلى الخارج.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c5-excr-3": {
+      "steps": [
+        {
+          "text_md": "المعدة عضو هضم وليست عضو إخراج، أما الجلد والرئتان والكليتان فتخرج الفضلات.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c5-excr-4": {
+      "steps": [
+        {
+          "text_md": "الترشيح في الكبيبة.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "إعادة الامتصاص في الأنيبيب (ومنها الإفراز الأنبوبي).",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الترشيح؛ إعادة الامتصاص",
+        "alternates": [
+          "الترشيح؛ الإفراز",
+          "Filtration; Reabsorption"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c6-nerv-1": {
+      "steps": [
+        {
+          "text_md": "الخلية العصبية (العصبون) هي الوحدة التركيبية والوظيفية للجهاز العصبي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c6-nerv-2": {
+      "steps": [
+        {
+          "text_md": "المخيخ ينسق حركات الجسم ويحفظ توازنه.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c6-nerv-3": {
+      "steps": [
+        {
+          "text_md": "الفعل المنعكس استجابة سريعة لا إرادية تمر عبر الحبل الشوكي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الفعل المنعكس",
+        "alternates": [
+          "المنعكس",
+          "Reflex action"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c6-nerv-4": {
+      "steps": [
+        {
+          "text_md": "في الظلام الشديد لا يوجد ضوء كافٍ لتنبيه المستقبلات الضوئية في الشبكية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "فلا تتكون صورة واضحة تنقلها الأعصاب إلى الدماغ.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "ملاحظة: قد يتوقع الكتاب ذكر المخاريط والعصي؛ الجواب أعلاه أقرب قراءة طبيعية.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لعدم وجود ضوء كافٍ لتنبيه المستقبلات الضوئية في الشبكية"
+      },
+      "confidence": "low"
+    },
+    "g9bio-c7-endo-1": {
+      "steps": [
+        {
+          "text_md": "الغدة النخامية تنظم عمل معظم الغدد الصم الأخرى فتسمى سيدة الغدد.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c7-endo-2": {
+      "steps": [
+        {
+          "text_md": "الأنسولين يخفض سكر الدم، والأدرينالين يرفعه.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c7-endo-3": {
+      "steps": [
+        {
+          "text_md": "الغدد الصم لا قنوات لها وتصب هرموناتها مباشرة في الدم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الغدد القنوية لها قنوات تنقل إفرازها إلى مكان عملها (مثل الغدد اللعابية والعرقية).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الصم تصب إفرازها مباشرة في الدم بلا قنوات؛ القنوية تنقل إفرازها بقنوات"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c7-endo-4": {
+      "steps": [
+        {
+          "text_md": "الغدة الكظرية تفرز الأدرينالين عند الخوف أو الخطر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الأدرينالين",
+        "alternates": [
+          "Adrenaline",
+          "الإبينفرين"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c8-repro-1": {
+      "steps": [
+        {
+          "text_md": "الإخصاب يحدث عادة في قناة البيض (قناة فالوب).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c8-repro-2": {
+      "steps": [
+        {
+          "text_md": "الخصيتان تنتجان النطف.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g9bio-c8-repro-3": {
+      "steps": [
+        {
+          "text_md": "اتحاد النطفة بالبيضة يكوّن البيضة المخصبة (الزايكوت).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الزايكوت",
+        "alternates": [
+          "البيضة المخصبة",
+          "اللاقحة",
+          "Zygote"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g9bio-c8-repro-4": {
+      "steps": [
+        {
+          "text_md": "يتغذى عبر المشيمة والحبل السري من دم أمه.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "وتنتقل إليه الغذاء والأكسجين وتخرج فضلاته عبرهما.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنه يحصل على غذائه وأكسجينه من دم الأم عبر المشيمة والحبل السري"
+      },
+      "confidence": "high"
+    }
+  }
+}

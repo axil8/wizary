@@ -1,0 +1,645 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g9-arabic",
+    "kind": "sample",
+    "subject": "arabic",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 arabic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 (third intermediate) Arabic language paper: grammar (قواعد) items by lesson group plus a short spelling (إملاء) set. Not a past paper, no year. No essays and no literature items. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The grammar list (المبني للمجهول ونائب الفاعل، المفعول المطلق، المفعول لأجله، المفعول فيه، المفعول معه، الحال، التمييز، الاستثناء) is our best reading of the current Iraqi third-intermediate book; a web search did not confirm it, so it should be checked against the 2025-2026 edition and its order."
+  },
+  "questions": [
+    {
+      "id": "g9ar-c1-majhul-1",
+      "bank_id": "g9ar-c1-majhul-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g9ar-c1-majhul",
+      "difficulty": 1,
+      "text_md": "ما إعراب «الدَّرْسُ» في جملة: «كُتِبَ الدَّرْسُ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "فاعل مرفوع وعلامة رفعه الضمة",
+          "نائب فاعل مرفوع وعلامة رفعه الضمة",
+          "مفعول به منصوب وعلامة نصبه الفتحة",
+          "مبتدأ مرفوع وعلامة رفعه الضمة"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c1-majhul-2",
+      "bank_id": "g9ar-c1-majhul-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g9ar-c1-majhul",
+      "difficulty": 2,
+      "text_md": "ابْنِ الفعل للمجهول في الجملة: «فَتَحَ الحارِسُ البابَ»، واكتب الجملة الجديدة.",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "فُتِحَ البابُ",
+        "alternates": [
+          "فتح الباب"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c1-majhul-3",
+      "bank_id": "g9ar-c1-majhul-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g9ar-c1-majhul",
+      "difficulty": 2,
+      "text_md": "الفعل «قالَ» إذا بُني للمجهول صار:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "قُوِلَ",
+          "قُلْتُ",
+          "قِيلَ",
+          "قائِلٌ"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c1-majhul-4",
+      "bank_id": "g9ar-c1-majhul-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g9ar-c1-majhul",
+      "difficulty": 1,
+      "text_md": "ابْنِ الفعل المضارع «يَكْتُبُ» للمجهول.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "يُكْتَبُ",
+        "alternates": [
+          "يكتب"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c2-mutlaq-1",
+      "bank_id": "g9ar-c2-mutlaq-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g9ar-c2-mutlaq",
+      "difficulty": 2,
+      "text_md": "ما نوع المفعول المطلق في الجملة: «فَرِحَ الطالبُ فَرَحًا كبيرًا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مؤكد للفعل",
+          "مبين للنوع",
+          "مبين للعدد",
+          "مفعول لأجله وليس مفعولًا مطلقًا"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c2-mutlaq-2",
+      "bank_id": "g9ar-c2-mutlaq-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g9ar-c2-mutlaq",
+      "difficulty": 2,
+      "text_md": "ما نوع المفعول المطلق في الجملة: «وَقَفَ الخطيبُ وَقْفَتَيْنِ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مفعول به",
+          "مؤكد للفعل",
+          "مبين للنوع",
+          "مبين للعدد"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9ar-c2-mutlaq-3",
+      "bank_id": "g9ar-c2-mutlaq-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g9ar-c2-mutlaq",
+      "difficulty": 1,
+      "text_md": "أعرب «سَيْرًا» في الجملة: «سارَ القطارُ سَيْرًا».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مفعول مطلق منصوب وعلامة نصبه الفتحة",
+        "alternates": [
+          "مفعول مطلق مؤكد للفعل منصوب وعلامة نصبه الفتحة",
+          "مفعول مطلق منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c2-mutlaq-4",
+      "bank_id": "g9ar-c2-mutlaq-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g9ar-c2-mutlaq",
+      "difficulty": 2,
+      "text_md": "هاتِ المصدر الذي يصلح مفعولًا مطلقًا للفعل «أَكْرَمَ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "إكرامًا",
+        "alternates": [
+          "إكراماً",
+          "إكرام",
+          "إِكْرامًا"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c3-ajlih-1",
+      "bank_id": "g9ar-c3-ajlih-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g9ar-c3-ajlih",
+      "difficulty": 1,
+      "text_md": "ما إعراب «احْتِرامًا» في الجملة: «وَقَفَ الطلابُ احْتِرامًا للمعلّمِ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "حال منصوبة",
+          "مفعول مطلق منصوب",
+          "مفعول لأجله منصوب",
+          "تمييز منصوب"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c3-ajlih-2",
+      "bank_id": "g9ar-c3-ajlih-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g9ar-c3-ajlih",
+      "difficulty": 3,
+      "text_md": "علّل: لا يُعرب «جُلوسًا» مفعولًا لأجله في الجملة: «جَلَسْتُ جُلوسًا».",
+      "marks": 3,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنه لا يبيّن سبب الفعل بل يؤكده، فهو مفعول مطلق",
+        "alternates": [
+          "لأنه مفعول مطلق مؤكد للفعل",
+          "لأنه لا يبين سبب وقوع الفعل"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c3-ajlih-3",
+      "bank_id": "g9ar-c3-ajlih-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g9ar-c3-ajlih",
+      "difficulty": 2,
+      "text_md": "في أيّ الجمل الآتية مفعول لأجله؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "سافرتُ طَلَبًا للعلمِ",
+          "سافرتُ صَباحًا",
+          "سافرتُ مُسْرِعًا",
+          "سافرتُ سَفَرًا طويلًا"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9ar-c4-zarf-1",
+      "bank_id": "g9ar-c4-zarf-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g9ar-c4-zarf",
+      "difficulty": 1,
+      "text_md": "ما إعراب «تَحْتَ» في الجملة: «جَلَسْتُ تَحْتَ الشجرةِ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ظرف زمان منصوب",
+          "ظرف مكان منصوب وعلامة نصبه الفتحة",
+          "حرف جر",
+          "مفعول به منصوب"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c4-zarf-2",
+      "bank_id": "g9ar-c4-zarf-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g9ar-c4-zarf",
+      "difficulty": 1,
+      "text_md": "استخرج ظرفَي الزمان من الجملة: «سافرَ أبي لَيْلًا ورجعَ ظُهْرًا».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ليلًا؛ ظهرًا",
+        "alternates": [
+          "ليلا؛ ظهرا",
+          "ليلاً؛ ظهراً"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c4-zarf-3",
+      "bank_id": "g9ar-c4-zarf-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g9ar-c4-zarf",
+      "difficulty": 3,
+      "text_md": "ما إعراب «حَيْثُ» في الجملة: «اجْلِسْ حَيْثُ تشاءُ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ظرف مكان مبني على الضم في محل نصب",
+          "ظرف زمان منصوب وعلامة نصبه الفتحة",
+          "اسم موصول مبني في محل رفع",
+          "حرف مبني لا محل له من الإعراب"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9ar-c4-zarf-4",
+      "bank_id": "g9ar-c4-zarf-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g9ar-c4-zarf",
+      "difficulty": 2,
+      "text_md": "أعرب «يَوْمَ» في الجملة: «صُمْتُ يَوْمَ الخميسِ».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "ظرف زمان منصوب وعلامة نصبه الفتحة وهو مضاف",
+        "alternates": [
+          "ظرف زمان منصوب وعلامة نصبه الفتحة",
+          "مفعول فيه ظرف زمان منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c5-maahu-1",
+      "bank_id": "g9ar-c5-maahu-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g9ar-c5-maahu",
+      "difficulty": 2,
+      "text_md": "ما إعراب «النَّهْرَ» في الجملة: «سِرْتُ والنَّهْرَ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "اسم معطوف منصوب",
+          "مفعول به منصوب",
+          "مفعول معه منصوب وعلامة نصبه الفتحة",
+          "مبتدأ مرفوع"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c5-maahu-2",
+      "bank_id": "g9ar-c5-maahu-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g9ar-c5-maahu",
+      "difficulty": 1,
+      "text_md": "ما اسم الواو التي تسبق المفعول معه؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "واو المعية",
+        "alternates": [
+          "الواو التي بمعنى مع",
+          "واو المعيّة"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c5-maahu-3",
+      "bank_id": "g9ar-c5-maahu-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g9ar-c5-maahu",
+      "difficulty": 3,
+      "text_md": "في أيّ الجمل الآتية مفعول معه؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "اشتريتُ قلمًا ودفترًا",
+          "جاءَ عليٌّ وأخوه",
+          "أنا وأخي طالبانِ",
+          "استيقظتُ وطُلوعَ الشمسِ"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9ar-c6-hal-1",
+      "bank_id": "g9ar-c6-hal-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g9ar-c6-hal",
+      "difficulty": 1,
+      "text_md": "ما إعراب «مُنْتَصِرًا» في الجملة: «عادَ الجنديُّ مُنْتَصِرًا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تمييز منصوب",
+          "حال منصوبة وعلامة نصبها الفتحة",
+          "مفعول به منصوب",
+          "نعت منصوب"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c6-hal-2",
+      "bank_id": "g9ar-c6-hal-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g9ar-c6-hal",
+      "difficulty": 1,
+      "text_md": "ما صاحب الحال في الجملة: «أقبلَ الطالبُ مُبْتَسِمًا»؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الطالبُ",
+        "alternates": [
+          "الطالب",
+          "الطالب وهو فاعل"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c6-hal-3",
+      "bank_id": "g9ar-c6-hal-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g9ar-c6-hal",
+      "difficulty": 3,
+      "text_md": "ما محل جملة «وهو يبكي» في قولنا: «جاءَ الطفلُ وهو يبكي»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "في محل نصب حال",
+          "في محل رفع خبر",
+          "لا محل لها من الإعراب",
+          "في محل جر صفة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9ar-c6-hal-4",
+      "bank_id": "g9ar-c6-hal-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g9ar-c6-hal",
+      "difficulty": 2,
+      "text_md": "أعرب «ضاحِكًا» في الجملة: «دخلَ الطفلُ ضاحِكًا».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "حال منصوبة وعلامة نصبها الفتحة",
+        "alternates": [
+          "حال منصوب وعلامة نصبه الفتحة",
+          "حال منصوبة"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c7-tamyiz-1",
+      "bank_id": "g9ar-c7-tamyiz-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g9ar-c7-tamyiz",
+      "difficulty": 2,
+      "text_md": "ما إعراب «زَيْتًا» في الجملة: «اشتريتُ رِطْلًا زَيْتًا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "حال منصوبة",
+          "مفعول به منصوب",
+          "بدل منصوب",
+          "تمييز منصوب وعلامة نصبه الفتحة"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9ar-c7-tamyiz-2",
+      "bank_id": "g9ar-c7-tamyiz-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g9ar-c7-tamyiz",
+      "difficulty": 3,
+      "text_md": "ما نوع التمييز في الجملة: «طابَ محمدٌ نَفْسًا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تمييز ذات (ملفوظ)",
+          "تمييز نسبة (ملحوظ)",
+          "تمييز عدد",
+          "ليس تمييزًا بل حال"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c7-tamyiz-3",
+      "bank_id": "g9ar-c7-tamyiz-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g9ar-c7-tamyiz",
+      "difficulty": 2,
+      "text_md": "أعرب «كِتابًا» في الجملة: «قرأتُ أَحَدَ عَشَرَ كِتابًا».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تمييز منصوب وعلامة نصبه الفتحة",
+        "alternates": [
+          "تمييز العدد منصوب وعلامة نصبه الفتحة",
+          "تمييز منصوب"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c8-istithna-1",
+      "bank_id": "g9ar-c8-istithna-1",
+      "number": "ف8 س1",
+      "chapter": 8,
+      "topic": "g9ar-c8-istithna",
+      "difficulty": 2,
+      "text_md": "ما إعراب «خالِدًا» في الجملة: «نجحَ الطلابُ إلّا خالِدًا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مستثنى بإلّا منصوب وعلامة نصبه الفتحة",
+          "بدل مرفوع",
+          "فاعل مرفوع",
+          "اسم مجرور بالإضافة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9ar-c8-istithna-2",
+      "bank_id": "g9ar-c8-istithna-2",
+      "number": "ف8 س2",
+      "chapter": 8,
+      "topic": "g9ar-c8-istithna",
+      "difficulty": 3,
+      "text_md": "ما إعراب «خالِدٌ» في الجملة: «ما حضرَ إلّا خالِدٌ»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مستثنى بإلّا منصوب",
+          "فاعل مرفوع وعلامة رفعه الضمة",
+          "بدل مرفوع",
+          "مبتدأ مرفوع"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9ar-c8-istithna-3",
+      "bank_id": "g9ar-c8-istithna-3",
+      "number": "ف8 س3",
+      "chapter": 8,
+      "topic": "g9ar-c8-istithna",
+      "difficulty": 1,
+      "text_md": "ما حكم الاسم الذي يأتي بعد «غَيْر» في الاستثناء؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مجرور بالإضافة",
+        "alternates": [
+          "مضاف إليه مجرور",
+          "يجر بالإضافة"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c8-istithna-4",
+      "bank_id": "g9ar-c8-istithna-4",
+      "number": "ف8 س4",
+      "chapter": 8,
+      "topic": "g9ar-c8-istithna",
+      "difficulty": 3,
+      "text_md": "في الجملة: «ما حضرَ الطلابُ إلّا خالد»، ما حكم الاسم بعد «إلّا»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "يجب نصبه على الاستثناء",
+          "يجب رفعه فاعلًا",
+          "يجوز نصبه على الاستثناء أو إتباعه بدلًا من «الطلاب»",
+          "يجب جره بالإضافة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c9-imla-1",
+      "bank_id": "g9ar-c9-imla-1",
+      "number": "ف9 س1",
+      "chapter": 9,
+      "topic": "g9ar-c9-imla",
+      "difficulty": 1,
+      "text_md": "أيّ الكلمات الآتية تبدأ بهمزة قطع؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "اِسْتِماع",
+          "اِنْطِلاق",
+          "أَكْرَمَ",
+          "اِجْتِماع"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c9-imla-2",
+      "bank_id": "g9ar-c9-imla-2",
+      "number": "ف9 س2",
+      "chapter": 9,
+      "topic": "g9ar-c9-imla",
+      "difficulty": 2,
+      "text_md": "علّل كتابة الألف في آخر الفعل «مَشَى» على صورة الياء.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها ثالثة وأصلها ياء",
+        "alternates": [
+          "لأنها ثالثة أصلها الياء (يمشي)",
+          "لأن أصلها ياء"
+        ]
+      }
+    },
+    {
+      "id": "g9ar-c9-imla-3",
+      "bank_id": "g9ar-c9-imla-3",
+      "number": "ف9 س3",
+      "chapter": 9,
+      "topic": "g9ar-c9-imla",
+      "difficulty": 2,
+      "text_md": "أيّ الأفعال الآتية تُكتب ألفه الأخيرة ألفًا قائمة (ممدودة)؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "رَمَى",
+          "سَعَى",
+          "دَعَا",
+          "بَنَى"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9ar-c9-imla-4",
+      "bank_id": "g9ar-c9-imla-4",
+      "number": "ف9 س4",
+      "chapter": 9,
+      "topic": "g9ar-c9-imla",
+      "difficulty": 2,
+      "text_md": "علّل كتابة الهمزة على الواو في كلمة «مُؤْمِن».",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها ساكنة وما قبلها مضموم",
+        "alternates": [
+          "لأنها ساكنة بعد ضم",
+          "لأن ما قبلها مضموم وهي ساكنة"
+        ]
+      }
+    }
+  ]
+}

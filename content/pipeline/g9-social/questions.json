@@ -1,0 +1,623 @@
+{
+ "schema": "wizary.pipeline.questions/1",
+ "paper": {
+  "id": "practice-g9-social",
+  "kind": "sample",
+  "subject": "social",
+  "stage": 9,
+  "branch": "general",
+  "title": "Our own grade-9 social studies practice items, by chapter",
+  "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 social studies (الاجتماعيات للصف الثالث المتوسط) paper, four per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The book (Ministry of Education, 2025 edition) has three parts: geography of Iraq, history and national and social education. Geography chapters 1-2 were confirmed from the book's opening pages; the economic-geography chapter and the history and national-education chapter lists are our best reading and should be checked against the current edition."
+ },
+ "questions": [
+  {
+   "id": "g9soc-c1-phys-1",
+   "bank_id": "g9soc-c1-phys-1",
+   "number": "ف1 س1",
+   "chapter": 1,
+   "topic": "g9soc-c1-phys",
+   "difficulty": 1,
+   "text_md": "يطلّ العراق على مسطّح مائي واحد هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "البحر الأحمر",
+     "البحر المتوسط",
+     "الخليج العربي",
+     "بحر قزوين"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9soc-c1-phys-2",
+   "bank_id": "g9soc-c1-phys-2",
+   "number": "ف1 س2",
+   "chapter": 1,
+   "topic": "g9soc-c1-phys",
+   "difficulty": 1,
+   "text_md": "الدولة التي تحدّ العراق من جهة الشمال هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "تركيا",
+     "إيران",
+     "سوريا",
+     "الأردن"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c1-phys-3",
+   "bank_id": "g9soc-c1-phys-3",
+   "number": "ف1 س3",
+   "chapter": 1,
+   "topic": "g9soc-c1-phys",
+   "difficulty": 2,
+   "text_md": "يلتقي نهرا دجلة والفرات عند مدينة القرنة فيتكوّن نهر واحد يصبّ في الخليج العربي، ما اسمه؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "شط العرب",
+    "alternates": [
+     "شط العرب"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c1-phys-4",
+   "bank_id": "g9soc-c1-phys-4",
+   "number": "ف1 س4",
+   "chapter": 1,
+   "topic": "g9soc-c1-phys",
+   "difficulty": 3,
+   "text_md": "ما المشروع الذي أُقيم على نهر دجلة لتحويل مياه فيضانه إلى منخفض كبير غرب سامراء؟",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "مشروع الثرثار",
+    "alternates": [
+     "منخفض الثرثار",
+     "سدة سامراء ومنخفض الثرثار"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c2-pop-1",
+   "bank_id": "g9soc-c2-pop-1",
+   "number": "ف2 س1",
+   "chapter": 2,
+   "topic": "g9soc-c2-pop",
+   "difficulty": 1,
+   "text_md": "الفرق بين عدد المواليد وعدد الوفيات في مدة معيّنة يُسمّى:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الكثافة السكانية",
+     "الزيادة الطبيعية",
+     "الهجرة الداخلية",
+     "التركيب العمري"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c2-pop-2",
+   "bank_id": "g9soc-c2-pop-2",
+   "number": "ف2 س2",
+   "chapter": 2,
+   "topic": "g9soc-c2-pop",
+   "difficulty": 2,
+   "text_md": "أقلّ أقسام سطح العراق كثافةً بالسكان هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "السهل الرسوبي",
+     "المنطقة شبه الجبلية",
+     "المنطقة الجبلية",
+     "الهضبة الصحراوية الغربية"
+    ],
+    "correct": 3
+   }
+  },
+  {
+   "id": "g9soc-c2-pop-3",
+   "bank_id": "g9soc-c2-pop-3",
+   "number": "ف2 س3",
+   "chapter": 2,
+   "topic": "g9soc-c2-pop",
+   "difficulty": 2,
+   "text_md": "عرّف الكثافة السكانية.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "عدد السكان في كل كيلومتر مربع من المساحة",
+    "alternates": [
+     "ناتج قسمة عدد السكان على المساحة",
+     "عدد السكان مقسوما على المساحة بالكيلومتر المربع"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c2-pop-4",
+   "bank_id": "g9soc-c2-pop-4",
+   "number": "ف2 س4",
+   "chapter": 2,
+   "topic": "g9soc-c2-pop",
+   "difficulty": 2,
+   "text_md": "علّل: تركّز السكان في السهل الرسوبي.",
+   "marks": 4,
+   "answer_kind": "text",
+   "expected": {
+    "value": "لوفرة المياه وخصوبة التربة واستواء الأرض",
+    "alternates": [
+     "لتوفر مياه دجلة والفرات وخصوبة التربة",
+     "لخصوبة التربة ووفرة المياه"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c3-econ-1",
+   "bank_id": "g9soc-c3-econ-1",
+   "number": "ف3 س1",
+   "chapter": 3,
+   "topic": "g9soc-c3-econ",
+   "difficulty": 2,
+   "text_md": "اكتُشف النفط بكميات تجارية في العراق أول مرة سنة 1927 في حقل:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الرميلة",
+     "بابا كركر",
+     "مجنون",
+     "عين زالة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c3-econ-2",
+   "bank_id": "g9soc-c3-econ-2",
+   "number": "ف3 س2",
+   "chapter": 3,
+   "topic": "g9soc-c3-econ",
+   "difficulty": 2,
+   "text_md": "يُستخرج الكبريت في العراق من منطقة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "عكاشات",
+     "المشراق",
+     "الفاو",
+     "الثرثار"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c3-econ-3",
+   "bank_id": "g9soc-c3-econ-3",
+   "number": "ف3 س3",
+   "chapter": 3,
+   "topic": "g9soc-c3-econ",
+   "difficulty": 1,
+   "text_md": "من المحاصيل الشتوية الرئيسة في العراق:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "القمح والشعير",
+     "الرز والذرة",
+     "القطن والسمسم",
+     "الطماطم والرقي"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c3-econ-4",
+   "bank_id": "g9soc-c3-econ-4",
+   "number": "ف3 س4",
+   "chapter": 3,
+   "topic": "g9soc-c3-econ",
+   "difficulty": 1,
+   "text_md": "أين يقع ميناء أم قصر؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "في محافظة البصرة على الخليج العربي",
+    "alternates": [
+     "البصرة",
+     "محافظة البصرة"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c4-ottoman-1",
+   "bank_id": "g9soc-c4-ottoman-1",
+   "number": "ف4 س1",
+   "chapter": 4,
+   "topic": "g9soc-c4-ottoman",
+   "difficulty": 1,
+   "text_md": "قُسّم العراق في أواخر العهد العثماني إلى ثلاث ولايات هي:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "بغداد والبصرة والموصل",
+     "بغداد والحلة والموصل",
+     "البصرة وكركوك والموصل",
+     "بغداد والبصرة والنجف"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c4-ottoman-2",
+   "bank_id": "g9soc-c4-ottoman-2",
+   "number": "ف4 س2",
+   "chapter": 4,
+   "topic": "g9soc-c4-ottoman",
+   "difficulty": 2,
+   "text_md": "الوالي العثماني الذي أنهى حكم المماليك في العراق سنة 1831 هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "مدحت باشا",
+     "داود باشا",
+     "علي رضا باشا",
+     "سليمان باشا الكبير"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9soc-c4-ottoman-3",
+   "bank_id": "g9soc-c4-ottoman-3",
+   "number": "ف4 س3",
+   "chapter": 4,
+   "topic": "g9soc-c4-ottoman",
+   "difficulty": 1,
+   "text_md": "ما اسم أول صحيفة صدرت في بغداد في عهد الوالي مدحت باشا؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الزوراء",
+    "alternates": [
+     "جريدة الزوراء",
+     "صحيفة الزوراء"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c4-ottoman-4",
+   "bank_id": "g9soc-c4-ottoman-4",
+   "number": "ف4 س4",
+   "chapter": 4,
+   "topic": "g9soc-c4-ottoman",
+   "difficulty": 2,
+   "text_md": "من آخر ولاة المماليك في العراق؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "داود باشا",
+    "alternates": []
+   }
+  },
+  {
+   "id": "g9soc-c5-british-1",
+   "bank_id": "g9soc-c5-british-1",
+   "number": "ف5 س1",
+   "chapter": 5,
+   "topic": "g9soc-c5-british",
+   "difficulty": 1,
+   "text_md": "نزلت القوات البريطانية في العراق أول مرة في تشرين الثاني 1914 في منطقة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "الفاو",
+     "الكوت",
+     "القرنة",
+     "العمارة"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c5-british-2",
+   "bank_id": "g9soc-c5-british-2",
+   "number": "ف5 س2",
+   "chapter": 5,
+   "topic": "g9soc-c5-british",
+   "difficulty": 2,
+   "text_md": "احتلّت القوات البريطانية مدينة بغداد سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1914",
+     "1915",
+     "1917",
+     "1920"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9soc-c5-british-3",
+   "bank_id": "g9soc-c5-british-3",
+   "number": "ف5 س3",
+   "chapter": 5,
+   "topic": "g9soc-c5-british",
+   "difficulty": 2,
+   "text_md": "اندلعت ثورة العشرين في 30 حزيران 1920 من مدينة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "النجف",
+     "الرميثة",
+     "الفلوجة",
+     "كربلاء"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c5-british-4",
+   "bank_id": "g9soc-c5-british-4",
+   "number": "ف5 س4",
+   "chapter": 5,
+   "topic": "g9soc-c5-british",
+   "difficulty": 3,
+   "text_md": "ما الحادثة المباشرة التي أشعلت ثورة العشرين في الرميثة؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "اعتقال الشيخ شعلان أبو الجون",
+    "alternates": [
+     "اعتقال شعلان أبو الجون",
+     "قيام الإنكليز باعتقال شعلان أبو الجون"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c6-kingdom-1",
+   "bank_id": "g9soc-c6-kingdom-1",
+   "number": "ف6 س1",
+   "chapter": 6,
+   "topic": "g9soc-c6-kingdom",
+   "difficulty": 1,
+   "text_md": "تُوّج فيصل الأول ملكاً على العراق سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1918",
+     "1921",
+     "1925",
+     "1932"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c6-kingdom-2",
+   "bank_id": "g9soc-c6-kingdom-2",
+   "number": "ف6 س2",
+   "chapter": 6,
+   "topic": "g9soc-c6-kingdom",
+   "difficulty": 2,
+   "text_md": "دخل العراق عضواً في عصبة الأمم سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1920",
+     "1930",
+     "1932",
+     "1945"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9soc-c6-kingdom-3",
+   "bank_id": "g9soc-c6-kingdom-3",
+   "number": "ف6 س3",
+   "chapter": 6,
+   "topic": "g9soc-c6-kingdom",
+   "difficulty": 2,
+   "text_md": "ما اسم أول دستور للعراق صدر في العهد الملكي سنة 1925؟",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "القانون الأساسي",
+    "alternates": [
+     "القانون الأساسي العراقي"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c6-kingdom-4",
+   "bank_id": "g9soc-c6-kingdom-4",
+   "number": "ف6 س4",
+   "chapter": 6,
+   "topic": "g9soc-c6-kingdom",
+   "difficulty": 1,
+   "text_md": "في أي يوم وسنة انتهى العهد الملكي في العراق؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "14 تموز 1958",
+    "alternates": [
+     "14 تموز سنة 1958",
+     "الرابع عشر من تموز 1958"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c7-state-1",
+   "bank_id": "g9soc-c7-state-1",
+   "number": "ف7 س1",
+   "chapter": 7,
+   "topic": "g9soc-c7-state",
+   "difficulty": 1,
+   "text_md": "القانون الأعلى في الدولة الذي يحدد شكل الحكم وينظم السلطات ويبيّن الحقوق والواجبات هو:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "النظام الداخلي",
+     "القرار الوزاري",
+     "الدستور",
+     "العرف"
+    ],
+    "correct": 2
+   }
+  },
+  {
+   "id": "g9soc-c7-state-2",
+   "bank_id": "g9soc-c7-state-2",
+   "number": "ف7 س2",
+   "chapter": 7,
+   "topic": "g9soc-c7-state",
+   "difficulty": 1,
+   "text_md": "السلطة التي تتولّى سنّ القوانين في الدولة هي السلطة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "التشريعية",
+     "التنفيذية",
+     "القضائية",
+     "الإدارية"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c7-state-3",
+   "bank_id": "g9soc-c7-state-3",
+   "number": "ف7 س3",
+   "chapter": 7,
+   "topic": "g9soc-c7-state",
+   "difficulty": 2,
+   "text_md": "اذكر أركان الدولة.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الشعب؛ الإقليم؛ السلطة السياسية (الحكومة)",
+    "alternates": [
+     "الشعب والإقليم والسلطة",
+     "الشعب؛ الأرض؛ الحكومة",
+     "الشعب والإقليم والسيادة والسلطة"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c7-state-4",
+   "bank_id": "g9soc-c7-state-4",
+   "number": "ف7 س4",
+   "chapter": 7,
+   "topic": "g9soc-c7-state",
+   "difficulty": 1,
+   "text_md": "اذكر السلطات الثلاث في الدولة.",
+   "marks": 3,
+   "answer_kind": "text",
+   "expected": {
+    "value": "التشريعية؛ التنفيذية؛ القضائية",
+    "alternates": [
+     "السلطة التشريعية والتنفيذية والقضائية"
+    ]
+   }
+  },
+  {
+   "id": "g9soc-c8-rights-1",
+   "bank_id": "g9soc-c8-rights-1",
+   "number": "ف8 س1",
+   "chapter": 8,
+   "topic": "g9soc-c8-rights",
+   "difficulty": 2,
+   "text_md": "صدر الإعلان العالمي لحقوق الإنسان عن الجمعية العامة للأمم المتحدة سنة:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "1945",
+     "1948",
+     "1950",
+     "1966"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c8-rights-2",
+   "bank_id": "g9soc-c8-rights-2",
+   "number": "ف8 س2",
+   "chapter": 8,
+   "topic": "g9soc-c8-rights",
+   "difficulty": 1,
+   "text_md": "يُعدّ دفع الضرائب والمحافظة على المال العام من:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "حقوق المواطن",
+     "واجبات المواطن",
+     "السلطات القضائية",
+     "أركان الدولة"
+    ],
+    "correct": 1
+   }
+  },
+  {
+   "id": "g9soc-c8-rights-3",
+   "bank_id": "g9soc-c8-rights-3",
+   "number": "ف8 س3",
+   "chapter": 8,
+   "topic": "g9soc-c8-rights",
+   "difficulty": 2,
+   "text_md": "من الحقوق التي يتمتع بها الإنسان منذ ولادته:",
+   "marks": 2,
+   "answer_kind": "choice",
+   "choice": {
+    "options": [
+     "حق الحياة",
+     "حق الترشيح للبرلمان",
+     "حق قيادة السيارة",
+     "حق التصويت"
+    ],
+    "correct": 0
+   }
+  },
+  {
+   "id": "g9soc-c8-rights-4",
+   "bank_id": "g9soc-c8-rights-4",
+   "number": "ف8 س4",
+   "chapter": 8,
+   "topic": "g9soc-c8-rights",
+   "difficulty": 1,
+   "text_md": "ما المنظمة الدولية التي تأسست سنة 1945 لحفظ السلم والأمن الدوليين؟",
+   "marks": 2,
+   "answer_kind": "text",
+   "expected": {
+    "value": "الأمم المتحدة",
+    "alternates": [
+     "هيئة الأمم المتحدة",
+     "منظمة الأمم المتحدة"
+    ]
+   }
+  }
+ ]
+}

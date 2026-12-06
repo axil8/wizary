@@ -1,0 +1,511 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g9-chemistry",
+    "kind": "sample",
+    "subject": "chemistry",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 chemistry practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-9 (3rd intermediate) chemistry paper, computation and equation questions only, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for balancing, stoichiometry, units and arithmetic; Zaid reviews before anything is shown. Chapter list is our best reading of the current Iraqi 3rd-intermediate chemistry book (not confirmed against the 2025-2026 edition) and should be checked against it."
+  },
+  "questions": [
+    {
+      "id": "g9chem-c1-mole-1",
+      "bank_id": "g9chem-c1-mole-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g9chem-c1-mole",
+      "difficulty": 1,
+      "text_md": "احسب الكتلة المولية لحامض الكبريتيك $H_2SO_4$ بوحدة $g/mol$. استعمل الكتل الذرية: $H = 1$ و $S = 32$ و $O = 16$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "molar_mass",
+        "formula": "H2SO4"
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-2",
+      "bank_id": "g9chem-c1-mole-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g9chem-c1-mole",
+      "difficulty": 1,
+      "text_md": "احسب عدد مولات غاز ثنائي أوكسيد الكاربون $CO_2$ الموجودة في $88\\,g$ منه. استعمل الكتل الذرية: $C = 12$ و $O = 16$.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "88*g/(44*g/mol)",
+        "unit": "mol"
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-3",
+      "bank_id": "g9chem-c1-mole-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g9chem-c1-mole",
+      "difficulty": 2,
+      "text_md": "احسب كتلة $0.5\\,mol$ من هيدروكسيد الصوديوم $NaOH$ بوحدة الغرام. استعمل الكتل الذرية: $Na = 23$ و $O = 16$ و $H = 1$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.5*mol*40*g/mol",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-4",
+      "bank_id": "g9chem-c1-mole-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g9chem-c1-mole",
+      "difficulty": 2,
+      "text_md": "وازن المعادلة الكيميائية الآتية: $Fe + O_2 \\rightarrow Fe_2O_3$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Fe + O2 -> Fe2O3"
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-5",
+      "bank_id": "g9chem-c1-mole-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g9chem-c1-mole",
+      "difficulty": 3,
+      "text_md": "يتفاعل الهيدروجين مع الأوكسجين حسب المعادلة: $2H_2 + O_2 \\rightarrow 2H_2O$. احسب كتلة الماء الناتجة من تفاعل $4\\,g$ من الهيدروجين تفاعلاً تاماً مع كمية كافية من الأوكسجين. استعمل الكتل الذرية: $H = 1$ و $O = 16$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "H2": "4*g"
+        },
+        "find": "H2O",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-1",
+      "bank_id": "g9chem-c2-solutions-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g9chem-c2-solutions",
+      "difficulty": 2,
+      "text_md": "أُذيب $4\\,g$ من هيدروكسيد الصوديوم $NaOH$ في الماء وأُكمل حجم المحلول إلى $250\\,mL$. احسب مولارية المحلول. استعمل الكتل الذرية: $Na = 23$ و $O = 16$ و $H = 1$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(4*g/(40*g/mol))/(250*mL)",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-2",
+      "bank_id": "g9chem-c2-solutions-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g9chem-c2-solutions",
+      "difficulty": 1,
+      "text_md": "أُذيب $10\\,g$ من ملح الطعام في $90\\,g$ من الماء. احسب النسبة المئوية الكتلية للملح في المحلول.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "10*g/(10*g+90*g)*100"
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-3",
+      "bank_id": "g9chem-c2-solutions-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g9chem-c2-solutions",
+      "difficulty": 2,
+      "text_md": "احسب كتلة كلوريد الصوديوم $NaCl$ بالغرام اللازمة لتحضير $500\\,mL$ من محلول تركيزه $0.2\\,M$. استعمل الكتل الذرية: $Na = 23$ و $Cl = 35.5$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.2*M*500*mL*58.5*g/mol",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-4",
+      "bank_id": "g9chem-c2-solutions-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g9chem-c2-solutions",
+      "difficulty": 3,
+      "text_md": "خُفّف $100\\,mL$ من محلول حامض تركيزه $2\\,M$ بإضافة الماء حتى أصبح تركيزه $0.5\\,M$. احسب حجم المحلول بعد التخفيف بوحدة $mL$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*M*100*mL/(0.5*M)",
+        "unit": "mL"
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-5",
+      "bank_id": "g9chem-c2-solutions-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g9chem-c2-solutions",
+      "difficulty": 1,
+      "text_md": "أُذيب $20\\,g$ من السكر في الماء وأُكمل حجم المحلول إلى $0.5\\,L$. احسب تركيز المحلول بوحدة $g/L$.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "20*g/(0.5*L)",
+        "unit": "g/L"
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-1",
+      "bank_id": "g9chem-c3-acids-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g9chem-c3-acids",
+      "difficulty": 2,
+      "text_md": "وازن معادلة تعادل حامض الكبريتيك مع هيدروكسيد الصوديوم: $NaOH + H_2SO_4 \\rightarrow Na_2SO_4 + H_2O$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "NaOH + H2SO4 -> Na2SO4 + H2O"
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-2",
+      "bank_id": "g9chem-c3-acids-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g9chem-c3-acids",
+      "difficulty": 2,
+      "text_md": "يتعادل حامض الهيدروكلوريك مع هيدروكسيد الصوديوم حسب المعادلة: $HCl + NaOH \\rightarrow NaCl + H_2O$. احسب كتلة الملح الناتجة من تعادل $8\\,g$ من هيدروكسيد الصوديوم تعادلاً تاماً. استعمل الكتل الذرية: $Na = 23$ و $O = 16$ و $H = 1$ و $Cl = 35.5$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "given": {
+          "NaOH": "8*g"
+        },
+        "find": "NaCl",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-3",
+      "bank_id": "g9chem-c3-acids-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g9chem-c3-acids",
+      "difficulty": 3,
+      "text_md": "احسب عدد مولات هيدروكسيد الصوديوم اللازمة لتعادل $25\\,mL$ من محلول حامض الكبريتيك تركيزه $0.1\\,M$ تعادلاً تاماً حسب المعادلة: $H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O$",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+        "given": {
+          "H2SO4": "0.1*M*0.025*L"
+        },
+        "find": "NaOH",
+        "unit": "mol"
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-4",
+      "bank_id": "g9chem-c3-acids-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g9chem-c3-acids",
+      "difficulty": 2,
+      "text_md": "احسب حجم محلول هيدروكسيد الصوديوم تركيزه $0.2\\,M$ بوحدة $mL$ اللازم لتعادل $20\\,mL$ من محلول حامض الهيدروكلوريك تركيزه $0.1\\,M$، علماً أن الحامض والقاعدة يتفاعلان بنسبة مولية $1:1$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.1*M*20*mL/(0.2*M)",
+        "unit": "mL"
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-5",
+      "bank_id": "g9chem-c3-acids-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g9chem-c3-acids",
+      "difficulty": 1,
+      "text_md": "وازن معادلة تفاعل كاربونات الكالسيوم مع حامض الهيدروكلوريك: $CaCO_3 + HCl \\rightarrow CaCl_2 + H_2O + CO_2$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "CaCO3 + HCl -> CaCl2 + H2O + CO2"
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-1",
+      "bank_id": "g9chem-c4-alkali-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g9chem-c4-alkali",
+      "difficulty": 1,
+      "text_md": "وازن معادلة تفاعل الصوديوم مع الماء: $Na + H_2O \\rightarrow NaOH + H_2$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Na + H2O -> NaOH + H2"
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-2",
+      "bank_id": "g9chem-c4-alkali-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g9chem-c4-alkali",
+      "difficulty": 3,
+      "text_md": "يتفاعل الصوديوم مع الماء حسب المعادلة: $2Na + 2H_2O \\rightarrow 2NaOH + H_2$. احسب حجم غاز الهيدروجين المتحرر بوحدة اللتر في الظروف القياسية (STP) عند تفاعل $4.6\\,g$ من الصوديوم تفاعلاً تاماً، علماً أن الحجم المولي للغاز $22.4\\,L/mol$. استعمل الكتل الذرية: $Na = 23$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "2Na + 2H2O -> 2NaOH + H2",
+        "given": {
+          "Na": "4.6*g"
+        },
+        "find": "H2",
+        "unit": "L"
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-3",
+      "bank_id": "g9chem-c4-alkali-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g9chem-c4-alkali",
+      "difficulty": 1,
+      "text_md": "احسب الكتلة المولية لبيكاربونات الصوديوم $NaHCO_3$ بوحدة $g/mol$. استعمل الكتل الذرية: $Na = 23$ و $H = 1$ و $C = 12$ و $O = 16$.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "molar_mass",
+        "formula": "NaHCO3"
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-4",
+      "bank_id": "g9chem-c4-alkali-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g9chem-c4-alkali",
+      "difficulty": 3,
+      "text_md": "تتفكك بيكاربونات الصوديوم بالتسخين حسب المعادلة: $2NaHCO_3 \\rightarrow Na_2CO_3 + H_2O + CO_2$. احسب كتلة غاز $CO_2$ الناتجة من تسخين $16.8\\,g$ من بيكاربونات الصوديوم تسخيناً تاماً. استعمل الكتل الذرية: $Na = 23$ و $H = 1$ و $C = 12$ و $O = 16$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+        "given": {
+          "NaHCO3": "16.8*g"
+        },
+        "find": "CO2",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-5",
+      "bank_id": "g9chem-c4-alkali-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g9chem-c4-alkali",
+      "difficulty": 2,
+      "text_md": "احسب النسبة المئوية الكتلية للصوديوم في كلوريد الصوديوم $NaCl$ (قرّب الناتج إلى ثلاثة أرقام معنوية). استعمل الكتل الذرية: $Na = 23$ و $Cl = 35.5$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "23/58.5*100"
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-1",
+      "bank_id": "g9chem-c5-alkaline-earth-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g9chem-c5-alkaline-earth",
+      "difficulty": 1,
+      "text_md": "وازن معادلة احتراق المغنيسيوم في الهواء: $Mg + O_2 \\rightarrow MgO$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Mg + O2 -> MgO"
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-2",
+      "bank_id": "g9chem-c5-alkaline-earth-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g9chem-c5-alkaline-earth",
+      "difficulty": 2,
+      "text_md": "تتفكك كاربونات الكالسيوم بالحرارة حسب المعادلة: $CaCO_3 \\rightarrow CaO + CO_2$. احسب كتلة أوكسيد الكالسيوم الناتجة من تفكك $50\\,g$ من كاربونات الكالسيوم تفككاً تاماً. استعمل الكتل الذرية: $Ca = 40$ و $C = 12$ و $O = 16$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "CaCO3 -> CaO + CO2",
+        "given": {
+          "CaCO3": "50*g"
+        },
+        "find": "CaO",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-3",
+      "bank_id": "g9chem-c5-alkaline-earth-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g9chem-c5-alkaline-earth",
+      "difficulty": 3,
+      "text_md": "يتفاعل المغنيسيوم مع حامض الهيدروكلوريك حسب المعادلة: $Mg + 2HCl \\rightarrow MgCl_2 + H_2$. احسب حجم غاز الهيدروجين بوحدة اللتر في الظروف القياسية (STP) الناتج من تفاعل $6\\,g$ من المغنيسيوم مع كمية كافية من الحامض، علماً أن الحجم المولي للغاز $22.4\\,L/mol$. استعمل الكتل الذرية: $Mg = 24$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "Mg + 2HCl -> MgCl2 + H2",
+        "given": {
+          "Mg": "6*g"
+        },
+        "find": "H2",
+        "unit": "L"
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-4",
+      "bank_id": "g9chem-c5-alkaline-earth-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g9chem-c5-alkaline-earth",
+      "difficulty": 1,
+      "text_md": "احسب الكتلة المولية لهيدروكسيد الكالسيوم $Ca(OH)_2$ بوحدة $g/mol$. استعمل الكتل الذرية: $Ca = 40$ و $O = 16$ و $H = 1$.",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "molar_mass",
+        "formula": "Ca(OH)2"
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-5",
+      "bank_id": "g9chem-c5-alkaline-earth-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g9chem-c5-alkaline-earth",
+      "difficulty": 2,
+      "text_md": "وازن معادلة تفاعل الكالسيوم مع الماء: $Ca + H_2O \\rightarrow Ca(OH)_2 + H_2$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Ca + H2O -> Ca(OH)2 + H2"
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-1",
+      "bank_id": "g9chem-c6-aluminium-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g9chem-c6-aluminium",
+      "difficulty": 1,
+      "text_md": "وازن معادلة احتراق الألمنيوم: $Al + O_2 \\rightarrow Al_2O_3$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Al + O2 -> Al2O3"
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-2",
+      "bank_id": "g9chem-c6-aluminium-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g9chem-c6-aluminium",
+      "difficulty": 3,
+      "text_md": "يتفاعل الألمنيوم مع حامض الهيدروكلوريك حسب المعادلة: $2Al + 6HCl \\rightarrow 2AlCl_3 + 3H_2$. احسب حجم غاز الهيدروجين بوحدة اللتر في الظروف القياسية (STP) الناتج من تفاعل $5.4\\,g$ من الألمنيوم تفاعلاً تاماً، علماً أن الحجم المولي للغاز $22.4\\,L/mol$. استعمل الكتل الذرية: $Al = 27$.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+        "given": {
+          "Al": "5.4*g"
+        },
+        "find": "H2",
+        "unit": "L"
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-3",
+      "bank_id": "g9chem-c6-aluminium-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g9chem-c6-aluminium",
+      "difficulty": 2,
+      "text_md": "احسب الكتلة المولية لكبريتات الألمنيوم $Al_2(SO_4)_3$ بوحدة $g/mol$. استعمل الكتل الذرية: $Al = 27$ و $S = 32$ و $O = 16$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "molar_mass",
+        "formula": "Al2(SO4)3"
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-4",
+      "bank_id": "g9chem-c6-aluminium-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g9chem-c6-aluminium",
+      "difficulty": 2,
+      "text_md": "احسب النسبة المئوية الكتلية للألمنيوم في أوكسيد الألمنيوم $Al_2O_3$ (قرّب الناتج إلى ثلاثة أرقام معنوية). استعمل الكتل الذرية: $Al = 27$ و $O = 16$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*27/(2*27+3*16)*100"
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-5",
+      "bank_id": "g9chem-c6-aluminium-5",
+      "number": "ف6 س5",
+      "chapter": 6,
+      "topic": "g9chem-c6-aluminium",
+      "difficulty": 3,
+      "text_md": "وازن معادلة تفاعل الألمنيوم مع محلول هيدروكسيد الصوديوم: $Al + NaOH + H_2O \\rightarrow NaAlO_2 + H_2$",
+      "marks": 4,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Al + NaOH + H2O -> NaAlO2 + H2"
+      }
+    }
+  ]
+}

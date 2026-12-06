@@ -1,0 +1,1740 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g6-arabic",
+    "kind": "sample",
+    "subject": "arabic",
+    "stage": 6,
+    "branch": "general",
+    "title": "Our own grade-6 arabic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-6 primary Arabic language (grammar and spelling) paper, one set per grammar topic plus a spelling (إملاء) set. Not a past paper, no year. No computer proof exists for this subject, so two blind solvers are compared with the writer's key and Zaid reviews every item. The topic list (الفعل، الفاعل، المفعول به، المبتدأ والخبر، كان وأخواتها، إنّ وأخواتها، الأسماء والأفعال الخمسة، المثنى والجموع، النعت، الإملاء) is our best reading of the grade-6 primary Arabic book in use in 2025-2026; a web search did not confirm the exact chapter list or order, so it should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g6ar-c1-fiil-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«اُكْتُبْ» فعل أمر، لأنه يطلب منك أن تكتب الآن أو بعد قليل. ليس ماضياً لأنه لا يدل على شيء حدث وانتهى، وليس مضارعاً لأنه لا يبدأ بحرف من حروف المضارعة (أ، ن، ي، ت).",
+          "accept": "اختيار «أمر» مع ذكر أنه يدل على طلب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: هل الكلمة تخبرنا بشيء حدث، أم تطلب منا أن نفعل شيئاً؟",
+        "الفعل الذي يطلب شيئاً له اسم خاص بين أنواع الفعل الثلاثة.",
+        "تذكّر أنواع الفعل: ماضٍ ومضارع وأمر، واختر النوع الذي يدل على الطلب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «مضارع» لأن الكلمة تبدأ بهمزة.",
+          "why": "همزة «اُكتب» همزة وصل وليست حرف مضارعة، والفعل يدل على الطلب فهو أمر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ماضٍ",
+          "مضارع",
+          "ليس فعلاً",
+          "أمر"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c1-fiil-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الضم؛ لاتصاله بواو الجماعة",
+          "alternates": [
+            "مبني على الضم لاتصاله بواو الجماعة",
+            "الضمة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الفعل «كَتَبُوا» فعل ماضٍ مبني على الضم.",
+          "accept": "ذكر أن علامة البناء هي الضم (مبني على الضم).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "بُني على الضم لاتصاله بواو الجماعة.",
+          "accept": "ذكر أن السبب هو اتصاله بواو الجماعة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الحرف الأخير قبل الواو: ما حركته؟",
+        "الفعل الماضي يُبنى على حركة آخره، وهي هنا تتغير بسبب الواو.",
+        "الواو في آخر الفعل اسمها واو الجماعة، وهي تجعل ما قبلها مضموماً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "قول «مبني على الفتح».",
+          "why": "الأصل في الماضي الفتح، لكن عند اتصاله بواو الجماعة يُبنى على الضم."
+        },
+        {
+          "step": 2,
+          "error": "عدم ذكر سبب الضم.",
+          "why": "الدرجة الثانية لذكر أن الضم جاء بسبب واو الجماعة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c1-fiil-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في «يَذْهَبُ سعيدٌ إلى المدرسةِ» الفعل مضارع مرفوع بالضمة، لأنه لم يسبقه ناصب ولا جازم. في (أ) سبقته «لم» فجُزم، وفي (ج) سبقته «لن» فنُصب، وفي (د) الفعل أمر.",
+          "accept": "اختيار جملة «يَذْهَبُ سعيدٌ إلى المدرسةِ» مع ذكر أن الفعل مرفوع بالضمة لعدم سبقه بناصب أو جازم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى آخر الفعل في كل جملة: ما حركته؟",
+        "الفعل المضارع يُرفع إذا لم يأتِ قبله حرف نصب أو حرف جزم.",
+        "ابحث عن الجملة التي ينتهي فعلها المضارع بضمة وليس قبله «لم» أو «لن»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار جملة «لن يذهبَ».",
+          "why": "«لن» حرف نصب، فالفعل بعدها منصوب بالفتحة وليس مرفوعاً."
+        }
+      ],
+      "choice": {
+        "options": [
+          "لَمْ يَذْهَبْ سعيدٌ إلى السوق.",
+          "يَذْهَبُ سعيدٌ إلى المدرسةِ.",
+          "لَنْ يَذْهَبَ سعيدٌ إلى الملعب.",
+          "اِذْهَبْ يا سعيدُ إلى البيت."
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c2-fail-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الفاعل هو «التلميذُ»، لأنه هو الذي قام بالقراءة، وجاء بعد الفعل مرفوعاً. أما «القِصّةَ» فهي مفعول به وقع عليها الفعل.",
+          "accept": "اختيار «التلميذُ» مع ذكر أنه من قام بالفعل.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسأل: من الذي قرأ؟",
+        "الفاعل اسم مرفوع يأتي بعد الفعل ويدل على من قام به.",
+        "«القصة» هي الشيء الذي قُرئ، فهي ليست الفاعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «القِصّةَ».",
+          "why": "القصة وقع عليها فعل القراءة فهي مفعول به منصوب، وليست فاعلاً."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التلميذُ",
+          "قَرَأَ",
+          "القِصّةَ",
+          "لا يوجد فاعل"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c2-fail-2",
+      "number": "ف2 س2",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "فاعل مرفوع وعلامة رفعه الضمة",
+          "alternates": [
+            "فاعل مرفوع بالضمة الظاهرة",
+            "فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "المعلّمُ: فاعل",
+          "accept": "ذكر أن الكلمة فاعل.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "مرفوع",
+          "accept": "ذكر أنه مرفوع.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وعلامة رفعه الضمة الظاهرة على آخره.",
+          "accept": "ذكر أن علامة رفعه الضمة (الظاهرة).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسأل: من الذي شرح الدرس؟",
+        "الاسم الذي قام بالفعل له اسم في النحو وحكم هو الرفع.",
+        "اذكر الوظيفة ثم الحكم ثم العلامة التي تراها على آخر الكلمة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابها مبتدأ.",
+          "why": "الجملة تبدأ بفعل، فالاسم المرفوع الذي قام بالفعل بعده فاعل لا مبتدأ."
+        },
+        {
+          "step": 3,
+          "error": "نسيان ذكر علامة الرفع.",
+          "why": "الإعراب الكامل يذكر العلامة، ولها درجة مستقلة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c2-fail-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "اللاعبان؛ الألف",
+          "alternates": [
+            "اللاعبانِ؛ الألف لأنه مثنى"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الفاعل: «اللاعبانِ».",
+          "accept": "ذكر أن الفاعل هو «اللاعبان».",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "علامة رفعه الألف لأنه مثنى.",
+          "accept": "ذكر أن علامة الرفع الألف (نيابة عن الضمة) لأنه مثنى.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسأل: من الذي فاز؟",
+        "الكلمة تدل على اثنين، فهي مثنى.",
+        "المثنى لا يُرفع بالضمة، بل بحرف يأتي قبل النون."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول إن علامة الرفع الضمة.",
+          "why": "المثنى يُرفع بالألف نيابة عن الضمة، وليس بالضمة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c3-maful-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«المهندسِينَ» جمع مذكر سالم، وجمع المذكر السالم يُنصب بالياء نيابة عن الفتحة. الكسرة قبل الياء ليست علامة الإعراب.",
+          "accept": "اختيار «الياء» مع ذكر أن الكلمة جمع مذكر سالم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما نوع كلمة «المهندسين»: مفرد أم مثنى أم جمع؟",
+        "هي جمع مذكر سالم، وهذا الجمع لا يُنصب بالفتحة.",
+        "جمع المذكر السالم يُرفع بالواو، فبماذا يُنصب؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الكسرة» لأنها تحت السين.",
+          "why": "الكسرة حركة الحرف قبل الياء، وعلامة النصب هي الياء نفسها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الفتحة",
+          "الألف",
+          "الكسرة",
+          "الياء"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c3-maful-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الزرعَ",
+          "alternates": [
+            "الزرع"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المفعول به: «الزرعَ»، لأنه الشيء الذي وقع عليه السقي، وهو منصوب بالفتحة.",
+          "accept": "كتابة «الزرع» مفعولاً به.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اسأل: ماذا سقى الفلاح؟",
+        "الفاعل هو من قام بالفعل، والمفعول به هو ما وقع عليه الفعل.",
+        "ابحث عن الاسم المنصوب بالفتحة بعد الفاعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الفلاحُ».",
+          "why": "الفلاح هو من قام بالسقي فهو فاعل مرفوع، وليس مفعولاً به."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c3-maful-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في «حَمَلَ الولدُ الحقيبةَ» الفعل «حمل» يحتاج شيئاً يقع عليه، و«الحقيبةَ» مفعول به منصوب. أفعال «نام» و«جلس» لا تحتاج مفعولاً به، و«الجوُّ جميلٌ» جملة اسمية.",
+          "accept": "اختيار جملة «حَمَلَ الولدُ الحقيبةَ» مع ذكر أن «الحقيبةَ» مفعول به.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن فعل وقع على شيء.",
+        "اسأل بعد كل فعل: ماذا؟ فإن وجدت جواباً منصوباً فهو مفعول به.",
+        "«نام» و«جلس» لا تسأل بعدهما «ماذا؟»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «نامَ الطفلُ مبكراً» لأن «مبكراً» منصوبة.",
+          "why": "«مبكراً» تدل على الوقت وليست شيئاً وقع عليه النوم، فهي ليست مفعولاً به."
+        }
+      ],
+      "choice": {
+        "options": [
+          "نامَ الطفلُ مبكراً.",
+          "الجوُّ جميلٌ.",
+          "حَمَلَ الولدُ الحقيبةَ.",
+          "جلسَ الضيفُ."
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c4-mubtada-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخبر «صافيةٌ»، لأنه الكلمة التي تخبرنا عن السماء وتتمّ معها الفائدة. أما «السماءُ» فهي المبتدأ.",
+          "accept": "اختيار «صافيةٌ» مع ذكر أنها تخبر عن المبتدأ.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة اسمية: فيها مبتدأ وخبر.",
+        "المبتدأ هو الاسم الذي نتحدث عنه في أول الجملة.",
+        "الخبر هو ما نقوله عن المبتدأ: ماذا قلنا عن السماء؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «السماءُ».",
+          "why": "«السماء» هي المبتدأ الذي نتحدث عنه، والخبر ما أخبرنا به عنها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "السماءُ",
+          "صافيةٌ",
+          "لا يوجد خبر",
+          "الجملة كلها"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c4-mubtada-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مرفوعان؛ الرفع",
+          "alternates": [
+            "الرفع",
+            "كلاهما مرفوع"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "المبتدأ مرفوع.",
+          "accept": "ذكر أن المبتدأ مرفوع.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "الخبر مرفوع.",
+          "accept": "ذكر أن الخبر مرفوع، أو أنهما مرفوعان معاً.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر جملة «السماءُ صافيةٌ»: ما الحركة على آخر كل كلمة؟",
+        "الكلمتان في الجملة الاسمية لهما الحكم نفسه.",
+        "الضمة علامة لأي حكم إعرابي؟"
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول إن الخبر منصوب.",
+          "why": "الخبر يُنصب فقط بعد «كان» وأخواتها، أما في الجملة الاسمية المجرّدة فهو مرفوع."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c4-mubtada-3",
+      "number": "ف4 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "خبر مرفوع وعلامة رفعه الألف لأنه مثنى",
+          "alternates": [
+            "خبر مرفوع بالألف لأنه مثنى"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "مجتهدانِ: خبر",
+          "accept": "ذكر أن الكلمة خبر (للمبتدأ).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "مرفوع",
+          "accept": "ذكر أنه مرفوع.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وعلامة رفعه الألف لأنه مثنى.",
+          "accept": "ذكر أن علامة الرفع الألف (نيابة عن الضمة) لأنه مثنى.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«الطالبان» مبتدأ، فماذا تكون الكلمة التي تخبر عنه؟",
+        "الخبر في الجملة الاسمية حكمه الرفع.",
+        "الكلمة مثنى، والمثنى يُرفع بحرف لا بالضمة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قول إن علامة رفعه الضمة.",
+          "why": "«مجتهدان» مثنى، والمثنى يُرفع بالألف نيابة عن الضمة."
+        },
+        {
+          "step": 1,
+          "error": "إعرابها صفة أو مبتدأ ثانياً.",
+          "why": "هي ما أخبرنا به عن «الطالبان» فهي خبر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c5-kana-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«كان» ترفع المبتدأ ويُسمّى اسمها، وتنصب الخبر ويُسمّى خبرها. أما «إنّ» فهي التي تعمل العكس: تنصب المبتدأ وترفع الخبر.",
+          "accept": "اختيار «ترفع المبتدأ وتنصب الخبر».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر مثالاً: «كان الجوُّ ...».",
+        "انظر إلى حركة الاسم بعد «كان» وحركة الخبر.",
+        "مثل: كانَ العاملُ نشيطاً: الأول مضموم والثاني مفتوح."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «تنصب المبتدأ وترفع الخبر».",
+          "why": "هذا عمل «إنّ» وأخواتها، وليس عمل «كان» وأخواتها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ترفع المبتدأ وتنصب الخبر",
+          "تنصب المبتدأ وترفع الخبر",
+          "ترفعهما معاً",
+          "تنصبهما معاً"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c5-kana-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«أصبح» من أخوات «كان»، فترفع المبتدأ ويصير اسمها «الجوُّ» بالضمة، وتنصب الخبر ويصير خبرها «بارداً» بالفتحة: أصبحَ الجوُّ بارداً.",
+          "accept": "اختيار «أصبحَ الجوُّ بارداً» مع ذكر أن الاسم مرفوع والخبر منصوب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«أصبح» من أخوات أي حرف أو فعل؟",
+        "أخوات «كان» تغيّر حركة الخبر فقط.",
+        "الاسم بعد «أصبح» يبقى مضموماً، والخبر يتغيّر إلى الفتح."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «أصبحَ الجوُّ باردٌ».",
+          "why": "نسي الطالب أن «أصبح» تنصب الخبر، فلا يبقى «باردٌ» مرفوعاً."
+        }
+      ],
+      "choice": {
+        "options": [
+          "أصبحَ الجوَّ باردٌ",
+          "أصبحَ الجوُّ باردٌ",
+          "أصبحَ الجوُّ بارداً",
+          "أصبحَ الجوَّ بارداً"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c5-kana-3",
+      "number": "ف5 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "خبر كان منصوب وعلامة نصبه الفتحة",
+          "alternates": [
+            "خبر كان منصوب بالفتحة الظاهرة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نشيطاً: خبر كان",
+          "accept": "ذكر أن الكلمة خبر كان.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "منصوب",
+          "accept": "ذكر أنه منصوب.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وعلامة نصبه الفتحة الظاهرة على آخره.",
+          "accept": "ذكر أن علامة النصب الفتحة (الظاهرة أو تنوين الفتح).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«العامل» هو اسم كان، فما الكلمة الثانية؟",
+        "«كان» تنصب الخبر.",
+        "اذكر الوظيفة، ثم الحكم، ثم الحركة التي على آخر الكلمة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابها مفعولاً به أو حالاً.",
+          "why": "«كان» ليس لها مفعول به، والكلمة المنصوبة بعد اسمها هي خبرها."
+        },
+        {
+          "step": 1,
+          "error": "قول «خبر» فقط دون إضافة «كان».",
+          "why": "الإعراب الدقيق يقول «خبر كان» ليُبيّن من نصبه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c6-inna-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«إنّ» وأخواتها تنصب المبتدأ ويُسمّى اسمها، وترفع الخبر ويُسمّى خبرها، مثل: إنَّ العلمَ نورٌ. والخيار الأول هو عمل «كان».",
+          "accept": "اختيار «تنصب المبتدأ وترفع الخبر».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر مثالاً مثل: «إنَّ العلمَ ...».",
+        "انظر إلى حركة الاسم بعد «إنّ».",
+        "عمل «إنّ» عكس عمل «كان»."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «ترفع المبتدأ وتنصب الخبر».",
+          "why": "هذا عمل «كان» وأخواتها، أما «إنّ» فتعمل العكس."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ترفع المبتدأ وتنصب الخبر",
+          "تنصب المبتدأ وترفع الخبر",
+          "تجزم الفعل المضارع",
+          "تجرّ الاسم الذي بعدها"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c6-inna-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الفتحة",
+          "alternates": [
+            "الفتحة الظاهرة",
+            "منصوب بالفتحة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«لعلّ» من أخوات «إنّ»، فيصير «المطرَ» اسم لعلّ منصوباً.",
+          "accept": "ذكر أن «المطر» صار اسم لعلّ منصوباً.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وعلامة نصبه الفتحة: لعلَّ المطرَ نازلٌ.",
+          "accept": "ذكر أن علامة الإعراب الفتحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«لعلّ» من أخوات «إنّ».",
+        "«إنّ» وأخواتها تغيّر حركة المبتدأ.",
+        "المبتدأ بعد «لعلّ» يصير منصوباً، فما علامة النصب في الاسم المفرد؟"
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول «الضمة».",
+          "why": "«لعلّ» تنصب المبتدأ، فلا يبقى مرفوعاً بالضمة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c6-inna-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«إنّ» تنصب الاسم وترفع الخبر، فالصحيح: إنَّ العلمَ نورٌ؛ «العلمَ» اسم إنّ منصوب، و«نورٌ» خبرها مرفوع.",
+          "accept": "اختيار «إنَّ العلمَ نورٌ».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بعمل «إنّ»: ماذا تفعل بالاسم الذي بعدها؟",
+        "الاسم بعد «إنّ» منصوب.",
+        "والخبر يبقى مرفوعاً كما كان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «إنَّ العلمَ نوراً».",
+          "why": "هذا نصب الاسم والخبر معاً، و«إنّ» ترفع الخبر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "إنَّ العلمُ نورٌ",
+          "إنَّ العلمَ نوراً",
+          "إنَّ العلمَ نورٌ",
+          "إنَّ العلمُ نوراً"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c7-khamsa-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«أبو» من الأسماء الخمسة، وهي تُرفع بالواو نيابة عن الضمة، و«أبوكَ» هنا فاعل مرفوع بالواو.",
+          "accept": "اختيار «الواو» مع ذكر أن «أبو» من الأسماء الخمسة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«أبوك» من مجموعة أسماء خاصة لها علامات بالحروف.",
+        "هذه المجموعة اسمها الأسماء الخمسة: أب، أخ، حم، فو، ذو.",
+        "الأسماء الخمسة تُرفع بحرف، فانظر إلى الحرف الذي بعد الباء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «الضمة» لأن الباء مضمومة.",
+          "why": "الضمة على الباء حركة الحرف قبل الواو، وعلامة الرفع هي الواو."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الضمة",
+          "الواو",
+          "الألف",
+          "الياء"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c7-khamsa-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«تكتبينَ» فعل مضارع اتصلت به ياء المخاطبة، فهو من الأفعال الخمسة. «يكتبُ» مضارع بلا ألف اثنين أو واو جماعة أو ياء مخاطبة، و«كتبَ» ماضٍ، و«اُكتبْ» أمر.",
+          "accept": "اختيار «تكتبينَ» مع ذكر أنه مضارع اتصلت به ياء المخاطبة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الأفعال الخمسة كلها أفعال مضارعة.",
+        "وتتصل بها ألف الاثنين أو واو الجماعة أو ياء المخاطبة.",
+        "ابحث عن فعل مضارع ينتهي بنون بعد أحد هذه الحروف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «يكتبُ».",
+          "why": "«يكتب» مضارع لكن لم تتصل به ألف الاثنين ولا واو الجماعة ولا ياء المخاطبة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "تكتبينَ",
+          "يكتبُ",
+          "كتبَ",
+          "اُكتبْ"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c7-khamsa-3",
+      "number": "ف7 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لم يحضروا",
+          "alternates": [
+            "التلاميذ لم يحضروا",
+            "لَمْ يَحضُروا"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الصواب: «التلاميذُ لَمْ يَحضروا».",
+          "accept": "كتابة «لم يحضروا» بحذف النون.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "لأن «يحضرون» من الأفعال الخمسة، وقد سبقته «لم» فهو مجزوم.",
+          "accept": "ذكر أن الفعل مجزوم بـ«لم» (من الأفعال الخمسة).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وعلامة جزمه حذف النون.",
+          "accept": "ذكر أن علامة الجزم حذف النون.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الحرف «لم»: ماذا يفعل بالفعل المضارع؟",
+        "«يحضرون» من الأفعال الخمسة، وهي لا تُجزم بالسكون.",
+        "الأفعال الخمسة تُجزم بحذف حرف من آخرها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «لم يحضرْ» بالسكون.",
+          "why": "الفاعل جمع (واو الجماعة)، والأفعال الخمسة تُجزم بحذف النون مع بقاء الواو."
+        },
+        {
+          "step": 1,
+          "error": "حذف النون وحذف الألف بعد الواو: «لم يحضرو».",
+          "why": "بعد واو الجماعة تُكتب ألف فارقة: يحضروا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c8-muthanna-1",
+      "number": "ف8 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "جمع المذكر السالم يُرفع بالواو والنون: «مُعلِّمونَ». «معلّمِينَ» للنصب والجر، و«معلّمانِ» مثنى، و«معلّماتٌ» جمع مؤنث سالم.",
+          "accept": "اختيار «مُعلِّمونَ».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "جمع المذكر السالم يدل على أكثر من اثنين من الذكور.",
+        "في حالة الرفع يُضاف إلى المفرد حرفان.",
+        "حرف الرفع في هذا الجمع هو نفسه حرف الرفع في الأسماء الخمسة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «مُعلِّمِينَ».",
+          "why": "هذه صورة النصب والجر، أما الرفع فبالواو."
+        }
+      ],
+      "choice": {
+        "options": [
+          "مُعلِّمانِ",
+          "مُعلِّمِينَ",
+          "مُعلِّماتٌ",
+          "مُعلِّمونَ"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c8-muthanna-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "شجرتَيْنِ",
+          "alternates": [
+            "شجرتين"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "المثنى في حالة النصب يكون بالياء والنون: «شجرتَيْنِ».",
+          "accept": "كتابة «شجرتين» بالياء والنون.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "تُكتب التاء المربوطة تاءً مفتوحة عند التثنية: شجرة ← شجرتَين.",
+          "accept": "تحويل التاء المربوطة إلى تاء مفتوحة في «شجرتين».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المثنى يدل على اثنين.",
+        "في حالة النصب لا نستعمل الألف، بل حرفاً آخر قبل النون.",
+        "انتبه للتاء في آخر «شجرة» عندما تزيد عليها حروفاً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «شجرتان».",
+          "why": "هذه صورة الرفع، والمطلوب حالة النصب فتكون بالياء."
+        },
+        {
+          "step": 2,
+          "error": "كتابة «شجرةين».",
+          "why": "التاء المربوطة تصير مفتوحة عندما يتصل بها شيء بعدها."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c8-muthanna-3",
+      "number": "ف8 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«كُتُب» جمع تكسير، لأن صورة المفرد «كتاب» تغيّرت عند الجمع. جمع المذكر والمؤنث السالمان يحفظان صورة المفرد ويزيدان عليها حروفاً.",
+          "accept": "اختيار «جمع تكسير» مع ذكر أن صورة المفرد تغيّرت.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما مفرد «كتب»؟",
+        "قارن «كتاب» و«كتب»: هل بقيت حروف المفرد كما هي؟",
+        "الجمع الذي تتغيّر فيه صورة المفرد له اسم خاص."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «جمع مذكر سالم».",
+          "why": "جمع المذكر السالم ينتهي بـ«ون» أو «ين» ويحفظ صورة المفرد، و«كتب» ليست كذلك."
+        }
+      ],
+      "choice": {
+        "options": [
+          "جمع مذكر سالم",
+          "جمع مؤنث سالم",
+          "جمع تكسير",
+          "مثنى"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c9-naat-1",
+      "number": "ف9 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النعت «جميلةً»، لأنها تصف «مدينةً» وتتبعها في النصب والتنكير والتأنيث. أما «مدينةً» فهي المنعوت (مفعول به).",
+          "accept": "اختيار «جميلةً» مع ذكر أنها تصف «مدينة».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "النعت كلمة تصف اسماً قبلها.",
+        "ابحث عن الكلمة التي تخبرنا كيف كانت المدينة.",
+        "النعت يتبع المنعوت في حركته."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «مدينةً».",
+          "why": "«مدينة» هي الموصوفة (المنعوت)، والنعت هو الكلمة التي تصفها."
+        }
+      ],
+      "choice": {
+        "options": [
+          "زرتُ",
+          "مدينةً",
+          "جميلةً",
+          "التاء في زرتُ"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c9-naat-2",
+      "number": "ف9 س2",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "نعت مرفوع وعلامة رفعه الضمة",
+          "alternates": [
+            "صفة مرفوعة وعلامة رفعها الضمة",
+            "نعت مرفوع بالضمة الظاهرة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الكريمُ: نعت (صفة) لـ«الرجل»",
+          "accept": "ذكر أن الكلمة نعت أو صفة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "مرفوع لأن منعوته مرفوع",
+          "accept": "ذكر أنه مرفوع (تبعاً للمنعوت).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وعلامة رفعه الضمة الظاهرة على آخره.",
+          "accept": "ذكر أن علامة الرفع الضمة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة تصف «الرجل».",
+        "النعت يأخذ حركة الكلمة التي يصفها، و«الرجلُ» فاعل مرفوع.",
+        "اذكر الوظيفة، ثم الحكم، ثم العلامة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابها فاعلاً ثانياً أو خبراً.",
+          "why": "الكلمة تصف «الرجل» وتتبعه، فهي نعت لا فاعل ولا خبر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c9-naat-3",
+      "number": "ف9 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المنعوت «الطالبتَيْنِ» مثنى مؤنث منصوب بالياء ومعرّف بـ«ال»، والنعت يتبعه في كل ذلك: «المجتهدتَيْنِ».",
+          "accept": "اختيار «المجتهدتَيْنِ» مع ذكر أن النعت يتبع المنعوت في التثنية والتأنيث والنصب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "النعت يتبع المنعوت في حركته وعدده ونوعه.",
+        "«الطالبتين» مثنى مؤنث وعلامته الياء.",
+        "اختر الكلمة التي هي مثنى مؤنث بالياء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «المجتهدتانِ».",
+          "why": "هذه صورة الرفع، و«الطالبتين» منصوبة بالياء، فيجب أن يكون النعت بالياء أيضاً."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المجتهدتانِ",
+          "المجتهدتَيْنِ",
+          "المجتهدِينَ",
+          "المجتهداتِ"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c10-imla-1",
+      "number": "ف10 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التاء في «بِنْت» تاء مبسوطة (مفتوحة)، لأنها تُلفظ تاءً عند الوقف عليها، ولا تُنطق هاءً كتاء «شجرة».",
+          "accept": "اختيار «مبسوطة (مفتوحة)».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "قف على الكلمة وانطقها: هل تسمع تاءً أم هاءً؟",
+        "التاء التي تُنطق هاءً عند الوقف هي المربوطة.",
+        "التاء التي تبقى تاءً عند الوقف لها اسم آخر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «مربوطة» لأنها في آخر اسم مؤنث.",
+          "why": "عند الوقف نقول «بنت» بالتاء لا بالهاء، فهي مبسوطة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "مبسوطة (مفتوحة)",
+          "مربوطة",
+          "تُلفظ هاءً عند الوقف",
+          "همزة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c10-imla-2",
+      "number": "ف10 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنه فعل ثلاثي أصل ألفه واو",
+          "alternates": [
+            "لأن أصل الألف واو",
+            "لأن مضارعه يدعو"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الفعل «دعا» فعل ثلاثي.",
+          "accept": "ذكر أن الفعل ثلاثي.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وأصل ألفه واو، لأن مضارعه «يدعو» ومصدره «الدعوة».",
+          "accept": "ذكر أن أصل الألف واو (يدعو أو الدعوة).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ حروف الفعل «دعا».",
+        "ارجع إلى المضارع: دعا ← ي...",
+        "إذا كان أصل الألف واواً في الفعل الثلاثي كُتبت قائمة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول «لأن أصلها ياء».",
+          "why": "مضارع «دعا» هو «يدعو» بالواو، والألف التي أصلها ياء تُكتب مقصورة مثل «رمى»."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c10-imla-3",
+      "number": "ف10 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الهمزة في أول «اِستخراج» همزة وصل، لأن الكلمة مصدر فعل سداسي (استخرج)، وهمزة الوصل تُنطق في أول الكلام وتسقط في وسطه، ولا تُكتب عليها همزة.",
+          "accept": "اختيار «وصل».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ضع قبل الكلمة حرفاً مثل «و»: هل تُنطق الهمزة؟",
+        "«استخراج» مصدر فعل سداسي.",
+        "الهمزة التي تسقط في وسط الكلام لها اسم خاص."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «قطع».",
+          "why": "همزة القطع تُنطق دائماً وتُكتب عليها همزة، أما هنا فتسقط عند الوصل: «والاستخراج»."
+        }
+      ],
+      "choice": {
+        "options": [
+          "قطع",
+          "متوسطة",
+          "متطرفة",
+          "وصل"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g6ar-c10-imla-4",
+      "number": "ف10 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنها مكسورة والكسرة أقوى الحركات",
+          "alternates": [
+            "لأن الهمزة مكسورة",
+            "لأن الكسرة أقوى من الضمة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الهمزة في «سُئِلَ» همزة متوسطة.",
+          "accept": "ذكر أن الهمزة متوسطة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "كُتبت على نبرة لأنها مكسورة، والكسرة أقوى الحركات.",
+          "accept": "ذكر أن الهمزة مكسورة والكسرة أقوى من الضمة التي قبلها.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "في أي مكان من الكلمة جاءت الهمزة؟",
+        "الهمزة المتوسطة تُكتب على حرف يناسب أقوى حركة: حركتها أو حركة ما قبلها.",
+        "قارن حركة الهمزة بحركة السين: أيهما أقوى؟"
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول «لأن ما قبلها مضموم».",
+          "why": "الضمة تناسب الواو، لكن الكسرة أقوى، والكسرة على الهمزة نفسها فكُتبت على نبرة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

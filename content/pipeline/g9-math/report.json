@@ -1,0 +1,5139 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g9-math",
+    "kind": "sample",
+    "subject": "math",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 maths practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-9 (third intermediate) ministerial maths paper. Not a past paper, no year. Chapter list (7 chapters: real-number relations and inequalities, algebraic expressions, equations, coordinate geometry, geometry and measurement, trigonometry, statistics and probability) follows our reading of the current Ministry of Education book in use in 2025-2026, not confirmed against the printed edition, and should be checked. Every answer except the line equation is computed by the CAS."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format.md@df6d60b011",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format.md@ca10462e9b",
+      "created_at": "2026-12-06"
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 28,
+    "verified": 27,
+    "needs_review": 1,
+    "sampled_for_review": 2,
+    "review_queue": 3,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 28,
+      "of": 28,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 27,
+      "of": 27,
+      "percent": 100.0
+    },
+    "a_vs_b": {
+      "agree": 28,
+      "of": 28,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 123,
+      "machine_checked": 108,
+      "failed": 0,
+      "coverage_percent": 87.8
+    },
+    "rubric_A": {
+      "marked_steps": 121,
+      "with_key": 121,
+      "percent": 100.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g9math-c1-roots-1",
+      "number": "ف1 س1",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "2*sqrt(3)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "2*sqrt(3)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "2*sqrt(3)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "2*sqrt(12)",
+                    "2*2*sqrt(3)",
+                    "4*sqrt(3)"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(75)",
+                  "rhs": "5*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(27)",
+                  "rhs": "3*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "4*sqrt(3)-5*sqrt(3)+3*sqrt(3)",
+                    "2*sqrt(3)"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*sqrt(12)-sqrt(75)+sqrt(27)",
+                  "rhs": "2*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*sqrt(12)",
+                  "rhs": "4*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(75)",
+                  "rhs": "5*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(27)",
+                  "rhs": "3*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*sqrt(12)-sqrt(75)+sqrt(27)",
+                  "rhs": "2*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c1-roots-2",
+      "number": "ف1 س2",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "4*2**(1/3)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "4*2**(1/3)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "4*2**(1/3)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "54**(Rational(1,3))",
+                  "rhs": "3*2**(Rational(1,3))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "16**(Rational(1,3))",
+                  "rhs": "2*2**(Rational(1,3))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "54**(Rational(1,3))+16**(Rational(1,3))-2**(Rational(1,3))",
+                  "rhs": "3*2**(Rational(1,3))+2*2**(Rational(1,3))-2**(Rational(1,3))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3*2**(Rational(1,3))+2*2**(Rational(1,3))-2**(Rational(1,3))",
+                  "rhs": "4*2**(Rational(1,3))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "54**(1/3)",
+                  "rhs": "3*2**(1/3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "16**(1/3)",
+                  "rhs": "2*2**(1/3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "54**(1/3)+16**(1/3)-2**(1/3)",
+                  "rhs": "4*2**(1/3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c1-ineq-1",
+      "number": "ف1 س3",
+      "marks": 4,
+      "answer_kind": "interval",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "interval",
+          "value": "Interval(-oo, -9)"
+        },
+        "B": {
+          "kind": "interval",
+          "value": "Interval(-oo, -9)"
+        },
+        "CAS": {
+          "kind": "interval",
+          "value": "Interval(-oo, -9)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "3*(x-1) >= 2*(2*x+3)",
+                  "var": "x",
+                  "solution": "Interval(-oo, -9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "3*x-3 >= 4*x+6",
+                  "var": "x",
+                  "solution": "Interval(-oo, -9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "-x >= 9",
+                  "var": "x",
+                  "solution": "Interval(-oo, -9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "3*(x-1) >= 2*(2*x+3)",
+                  "var": "x",
+                  "solution": "Interval(-oo, -9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "(x-1)/2 >= (2*x+3)/3",
+                  "var": "x",
+                  "solution": "Interval(-oo, -9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c1-ineq-2",
+      "number": "ف1 س4",
+      "marks": 5,
+      "answer_kind": "interval",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "interval",
+          "value": "Interval(-1, 4)"
+        },
+        "B": {
+          "kind": "interval",
+          "value": "Interval(-1, 4)"
+        },
+        "CAS": {
+          "kind": "interval",
+          "value": "Interval(-1, 4)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "Abs(2*x-3) <= 5",
+                  "var": "x",
+                  "solution": "Interval(-1, 4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "(-2 <= 2*x) & (2*x <= 8)",
+                  "var": "x",
+                  "solution": "Interval(-1, 4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "(-1 <= x) & (x <= 4)",
+                  "var": "x",
+                  "solution": "Interval(-1, 4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "inequality",
+                  "ineq": "Abs(2*x-3) <= 5",
+                  "var": "x",
+                  "solution": "Interval(-1, 4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c2-factor-1",
+      "number": "ف2 س1",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "(2*x+3)*(4*x**2-6*x+9)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "(2*x+3)*(4*x**2-6*x+9)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "(2*x + 3)*(4*x**2 - 6*x + 9)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "8*x**3+27",
+                  "rhs": "(2*x)**3+3**3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "8*x**3+27",
+                  "rhs": "(2*x+3)*(4*x**2-6*x+9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "8*x**3+27",
+                  "rhs": "(2*x+3)*(4*x**2-6*x+9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c2-factor-2",
+      "number": "ف2 س2",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "(x-2)*(x-3)*(x+3)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "(x-2)*(x-3)*(x+3)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "(x - 3)*(x - 2)*(x + 3)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "(x**3-2*x**2)-(9*x-18)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "x**2*(x-2)-9*(x-2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "(x-2)*(x**2-9)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2-9",
+                  "rhs": "(x-3)*(x+3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "(x-2)*(x-3)*(x+3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "x**2*(x-2)-9*(x-2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**3-2*x**2-9*x+18",
+                  "rhs": "(x-2)*(x-3)*(x+3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c2-rational-1",
+      "number": "ف2 س3",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "(x+2)/(x+3)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "(x+2)/(x+3)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "(x + 2)/(x + 3)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2-4",
+                  "rhs": "(x-2)*(x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+x-6",
+                  "rhs": "(x+3)*(x-2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(x**2-4)/(x**2+x-6)",
+                  "rhs": "(x+2)/(x+3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2-4",
+                  "rhs": "(x-2)*(x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+x-6",
+                  "rhs": "(x+3)*(x-2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(x**2-4)/(x**2+x-6)",
+                  "rhs": "(x+2)/(x+3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c2-rational-2",
+      "number": "ف2 س4",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "3/(x+2)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "3/(x+2)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "3/(x + 2)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2-4",
+                  "rhs": "(x-2)*(x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3/(x-2)-12/((x-2)*(x+2))",
+                  "rhs": "(3*(x+2)-12)/((x-2)*(x+2))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(3*(x+2)-12)/((x-2)*(x+2))",
+                  "rhs": "(3*x-6)/((x-2)*(x+2))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(3*x-6)/((x-2)*(x+2))",
+                  "rhs": "3*(x-2)/((x-2)*(x+2))"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3/(x-2)-12/(x**2-4)",
+                  "rhs": "3/(x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3/(x-2)-12/(x**2-4)",
+                  "rhs": "(3*(x+2)-12)/(x**2-4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3/(x-2)-12/(x**2-4)",
+                  "rhs": "3/(x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c3-quadratic-1",
+      "number": "ف3 س1",
+      "marks": 4,
+      "answer_kind": "set",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "set",
+          "values": [
+            "1",
+            "-7"
+          ]
+        },
+        "B": {
+          "kind": "set",
+          "values": [
+            "1",
+            "-7"
+          ]
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            "-7",
+            "1"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "x**2+6*x-7 = 0",
+                  "rhs": "x**2+6*x = 7"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "(x+3)**2 = 16",
+                  "rhs": "x**2+6*x-7 = 0"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(x+3)**2 = 16",
+                  "var": "x",
+                  "solutions": [
+                    "1",
+                    "-7"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x**2+6*x-7 = 0",
+                  "var": "x",
+                  "solutions": [
+                    "1",
+                    "-7"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+6*x+9",
+                  "rhs": "(x+3)**2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x**2+6*x-7 = 0",
+                  "var": "x",
+                  "solutions": [
+                    "1",
+                    "-7"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c3-quadratic-2",
+      "number": "ف3 س2",
+      "marks": 6,
+      "answer_kind": "set",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "set",
+          "values": [
+            "1/2",
+            "2"
+          ]
+        },
+        "B": {
+          "kind": "set",
+          "values": [
+            "1/2",
+            "2"
+          ]
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            "1/2",
+            "2"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 6,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "x**2+2*(x-1) = 3*x*(x-1)",
+                  "rhs": "x**2+2*x-2 = 3*x**2-3*x"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "2*x**2-5*x+2 = 0",
+                  "rhs": "x**2+2*x-2 = 3*x**2-3*x"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor -1"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*x**2-5*x+2",
+                  "rhs": "(2*x-1)*(x-2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "2*x**2-5*x+2 = 0",
+                  "var": "x",
+                  "solutions": [
+                    "1/2",
+                    "2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x/(x-1)+2/x = 3",
+                  "var": "x",
+                  "solutions": [
+                    "1/2",
+                    "2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+2*(x-1)-3*x*(x-1)",
+                  "rhs": "-(2*x**2-5*x+2)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x/(x-1)+2/x = 3",
+                  "var": "x",
+                  "solutions": [
+                    "1/2",
+                    "2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c3-simul-1",
+      "number": "ف3 س3",
+      "marks": 5,
+      "answer_kind": "set",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "set",
+          "values": [
+            [
+              "2",
+              "3"
+            ]
+          ]
+        },
+        "B": {
+          "kind": "set",
+          "values": [
+            [
+              "2",
+              "3"
+            ]
+          ]
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            [
+              "2",
+              "3"
+            ]
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "9*x+6*y = 36",
+                  "rhs": "3*x+2*y = 12"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 3"
+              },
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "10*x-6*y = 2",
+                  "rhs": "5*x-3*y = 1"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 2"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "19*x = 38",
+                  "rhs": "(9*x+6*y)+(10*x-6*y) = 36+2"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "19*x = 38",
+                  "var": "x",
+                  "solutions": [
+                    "2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "3*2+2*y = 12",
+                  "var": "y",
+                  "solutions": [
+                    "3"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "3*x+2*y = 12",
+                  "subs": {
+                    "x": "2",
+                    "y": "3"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "5*x-3*y = 1",
+                  "subs": {
+                    "x": "2",
+                    "y": "3"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3*(3*x+2*y)",
+                  "rhs": "9*x+6*y"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*(5*x-3*y)",
+                  "rhs": "10*x-6*y"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "19*x = 38",
+                  "var": "x",
+                  "solutions": [
+                    "2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "5*x-3*y = 1",
+                  "subs": {
+                    "x": "2",
+                    "y": "3"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c3-simul-2",
+      "number": "ف3 س4",
+      "marks": 6,
+      "answer_kind": "set",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "set",
+          "values": [
+            [
+              "3",
+              "4"
+            ],
+            [
+              "-4",
+              "-3"
+            ]
+          ]
+        },
+        "B": {
+          "kind": "set",
+          "values": [
+            [
+              "3",
+              "4"
+            ],
+            [
+              "-4",
+              "-3"
+            ]
+          ]
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            [
+              "-4",
+              "-3"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 6,
+          "checked": 6,
+          "passed": 6,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "x**2+(x+1)**2 = 25",
+                  "rhs": "2*x**2+2*x+1 = 25"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "2*x**2+2*x-24 = 0",
+                  "rhs": "x**2+(x+1)**2 = 25"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+x-12",
+                  "rhs": "(x+4)*(x-3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x**2+x-12 = 0",
+                  "var": "x",
+                  "solutions": [
+                    "3",
+                    "-4"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "x+1",
+                  "subs": {
+                    "x": "3"
+                  },
+                  "result": "4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "x+1",
+                  "subs": {
+                    "x": "-4"
+                  },
+                  "result": "-3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "x**2+y**2 = 25",
+                  "subs": {
+                    "x": "3",
+                    "y": "4"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "x**2+y**2 = 25",
+                  "subs": {
+                    "x": "-4",
+                    "y": "-3"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "x**2+(x+1)**2-25",
+                  "rhs": "2*x**2+2*x-24"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "x**2+x-12 = 0",
+                  "var": "x",
+                  "solutions": [
+                    "3",
+                    "-4"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "x**2+y**2 = 25",
+                  "subs": {
+                    "x": "3",
+                    "y": "4"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "x**2+y**2 = 25",
+                  "subs": {
+                    "x": "-4",
+                    "y": "-3"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c4-distance-1",
+      "number": "ف4 س1",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "24"
+        },
+        "B": {
+          "kind": "value",
+          "value": "24"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "24"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt((6-0)**2+(0-0)**2)",
+                  "rhs": "6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt((0-0)**2+(8-0)**2)",
+                  "rhs": "8"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "sqrt((0-6)**2+(8-0)**2)",
+                    "sqrt(100)",
+                    "10"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "6+8+10",
+                  "rhs": "24"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt((6-0)**2+0)",
+                  "rhs": "6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(0+(8-0)**2)",
+                  "rhs": "8"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(6**2+8**2)",
+                  "rhs": "10"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "6+8+10",
+                  "rhs": "24"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c4-distance-2",
+      "number": "ف4 س2",
+      "marks": 5,
+      "answer_kind": "set",
+      "verdict": "needs-review",
+      "reasons": [
+        "1 of B's steps fail the CAS check"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "set",
+          "values": [
+            "4",
+            "-2"
+          ]
+        },
+        "B": {
+          "kind": "set",
+          "values": [
+            "4",
+            "-2"
+          ]
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            "-2",
+            "4"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 1,
+          "failed": 1,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "sqrt((1-k)**2+(-2-2)**2) = 5",
+                  "var": "k",
+                  "solutions": [
+                    "4",
+                    "-2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "(1-k)**2+16 = 25",
+                  "rhs": "(1-k)**2 = 9"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(1-k)**2 = 9",
+                  "var": "k",
+                  "solutions": [
+                    "4",
+                    "-2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(1-k)**2+16 = 25",
+                  "var": "k",
+                  "solutions": [
+                    "4",
+                    "-2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(k-1)**2+16",
+                  "rhs": "25"
+                },
+                "ok": false,
+                "method": "numeric",
+                "note": "(k-1)**2+16 ≠ 25"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(k-1)**2+16 = 25",
+                  "var": "k",
+                  "solutions": [
+                    "4",
+                    "-2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c4-line-1",
+      "number": "ف4 س3",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "1"
+        },
+        "B": {
+          "kind": "value",
+          "value": "1"
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            "1"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(7-k)/(3-1)",
+                  "rhs": "(7-k)/2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "(7-k)/2 = 3",
+                  "rhs": "7-k = 6"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1/2"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "7-k = 6",
+                  "var": "k",
+                  "solutions": [
+                    "1"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(7-k)/2 = 3",
+                  "var": "k",
+                  "solutions": [
+                    "1"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(7-k)/(3-1) = 3",
+                  "var": "k",
+                  "solutions": [
+                    "1"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c4-line-2",
+      "number": "ف4 س4",
+      "marks": 5,
+      "answer_kind": "equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "equation",
+          "value": "y = -2*x + 3"
+        },
+        "B": {
+          "kind": "equation",
+          "value": "y = -2*x + 3"
+        },
+        "CAS": null
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic",
+          "note": "same equation up to factor 1"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "2*y-x = 4",
+                  "rhs": "y = x/2+2"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 2"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(1/2)*m = -1",
+                  "var": "m",
+                  "solutions": [
+                    "-2"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "y+1 = -2*(x-2)",
+                  "rhs": "y = -2*x+3"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equation_equiv",
+                  "lhs": "y+1 = -2*x+4",
+                  "rhs": "y = -2*x+3"
+                },
+                "ok": true,
+                "method": "symbolic",
+                "note": "same equation up to factor 1"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "satisfies",
+                  "equation": "y = -2*x+3",
+                  "subs": {
+                    "x": "2",
+                    "y": "-1"
+                  }
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "(x+4)/2",
+                  "rhs": "x/2+2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "-2*(x-2)-1",
+                  "rhs": "-2*x+3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c5-circle-1",
+      "number": "ف5 س1",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "12"
+        },
+        "B": {
+          "kind": "value",
+          "value": "12"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "12"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "13**2 = 5**2 + L**2",
+                  "var": "L",
+                  "solutions": [
+                    "12",
+                    "-12"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "169-25",
+                  "rhs": "144"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(144)",
+                  "rhs": "12"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(13**2-5**2)",
+                  "rhs": "12"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c5-circle-2",
+      "number": "ف5 س2",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "6"
+        },
+        "B": {
+          "kind": "value",
+          "value": "6"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "6"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "16/2",
+                  "rhs": "8"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "d**2 + 8**2 = 10**2",
+                  "var": "d",
+                  "solutions": [
+                    "6",
+                    "-6"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "100-64",
+                  "rhs": "36"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(36)",
+                  "rhs": "6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(10**2-8**2)",
+                  "rhs": "6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c5-volume-1",
+      "number": "ف5 س3",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "60*pi"
+        },
+        "B": {
+          "kind": "value",
+          "value": "60*pi"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "60*pi"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "sqrt(6**2+8**2)",
+                    "sqrt(100)",
+                    "10"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "pi*6*10",
+                  "rhs": "60*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "pi*6*10",
+                  "rhs": "60*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(6**2+8**2)",
+                  "rhs": "10"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "pi*6*10",
+                  "rhs": "60*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c5-volume-2",
+      "number": "ف5 س4",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "36*pi"
+        },
+        "B": {
+          "kind": "value",
+          "value": "36*pi"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "36*pi"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(4,3)*pi*3**3",
+                  "rhs": "36*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(4,3)*27*pi",
+                  "rhs": "36*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(4,3)*pi*3**3",
+                  "rhs": "36*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4/3*pi*3**3",
+                  "rhs": "36*pi"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c6-trig-1",
+      "number": "ف6 س1",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "-1"
+        },
+        "B": {
+          "kind": "value",
+          "value": "-1"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "-1"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "cos(pi/4)**2",
+                  "rhs": "1/2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "tan(pi/3)**2",
+                  "rhs": "3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4*cos(pi/4)**2-tan(pi/3)**2",
+                  "rhs": "4*Rational(1,2)-3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4*cos(pi/4)**2-tan(pi/3)**2",
+                  "rhs": "-1"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "cos(pi/4)",
+                  "rhs": "sqrt(2)/2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              },
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "tan(pi/3)",
+                  "rhs": "sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4*cos(pi/4)**2-tan(pi/3)**2",
+                  "rhs": "-1"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c6-trig-2",
+      "number": "ف6 س2",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "31/20"
+        },
+        "B": {
+          "kind": "value",
+          "value": "31/20"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "31/20"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "sqrt(5**2-3**2)",
+                    "sqrt(16)",
+                    "4"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(1-(Rational(3,5))**2)",
+                  "rhs": "Rational(4,5)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(3,5)/Rational(4,5)",
+                  "rhs": "Rational(3,4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "Rational(4,5)+Rational(3,4)",
+                    "Rational(16+15,20)",
+                    "Rational(31,20)"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "sqrt(5**2-3**2)",
+                  "rhs": "4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4/5+3/4",
+                  "rhs": "31/20"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c6-trig-3",
+      "number": "ف6 س3",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "5*sqrt(3)"
+        },
+        "B": {
+          "kind": "value",
+          "value": "5*sqrt(3)"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "5*sqrt(3)"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "sin(pi/3) = h/10",
+                  "var": "h",
+                  "solutions": [
+                    "5*sqrt(3)"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "10*sin(pi/3)",
+                  "rhs": "10*sqrt(3)/2"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "10*sqrt(3)/2",
+                  "rhs": "5*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "10*sin(pi/3)",
+                  "rhs": "5*sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c6-trig-4",
+      "number": "ف6 س4",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "30"
+        },
+        "B": {
+          "kind": "value",
+          "value": "30"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "30"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "20/(20*sqrt(3))",
+                  "rhs": "1/sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "20/(20*sqrt(3))",
+                  "rhs": "sqrt(3)/3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "tan(pi/6)",
+                  "rhs": "1/sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "atan(1/sqrt(3))*180/pi",
+                  "rhs": "30"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "20/(20*sqrt(3))",
+                  "rhs": "1/sqrt(3)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "atan(1/sqrt(3))*180/pi",
+                  "rhs": "30"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c7-stats-1",
+      "number": "ف7 س1",
+      "marks": 5,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "53/10"
+        },
+        "B": {
+          "kind": "value",
+          "value": "53/10"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "53/10"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "chain",
+                  "exprs": [
+                    "2*3+4*5+6*8+8*4",
+                    "6+20+48+32",
+                    "106"
+                  ]
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3+5+8+4",
+                  "rhs": "20"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(106,20)",
+                  "rhs": "Rational(53,10)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(106,20)",
+                  "rhs": "5.3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3+5+8+4",
+                  "rhs": "20"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2*3+4*5+6*8+8*4",
+                  "rhs": "106"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "106/20",
+                  "rhs": "53/10"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c7-stats-2",
+      "number": "ف7 س2",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "8"
+        },
+        "B": {
+          "kind": "value",
+          "value": "8"
+        },
+        "CAS": {
+          "kind": "set",
+          "values": [
+            "8"
+          ]
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "5*8",
+                  "rhs": "40"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "6+9+7+10",
+                  "rhs": "32"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "(32+x)/5 = 8",
+                  "var": "x",
+                  "solutions": [
+                    "8"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "40-32",
+                  "rhs": "8"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "5*8-(6+9+7+10)",
+                  "rhs": "8"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c7-prob-1",
+      "number": "ف7 س3",
+      "marks": 3,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "3/4"
+        },
+        "B": {
+          "kind": "value",
+          "value": "3/4"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "3/4"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "2**2",
+                  "rhs": "4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "4-1",
+                  "rhs": "3"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(3,4)",
+                  "rhs": "1-Rational(1,4)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3/4",
+                  "rhs": "3/4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9math-c7-prob-2",
+      "number": "ف7 س4",
+      "marks": 4,
+      "answer_kind": "value",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "value",
+          "value": "1/6"
+        },
+        "B": {
+          "kind": "value",
+          "value": "1/6"
+        },
+        "CAS": {
+          "kind": "value",
+          "value": "1/6"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "symbolic"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "6*6",
+                  "rhs": "36"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "3+2+1",
+                  "rhs": "6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "Rational(6,36)",
+                  "rhs": "Rational(1,6)"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "equal",
+                  "lhs": "6/36",
+                  "rhs": "1/6"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

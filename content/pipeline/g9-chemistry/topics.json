@@ -1,0 +1,44 @@
+[
+  {
+    "id": "g9chem-c1-mole",
+    "chapter_no": 1,
+    "chapter_name": "المفاهيم الأساسية والحسابات الكيميائية",
+    "name": "المول والكتلة المولية وموازنة المعادلات",
+    "sort": 1
+  },
+  {
+    "id": "g9chem-c2-solutions",
+    "chapter_no": 2,
+    "chapter_name": "المحاليل",
+    "name": "المولارية والنسبة الكتلية والتخفيف",
+    "sort": 2
+  },
+  {
+    "id": "g9chem-c3-acids",
+    "chapter_no": 3,
+    "chapter_name": "الحوامض والقواعد والأملاح",
+    "name": "التعادل وحسابات التسحيح",
+    "sort": 3
+  },
+  {
+    "id": "g9chem-c4-alkali",
+    "chapter_no": 4,
+    "chapter_name": "عناصر الزمرة الأولى IA",
+    "name": "تفاعلات الصوديوم ومركباته",
+    "sort": 4
+  },
+  {
+    "id": "g9chem-c5-alkaline-earth",
+    "chapter_no": 5,
+    "chapter_name": "عناصر الزمرة الثانية IIA",
+    "name": "تفاعلات المغنيسيوم والكالسيوم ومركباتهما",
+    "sort": 5
+  },
+  {
+    "id": "g9chem-c6-aluminium",
+    "chapter_no": 6,
+    "chapter_name": "عناصر الزمرة الثالثة IIIA",
+    "name": "الألمنيوم ومركباته",
+    "sort": 6
+  }
+]

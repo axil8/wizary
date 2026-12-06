@@ -1,0 +1,978 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format.md@ca10462e9b",
+  "paper_id": "practice-g9-chemistry",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g9chem-c1-mole-1": {
+      "steps": [
+        {
+          "text_md": "$M = 2(1)+32+4(16) = 98\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "H2SO4",
+              "result": 98
+            }
+          ],
+          "key": "98",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "98",
+        "unit": "g/mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c1-mole-2": {
+      "steps": [
+        {
+          "text_md": "$M(CO_2)=12+32=44\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CO2",
+              "result": 44
+            }
+          ],
+          "key": "44",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n = 88/44 = 2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "88/44",
+              "rhs": "2"
+            }
+          ],
+          "key": "2",
+          "unit": "mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c1-mole-3": {
+      "steps": [
+        {
+          "text_md": "$M(NaOH)=23+16+1=40\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaOH",
+              "result": 40
+            }
+          ],
+          "key": "40",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m = 0.5\\times40 = 20\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.5*40",
+              "rhs": "20"
+            }
+          ],
+          "key": "20",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "20",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c1-mole-4": {
+      "steps": [
+        {
+          "text_md": "موازنة: $4Fe + 3O_2 \\rightarrow 2Fe_2O_3$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "4Fe + 3O2 -> 2Fe2O3"
+            }
+          ],
+          "key": "(4, 3, 2)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "4Fe + 3O2 -> 2Fe2O3"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c1-mole-5": {
+      "steps": [
+        {
+          "text_md": "$n(H_2)=4/2=2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4/2",
+              "rhs": "2"
+            }
+          ],
+          "key": "2",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة $n(H_2O)=2\\,mol$ و $M=18$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "H2O",
+              "result": 18
+            }
+          ],
+          "key": "18",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m = 2\\times18 = 36\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2H2 + O2 -> 2H2O",
+              "given": {
+                "H2": "4*g"
+              },
+              "find": "H2O",
+              "unit": "g",
+              "result": 36
+            }
+          ],
+          "key": "36",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "36",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c2-solutions-1": {
+      "steps": [
+        {
+          "text_md": "$n=4/40=0.1\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4/40",
+              "rhs": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$M=n/V=0.1/0.25=0.4\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1/0.25",
+              "rhs": "0.4"
+            }
+          ],
+          "key": "0.4",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c2-solutions-2": {
+      "steps": [
+        {
+          "text_md": "$\\% = 10/(10+90)\\times100 = 10\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "10/(10+90)*100",
+              "rhs": "10"
+            }
+          ],
+          "key": "10"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "10"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c2-solutions-3": {
+      "steps": [
+        {
+          "text_md": "$n=0.2\\times0.5=0.1\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.2*0.5",
+              "rhs": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$M(NaCl)=58.5$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaCl",
+              "result": 58.5
+            }
+          ],
+          "key": "58.5",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m=0.1\\times58.5=5.85\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1*58.5",
+              "rhs": "5.85"
+            }
+          ],
+          "key": "5.85",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.85",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c2-solutions-4": {
+      "steps": [
+        {
+          "text_md": "$M_1V_1=M_2V_2$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$V_2=2\\times100/0.5=400\\,mL$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*100/0.5",
+              "rhs": "400"
+            }
+          ],
+          "key": "400",
+          "unit": "mL"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "400",
+        "unit": "mL"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c2-solutions-5": {
+      "steps": [
+        {
+          "text_md": "$C=20/0.5=40\\,g/L$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "20/0.5",
+              "rhs": "40"
+            }
+          ],
+          "key": "40",
+          "unit": "g/L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "40",
+        "unit": "g/L"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c3-acids-1": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+            }
+          ],
+          "key": "(2, 1, 1, 2)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c3-acids-2": {
+      "steps": [
+        {
+          "text_md": "$n(NaOH)=8/40=0.2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "8/40",
+              "rhs": "0.2"
+            }
+          ],
+          "key": "0.2",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(NaCl)=0.2\\,mol$, $M=58.5$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaCl",
+              "result": 58.5
+            }
+          ],
+          "key": "58.5",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$m=0.2\\times58.5=11.7\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "HCl + NaOH -> NaCl + H2O",
+              "given": {
+                "NaOH": "8*g"
+              },
+              "find": "NaCl",
+              "unit": "g",
+              "result": 11.7
+            }
+          ],
+          "key": "11.7",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "11.7",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c3-acids-3": {
+      "steps": [
+        {
+          "text_md": "$n(H_2SO_4)=0.1\\times0.025=0.0025\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1*0.025",
+              "rhs": "0.0025"
+            }
+          ],
+          "key": "0.0025",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(NaOH)=2\\times0.0025=0.005\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*0.0025",
+              "rhs": "0.005"
+            }
+          ],
+          "key": "0.005",
+          "unit": "mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.005",
+        "unit": "mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c3-acids-4": {
+      "steps": [
+        {
+          "text_md": "$n(HCl)=0.1\\times0.02=0.002\\,mol=n(NaOH)$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1*0.02",
+              "rhs": "0.002"
+            }
+          ],
+          "key": "0.002",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V=0.002/0.2=0.01\\,L=10\\,mL$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.002/0.2*1000",
+              "rhs": "10"
+            }
+          ],
+          "key": "10",
+          "unit": "mL"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "10",
+        "unit": "mL"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c3-acids-5": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+            }
+          ],
+          "key": "(1, 2, 1, 1, 1)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c4-alkali-1": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Na + 2H2O -> 2NaOH + H2"
+            }
+          ],
+          "key": "(2, 2, 2, 1)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Na + 2H2O -> 2NaOH + H2"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c4-alkali-2": {
+      "steps": [
+        {
+          "text_md": "$n(Na)=4.6/23=0.2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4.6/23",
+              "rhs": "0.2"
+            }
+          ],
+          "key": "0.2",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(H_2)=0.1\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.2/2",
+              "rhs": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V=0.1\\times22.4=2.24\\,L$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1*22.4",
+              "rhs": "2.24"
+            }
+          ],
+          "key": "2.24",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2.24",
+        "unit": "L"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c4-alkali-3": {
+      "steps": [
+        {
+          "text_md": "$M=23+1+12+48=84\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaHCO3",
+              "result": 84
+            }
+          ],
+          "key": "84",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "84",
+        "unit": "g/mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c4-alkali-4": {
+      "steps": [
+        {
+          "text_md": "$n(NaHCO_3)=16.8/84=0.2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "16.8/84",
+              "rhs": "0.2"
+            }
+          ],
+          "key": "0.2",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(CO_2)=0.1\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.2/2",
+              "rhs": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m=0.1\\times44=4.4\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.1*44",
+              "rhs": "4.4"
+            }
+          ],
+          "key": "4.4",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4.4",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c4-alkali-5": {
+      "steps": [
+        {
+          "text_md": "$\\%Na=23/58.5\\times100\\approx39.3\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "23/58.5*100",
+              "result": 39.3
+            }
+          ],
+          "key": "39.3"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "39.3"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c5-alkaline-earth-1": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Mg + O2 -> 2MgO"
+            }
+          ],
+          "key": "(2, 1, 2)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Mg + O2 -> 2MgO"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c5-alkaline-earth-2": {
+      "steps": [
+        {
+          "text_md": "$M(CaCO_3)=100$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CaCO3",
+              "result": 100
+            }
+          ],
+          "key": "100",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$n=50/100=0.5\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "50/100",
+              "rhs": "0.5"
+            }
+          ],
+          "key": "0.5",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$m(CaO)=0.5\\times56=28\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "CaCO3 -> CaO + CO2",
+              "given": {
+                "CaCO3": "50*g"
+              },
+              "find": "CaO",
+              "unit": "g",
+              "result": 28
+            }
+          ],
+          "key": "28",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "28",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c5-alkaline-earth-3": {
+      "steps": [
+        {
+          "text_md": "$n(Mg)=6/24=0.25\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "6/24",
+              "rhs": "0.25"
+            }
+          ],
+          "key": "0.25",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(H_2)=0.25\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "0.25",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V=0.25\\times22.4=5.6\\,L$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.25*22.4",
+              "rhs": "5.6"
+            }
+          ],
+          "key": "5.6",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.6",
+        "unit": "L"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c5-alkaline-earth-4": {
+      "steps": [
+        {
+          "text_md": "$M=40+2(16+1)=74\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Ca(OH)2",
+              "result": 74
+            }
+          ],
+          "key": "74",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "74",
+        "unit": "g/mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c5-alkaline-earth-5": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Ca + 2H2O -> Ca(OH)2 + H2"
+            }
+          ],
+          "key": "(1, 2, 1, 1)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c6-aluminium-1": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "4Al + 3O2 -> 2Al2O3"
+            }
+          ],
+          "key": "(4, 3, 2)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "4Al + 3O2 -> 2Al2O3"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c6-aluminium-2": {
+      "steps": [
+        {
+          "text_md": "$n(Al)=5.4/27=0.2\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "5.4/27",
+              "rhs": "0.2"
+            }
+          ],
+          "key": "0.2",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$n(H_2)=0.2\\times3/2=0.3\\,mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.2*3/2",
+              "rhs": "0.3"
+            }
+          ],
+          "key": "0.3",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V=0.3\\times22.4=6.72\\,L$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.3*22.4",
+              "rhs": "6.72"
+            }
+          ],
+          "key": "6.72",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "6.72",
+        "unit": "L"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c6-aluminium-3": {
+      "steps": [
+        {
+          "text_md": "$M=54+96+192=342\\,g/mol$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Al2(SO4)3",
+              "result": 342
+            }
+          ],
+          "key": "342",
+          "unit": "g/mol"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "342",
+        "unit": "g/mol"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c6-aluminium-4": {
+      "steps": [
+        {
+          "text_md": "$M(Al_2O_3)=102$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "Al2O3",
+              "result": 102
+            }
+          ],
+          "key": "102",
+          "unit": "g/mol"
+        },
+        {
+          "text_md": "$\\%Al=54/102\\times100\\approx52.9\\%$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "54/102*100",
+              "result": 52.9
+            }
+          ],
+          "key": "52.9"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "52.9"
+      },
+      "confidence": "high"
+    },
+    "g9chem-c6-aluminium-5": {
+      "steps": [
+        {
+          "text_md": "موازنة المعادلة",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+            }
+          ],
+          "key": "(2, 2, 2, 2, 3)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+      },
+      "confidence": "high"
+    }
+  }
+}

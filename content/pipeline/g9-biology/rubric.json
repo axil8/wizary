@@ -1,0 +1,1779 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g9-biology",
+    "kind": "sample",
+    "subject": "biology",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 biology practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 (third intermediate) biology paper, four per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Chapter list (human body systems, eight chapters) follows our best reading of the current Iraqi book علم الأحياء للصف الثالث المتوسط; web search could not confirm it, so it should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g9bio-c1-skel-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يتكون هيكل الإنسان البالغ من 206 عظمة تقريباً؛ أما الطفل فعدد عظامه أكثر (نحو 300) لأن بعضها يلتحم مع النمو، لذا فالخيار 300 خاطئ للبالغ.",
+          "accept": "اختيار الإجابة الصحيحة (B) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في العدد المعروف لعظام الإنسان البالغ.",
+        "تذكّر أن عظام الطفل أكثر عدداً لأن بعضها يلتحم عند الكبر.",
+        "العدد الصحيح أقل من 250 وأكثر من 200."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار 300 عظمة.",
+          "why": "هذا العدد تقريبي لعظام الطفل حديث الولادة لا البالغ."
+        }
+      ],
+      "choice": {
+        "options": [
+          "300",
+          "206",
+          "106",
+          "250"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c1-skel-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الوتر نسيج ضام قوي يربط العضلة بالعظم، أما الرباط فيربط العظم بالعظم عند المفصل.",
+          "accept": "اختيار الإجابة الصحيحة (C) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ميّز بين ما يربط عظماً بعظم وما يربط عضلة بعظم.",
+        "الرباط يكون عند المفاصل بين عظمتين.",
+        "النسيج المطلوب يوجد في نهاية العضلة عند اتصالها بالعظم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الرباط بدل الوتر.",
+          "why": "الرباط يربط عظمة بعظمة، والسؤال عن ربط العضلة بالعظم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الرباط",
+          "الغضروف",
+          "الوتر",
+          "النخاع"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c1-skel-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "العضلات الهيكلية (المخططة) إرادية تتصل بالعظام ونحركها بإرادتنا، أما الملساء والقلبية فلا إرادية.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في العضلات التي تحرك ذراعك عندما تريد.",
+        "العضلات الملساء والقلبية تعمل دون تحكم منا.",
+        "العضلات الإرادية هي المتصلة بالهيكل العظمي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العضلات القلبية.",
+          "why": "القلب ينبض دون إرادتنا فعضلته لا إرادية."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الهيكلية (المخططة)",
+          "الملساء",
+          "القلبية",
+          "المبطنة للمعدة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c1-skel-4",
+      "number": "ف1 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأن العضلة تسحب ولا تدفع فتحتاج عضلة مقابلة تعيد العظم",
+          "alternates": [
+            "العضلة تنقبض فتسحب فقط، والعضلة المقابلة تعيد العظم إلى وضعه"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن العضلة تستطيع أن تسحب العظم فقط عند انقباضها ولا تستطيع دفعه.",
+          "accept": "ذكر أن العضلة تسحب فقط عند الانقباض ولا تدفع.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "فعندما تنقبض إحدى العضلتين تنبسط الأخرى المقابلة لها فيتحرك العظم باتجاه العضلة المنقبضة.",
+          "accept": "ذكر أن انقباض عضلة يرافقه انبساط العضلة المقابلة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "ولإعادة العظم إلى وضعه الأصلي تنقبض العضلة المقابلة، مثل العضلة ذات الرأسين والعضلة ذات الثلاثة رؤوس في الذراع.",
+          "accept": "ذكر أن العضلة المقابلة تعيد العظم إلى مكانه، أو مثال ذات الرأسين وذات الثلاثة رؤوس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: هل تستطيع العضلة أن تدفع العظم أم تسحبه فقط؟",
+        "ماذا يحدث للعضلة المقابلة عندما تنقبض إحدى العضلتين؟",
+        "تذكّر عمل العضلة ذات الرأسين وذات الثلاثة رؤوس عند ثني الذراع ومدّها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إن العضلة تدفع العظم عند انبساطها.",
+          "why": "العضلة لا تبذل قوة إلا عند الانقباض (السحب)، فالدفع معلومة خاطئة."
+        },
+        {
+          "step": 2,
+          "error": "القول إن العضلتين تنقبضان معاً.",
+          "why": "الحركة تتم بانقباض واحدة وانبساط الأخرى في الوقت نفسه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c2-digest-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يبدأ هضم النشا كيميائياً في الفم بإنزيم الأميليز اللعابي (التايلين) الموجود في اللعاب؛ والمعدة يبدأ فيها هضم البروتينات لا النشا.",
+          "accept": "اختيار الإجابة الصحيحة (C) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أين يوجد أول إنزيم يقابله الطعام؟",
+        "اللعاب يحتوي على إنزيم يحلل النشا.",
+        "المعدة تبدأ فيها هضم البروتينات وليس النشويات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المعدة.",
+          "why": "المعدة يبدأ فيها الهضم الكيميائي للبروتينات، أما النشا فيبدأ هضمه قبلها في الفم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المعدة",
+          "الأمعاء الغليظة",
+          "الفم",
+          "المريء"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c2-digest-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الحركة الدودية",
+          "alternates": [
+            "الحركة التمعجية",
+            "Peristalsis"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الحركة الدودية: تقلصات عضلية موجية متتابعة في جدار القناة الهضمية تدفع الطعام إلى الأمام.",
+          "accept": "كتابة «الحركة الدودية» أو «التمعجية».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الحركة تشبه حركة حيوان صغير يزحف.",
+        "تحدث بانقباض وانبساط عضلات جدار المريء والأمعاء بالتتابع.",
+        "اسمها مأخوذ من الدودة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «البلع».",
+          "why": "البلع هو دفع اللقمة من الفم إلى البلعوم، لا الحركة الموجية على طول القناة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c2-digest-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخملات بروزات إصبعية في بطانة الأمعاء الدقيقة تزيد مساحة سطح الامتصاص؛ أما الأسناخ (الحويصلات الهوائية) فهي في الرئتين.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن تركيب موجود في جدار الأمعاء الدقيقة نفسها.",
+        "الأسناخ في الرئتين والنفرونات في الكليتين.",
+        "هي بروزات صغيرة تشبه الأصابع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأسناخ.",
+          "why": "الأسناخ تزيد مساحة تبادل الغازات في الرئتين وليس الامتصاص في الأمعاء."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخملات",
+          "الأسناخ",
+          "النفرونات",
+          "الصمامات"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c2-digest-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الميكانيكي تفتيت بالأسنان وحركة العضلات دون تغيير كيميائي؛ الكيميائي تحليل بالإنزيمات إلى مواد بسيطة مع تغيير كيميائي",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الهضم الميكانيكي: تفتيت الطعام إلى قطع صغيرة بالأسنان (المضغ) وحركة المعدة والأمعاء.",
+          "accept": "ذكر أن الهضم الميكانيكي تقطيع وطحن وخلط للطعام بالأسنان أو حركة العضلات.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "ولا يتغير فيه التركيب الكيميائي للطعام.",
+          "accept": "ذكر أن الهضم الميكانيكي لا يغير التركيب الكيميائي للمواد.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "الهضم الكيميائي: تحليل جزيئات الطعام الكبيرة المعقدة إلى جزيئات بسيطة صغيرة بمساعدة الإنزيمات الهاضمة.",
+          "accept": "ذكر أن الهضم الكيميائي يتم بالإنزيمات ويحول المعقد إلى بسيط.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "ويتغير فيه التركيب الكيميائي للطعام فيصبح قابلاً للامتصاص.",
+          "accept": "ذكر أن الهضم الكيميائي يغير التركيب الكيميائي أو يجعل الطعام قابلاً للامتصاص.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "قارن بين ما تفعله الأسنان وما تفعله الإنزيمات.",
+        "اسأل نفسك: هل تتغير المادة نفسها أم يتغير حجمها فقط؟",
+        "الأول يصغّر القطع، والثاني يحوّل الجزيئات المعقدة إلى بسيطة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ذكر أن الهضم الكيميائي يتم بالأسنان أو العصارات دون ذكر الإنزيمات.",
+          "why": "الإنزيمات هي جوهر الهضم الكيميائي والمصحح يبحث عنها."
+        },
+        {
+          "step": 2,
+          "error": "عدم ذكر أي فرق في التركيب الكيميائي.",
+          "why": "الفرق الأساسي بين النوعين هو تغير التركيب الكيميائي من عدمه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c3-circ-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قلب الإنسان أربع حجرات: أذينان في الأعلى وبطينان في الأسفل.",
+          "accept": "اختيار الإجابة الصحيحة (D) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر أن للقلب جانباً أيمن وجانباً أيسر.",
+        "كل جانب فيه حجرة علوية وحجرة سفلية.",
+        "الحجرات العلوية أذينان والسفلية بطينان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار ثلاث حجرات.",
+          "why": "ثلاث حجرات هو قلب البرمائيات، لا قلب الإنسان."
+        }
+      ],
+      "choice": {
+        "options": [
+          "اثنتان",
+          "ثلاث",
+          "خمس",
+          "أربع"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c3-circ-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "خلايا الدم البيض تدافع عن الجسم ضد الجراثيم بالبلعمة وتكوين الأجسام المضادة؛ أما الحمر فتنقل الأكسجين، والصفيحات تساعد على تخثر الدم.",
+          "accept": "اختيار الإجابة الصحيحة (B) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في وظيفة كل مكوّن من مكونات الدم.",
+        "الحمر تنقل الغازات، والصفيحات توقف النزف.",
+        "الخلايا المطلوبة يزداد عددها عند الالتهاب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الصفيحات الدموية.",
+          "why": "الصفيحات تعمل في تخثر الدم، لا في مهاجمة الجراثيم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "خلايا الدم الحمر",
+          "خلايا الدم البيض",
+          "الصفيحات الدموية",
+          "البلازما"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c3-circ-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الشعيرات الدموية",
+          "alternates": [
+            "الأوعية الشعرية",
+            "Capillaries"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الشعيرات الدموية: أوعية دقيقة جداً جدارها طبقة واحدة من الخلايا يتم خلالها تبادل الغذاء والغازات والفضلات بين الدم والخلايا.",
+          "accept": "كتابة «الشعيرات الدموية» أو «الأوعية الشعرية».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ليست الشرايين ولا الأوردة.",
+        "جدارها رقيق جداً من طبقة خلايا واحدة.",
+        "تصل بين الشرايين الصغيرة والأوردة الصغيرة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الشرايين».",
+          "why": "جدار الشرايين سميك ولا يسمح بتبادل المواد مع الخلايا."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c3-circ-4",
+      "number": "ف3 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنه يضخ الدم إلى جميع أجزاء الجسم فيحتاج قوة أكبر",
+          "alternates": [
+            "لأنه يدفع الدم في الدورة الكبرى لمسافة أطول بضغط أكبر"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن البطين الأيسر يضخ الدم المؤكسج إلى جميع أجزاء الجسم (الدورة الدموية الكبرى).",
+          "accept": "ذكر أن البطين الأيسر يضخ الدم إلى جميع أنحاء الجسم أو الدورة الكبرى.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "بينما البطين الأيمن يضخ الدم إلى الرئتين فقط (الدورة الدموية الصغرى) وهي مسافة قصيرة.",
+          "accept": "ذكر أن الأيمن يضخ إلى الرئتين فقط أو الدورة الصغرى.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "لذا يحتاج البطين الأيسر إلى قوة انقباض وضغط أكبر فيكون جداره العضلي أسمك.",
+          "accept": "ذكر الحاجة إلى قوة أو ضغط أكبر لدفع الدم مسافة أطول.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "قارن إلى أين يضخ كل بطين الدم.",
+        "أي المسافتين أطول: إلى الرئتين أم إلى كل الجسم؟",
+        "المسافة الأطول تحتاج إلى عضلة أقوى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "القول إن البطين الأيسر يضخ الدم إلى الرئتين.",
+          "why": "هذا عمل البطين الأيمن، وعكسه يُفقد الدرجة."
+        },
+        {
+          "step": 3,
+          "error": "القول إنه أسمك لأنه يحمل دماً أكثر.",
+          "why": "كمية الدم متساوية في البطينين، والسبب هو القوة اللازمة للمسافة الأطول."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c4-resp-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحدث تبادل الغازات في الحويصلات الهوائية لأن جدرانها رقيقة ومحاطة بشبكة من الشعيرات الدموية؛ أما القصيبات فتنقل الهواء فقط.",
+          "accept": "اختيار الإجابة الصحيحة (C) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن أصغر تركيب في نهاية الممرات الهوائية.",
+        "القصبة والقصيبات ممرات لنقل الهواء.",
+        "التركيب المطلوب أكياس صغيرة محاطة بالشعيرات الدموية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار القصيبات.",
+          "why": "القصيبات ممرات توصل الهواء إلى الحويصلات ولا يتم فيها التبادل."
+        }
+      ],
+      "choice": {
+        "options": [
+          "القصبة الهوائية",
+          "الحنجرة",
+          "الحويصلات الهوائية",
+          "القصيبات"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c4-resp-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في الشهيق ينقبض الحجاب الحاجز فيستوي وينخفض إلى الأسفل فيزداد حجم التجويف الصدري ويدخل الهواء؛ أما الانبساط والارتفاع فيحدثان في الزفير.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر: هل يزداد حجم الصدر أم يقل عند دخول الهواء؟",
+        "زيادة الحجم تحتاج إلى نزول الحجاب الحاجز.",
+        "العضلة عندما تعمل تنقبض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار ينبسط ويرتفع.",
+          "why": "هذا ما يحدث في الزفير لا في الشهيق."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ينقبض وينخفض",
+          "ينبسط ويرتفع",
+          "لا يتغير",
+          "ينقبض ويرتفع"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c4-resp-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لسان المزمار",
+          "alternates": [
+            "Epiglottis"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "لسان المزمار: غطاء غضروفي يغلق فتحة الحنجرة عند البلع فيمنع دخول الطعام إلى القصبة الهوائية.",
+          "accept": "كتابة «لسان المزمار».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "يقع فوق فتحة الحنجرة.",
+        "يمنع دخول الطعام إلى مجرى الهواء.",
+        "اسمه يشبه آلة موسيقية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الحنجرة» أو «اللهاة».",
+          "why": "الحنجرة هي التي تُغلق فتحتها، واللهاة تغلق الفتحة الأنفية الخلفية لا الحنجرة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c4-resp-4",
+      "number": "ف4 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأن الأنف ينقي الهواء ويدفئه ويرطبه",
+          "alternates": [
+            "ترشيح الهواء؛ تدفئته؛ ترطيبه"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن الشعيرات والمخاط في الأنف ترشّح الهواء من الغبار والأحياء المجهرية (الجراثيم).",
+          "accept": "ذكر تنقية أو ترشيح الهواء من الغبار والجراثيم بالشعيرات أو المخاط.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "ولأن الأنف يدفّئ الهواء بالأوعية الدموية الكثيرة في بطانته.",
+          "accept": "ذكر تدفئة الهواء.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "ولأنه يرطّب الهواء قبل وصوله إلى الرئتين.",
+          "accept": "ذكر ترطيب الهواء.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر بما يوجد داخل الأنف ولا يوجد في الفم.",
+        "الشعيرات والمخاط والأوعية الدموية لها وظائف.",
+        "هناك ثلاث فوائد تتعلق بنظافة الهواء وحرارته ورطوبته."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ذكر «تنقية الهواء» فقط دون السببين الآخرين.",
+          "why": "كل فائدة نقطة مستقلة، فذكر واحدة يعطي درجة واحدة فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c5-excr-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "النفرون هو الوحدة التركيبية والوظيفية للكلية وفيه يتكون البول؛ أما العصبون فهو وحدة الجهاز العصبي.",
+          "accept": "اختيار الإجابة الصحيحة (B) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن الوحدة التي يتكون فيها البول.",
+        "العصبون للجهاز العصبي والحويصلة للرئة.",
+        "في كل كلية نحو مليون منها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار العصبون.",
+          "why": "العصبون وحدة الجهاز العصبي وتشابه الاسمين يسبب الخلط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الحويصلة",
+          "النفرون",
+          "الخملة",
+          "العصبون"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c5-excr-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الحالب أنبوب ينقل البول من الكلية إلى المثانة؛ أما الإحليل فينقله من المثانة إلى خارج الجسم.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لكل كلية أنبوب يخرج منها.",
+        "الإحليل يكون بعد المثانة.",
+        "الأنبوب المطلوب يصل الكلية بالمثانة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الإحليل.",
+          "why": "الإحليل ينقل البول من المثانة إلى الخارج لا من الكلية إلى المثانة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الحالب",
+          "الإحليل",
+          "الوريد الكلوي",
+          "الشريان الكلوي"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c5-excr-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "أعضاء الإخراج هي الكليتان (البول) والجلد (العرق) والرئتان (ثنائي أوكسيد الكربون وبخار الماء)؛ أما المعدة فعضو هضمي.",
+          "accept": "اختيار الإجابة الصحيحة (D) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر الأعضاء التي تخرج الفضلات من الجسم.",
+        "الجلد يخرج العرق والرئتان تخرجان CO2.",
+        "العضو المطلوب يتبع الجهاز الهضمي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الجلد أو الرئتين.",
+          "why": "كلاهما يخرج فضلات (العرق وCO2) فهما من أعضاء الإخراج."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الجلد",
+          "الرئتان",
+          "الكليتان",
+          "المعدة"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c5-excr-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الترشيح؛ إعادة الامتصاص",
+          "alternates": [
+            "الترشيح؛ الإفراز",
+            "إعادة الامتصاص؛ الإفراز"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الترشيح: انتقال الماء والمواد الذائبة من الدم في الكبيبة إلى محفظة بومان.",
+          "accept": "ذكر «الترشيح».",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "إعادة الامتصاص: إعادة المواد النافعة كالجلوكوز ومعظم الماء من النبيب إلى الدم.",
+          "accept": "ذكر «إعادة الامتصاص» أو «الإفراز» كمرحلة ثانية.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "البول يمر بمراحل داخل النفرون تبدأ من الكبيبة.",
+        "المرحلة الأولى تشبه عمل المصفاة.",
+        "المرحلة التالية تعيد المواد المفيدة إلى الدم."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "كتابة «الامتصاص» بدل «إعادة الامتصاص».",
+          "why": "الامتصاص مصطلح الهضم في الأمعاء، أما في النفرون فالمصطلح إعادة الامتصاص."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c6-nerv-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخلية العصبية (العصبون) هي الوحدة التركيبية والوظيفية للجهاز العصبي؛ أما النفرون فوحدة الكلية.",
+          "accept": "اختيار الإجابة الصحيحة (B) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن خلية تنقل السيالات العصبية.",
+        "النفرون للكلية والحويصلة للرئة.",
+        "اسمها مشتق من كلمة عصب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار النفرون.",
+          "why": "تشابه لفظ النفرون والنيورون يسبب الخلط؛ النفرون وحدة الكلية."
+        }
+      ],
+      "choice": {
+        "options": [
+          "النفرون",
+          "الخلية العصبية (العصبون)",
+          "الليف العضلي",
+          "الحويصلة"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c6-nerv-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المخيخ مسؤول عن حفظ توازن الجسم وتنسيق حركاته؛ أما المخ فمركز التفكير والإحساس، والنخاع المستطيل ينظم الأفعال اللاإرادية كالتنفس.",
+          "accept": "اختيار الإجابة الصحيحة (C) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هو جزء صغير في مؤخرة الدماغ.",
+        "المخ للتفكير والنخاع المستطيل للتنفس ونبض القلب.",
+        "اسمه تصغير لكلمة المخ."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار المخ.",
+          "why": "المخ مركز التفكير والحواس، والتوازن وظيفة المخيخ."
+        }
+      ],
+      "choice": {
+        "options": [
+          "المخ",
+          "النخاع المستطيل",
+          "المخيخ",
+          "الحبل الشوكي"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c6-nerv-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الفعل المنعكس",
+          "alternates": [
+            "الفعل الانعكاسي",
+            "المنعكس",
+            "Reflex action"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الفعل المنعكس: استجابة سريعة لا إرادية لمنبه يتحكم بها الحبل الشوكي دون تدخل الدماغ.",
+          "accept": "كتابة «الفعل المنعكس» أو «الفعل الانعكاسي».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هذه الاستجابة لا تحتاج إلى تفكير.",
+        "يتحكم بها الحبل الشوكي.",
+        "اسمها من الانعكاس."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الفعل الإرادي».",
+          "why": "سحب اليد يحدث دون تفكير أو إرادة فهو لا إرادي."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c6-nerv-4",
+      "number": "ف6 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid",
+        "a solver marked its own confidence low"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لعدم وصول ضوء كافٍ إلى الشبكية لتنبيه العصي والمخاريط",
+          "alternates": [
+            "لأن المخاريط لا تعمل إلا في الضوء الساطع"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن الرؤية تحتاج إلى ضوء ينعكس من الأجسام ويدخل العين.",
+          "accept": "ذكر أن الرؤية تحتاج ضوءاً منعكساً من الأجسام يدخل العين.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وفي الظلام الشديد لا يصل ضوء كافٍ إلى الشبكية فلا تتنبه الخلايا الحساسة للضوء (العصي والمخاريط).",
+          "accept": "ذكر عدم تنبه خلايا الشبكية (العصي والمخاريط) لقلة الضوء.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "والمخاريط المسؤولة عن الرؤية الواضحة والألوان تعمل فقط في الضوء الساطع، أما العصي فتعطي رؤية غير واضحة في الضوء الخافت.",
+          "accept": "ذكر أن المخاريط تحتاج ضوءاً ساطعاً للرؤية الواضحة وأن العصي تعطي رؤية غير واضحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "كيف نرى الأشياء أصلاً؟ ما الذي يجب أن يدخل العين؟",
+        "في الشبكية خلايا حساسة للضوء لها نوعان.",
+        "أحد النوعين يعطي الرؤية الواضحة والألوان ويحتاج ضوءاً قوياً."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "الخلط بين العصي والمخاريط.",
+          "why": "العصي للضوء الخافت والمخاريط للضوء الساطع والألوان، وعكسهما خطأ."
+        },
+        {
+          "step": 1,
+          "error": "القول إن العين لا ترى لأن البؤبؤ يضيق في الظلام.",
+          "why": "البؤبؤ يتسع في الظلام، فهذا تعليل معكوس."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c7-endo-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الغدة النخامية تسمى سيدة الغدد لأن هرموناتها تنظم عمل معظم الغدد الصم الأخرى كالدرقية والكظرية والتناسلية.",
+          "accept": "اختيار الإجابة الصحيحة (B) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي غدة صغيرة تقع في قاعدة الدماغ.",
+        "تفرز هرمونات تنبه غدداً أخرى.",
+        "ليست الدرقية التي في الرقبة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الدرقية.",
+          "why": "الدرقية تنظم سرعة الأيض لكنها لا تتحكم بالغدد الأخرى."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الدرقية",
+          "النخامية",
+          "الكظرية",
+          "البنكرياس"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c7-endo-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الأنسولين الذي يفرزه البنكرياس يخفض مستوى السكر في الدم؛ أما الأدرينالين فيرفعه.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الهرمون يفرزه البنكرياس.",
+        "نقصه يسبب مرض السكري.",
+        "الأدرينالين يرفع السكر لا يخفضه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الأدرينالين.",
+          "why": "الأدرينالين يرفع سكر الدم لتوفير الطاقة عند الخطر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الأنسولين",
+          "الأدرينالين",
+          "الثايروكسين",
+          "هرمون النمو"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c7-endo-3",
+      "number": "ف7 س3",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الصم بلا قنوات تصب في الدم مباشرة؛ القنوية تنقل إفرازاتها بقنوات إلى مكان عملها",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "الغدد الصم: ليس لها قنوات.",
+          "accept": "ذكر أن الغدد الصم عديمة القنوات.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وتصب إفرازاتها (الهرمونات) في الدم مباشرة فينقلها إلى العضو الهدف، مثل النخامية والدرقية.",
+          "accept": "ذكر أنها تصب إفرازاتها في الدم مباشرة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "الغدد القنوية: لها قنوات.",
+          "accept": "ذكر أن الغدد القنوية لها قنوات.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "وتنقل إفرازاتها بواسطة القنوات إلى مكان عملها، مثل الغدد اللعابية والعرقية.",
+          "accept": "ذكر أنها توصل إفرازاتها عبر قنوات إلى مكان معين.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فكّر في معنى كلمتي «صم» و«قنوية».",
+        "أحدهما يستخدم الدم لنقل الإفراز.",
+        "الأخرى لها أنابيب صغيرة توصل الإفراز إلى مكان محدد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "القول إن الغدد الصم تصب في قنوات.",
+          "why": "الغدد الصم عديمة القنوات وتصب في الدم مباشرة، والعكس يفقد الدرجة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c7-endo-4",
+      "number": "ف7 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "الأدرينالين",
+          "alternates": [
+            "الإبينفرين",
+            "Adrenaline"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "هرمون الأدرينالين: تفرزه الغدة الكظرية عند الخوف أو الخطر فيزيد سرعة نبض القلب والتنفس ونسبة السكر في الدم.",
+          "accept": "كتابة «الأدرينالين» أو «الإبينفرين».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "يسمى هرمون الطوارئ.",
+        "اسمه مشتق من اسم الغدة بالإنجليزية.",
+        "يزيد سرعة نبض القلب عند الخوف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الكورتيزون» أو «الثايروكسين».",
+          "why": "الثايروكسين من الدرقية، وهرمون الخوف والخطر هو الأدرينالين."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c8-repro-1",
+      "number": "ف8 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "يحدث الإخصاب عادةً في قناة البيض (قناة فالوب)، ثم تنتقل البيضة المخصبة إلى الرحم لتنغرس في جداره.",
+          "accept": "اختيار الإجابة الصحيحة (C) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "البيضة تخرج من المبيض وتسير في أنبوب.",
+        "الرحم مكان نمو الجنين لا مكان الإخصاب.",
+        "الإخصاب يحدث في الطريق بين المبيض والرحم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الرحم.",
+          "why": "الرحم مكان انغراس البيضة المخصبة ونمو الجنين، أما الإخصاب فيسبقه في قناة البيض."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الرحم",
+          "المبيض",
+          "قناة البيض (قناة فالوب)",
+          "المهبل"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c8-repro-2",
+      "number": "ف8 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الخصيتان هما الغدتان التناسليتان الذكريتان اللتان تنتجان النطف وهرمون التستوستيرون؛ أما البروستاتا والحويصلتان المنويتان فتفرز سوائل تغذي النطف.",
+          "accept": "اختيار الإجابة الصحيحة (A) فقط.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابحث عن الغدد التناسلية الأساسية في الذكر.",
+        "البروستاتا تفرز سائلاً فقط.",
+        "هما عضوان يقابلان المبيضين في الأنثى."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار البروستاتا.",
+          "why": "البروستاتا غدة ملحقة تفرز سائلاً، ولا تنتج النطف."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخصيتان",
+          "البروستاتا",
+          "الحويصلتان المنويتان",
+          "المثانة"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c8-repro-3",
+      "number": "ف8 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "البيضة المخصبة",
+          "alternates": [
+            "الزايكوت",
+            "اللاقحة",
+            "الزيجوت",
+            "Zygote"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "البيضة المخصبة (الزايكوت): خلية واحدة تنتج من اتحاد نواة النطفة بنواة البيضة، وتنقسم لتكوّن الجنين.",
+          "accept": "كتابة «البيضة المخصبة» أو «الزايكوت» أو «اللاقحة».",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هي أول خلية في حياة الإنسان.",
+        "تنتج بعد عملية الإخصاب.",
+        "اسمها يدل على أن البيضة تم إخصابها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "كتابة «الجنين».",
+          "why": "الجنين يتكون لاحقاً من انقسام البيضة المخصبة، فهو ليس الخلية الناتجة مباشرة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9bio-c8-repro-4",
+      "number": "ف8 س4",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for biology: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأنه يتغذى من دم الأم عن طريق المشيمة والحبل السري",
+          "alternates": [
+            "يحصل على الغذاء والأكسجين من الأم عبر المشيمة والحبل السري"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "لأن الجنين يحصل على الغذاء والأكسجين من دم الأم.",
+          "accept": "ذكر أن الغذاء والأكسجين يأتيان من دم الأم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "عن طريق المشيمة التي يحدث فيها تبادل المواد بين دم الأم ودم الجنين دون أن يختلطا.",
+          "accept": "ذكر المشيمة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "وتنتقل المواد إلى الجنين عبر الحبل السري، وتعود الفضلات بالطريق نفسه إلى دم الأم.",
+          "accept": "ذكر الحبل السري.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "من أين يأتي غذاء الجنين؟",
+        "هناك عضو يتكون في الرحم يصل الجنين بأمه.",
+        "فكّر في المشيمة والحبل الذي يتصل بسرّة الجنين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "القول إن دم الأم يختلط بدم الجنين.",
+          "why": "التبادل يتم في المشيمة بالانتشار دون اختلاط الدمين."
+        },
+        {
+          "step": 1,
+          "error": "ذكر الغذاء فقط دون الأكسجين أو دون الوسيلة.",
+          "why": "المصحح يبحث عن المشيمة والحبل السري كنقاط مستقلة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

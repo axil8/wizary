@@ -1,0 +1,4224 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g9-chemistry",
+    "kind": "sample",
+    "subject": "chemistry",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 chemistry practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-9 (3rd intermediate) chemistry paper, computation and equation questions only, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for balancing, stoichiometry, units and arithmetic; Zaid reviews before anything is shown. Chapter list is our best reading of the current Iraqi 3rd-intermediate chemistry book (not confirmed against the 2025-2026 edition) and should be checked against it."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g9chem-c1-mole-1",
+      "number": "ف1 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "98",
+          "unit": "g/mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              98.0,
+              0.0
+            ]
+          ],
+          "sympy": "98",
+          "tol": 0.02,
+          "unit": "g/mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 0,
+          "text_md": "$M = \\sum (\\text{عدد الذرات} \\times \\text{الكتلة الذرية})$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$M_{H_2SO_4} = 2\\times1 + 1\\times32 + 4\\times16$",
+          "accept": "تعويض صحيح لكتل الذرات مع عددها.",
+          "key": {
+            "sympy": "2*1+32+4*16",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                98.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$= 2 + 32 + 64$",
+          "accept": "حساب حاصل الضرب لكل عنصر.",
+          "key": {
+            "sympy": "2+32+64",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                98.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$M_{H_2SO_4} = 98\\,g/mol$",
+          "accept": "الناتج 98 مع الوحدة g/mol.",
+          "key": {
+            "sympy": "98",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                98.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        }
+      ],
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان ضرب الكتلة الذرية في عدد الذرات (الرقم السفلي).",
+          "why": "يعطي كتلة مولية أصغر من الصحيحة فتضيع درجة الناتج."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c1-mole-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              2.0,
+              0.0
+            ]
+          ],
+          "sympy": "2",
+          "tol": 0.02,
+          "unit": "mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{CO_2} = 12 + 2\\times16 = 44\\,g/mol$",
+          "accept": "الكتلة المولية 44 g/mol.",
+          "key": {
+            "sympy": "44",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                44.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$n = \\dfrac{m}{M}$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$n = \\dfrac{88\\,g}{44\\,g/mol} = 2\\,mol$",
+          "accept": "عدد المولات 2 mol.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بحساب الكتلة المولية للغاز.",
+        "عدد المولات يربط الكتلة بالكتلة المولية.",
+        "اقسم الكتلة المعطاة على الكتلة المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ضرب الكتلة في الكتلة المولية بدل القسمة.",
+          "why": "القانون $n=m/M$ والضرب يعطي رقماً بلا معنى ووحدة خاطئة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c1-mole-3",
+      "number": "ف1 س3",
+      "marks": 3,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "1 of A's steps fail the CAS check"
+      ],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "20",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              20.0,
+              0.0
+            ]
+          ],
+          "sympy": "20",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaOH} = 23 + 16 + 1 = 40\\,g/mol$",
+          "accept": "الكتلة المولية 40 g/mol.",
+          "key": {
+            "sympy": "40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                40.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$m = n \\times M$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$m = 0.5\\,mol \\times 40\\,g/mol$",
+          "accept": "تعويض صحيح في القانون.",
+          "key": {
+            "sympy": "0.5*40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                20.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$m = 20\\,g$",
+          "accept": "الكتلة 20 g.",
+          "key": {
+            "sympy": "20",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                20.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "احسب أولاً الكتلة المولية للمركب.",
+        "الكتلة تساوي عدد المولات مضروباً في شيء ما.",
+        "استعمل $m = n\\times M$."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "قسمة عدد المولات على الكتلة المولية.",
+          "why": "القانون الصحيح $m=n\\times M$ والقسمة تعطي ناتجاً خاطئاً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c1-mole-4",
+      "number": "ف1 س4",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "4Fe + 3O2 -> 2Fe2O3"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "4Fe + 3O2 -> 2Fe2O3",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  4.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الأوكسجين: $2$ أمام $Fe_2O_3$ و $3$ أمام $O_2$ فيصبح عدد ذرات O = 6 في الطرفين",
+          "accept": "وضع 3 أمام $O_2$ و2 أمام $Fe_2O_3$.",
+          "key": {
+            "sympy": "(3, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نوازن الحديد: 4 ذرات Fe في الناتج فنضع $4$ أمام $Fe$",
+          "accept": "وضع 4 أمام $Fe$.",
+          "key": {
+            "sympy": "4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$4Fe + 3O_2 \\rightarrow 2Fe_2O_3$",
+          "accept": "المعاملات 4 و3 و2 أو أي مضاعف لها.",
+          "key": {
+            "sympy": "(4, 3, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات كل عنصر في الطرفين.",
+        "ابدأ بالأوكسجين لأنه 2 في طرف و3 في الآخر.",
+        "المضاعف المشترك الأصغر للعددين 2 و3 هو 6."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية في الصيغة بدل المعاملات.",
+          "why": "تغيير الرقم السفلي يغير المادة نفسها، والموازنة تكون بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c1-mole-5",
+      "number": "ف1 س5",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "36",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              36.0,
+              0.0
+            ]
+          ],
+          "sympy": "36",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{H_2} = 2\\times1 = 2\\,g/mol$ ، $M_{H_2O} = 2\\times1+16 = 18\\,g/mol$",
+          "accept": "الكتلتان الموليتان 2 و18 g/mol.",
+          "key": {
+            "sympy": "18",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                18.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_{H_2} = \\dfrac{m}{M} = \\dfrac{4\\,g}{2\\,g/mol} = 2\\,mol$",
+          "accept": "مولات الهيدروجين 2 mol.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة: $2\\,mol\\,H_2 \\rightarrow 2\\,mol\\,H_2O$ إذن $n_{H_2O} = 2\\,mol$",
+          "accept": "استعمال نسبة المولات 2:2 من المعادلة.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$m = n \\times M$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$m_{H_2O} = 2\\,mol \\times 18\\,g/mol = 36\\,g$",
+          "accept": "كتلة الماء 36 g، وتقبل طريقة النسبة والتناسب بالكتل (4 g : 36 g).",
+          "key": {
+            "sympy": "36",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                36.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة الهيدروجين إلى مولات.",
+        "استعمل المعاملات في المعادلة لتجد مولات الماء.",
+        "حوّل مولات الماء إلى كتلة بضربها في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار مولات الماء نصف مولات الهيدروجين.",
+          "why": "المعاملان 2 و2 متساويان فالنسبة 1:1."
+        },
+        {
+          "step": 1,
+          "error": "استعمال الكتلة المولية للهيدروجين 1 بدل 2.",
+          "why": "الهيدروجين غاز ثنائي الذرة $H_2$."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c2-solutions-1",
+      "number": "ف2 س1",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.4",
+          "unit": "M"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.4,
+              0.0
+            ]
+          ],
+          "sympy": "0.4",
+          "tol": 0.02,
+          "unit": "M"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaOH} = 23+16+1 = 40\\,g/mol$",
+          "accept": "الكتلة المولية 40 g/mol.",
+          "key": {
+            "sympy": "40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                40.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n = \\dfrac{m}{M} = \\dfrac{4\\,g}{40\\,g/mol} = 0.1\\,mol$",
+          "accept": "عدد المولات 0.1 mol.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$V = 250\\,mL = \\dfrac{250}{1000} = 0.25\\,L$",
+          "accept": "تحويل الحجم إلى لتر.",
+          "key": {
+            "sympy": "0.25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.25,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$M = \\dfrac{n}{V(L)}$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$M = \\dfrac{0.1\\,mol}{0.25\\,L} = 0.4\\,M$",
+          "accept": "المولارية 0.4 M (mol/L).",
+          "key": {
+            "sympy": "0.4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "M"
+          }
+        }
+      ],
+      "hints": [
+        "المولارية تحتاج عدد المولات والحجم باللتر.",
+        "حوّل الكتلة إلى مولات والحجم من mL إلى L.",
+        "اقسم عدد المولات على الحجم باللتر."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على 250 بدل 0.25.",
+          "why": "المولارية تعرّف بالحجم باللتر، فيخرج الناتج أصغر 1000 مرة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c2-solutions-2",
+      "number": "ف2 س2",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "10"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              10.0,
+              0.0
+            ]
+          ],
+          "sympy": "10",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "كتلة المحلول $= 10\\,g + 90\\,g = 100\\,g$",
+          "accept": "كتلة المحلول = كتلة المذاب + كتلة المذيب = 100 g.",
+          "key": {
+            "sympy": "100",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                100.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$\\% = \\dfrac{\\text{كتلة المذاب}}{\\text{كتلة المحلول}} \\times 100\\%$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\% = \\dfrac{10}{100}\\times100\\%$",
+          "accept": "تعويض صحيح بكتلة المحلول لا كتلة الماء.",
+          "key": {
+            "sympy": "10/100*100",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\% = 10\\%$",
+          "accept": "النسبة 10%.",
+          "key": {
+            "sympy": "10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "النسبة الكتلية تقارن كتلة المذاب بكتلة المحلول كله.",
+        "كتلة المحلول تشمل الملح والماء معاً.",
+        "اقسم كتلة الملح على المجموع واضرب في 100."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على كتلة الماء 90 g فقط.",
+          "why": "النسبة تحسب إلى كتلة المحلول (100 g) فيخرج 11.1% وهو خطأ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c2-solutions-3",
+      "number": "ف2 س3",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "5.85",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5.85,
+              0.0
+            ]
+          ],
+          "sympy": "5.85",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$V = 500\\,mL = 0.5\\,L$",
+          "accept": "تحويل الحجم إلى لتر.",
+          "key": {
+            "sympy": "0.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$n = M \\times V(L)$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$n = 0.2\\,M \\times 0.5\\,L = 0.1\\,mol$",
+          "accept": "عدد المولات 0.1 mol.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$M_{NaCl} = 23 + 35.5 = 58.5\\,g/mol$",
+          "accept": "الكتلة المولية 58.5 g/mol.",
+          "key": {
+            "sympy": "58.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                58.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 1,
+          "text_md": "$m = n\\times M = 0.1\\,mol\\times58.5\\,g/mol = 5.85\\,g$",
+          "accept": "الكتلة 5.85 g.",
+          "key": {
+            "sympy": "5.85",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.85,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "احسب عدد المولات المطلوبة من التركيز والحجم.",
+        "انتبه أن يكون الحجم باللتر.",
+        "حوّل المولات إلى كتلة بضربها في الكتلة المولية لـ NaCl."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "ضرب التركيز في 500 مباشرة.",
+          "why": "الحجم يجب أن يكون باللتر فيخرج عدد المولات 100 بدل 0.1."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c2-solutions-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "400",
+          "unit": "mL"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              400.0,
+              0.0
+            ]
+          ],
+          "sympy": "400",
+          "tol": 0.02,
+          "unit": "mL"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 0,
+          "text_md": "$M_1 V_1 = M_2 V_2$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$2\\,M \\times 100\\,mL = 0.5\\,M \\times V_2$",
+          "accept": "تعويض صحيح: المركز قبل التخفيف والمخفف بعده.",
+          "key": {
+            "kind": "none",
+            "sympy": "2*100 = 0.5*V2"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$V_2 = \\dfrac{2\\times100}{0.5} = 400\\,mL$",
+          "accept": "الحجم بعد التخفيف 400 mL.",
+          "key": {
+            "sympy": "400",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                400.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mL"
+          }
+        }
+      ],
+      "hints": [
+        "عدد مولات الحامض لا يتغير عند إضافة الماء.",
+        "اكتب قانون التخفيف الذي يربط التركيزين بالحجمين.",
+        "عوّض في $M_1V_1=M_2V_2$ وحلّ للحجم الجديد."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تبديل التركيزين بين الطرفين.",
+          "why": "يعطي حجماً 25 mL أصغر من الأصلي، والتخفيف يزيد الحجم."
+        },
+        {
+          "step": 3,
+          "error": "إعطاء حجم الماء المضاف (300 mL) بدل حجم المحلول.",
+          "why": "السؤال يطلب حجم المحلول بعد التخفيف."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c2-solutions-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "40",
+          "unit": "g/L"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              40.0,
+              0.0
+            ]
+          ],
+          "sympy": "40",
+          "tol": 0.02,
+          "unit": "g/L"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 0,
+          "text_md": "$C = \\dfrac{m(g)}{V(L)}$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$C = \\dfrac{20\\,g}{0.5\\,L} = 40\\,g/L$",
+          "accept": "التركيز 40 g/L.",
+          "key": {
+            "sympy": "40",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                40.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/L"
+          }
+        }
+      ],
+      "hints": [
+        "التركيز بوحدة g/L يقارن الكتلة بالحجم.",
+        "الحجم معطى باللتر فلا تحتاج تحويلاً.",
+        "اقسم كتلة السكر على حجم المحلول."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "ضرب الكتلة في الحجم.",
+          "why": "الوحدة g/L تعني قسمة الغرامات على اللترات."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c3-acids-1",
+      "number": "ف3 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "2NaOH + H2SO4 -> Na2SO4 + 2H2O",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الصوديوم: ذرتا Na في $Na_2SO_4$ فنضع $2$ أمام $NaOH$",
+          "accept": "وضع 2 أمام $NaOH$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نوازن الهيدروجين: 4 ذرات H في المتفاعلات فنضع $2$ أمام $H_2O$",
+          "accept": "وضع 2 أمام $H_2O$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$2NaOH + H_2SO_4 \\rightarrow Na_2SO_4 + 2H_2O$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(2, 1, 1, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الصوديوم في الطرفين أولاً.",
+        "بعد الصوديوم عُدّ ذرات الهيدروجين من القاعدة والحامض معاً.",
+        "مجموعة الكبريتات تبقى كما هي فعاملها كوحدة واحدة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c3-acids-2",
+      "number": "ف3 س2",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "11.7",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              11.7,
+              0.0
+            ]
+          ],
+          "sympy": "11.7",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaOH} = 23+16+1 = 40\\,g/mol$ ، $M_{NaCl} = 23+35.5 = 58.5\\,g/mol$",
+          "accept": "الكتلتان الموليتان 40 و58.5 g/mol.",
+          "key": {
+            "sympy": "58.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                58.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_{NaOH} = \\dfrac{8\\,g}{40\\,g/mol} = 0.2\\,mol$",
+          "accept": "مولات القاعدة 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{NaCl} = 0.2\\,mol$",
+          "accept": "مولات الملح 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$m = n \\times M$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$m_{NaCl} = 0.2\\,mol \\times 58.5\\,g/mol = 11.7\\,g$",
+          "accept": "كتلة الملح 11.7 g، وتقبل طريقة النسبة بالكتل (40 g : 58.5 g).",
+          "key": {
+            "sympy": "11.7",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                11.7,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة هيدروكسيد الصوديوم إلى مولات.",
+        "من المعادلة: كم مولاً من الملح ينتج عن كل مول من القاعدة؟",
+        "اضرب مولات الملح في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 5,
+          "error": "إعطاء كتلة الملح مساوية لكتلة القاعدة 8 g.",
+          "why": "الكتل لا تتناسب واحداً لواحد، المولات هي التي تتناسب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c3-acids-3",
+      "number": "ف3 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "0.005",
+          "unit": "mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              0.005,
+              0.0
+            ]
+          ],
+          "sympy": "0.005",
+          "tol": 0.02,
+          "unit": "mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$V = 25\\,mL = 0.025\\,L$",
+          "accept": "تحويل الحجم إلى لتر.",
+          "key": {
+            "sympy": "0.025",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.025,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$n = M\\times V(L)$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$n_{H_2SO_4} = 0.1\\,M\\times0.025\\,L = 0.0025\\,mol$",
+          "accept": "مولات الحامض 0.0025 mol.",
+          "key": {
+            "sympy": "0.0025",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.0025,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "من المعادلة: $1\\,mol\\,H_2SO_4 : 2\\,mol\\,NaOH$ إذن $n_{NaOH} = 2\\times0.0025 = 0.005\\,mol$",
+          "accept": "مولات القاعدة 0.005 mol ($5\\times10^{-3}$).",
+          "key": {
+            "sympy": "0.005",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.005,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        }
+      ],
+      "hints": [
+        "احسب أولاً عدد مولات الحامض من تركيزه وحجمه.",
+        "حوّل الحجم إلى لتر قبل الضرب.",
+        "استعمل نسبة المعاملات 1:2 بين الحامض والقاعدة."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "اعتبار النسبة 1:1 بين الحامض والقاعدة.",
+          "why": "حامض الكبريتيك ثنائي البروتون ويحتاج مولين من القاعدة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c3-acids-4",
+      "number": "ف3 س4",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "10",
+          "unit": "mL"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              10.0,
+              0.0
+            ]
+          ],
+          "sympy": "10",
+          "tol": 0.02,
+          "unit": "mL"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 0,
+          "text_md": "$M_a V_a = M_b V_b$ (لأن النسبة المولية 1:1)",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$0.1\\,M \\times 20\\,mL = 0.2\\,M \\times V_b$",
+          "accept": "تعويض صحيح، ويقبل حساب مولات الحامض 0.002 mol أولاً.",
+          "key": {
+            "kind": "none",
+            "sympy": "0.1*20 = 0.2*Vb"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "$V_b = \\dfrac{0.1\\times20}{0.2} = 10\\,mL$",
+          "accept": "حجم القاعدة 10 mL.",
+          "key": {
+            "sympy": "10",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                10.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mL"
+          }
+        }
+      ],
+      "hints": [
+        "عند نقطة التعادل تتساوى مولات الحامض والقاعدة هنا.",
+        "مولات كل منهما = التركيز × الحجم.",
+        "اكتب $M_aV_a = M_bV_b$ وحلّ لحجم القاعدة."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تبديل تركيز الحامض بتركيز القاعدة.",
+          "why": "يعطي 40 mL، وكل حجم يضرب في تركيز محلوله نفسه."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c3-acids-5",
+      "number": "ف3 س5",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "نوازن الكلور: ذرتا Cl في $CaCl_2$ فنضع $2$ أمام $HCl$",
+          "accept": "وضع 2 أمام $HCl$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(1, 2, 1, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الكلور في الطرفين.",
+        "الكالسيوم والكاربون موزونان من البداية.",
+        "بعد موازنة الكلور تحقق من الهيدروجين والأوكسجين."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c4-alkali-1",
+      "number": "ف4 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "2Na + 2H2O -> 2NaOH + H2"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "2Na + 2H2O -> 2NaOH + H2",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الهيدروجين: نضع $2$ أمام $NaOH$ و $2$ أمام $H_2O$ فيصبح H = 4 في الطرفين",
+          "accept": "وضع 2 أمام $H_2O$ و $NaOH$.",
+          "key": {
+            "sympy": "(2, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نوازن الصوديوم: نضع $2$ أمام $Na$",
+          "accept": "وضع 2 أمام $Na$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$2Na + 2H_2O \\rightarrow 2NaOH + H_2$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(2, 2, 2, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الهيدروجين في الطرفين، فهي في مادتين بالناتج.",
+        "غاز الهيدروجين ثنائي الذرة فيحتاج عدداً زوجياً من الذرات.",
+        "ضع 2 أمام الماء ثم وازن الصوديوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c4-alkali-2",
+      "number": "ف4 س2",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "2.24",
+          "unit": "L"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              2.24,
+              0.0
+            ]
+          ],
+          "sympy": "2.24",
+          "tol": 0.02,
+          "unit": "L"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$n_{Na} = \\dfrac{m}{M} = \\dfrac{4.6\\,g}{23\\,g/mol} = 0.2\\,mol$",
+          "accept": "مولات الصوديوم 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "من المعادلة: $2\\,mol\\,Na : 1\\,mol\\,H_2$ إذن $n_{H_2} = \\dfrac{0.2}{2} = 0.1\\,mol$",
+          "accept": "مولات الهيدروجين 0.1 mol.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 0,
+          "text_md": "$V = n \\times 22.4\\,L/mol$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$V_{H_2} = 0.1\\,mol \\times 22.4\\,L/mol = 2.24\\,L$",
+          "accept": "الحجم 2.24 L.",
+          "key": {
+            "sympy": "2.24",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.24,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة الصوديوم إلى مولات.",
+        "استعمل المعاملات: كم مول هيدروجين من كل مولين صوديوم؟",
+        "اضرب مولات الغاز في الحجم المولي 22.4 L/mol."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "اعتبار مولات الهيدروجين مساوية لمولات الصوديوم.",
+          "why": "النسبة 2:1 فيخرج الحجم 4.48 L وهو ضعف الصحيح."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c4-alkali-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "84",
+          "unit": "g/mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              84.0,
+              0.0
+            ]
+          ],
+          "sympy": "84",
+          "tol": 0.02,
+          "unit": "g/mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaHCO_3} = 23 + 1 + 12 + 3\\times16$",
+          "accept": "تعويض صحيح لكل الذرات.",
+          "key": {
+            "sympy": "23+1+12+3*16",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                84.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$M_{NaHCO_3} = 84\\,g/mol$",
+          "accept": "الناتج 84 g/mol.",
+          "key": {
+            "sympy": "84",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                84.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        }
+      ],
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "نسيان ضرب الكتلة الذرية في عدد الذرات (الرقم السفلي).",
+          "why": "يعطي كتلة مولية أصغر من الصحيحة فتضيع درجة الناتج."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c4-alkali-4",
+      "number": "ف4 س4",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": true,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "4.4",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              4.4,
+              0.0
+            ]
+          ],
+          "sympy": "4.4",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaHCO_3} = 23+1+12+48 = 84\\,g/mol$ ، $M_{CO_2} = 12+32 = 44\\,g/mol$",
+          "accept": "الكتلتان الموليتان 84 و44 g/mol.",
+          "key": {
+            "sympy": "84",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                84.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_{NaHCO_3} = \\dfrac{16.8\\,g}{84\\,g/mol} = 0.2\\,mol$",
+          "accept": "مولات البيكاربونات 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة: $2\\,mol\\,NaHCO_3 : 1\\,mol\\,CO_2$ إذن $n_{CO_2} = 0.1\\,mol$",
+          "accept": "مولات الغاز 0.1 mol.",
+          "key": {
+            "sympy": "0.1",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$m = n\\times M$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$m_{CO_2} = 0.1\\,mol\\times44\\,g/mol = 4.4\\,g$",
+          "accept": "كتلة الغاز 4.4 g، وتقبل طريقة النسبة بالكتل (168 g : 44 g).",
+          "key": {
+            "sympy": "4.4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.4,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة بيكاربونات الصوديوم إلى مولات.",
+        "انتبه إلى المعامل 2 أمام البيكاربونات في المعادلة.",
+        "مولات الغاز نصف مولات البيكاربونات، ثم حوّلها إلى كتلة."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "إهمال المعامل 2 واعتبار النسبة 1:1.",
+          "why": "يعطي 8.8 g وهو ضعف الناتج الصحيح."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c4-alkali-5",
+      "number": "ف4 س5",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "39.3"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              39.3,
+              0.0
+            ]
+          ],
+          "sympy": "39.3",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{NaCl} = 23 + 35.5 = 58.5\\,g/mol$",
+          "accept": "الكتلة المولية 58.5 g/mol.",
+          "key": {
+            "sympy": "58.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                58.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$\\%Na = \\dfrac{\\text{كتلة Na}}{M_{NaCl}}\\times100\\%$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\%Na = \\dfrac{23}{58.5}\\times100\\%$",
+          "accept": "تعويض صحيح.",
+          "key": {
+            "sympy": "23/58.5*100",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                39.3162393162,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\%Na \\approx 39.3\\%$",
+          "accept": "الناتج 39.3% مقرباً إلى ثلاثة أرقام معنوية.",
+          "key": {
+            "sympy": "39.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                39.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "احسب الكتلة المولية للمركب أولاً.",
+        "النسبة = كتلة العنصر في مول واحد ÷ الكتلة المولية للمركب.",
+        "اضرب الناتج في 100 وقرّب إلى ثلاثة أرقام معنوية."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "القسمة على كتلة الكلور 35.5 بدل كتلة المركب.",
+          "why": "النسبة تحسب إلى الكتلة الكلية للمركب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c5-alkaline-earth-1",
+      "number": "ف5 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "2Mg + O2 -> 2MgO"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "2Mg + O2 -> 2MgO",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الأوكسجين: نضع $2$ أمام $MgO$",
+          "accept": "وضع 2 أمام $MgO$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نوازن المغنيسيوم: نضع $2$ أمام $Mg$",
+          "accept": "وضع 2 أمام $Mg$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$2Mg + O_2 \\rightarrow 2MgO$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(2, 1, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الأوكسجين في الطرفين.",
+        "جزيء الأوكسجين فيه ذرتان والأوكسيد فيه ذرة واحدة.",
+        "بعد موازنة الأوكسجين وازن المغنيسيوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c5-alkaline-earth-2",
+      "number": "ف5 س2",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "28",
+          "unit": "g"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              28.0,
+              0.0
+            ]
+          ],
+          "sympy": "28",
+          "tol": 0.02,
+          "unit": "g"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{CaCO_3} = 40+12+48 = 100\\,g/mol$ ، $M_{CaO} = 40+16 = 56\\,g/mol$",
+          "accept": "الكتلتان الموليتان 100 و56 g/mol.",
+          "key": {
+            "sympy": "56",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                56.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$n_{CaCO_3} = \\dfrac{50\\,g}{100\\,g/mol} = 0.5\\,mol$",
+          "accept": "مولات الكاربونات 0.5 mol.",
+          "key": {
+            "sympy": "0.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{CaO} = 0.5\\,mol$",
+          "accept": "مولات الأوكسيد 0.5 mol.",
+          "key": {
+            "sympy": "0.5",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.5,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$m = n\\times M$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$m_{CaO} = 0.5\\,mol\\times56\\,g/mol = 28\\,g$",
+          "accept": "الكتلة 28 g، وتقبل طريقة النسبة بالكتل (100 g : 56 g).",
+          "key": {
+            "sympy": "28",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                28.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g"
+          }
+        }
+      ],
+      "hints": [
+        "احسب الكتلة المولية للكاربونات وللأوكسيد.",
+        "حوّل كتلة الكاربونات إلى مولات واستعمل نسبة المعادلة.",
+        "اضرب مولات الأوكسيد في كتلته المولية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "حساب $CaCO_3$ بذرة أوكسجين واحدة.",
+          "why": "في الصيغة 3 ذرات أوكسجين فالكتلة المولية 100 g/mol."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c5-alkaline-earth-3",
+      "number": "ف5 س3",
+      "marks": 5,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "5.6",
+          "unit": "L"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              5.6,
+              0.0
+            ]
+          ],
+          "sympy": "5.6",
+          "tol": 0.02,
+          "unit": "L"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "$n_{Mg} = \\dfrac{6\\,g}{24\\,g/mol} = 0.25\\,mol$",
+          "accept": "مولات المغنيسيوم 0.25 mol.",
+          "key": {
+            "sympy": "0.25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.25,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "من المعادلة النسبة $1:1$ إذن $n_{H_2} = 0.25\\,mol$",
+          "accept": "مولات الهيدروجين 0.25 mol.",
+          "key": {
+            "sympy": "0.25",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.25,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 0,
+          "text_md": "$V = n\\times22.4\\,L/mol$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 2,
+          "text_md": "$V_{H_2} = 0.25\\,mol\\times22.4\\,L/mol = 5.6\\,L$",
+          "accept": "الحجم 5.6 L.",
+          "key": {
+            "sympy": "5.6",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                5.6,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة المغنيسيوم إلى مولات.",
+        "قارن معامل المغنيسيوم بمعامل الهيدروجين في المعادلة.",
+        "اضرب مولات الغاز في 22.4 L/mol."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "استعمال المعامل 2 لحامض HCl في النسبة بين Mg و$H_2$.",
+          "why": "النسبة المطلوبة بين Mg و$H_2$ وهي 1:1."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c5-alkaline-earth-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "74",
+          "unit": "g/mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              74.0,
+              0.0
+            ]
+          ],
+          "sympy": "74",
+          "tol": 0.02,
+          "unit": "g/mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{Ca(OH)_2} = 40 + 2\\times(16+1)$",
+          "accept": "ضرب مجموعة OH في 2.",
+          "key": {
+            "sympy": "40+2*(16+1)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                74.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$M_{Ca(OH)_2} = 74\\,g/mol$",
+          "accept": "الناتج 74 g/mol.",
+          "key": {
+            "sympy": "74",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                74.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        }
+      ],
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "ضرب الهيدروجين وحده في 2 وترك الأوكسجين.",
+          "why": "الرقم خارج القوس يضاعف كل ما داخله فيخرج 58 بدل 74."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c5-alkaline-earth-5",
+      "number": "ف5 س5",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "Ca + 2H2O -> Ca(OH)2 + H2",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في النواتج 4 ذرات H وذرتا O فنضع $2$ أمام $H_2O$",
+          "accept": "وضع 2 أمام $H_2O$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$Ca + 2H_2O \\rightarrow Ca(OH)_2 + H_2$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(1, 2, 1, 1)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الهيدروجين في النواتج كلها.",
+        "في $Ca(OH)_2$ ذرتا هيدروجين وفي $H_2$ ذرتان.",
+        "الكالسيوم موزون، فوازن الماء فقط."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c6-aluminium-1",
+      "number": "ف6 س1",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "4Al + 3O2 -> 2Al2O3"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "4Al + 3O2 -> 2Al2O3",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  4.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نوازن الأوكسجين: $3$ أمام $O_2$ و $2$ أمام $Al_2O_3$ فيصبح O = 6",
+          "accept": "وضع 3 أمام $O_2$ و2 أمام $Al_2O_3$.",
+          "key": {
+            "sympy": "(3, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "نوازن الألمنيوم: نضع $4$ أمام $Al$",
+          "accept": "وضع 4 أمام $Al$.",
+          "key": {
+            "sympy": "4",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                4.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$4Al + 3O_2 \\rightarrow 2Al_2O_3$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(4, 3, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    4.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "عُدّ ذرات الأوكسجين في الطرفين.",
+        "المضاعف المشترك الأصغر لـ 2 و3 هو 6.",
+        "بعد الأوكسجين وازن الألمنيوم."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c6-aluminium-2",
+      "number": "ف6 س2",
+      "marks": 6,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "6.72",
+          "unit": "L"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              6.72,
+              0.0
+            ]
+          ],
+          "sympy": "6.72",
+          "tol": 0.02,
+          "unit": "L"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 0,
+          "text_md": "$n = \\dfrac{m}{M}$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "$n_{Al} = \\dfrac{5.4\\,g}{27\\,g/mol} = 0.2\\,mol$",
+          "accept": "مولات الألمنيوم 0.2 mol.",
+          "key": {
+            "sympy": "0.2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.2,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "من المعادلة: $2\\,mol\\,Al : 3\\,mol\\,H_2$ إذن $n_{H_2} = 0.2\\times\\dfrac{3}{2} = 0.3\\,mol$",
+          "accept": "مولات الهيدروجين 0.3 mol.",
+          "key": {
+            "sympy": "0.3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                0.3,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 0,
+          "text_md": "$V = n\\times22.4\\,L/mol$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 5,
+          "marks": 2,
+          "text_md": "$V_{H_2} = 0.3\\,mol\\times22.4\\,L/mol = 6.72\\,L$",
+          "accept": "الحجم 6.72 L.",
+          "key": {
+            "sympy": "6.72",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                6.72,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "L"
+          }
+        }
+      ],
+      "hints": [
+        "حوّل كتلة الألمنيوم إلى مولات.",
+        "استعمل نسبة المعاملات 2:3 بين الألمنيوم والهيدروجين.",
+        "اضرب مولات الهيدروجين في الحجم المولي."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "اعتبار النسبة 1:1 بين Al و$H_2$.",
+          "why": "المعاملان 2 و3 فيخرج الحجم 4.48 L بدل 6.72 L."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c6-aluminium-3",
+      "number": "ف6 س3",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "342",
+          "unit": "g/mol"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              342.0,
+              0.0
+            ]
+          ],
+          "sympy": "342",
+          "tol": 0.02,
+          "unit": "g/mol"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{Al_2(SO_4)_3} = 2\\times27 + 3\\times(32 + 4\\times16)$",
+          "accept": "تعويض صحيح مع ضرب ما داخل القوس في 3.",
+          "key": {
+            "sympy": "2*27+3*(32+4*16)",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                342.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "$= 54 + 3\\times96 = 54 + 288$",
+          "accept": "حساب صحيح للأجزاء.",
+          "key": {
+            "sympy": "54+288",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                342.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$M_{Al_2(SO_4)_3} = 342\\,g/mol$",
+          "accept": "الناتج 342 g/mol.",
+          "key": {
+            "sympy": "342",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                342.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        }
+      ],
+      "hints": [
+        "اجمع الكتل الذرية لكل ذرات الصيغة.",
+        "اضرب الكتلة الذرية لكل عنصر في عدد ذراته في الصيغة.",
+        "انتبه إلى الأرقام السفلية وإلى الأقواس التي تضاعف ما بداخلها."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدم ضرب مجموعة الكبريتات في 3.",
+          "why": "الرقم خارج القوس يضاعف الكبريت والأوكسجين معاً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c6-aluminium-4",
+      "number": "ف6 س4",
+      "marks": 3,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "quantity",
+          "value": "52.9"
+        },
+        "check": {
+          "kind": "expr",
+          "vars": [],
+          "points": [
+            {}
+          ],
+          "values": [
+            [
+              52.9,
+              0.0
+            ]
+          ],
+          "sympy": "52.9",
+          "tol": 0.02
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "$M_{Al_2O_3} = 2\\times27 + 3\\times16 = 102\\,g/mol$",
+          "accept": "الكتلة المولية 102 g/mol.",
+          "key": {
+            "sympy": "102",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                102.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 0,
+          "text_md": "$\\%Al = \\dfrac{2\\times27}{M_{Al_2O_3}}\\times100\\%$",
+          "accept": null,
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "$\\%Al = \\dfrac{54}{102}\\times100\\%$",
+          "accept": "تعويض صحيح بكتلة ذرتي الألمنيوم.",
+          "key": {
+            "sympy": "54/102*100",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                52.9411764706,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$\\%Al \\approx 52.9\\%$",
+          "accept": "الناتج 52.9% مقرباً إلى ثلاثة أرقام معنوية.",
+          "key": {
+            "sympy": "52.9",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                52.9,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        }
+      ],
+      "hints": [
+        "احسب الكتلة المولية لأوكسيد الألمنيوم.",
+        "كتلة الألمنيوم في مول واحد تشمل ذرتين.",
+        "اقسم 54 على الكتلة المولية واضرب في 100."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "استعمال 27 بدل 54 للألمنيوم.",
+          "why": "في الصيغة ذرتا ألمنيوم فيخرج 26.5% وهو خطأ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g9chem-c6-aluminium-5",
+      "number": "ف6 س5",
+      "marks": 4,
+      "verdict": "verified",
+      "sampled_for_review": false,
+      "reasons": [],
+      "final": {
+        "answer": {
+          "kind": "chem_equation",
+          "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+        },
+        "check": {
+          "kind": "tuple",
+          "sympy": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2",
+          "items": [
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  2.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "kind": "expr",
+              "vars": [],
+              "points": [
+                {}
+              ],
+              "values": [
+                [
+                  3.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "نضع $2$ أمام $Al$ و $NaAlO_2$ و $NaOH$ فيتوازن Al و Na",
+          "accept": "معاملات 2 للألمنيوم والصوديوم.",
+          "key": {
+            "sympy": "(2, 2, 2)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "الأوكسجين: في النواتج 4 فنضع $2$ أمام $H_2O$",
+          "accept": "وضع 2 أمام $H_2O$.",
+          "key": {
+            "sympy": "2",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                2.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "الهيدروجين: في المتفاعلات $2+4 = 6$ فنضع $3$ أمام $H_2$",
+          "accept": "وضع 3 أمام $H_2$.",
+          "key": {
+            "sympy": "3",
+            "kind": "expr",
+            "vars": [],
+            "points": [
+              {}
+            ],
+            "values": [
+              [
+                3.0,
+                0.0
+              ]
+            ],
+            "tol": 0.02
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "$2Al + 2NaOH + 2H_2O \\rightarrow 2NaAlO_2 + 3H_2$",
+          "accept": "المعادلة موزونة بهذه المعاملات أو بأي مضاعف لها.",
+          "key": {
+            "sympy": "(2, 2, 2, 2, 3)",
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    2.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              },
+              {
+                "kind": "expr",
+                "vars": [],
+                "points": [
+                  {}
+                ],
+                "values": [
+                  [
+                    3.0,
+                    0.0
+                  ]
+                ],
+                "tol": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بالألمنيوم والصوديوم معاً لأنهما في مادة واحدة بالنواتج.",
+        "بعدها وازن الأوكسجين باستعمال معامل الماء.",
+        "وازن الهيدروجين في الأخير بمعامل $H_2$."
+      ],
+      "common_errors": [
+        {
+          "step": 4,
+          "error": "تغيير الأرقام السفلية بدل وضع المعاملات.",
+          "why": "تغيير الرقم السفلي يغير صيغة المادة، والموازنة بالمعاملات فقط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

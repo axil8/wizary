@@ -1,0 +1,58 @@
+[
+  {
+    "id": "g9en-c1-tenses",
+    "chapter_no": 1,
+    "chapter_name": "Tenses",
+    "name": "Present simple, past simple, past continuous, present perfect with since/for",
+    "sort": 1
+  },
+  {
+    "id": "g9en-c1-passive",
+    "chapter_no": 2,
+    "chapter_name": "Passive voice",
+    "name": "Present simple and past simple passive",
+    "sort": 2
+  },
+  {
+    "id": "g9en-c1-conditionals",
+    "chapter_no": 3,
+    "chapter_name": "Conditionals",
+    "name": "Zero, first and second conditionals",
+    "sort": 3
+  },
+  {
+    "id": "g9en-c1-reported",
+    "chapter_no": 4,
+    "chapter_name": "Reported speech",
+    "name": "Reporting statements, questions and commands",
+    "sort": 4
+  },
+  {
+    "id": "g9en-c1-relative",
+    "chapter_no": 5,
+    "chapter_name": "Relative clauses",
+    "name": "who, which, whose, where, that",
+    "sort": 5
+  },
+  {
+    "id": "g9en-c1-vocab",
+    "chapter_no": 6,
+    "chapter_name": "Vocabulary and spelling",
+    "name": "Word meaning, opposites and correct spelling",
+    "sort": 6
+  },
+  {
+    "id": "g9en-c1-functions",
+    "chapter_no": 7,
+    "chapter_name": "Language functions",
+    "name": "Offers, thanks, permission and everyday questions",
+    "sort": 7
+  },
+  {
+    "id": "g9en-c1-reading",
+    "chapter_no": 8,
+    "chapter_name": "Reading comprehension",
+    "name": "A short passage with questions",
+    "sort": 8
+  }
+]

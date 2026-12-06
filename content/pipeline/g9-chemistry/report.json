@@ -1,0 +1,5149 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g9-chemistry",
+    "kind": "sample",
+    "subject": "chemistry",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 chemistry practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-9 (3rd intermediate) chemistry paper, computation and equation questions only, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for balancing, stoichiometry, units and arithmetic; Zaid reviews before anything is shown. Chapter list is our best reading of the current Iraqi 3rd-intermediate chemistry book (not confirmed against the 2025-2026 edition) and should be checked against it."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format.md@df6d60b011",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format.md@ca10462e9b",
+      "created_at": "2026-12-06"
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 30,
+    "verified": 29,
+    "needs_review": 1,
+    "sampled_for_review": 6,
+    "review_queue": 7,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 30,
+      "of": 30,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 30,
+      "of": 30,
+      "percent": 100.0
+    },
+    "a_vs_b": {
+      "agree": 30,
+      "of": 30,
+      "percent": 100.0
+    },
+    "a_vs_key": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: solver A vs the question writer's hidden answer"
+    },
+    "all_three": {
+      "agree": 0,
+      "of": 0,
+      "percent": null,
+      "meaning": "humanities: writer, solver A and solver B all give the same answer"
+    },
+    "steps_A": {
+      "total": 108,
+      "machine_checked": 73,
+      "failed": 1,
+      "coverage_percent": 67.6
+    },
+    "rubric_A": {
+      "marked_steps": 88,
+      "with_key": 88,
+      "percent": 100.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g9chem-c1-mole-1",
+      "number": "ف1 س1",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "98",
+          "unit": "g/mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "98",
+          "unit": "g/mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "98.0*g/mol",
+          "unit": "g/mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*1+32+4*16",
+                  "result": "98",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx_chain",
+                  "exprs": [
+                    "2*1+32+4*16",
+                    "2+32+64"
+                  ],
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "H2SO4",
+                  "result": 98
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "H2SO4",
+                  "result": 98
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2.00000000000*mol",
+          "unit": "mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CO2",
+                  "result": 44
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "88*g/(44*g/mol)",
+                  "result": "2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CO2",
+                  "result": 44
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "88/44",
+                  "result": "2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-3",
+      "number": "ف1 س3",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "needs-review",
+      "reasons": [
+        "1 of A's steps fail the CAS check"
+      ],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "20",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "20",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "20.0000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 2,
+          "failed": 1,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaOH",
+                  "result": 40
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "n*M",
+                  "subs": {
+                    "n": "0.5",
+                    "M": "40"
+                  },
+                  "result": "20"
+                },
+                "ok": false,
+                "method": "numeric",
+                "note": "0.5*M ≠ 20"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.5*mol*40*g/mol",
+                  "result": "20*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaOH",
+                  "result": 40
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.5*40",
+                  "result": "20",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-4",
+      "number": "ف1 س4",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "4Fe + 3O2 -> 2Fe2O3"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "4Fe + 3O2 -> 2Fe2O3"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "4Fe + 3O2 -> 2Fe2O3"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "4Fe + 3O2 -> 2Fe2O3"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "4Fe + 3O2 -> 2Fe2O3"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c1-mole-5",
+      "number": "ف1 س5",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "36",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "36",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "36.0000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "H2",
+                  "result": 2
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "H2O",
+                  "result": 18
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*g/(2*g/mol)",
+                  "result": "2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2H2 + O2 -> 2H2O",
+                  "given": {
+                    "H2": "2*mol"
+                  },
+                  "find": "H2O",
+                  "unit": "mol",
+                  "result": "(2)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2H2 + O2 -> 2H2O",
+                  "given": {
+                    "H2": "4*g"
+                  },
+                  "find": "H2O",
+                  "unit": "g",
+                  "result": "(36)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*mol*18*g/mol",
+                  "result": "36*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4/2",
+                  "result": "2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "H2O",
+                  "result": 18
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2H2 + O2 -> 2H2O",
+                  "given": {
+                    "H2": "4*g"
+                  },
+                  "find": "H2O",
+                  "unit": "g",
+                  "result": "(36)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-1",
+      "number": "ف2 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.4",
+          "unit": "M"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.4",
+          "unit": "M"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.400000000000*M",
+          "unit": "M"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaOH",
+                  "result": 40
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*g/(40*g/mol)",
+                  "result": "0.1*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "250*mL",
+                  "result": "0.25*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*mol/(0.25*L)",
+                  "result": "0.4*M"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4/40",
+                  "result": "0.1",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1/0.25",
+                  "result": "0.4",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-2",
+      "number": "ف2 س2",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "10"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "10"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "10.0000000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "10*g+90*g",
+                  "result": "100*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "10/100*100",
+                  "result": "10",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "10*100/(10+90)",
+                  "result": "10",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "10/(10+90)*100",
+                  "result": "10",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-3",
+      "number": "ف2 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "5.85",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "5.85",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "5.85000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "500*mL",
+                  "result": "0.5*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.2*M*0.5*L",
+                  "result": "0.1*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaCl",
+                  "result": 58.5
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*mol*58.5*g/mol",
+                  "result": "5.85*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.2*0.5",
+                  "result": "0.1",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaCl",
+                  "result": 58.5
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1*58.5",
+                  "result": "5.85",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "400",
+          "unit": "mL"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "400",
+          "unit": "mL"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "400.000000000*mL",
+          "unit": "mL"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "2*100 = 0.5*V2",
+                  "var": "V2",
+                  "solutions": [
+                    "400"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*M*100*mL/(0.5*M)",
+                  "result": "400*mL"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*100/0.5",
+                  "result": "400",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c2-solutions-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "40",
+          "unit": "g/L"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "40",
+          "unit": "g/L"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "40.0000000000*g/L",
+          "unit": "g/L"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "20*g/(0.5*L)",
+                  "result": "40*g/L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "20/0.5",
+                  "result": "40",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-1",
+      "number": "ف3 س1",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-2",
+      "number": "ف3 س2",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "11.7",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "11.7",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "11.7000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaOH",
+                  "result": 40
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaCl",
+                  "result": 58.5
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "8*g/(40*g/mol)",
+                  "result": "0.2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "HCl + NaOH -> NaCl + H2O",
+                  "given": {
+                    "NaOH": "0.2*mol"
+                  },
+                  "find": "NaCl",
+                  "unit": "mol",
+                  "result": "(0.2)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "HCl + NaOH -> NaCl + H2O",
+                  "given": {
+                    "NaOH": "8*g"
+                  },
+                  "find": "NaCl",
+                  "unit": "g",
+                  "result": "(11.7)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.2*mol*58.5*g/mol",
+                  "result": "11.7*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "8/40",
+                  "result": "0.2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaCl",
+                  "result": 58.5
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "HCl + NaOH -> NaCl + H2O",
+                  "given": {
+                    "NaOH": "8*g"
+                  },
+                  "find": "NaCl",
+                  "unit": "g",
+                  "result": "(11.7)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-3",
+      "number": "ف3 س3",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.005",
+          "unit": "mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.005",
+          "unit": "mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.00500000000000*mol",
+          "unit": "mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "25*mL",
+                  "result": "0.025*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*M*0.025*L",
+                  "result": "0.0025*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+                  "given": {
+                    "H2SO4": "0.1*M*0.025*L"
+                  },
+                  "find": "NaOH",
+                  "unit": "mol",
+                  "result": "(0.005)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1*0.025",
+                  "result": "0.0025",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*0.0025",
+                  "result": "0.005",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-4",
+      "number": "ف3 س4",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "10",
+          "unit": "mL"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "10",
+          "unit": "mL"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "10.0000000000*mL",
+          "unit": "mL"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "0.1*20 = 0.2*Vb",
+                  "var": "Vb",
+                  "solutions": [
+                    "10"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*M*20*mL/(0.2*M)",
+                  "result": "10*mL"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1*0.02",
+                  "result": "0.002",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.002/0.2*1000",
+                  "result": "10",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c3-acids-5",
+      "number": "ف3 س5",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-1",
+      "number": "ف4 س1",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "2Na + 2H2O -> 2NaOH + H2"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "2Na + 2H2O -> 2NaOH + H2"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "2Na + 2H2O -> 2NaOH + H2"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Na + 2H2O -> 2NaOH + H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Na + 2H2O -> 2NaOH + H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-2",
+      "number": "ف4 س2",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2.24",
+          "unit": "L"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2.24",
+          "unit": "L"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2.24000000000*L",
+          "unit": "L"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4.6*g/(23*g/mol)",
+                  "result": "0.2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2Na + 2H2O -> 2NaOH + H2",
+                  "given": {
+                    "Na": "0.2*mol"
+                  },
+                  "find": "H2",
+                  "unit": "mol",
+                  "result": "(0.1)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2Na + 2H2O -> 2NaOH + H2",
+                  "given": {
+                    "Na": "4.6*g"
+                  },
+                  "find": "H2",
+                  "unit": "L",
+                  "result": "(2.24)*(L)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*mol*22.4*L/mol",
+                  "result": "2.24*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4.6/23",
+                  "result": "0.2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.2/2",
+                  "result": "0.1",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1*22.4",
+                  "result": "2.24",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "84",
+          "unit": "g/mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "84",
+          "unit": "g/mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "84.0*g/mol",
+          "unit": "g/mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "23+1+12+3*16",
+                  "result": "84",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaHCO3",
+                  "result": 84
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaHCO3",
+                  "result": 84
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-4",
+      "number": "ف4 س4",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "4.4",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "4.4",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "4.40000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaHCO3",
+                  "result": 84
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CO2",
+                  "result": 44
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "16.8*g/(84*g/mol)",
+                  "result": "0.2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+                  "given": {
+                    "NaHCO3": "0.2*mol"
+                  },
+                  "find": "CO2",
+                  "unit": "mol",
+                  "result": "(0.1)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+                  "given": {
+                    "NaHCO3": "16.8*g"
+                  },
+                  "find": "CO2",
+                  "unit": "g",
+                  "result": "(4.4)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.1*mol*44*g/mol",
+                  "result": "4.4*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "16.8/84",
+                  "result": "0.2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.2/2",
+                  "result": "0.1",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.1*44",
+                  "result": "4.4",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c4-alkali-5",
+      "number": "ف4 س5",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "39.3"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "39.3"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "39.3162393162"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.04%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.04%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "NaCl",
+                  "result": 58.5
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "23/58.5*100",
+                  "result": 39.3
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2300/58.5",
+                  "result": 39.3
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "23/58.5*100",
+                  "result": 39.3
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-1",
+      "number": "ف5 س1",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "2Mg + O2 -> 2MgO"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "2Mg + O2 -> 2MgO"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "2Mg + O2 -> 2MgO"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Mg + O2 -> 2MgO"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Mg + O2 -> 2MgO"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-2",
+      "number": "ف5 س2",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "28",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "28",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "28.0000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CaCO3",
+                  "result": 100
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CaO",
+                  "result": 56
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "50*g/(100*g/mol)",
+                  "result": "0.5*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "CaCO3 -> CaO + CO2",
+                  "given": {
+                    "CaCO3": "0.5*mol"
+                  },
+                  "find": "CaO",
+                  "unit": "mol",
+                  "result": "(0.5)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "CaCO3 -> CaO + CO2",
+                  "given": {
+                    "CaCO3": "50*g"
+                  },
+                  "find": "CaO",
+                  "unit": "g",
+                  "result": "(28)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.5*mol*56*g/mol",
+                  "result": "28*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "CaCO3",
+                  "result": 100
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "50/100",
+                  "result": "0.5",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "CaCO3 -> CaO + CO2",
+                  "given": {
+                    "CaCO3": "50*g"
+                  },
+                  "find": "CaO",
+                  "unit": "g",
+                  "result": "(28)*(g)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-3",
+      "number": "ف5 س3",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "5.6",
+          "unit": "L"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "5.6",
+          "unit": "L"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "5.60000000000*L",
+          "unit": "L"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6*g/(24*g/mol)",
+                  "result": "0.25*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "Mg + 2HCl -> MgCl2 + H2",
+                  "given": {
+                    "Mg": "0.25*mol"
+                  },
+                  "find": "H2",
+                  "unit": "mol",
+                  "result": "(0.25)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "Mg + 2HCl -> MgCl2 + H2",
+                  "given": {
+                    "Mg": "6*g"
+                  },
+                  "find": "H2",
+                  "unit": "L",
+                  "result": "(5.6)*(L)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.25*mol*22.4*L/mol",
+                  "result": "5.6*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6/24",
+                  "result": "0.25",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.25*22.4",
+                  "result": "5.6",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "74",
+          "unit": "g/mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "74",
+          "unit": "g/mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "74.0*g/mol",
+          "unit": "g/mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "40+2*(16+1)",
+                  "result": "74",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Ca(OH)2",
+                  "result": 74
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Ca(OH)2",
+                  "result": 74
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c5-alkaline-earth-5",
+      "number": "ف5 س5",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "Ca + 2H2O -> Ca(OH)2 + H2"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "Ca + 2H2O -> Ca(OH)2 + H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "Ca + 2H2O -> Ca(OH)2 + H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-1",
+      "number": "ف6 س1",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "4Al + 3O2 -> 2Al2O3"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "4Al + 3O2 -> 2Al2O3"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "4Al + 3O2 -> 2Al2O3"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "4Al + 3O2 -> 2Al2O3"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "4Al + 3O2 -> 2Al2O3"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-2",
+      "number": "ف6 س2",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "6.72",
+          "unit": "L"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "6.72",
+          "unit": "L"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "6.72000000000*L",
+          "unit": "L"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "5.4*g/(27*g/mol)",
+                  "result": "0.2*mol"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+                  "given": {
+                    "Al": "0.2*mol"
+                  },
+                  "find": "H2",
+                  "unit": "mol",
+                  "result": "(0.3)*(mol)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "stoich",
+                  "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+                  "given": {
+                    "Al": "5.4*g"
+                  },
+                  "find": "H2",
+                  "unit": "L",
+                  "result": "(6.72)*(L)"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.3*mol*22.4*L/mol",
+                  "result": "6.72*L"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "5.4/27",
+                  "result": "0.2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.2*3/2",
+                  "result": "0.3",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.3*22.4",
+                  "result": "6.72",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-3",
+      "number": "ف6 س3",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "342",
+          "unit": "g/mol"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "342",
+          "unit": "g/mol"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "342.0*g/mol",
+          "unit": "g/mol"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*27+3*(32+4*16)",
+                  "result": "342",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx_chain",
+                  "exprs": [
+                    "2*27+3*(32+4*16)",
+                    "54+3*96",
+                    "54+288"
+                  ],
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Al2(SO4)3",
+                  "result": 342
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Al2(SO4)3",
+                  "result": 342
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-4",
+      "number": "ف6 س4",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "52.9"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "52.9"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "52.9411764706"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.08%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.08%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Al2O3",
+                  "result": 102
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "54/102*100",
+                  "result": 52.9
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "5400/102",
+                  "result": 52.9
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "molar_mass",
+                  "formula": "Al2O3",
+                  "result": 102
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "54/102*100",
+                  "result": 52.9
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g9chem-c6-aluminium-5",
+      "number": "ف6 س5",
+      "marks": 4,
+      "answer_kind": "chem_equation",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "generated": false,
+      "finals": {
+        "A": {
+          "kind": "chem_equation",
+          "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+        },
+        "B": {
+          "kind": "chem_equation",
+          "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+        },
+        "CAS": {
+          "kind": "chem_equation",
+          "value": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "atoms"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "balanced",
+                  "equation": "2Al + 2NaOH + 2H2O -> 2NaAlO2 + 3H2"
+                },
+                "ok": true,
+                "method": "atoms"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

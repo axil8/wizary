@@ -1,0 +1,606 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g9-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 9,
+    "branch": "general",
+    "title": "Our own grade-9 english practice items, by skill",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-9 (3rd intermediate) English ministerial paper, English for Iraq: grammar, vocabulary and spelling, language functions and a short reading passage written by us. Not a past paper, no year. No computer proof exists for this subject, so two blind solvers check every item and Zaid reviews it before anything is shown. Organised by skill, not by book unit, because the units of the current English for Iraq 3rd intermediate edition were not confirmed (no web check); the skill list follows our reading of the current book and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g9en-c1-tenses-1",
+      "bank_id": "g9en-c1-tenses-1",
+      "number": "U1 Q1",
+      "chapter": 1,
+      "topic": "g9en-c1-tenses",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nAhmed ___ in Basra since 2020.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "lives",
+          "has lived",
+          "is living",
+          "lived"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9en-c1-tenses-2",
+      "bank_id": "g9en-c1-tenses-2",
+      "number": "U1 Q2",
+      "chapter": 1,
+      "topic": "g9en-c1-tenses",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nWhile I ___ my homework, the lights went out.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "was doing",
+          "have done",
+          "do",
+          "had done"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9en-c1-tenses-3",
+      "bank_id": "g9en-c1-tenses-3",
+      "number": "U1 Q3",
+      "chapter": 1,
+      "topic": "g9en-c1-tenses",
+      "difficulty": 1,
+      "text_md": "Correct the verb in brackets:\n\nYesterday Sara ___ (buy) a new bag from the market.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "bought",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-tenses-4",
+      "bank_id": "g9en-c1-tenses-4",
+      "number": "U1 Q4",
+      "chapter": 1,
+      "topic": "g9en-c1-tenses",
+      "difficulty": 2,
+      "text_md": "Correct the verb in brackets:\n\nWe ___ (not / see) our cousins since last summer.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "haven't seen",
+        "alternates": [
+          "have not seen"
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-passive-1",
+      "bank_id": "g9en-c1-passive-1",
+      "number": "U2 Q1",
+      "chapter": 2,
+      "topic": "g9en-c1-passive",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThis old bridge ___ in 1950.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "built",
+          "is built",
+          "has built",
+          "was built"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9en-c1-passive-2",
+      "bank_id": "g9en-c1-passive-2",
+      "number": "U2 Q2",
+      "chapter": 2,
+      "topic": "g9en-c1-passive",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nIn Iraq, Arabic coffee ___ in small cups.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "serves",
+          "is serving",
+          "is served",
+          "served"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9en-c1-passive-3",
+      "bank_id": "g9en-c1-passive-3",
+      "number": "U2 Q3",
+      "chapter": 2,
+      "topic": "g9en-c1-passive",
+      "difficulty": 2,
+      "text_md": "Rewrite in the passive, starting with \"The windows\":\n\nAli cleaned the windows.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "The windows were cleaned by Ali.",
+        "alternates": [
+          "The windows were cleaned."
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-passive-4",
+      "bank_id": "g9en-c1-passive-4",
+      "number": "U2 Q4",
+      "chapter": 2,
+      "topic": "g9en-c1-passive",
+      "difficulty": 3,
+      "text_md": "Rewrite in the passive, starting with \"Many dates\":\n\nFarmers grow many dates in Iraq.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Many dates are grown in Iraq.",
+        "alternates": [
+          "Many dates are grown in Iraq by farmers.",
+          "Many dates are grown by farmers in Iraq."
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-conditionals-1",
+      "bank_id": "g9en-c1-conditionals-1",
+      "number": "U3 Q1",
+      "chapter": 3,
+      "topic": "g9en-c1-conditionals",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nIf it rains tomorrow, we ___ at home.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "will stay",
+          "stayed",
+          "would stay",
+          "had stayed"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9en-c1-conditionals-2",
+      "bank_id": "g9en-c1-conditionals-2",
+      "number": "U3 Q2",
+      "chapter": 3,
+      "topic": "g9en-c1-conditionals",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nIf I ___ a bird, I would fly over the mountains.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "am",
+          "will be",
+          "have been",
+          "were"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9en-c1-conditionals-3",
+      "bank_id": "g9en-c1-conditionals-3",
+      "number": "U3 Q3",
+      "chapter": 3,
+      "topic": "g9en-c1-conditionals",
+      "difficulty": 1,
+      "text_md": "Correct the verb in brackets:\n\nIf you ___ (heat) ice, it melts.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "heat",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-conditionals-4",
+      "bank_id": "g9en-c1-conditionals-4",
+      "number": "U3 Q4",
+      "chapter": 3,
+      "topic": "g9en-c1-conditionals",
+      "difficulty": 2,
+      "text_md": "Correct the verb in brackets:\n\nIf I ___ (have) more free time, I would read more books.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "had",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-reported-1",
+      "bank_id": "g9en-c1-reported-1",
+      "number": "U4 Q1",
+      "chapter": 4,
+      "topic": "g9en-c1-reported",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nTom said, \"I am watching TV.\"\n\nTom said that he ___ TV.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "watched",
+          "had watching",
+          "was watching",
+          "has been watching"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9en-c1-reported-2",
+      "bank_id": "g9en-c1-reported-2",
+      "number": "U4 Q2",
+      "chapter": 4,
+      "topic": "g9en-c1-reported",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThe teacher said, \"Open your books.\"\n\nThe teacher told us ___ our books.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "open",
+          "to open",
+          "opening",
+          "opened"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9en-c1-reported-3",
+      "bank_id": "g9en-c1-reported-3",
+      "number": "U4 Q3",
+      "chapter": 4,
+      "topic": "g9en-c1-reported",
+      "difficulty": 2,
+      "text_md": "Rewrite in reported speech, starting with \"Zainab said that\":\n\nZainab said, \"I can swim.\"",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "Zainab said that she could swim.",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-reported-4",
+      "bank_id": "g9en-c1-reported-4",
+      "number": "U4 Q4",
+      "chapter": 4,
+      "topic": "g9en-c1-reported",
+      "difficulty": 3,
+      "text_md": "Rewrite in reported speech, starting with \"My father asked me\":\n\nMy father said, \"Where are you going?\"",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "My father asked me where I was going.",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-relative-1",
+      "bank_id": "g9en-c1-relative-1",
+      "number": "U5 Q1",
+      "chapter": 5,
+      "topic": "g9en-c1-relative",
+      "difficulty": 2,
+      "text_md": "Choose the correct answer:\n\nThe man ___ car was stolen called the police.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "which",
+          "who",
+          "where",
+          "whose"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9en-c1-relative-2",
+      "bank_id": "g9en-c1-relative-2",
+      "number": "U5 Q2",
+      "chapter": 5,
+      "topic": "g9en-c1-relative",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThis is the village ___ my grandparents live.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "where",
+          "which",
+          "who",
+          "whose"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9en-c1-relative-3",
+      "bank_id": "g9en-c1-relative-3",
+      "number": "U5 Q3",
+      "chapter": 5,
+      "topic": "g9en-c1-relative",
+      "difficulty": 1,
+      "text_md": "Fill in the blank with a suitable relative pronoun:\n\nI have a friend ___ speaks three languages.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "who",
+        "alternates": [
+          "that"
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-relative-4",
+      "bank_id": "g9en-c1-relative-4",
+      "number": "U5 Q4",
+      "chapter": 5,
+      "topic": "g9en-c1-relative",
+      "difficulty": 3,
+      "text_md": "Join the two sentences with \"which\":\n\nI read a book. It was very interesting.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "I read a book which was very interesting.",
+        "alternates": [
+          "The book which I read was very interesting."
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-vocab-1",
+      "bank_id": "g9en-c1-vocab-1",
+      "number": "U6 Q1",
+      "chapter": 6,
+      "topic": "g9en-c1-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nThe opposite of \"ancient\" is ___.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "old",
+          "huge",
+          "famous",
+          "modern"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g9en-c1-vocab-2",
+      "bank_id": "g9en-c1-vocab-2",
+      "number": "U6 Q2",
+      "chapter": 6,
+      "topic": "g9en-c1-vocab",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nWe use a ___ to find the meaning of a new word.",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "calendar",
+          "dictionary",
+          "timetable",
+          "passport"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9en-c1-vocab-3",
+      "bank_id": "g9en-c1-vocab-3",
+      "number": "U6 Q3",
+      "chapter": 6,
+      "topic": "g9en-c1-vocab",
+      "difficulty": 2,
+      "text_md": "Choose the word that is spelt correctly:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "recieve",
+          "receeve",
+          "receive",
+          "riceive"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9en-c1-vocab-4",
+      "bank_id": "g9en-c1-vocab-4",
+      "number": "U6 Q4",
+      "chapter": 6,
+      "topic": "g9en-c1-vocab",
+      "difficulty": 2,
+      "text_md": "Correct the misspelt word:\n\nWe visited a beautifull garden in the city.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "beautiful",
+        "alternates": []
+      }
+    },
+    {
+      "id": "g9en-c1-functions-1",
+      "bank_id": "g9en-c1-functions-1",
+      "number": "U7 Q1",
+      "chapter": 7,
+      "topic": "g9en-c1-functions",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nA: Would you like some tea?\n\nB: ___",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Yes, please.",
+          "Yes, I would like.",
+          "No, I don't.",
+          "You're welcome."
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9en-c1-functions-2",
+      "bank_id": "g9en-c1-functions-2",
+      "number": "U7 Q2",
+      "chapter": 7,
+      "topic": "g9en-c1-functions",
+      "difficulty": 1,
+      "text_md": "Choose the correct answer:\n\nA: Thank you for your help.\n\nB: ___",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "Never mind.",
+          "Same to you.",
+          "You're welcome.",
+          "Excuse me."
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9en-c1-functions-3",
+      "bank_id": "g9en-c1-functions-3",
+      "number": "U7 Q3",
+      "chapter": 7,
+      "topic": "g9en-c1-functions",
+      "difficulty": 2,
+      "text_md": "Which sentence asks for permission?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "You must open the window.",
+          "Could I open the window, please?",
+          "Open the window!",
+          "I opened the window."
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g9en-c1-functions-4",
+      "bank_id": "g9en-c1-functions-4",
+      "number": "U7 Q4",
+      "chapter": 7,
+      "topic": "g9en-c1-functions",
+      "difficulty": 2,
+      "text_md": "Complete the dialogue with a suitable question:\n\nA: ___?\n\nB: It's half past seven.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "What time is it?",
+        "alternates": [
+          "What's the time?",
+          "What time is it now?",
+          "What is the time?"
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-reading-1",
+      "bank_id": "g9en-c1-reading-1",
+      "number": "U8 Q1",
+      "chapter": 8,
+      "topic": "g9en-c1-reading",
+      "difficulty": 1,
+      "text_md": "Read the passage, then answer the question.\n\n> Last spring, Noor's class went on a school trip to the marshes in the south of Iraq. They left Basra early in the morning and travelled by bus for two hours. When they arrived, a local guide called Hassan took them across the water in a long, narrow boat called a mashoof. Hassan told them that people have lived in the marshes for thousands of years. They build their houses from reeds, which grow everywhere in the water. The students saw buffaloes swimming near the houses and many kinds of birds. At noon they had lunch in a large reed guest house called a mudhif. Noor took a lot of photos, and when she got home she wrote a report about the trip for her English teacher.\n\nHow did the students travel to the marshes?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "by bus",
+          "by train",
+          "by plane",
+          "by car"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g9en-c1-reading-2",
+      "bank_id": "g9en-c1-reading-2",
+      "number": "U8 Q2",
+      "chapter": 8,
+      "topic": "g9en-c1-reading",
+      "difficulty": 2,
+      "text_md": "Read the passage, then answer the question.\n\n> Last spring, Noor's class went on a school trip to the marshes in the south of Iraq. They left Basra early in the morning and travelled by bus for two hours. When they arrived, a local guide called Hassan took them across the water in a long, narrow boat called a mashoof. Hassan told them that people have lived in the marshes for thousands of years. They build their houses from reeds, which grow everywhere in the water. The students saw buffaloes swimming near the houses and many kinds of birds. At noon they had lunch in a large reed guest house called a mudhif. Noor took a lot of photos, and when she got home she wrote a report about the trip for her English teacher.\n\nWhat is a mudhif?",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "a narrow boat",
+          "a kind of bird",
+          "a reed guest house",
+          "a water buffalo"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g9en-c1-reading-3",
+      "bank_id": "g9en-c1-reading-3",
+      "number": "U8 Q3",
+      "chapter": 8,
+      "topic": "g9en-c1-reading",
+      "difficulty": 1,
+      "text_md": "Read the passage, then answer the question.\n\n> Last spring, Noor's class went on a school trip to the marshes in the south of Iraq. They left Basra early in the morning and travelled by bus for two hours. When they arrived, a local guide called Hassan took them across the water in a long, narrow boat called a mashoof. Hassan told them that people have lived in the marshes for thousands of years. They build their houses from reeds, which grow everywhere in the water. The students saw buffaloes swimming near the houses and many kinds of birds. At noon they had lunch in a large reed guest house called a mudhif. Noor took a lot of photos, and when she got home she wrote a report about the trip for her English teacher.\n\nWhat do the people of the marshes build their houses from?",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "reeds",
+        "alternates": [
+          "from reeds",
+          "They build their houses from reeds."
+        ]
+      }
+    },
+    {
+      "id": "g9en-c1-reading-4",
+      "bank_id": "g9en-c1-reading-4",
+      "number": "U8 Q4",
+      "chapter": 8,
+      "topic": "g9en-c1-reading",
+      "difficulty": 2,
+      "text_md": "Read the passage, then answer the question.\n\n> Last spring, Noor's class went on a school trip to the marshes in the south of Iraq. They left Basra early in the morning and travelled by bus for two hours. When they arrived, a local guide called Hassan took them across the water in a long, narrow boat called a mashoof. Hassan told them that people have lived in the marshes for thousands of years. They build their houses from reeds, which grow everywhere in the water. The students saw buffaloes swimming near the houses and many kinds of birds. At noon they had lunch in a large reed guest house called a mudhif. Noor took a lot of photos, and when she got home she wrote a report about the trip for her English teacher.\n\nHow long did the bus journey take?",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "two hours",
+        "alternates": [
+          "2 hours",
+          "It took two hours.",
+          "for two hours"
+        ]
+      }
+    }
+  ]
+}

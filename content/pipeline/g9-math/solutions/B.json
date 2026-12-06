@@ -1,0 +1,1073 @@
+{
+ "schema": "wizary.pipeline.solutions/1",
+ "solver": "B",
+ "model": "claude-sonnet-5-5",
+ "prompt": "solver_b.md+format.md@ca10462e9b",
+ "paper_id": "practice-g9-math",
+ "created_at": "2026-12-06",
+ "solutions": {
+  "g9math-c1-roots-1": {
+   "steps": [
+    {
+     "text_md": "$2\\sqrt{12}=4\\sqrt{3}$ ، $\\sqrt{75}=5\\sqrt{3}$ ، $\\sqrt{27}=3\\sqrt{3}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "2*sqrt(12)",
+       "rhs": "4*sqrt(3)"
+      },
+      {
+       "type": "equal",
+       "lhs": "sqrt(75)",
+       "rhs": "5*sqrt(3)"
+      },
+      {
+       "type": "equal",
+       "lhs": "sqrt(27)",
+       "rhs": "3*sqrt(3)"
+      }
+     ]
+    },
+    {
+     "text_md": "$4\\sqrt{3}-5\\sqrt{3}+3\\sqrt{3}=2\\sqrt{3}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "2*sqrt(12)-sqrt(75)+sqrt(27)",
+       "rhs": "2*sqrt(3)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "2*sqrt(3)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c1-roots-2": {
+   "steps": [
+    {
+     "text_md": "$\\sqrt[3]{54}=3\\sqrt[3]{2}$ ، $\\sqrt[3]{16}=2\\sqrt[3]{2}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "54**(1/3)",
+       "rhs": "3*2**(1/3)"
+      },
+      {
+       "type": "equal",
+       "lhs": "16**(1/3)",
+       "rhs": "2*2**(1/3)"
+      }
+     ]
+    },
+    {
+     "text_md": "$3\\sqrt[3]{2}+2\\sqrt[3]{2}-\\sqrt[3]{2}=4\\sqrt[3]{2}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "54**(1/3)+16**(1/3)-2**(1/3)",
+       "rhs": "4*2**(1/3)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "4*2**(1/3)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c1-ineq-1": {
+   "steps": [
+    {
+     "text_md": "نضرب الطرفين في 6: $3(x-1)\\ge 2(2x+3)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "inequality",
+       "ineq": "3*(x-1) >= 2*(2*x+3)",
+       "var": "x",
+       "solution": "Interval(-oo, -9)"
+      }
+     ]
+    },
+    {
+     "text_md": "$3x-3\\ge 4x+6 \\Rightarrow -x\\ge 9 \\Rightarrow x\\le -9$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "inequality",
+       "ineq": "(x-1)/2 >= (2*x+3)/3",
+       "var": "x",
+       "solution": "Interval(-oo, -9)"
+      }
+     ]
+    },
+    {
+     "text_md": "التمثيل: دائرة مملوءة عند $-9$ والظل نحو اليسار",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "interval",
+    "value": "Interval(-oo, -9)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c1-ineq-2": {
+   "steps": [
+    {
+     "text_md": "$-5\\le 2x-3\\le 5$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$-2\\le 2x\\le 8 \\Rightarrow -1\\le x\\le 4$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "inequality",
+       "ineq": "Abs(2*x-3) <= 5",
+       "var": "x",
+       "solution": "Interval(-1, 4)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "interval",
+    "value": "Interval(-1, 4)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c2-factor-1": {
+   "steps": [
+    {
+     "text_md": "$8x^3+27=(2x)^3+3^3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$=(2x+3)(4x^2-6x+9)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "8*x**3+27",
+       "rhs": "(2*x+3)*(4*x**2-6*x+9)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "(2*x+3)*(4*x**2-6*x+9)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c2-factor-2": {
+   "steps": [
+    {
+     "text_md": "$x^2(x-2)-9(x-2)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**3-2*x**2-9*x+18",
+       "rhs": "x**2*(x-2)-9*(x-2)"
+      }
+     ]
+    },
+    {
+     "text_md": "$=(x-2)(x^2-9)=(x-2)(x-3)(x+3)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**3-2*x**2-9*x+18",
+       "rhs": "(x-2)*(x-3)*(x+3)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "(x-2)*(x-3)*(x+3)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c2-rational-1": {
+   "steps": [
+    {
+     "text_md": "$x^2-4=(x-2)(x+2)$ ، $x^2+x-6=(x+3)(x-2)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**2-4",
+       "rhs": "(x-2)*(x+2)"
+      },
+      {
+       "type": "equal",
+       "lhs": "x**2+x-6",
+       "rhs": "(x+3)*(x-2)"
+      }
+     ]
+    },
+    {
+     "text_md": "$=\\dfrac{x+2}{x+3}$ ، $x\\ne 2,-3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "(x**2-4)/(x**2+x-6)",
+       "rhs": "(x+2)/(x+3)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "(x+2)/(x+3)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c2-rational-2": {
+   "steps": [
+    {
+     "text_md": "المقام المشترك $(x-2)(x+2)$: $\\dfrac{3(x+2)-12}{x^2-4}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "3/(x-2)-12/(x**2-4)",
+       "rhs": "(3*(x+2)-12)/(x**2-4)"
+      }
+     ]
+    },
+    {
+     "text_md": "$=\\dfrac{3x-6}{(x-2)(x+2)}=\\dfrac{3}{x+2}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "3/(x-2)-12/(x**2-4)",
+       "rhs": "3/(x+2)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "3/(x+2)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c3-quadratic-1": {
+   "steps": [
+    {
+     "text_md": "$x^2+6x=7$ ، نضيف $9$ للطرفين: $x^2+6x+9=16$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**2+6*x+9",
+       "rhs": "(x+3)**2"
+      }
+     ]
+    },
+    {
+     "text_md": "$(x+3)^2=16 \\Rightarrow x+3=\\pm4 \\Rightarrow x=1$ أو $x=-7$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "x**2+6*x-7 = 0",
+       "var": "x",
+       "solutions": [
+        "1",
+        "-7"
+       ],
+       "domain": "real"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "set",
+    "values": [
+     "1",
+     "-7"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9math-c3-quadratic-2": {
+   "steps": [
+    {
+     "text_md": "$x\\ne0,\\ x\\ne1$ ، نضرب في $x(x-1)$: $x^2+2(x-1)=3x(x-1)$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$x^2+2x-2=3x^2-3x \\Rightarrow 2x^2-5x+2=0$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**2+2*(x-1)-3*x*(x-1)",
+       "rhs": "-(2*x**2-5*x+2)"
+      }
+     ]
+    },
+    {
+     "text_md": "$(2x-1)(x-2)=0 \\Rightarrow x=\\frac12$ أو $x=2$ وكلاهما مقبول",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "x/(x-1)+2/x = 3",
+       "var": "x",
+       "solutions": [
+        "1/2",
+        "2"
+       ],
+       "domain": "real"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "set",
+    "values": [
+     "1/2",
+     "2"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9math-c3-simul-1": {
+   "steps": [
+    {
+     "text_md": "نضرب الأولى في 3 والثانية في 2: $9x+6y=36$ ، $10x-6y=2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "3*(3*x+2*y)",
+       "rhs": "9*x+6*y"
+      },
+      {
+       "type": "equal",
+       "lhs": "2*(5*x-3*y)",
+       "rhs": "10*x-6*y"
+      }
+     ]
+    },
+    {
+     "text_md": "بالجمع: $19x=38 \\Rightarrow x=2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "19*x = 38",
+       "var": "x",
+       "solutions": [
+        "2"
+       ],
+       "domain": "real"
+      }
+     ]
+    },
+    {
+     "text_md": "$6+2y=12 \\Rightarrow y=3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "satisfies",
+       "equation": "5*x-3*y = 1",
+       "subs": {
+        "x": "2",
+        "y": "3"
+       }
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "set",
+    "values": [
+     [
+      "2",
+      "3"
+     ]
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9math-c3-simul-2": {
+   "steps": [
+    {
+     "text_md": "$x^2+(x+1)^2=25$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "x**2+(x+1)**2-25",
+       "rhs": "2*x**2+2*x-24"
+      }
+     ]
+    },
+    {
+     "text_md": "$x^2+x-12=0 \\Rightarrow (x+4)(x-3)=0$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "x**2+x-12 = 0",
+       "var": "x",
+       "solutions": [
+        "3",
+        "-4"
+       ],
+       "domain": "real"
+      }
+     ]
+    },
+    {
+     "text_md": "$x=3\\Rightarrow y=4$ ، $x=-4\\Rightarrow y=-3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "satisfies",
+       "equation": "x**2+y**2 = 25",
+       "subs": {
+        "x": "3",
+        "y": "4"
+       }
+      },
+      {
+       "type": "satisfies",
+       "equation": "x**2+y**2 = 25",
+       "subs": {
+        "x": "-4",
+        "y": "-3"
+       }
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "set",
+    "values": [
+     [
+      "3",
+      "4"
+     ],
+     [
+      "-4",
+      "-3"
+     ]
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9math-c4-distance-1": {
+   "steps": [
+    {
+     "text_md": "$AB=6$ ، $AC=8$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt((6-0)**2+0)",
+       "rhs": "6"
+      },
+      {
+       "type": "equal",
+       "lhs": "sqrt(0+(8-0)**2)",
+       "rhs": "8"
+      }
+     ]
+    },
+    {
+     "text_md": "$BC=\\sqrt{36+64}=10$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt(6**2+8**2)",
+       "rhs": "10"
+      }
+     ]
+    },
+    {
+     "text_md": "المحيط $=6+8+10=24$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "6+8+10",
+       "rhs": "24"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "24"
+   },
+   "confidence": "high"
+  },
+  "g9math-c4-distance-2": {
+   "steps": [
+    {
+     "text_md": "$(k-1)^2+(2+2)^2=25$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "(k-1)**2+16",
+       "rhs": "25"
+      }
+     ]
+    },
+    {
+     "text_md": "$(k-1)^2=9 \\Rightarrow k=4$ أو $k=-2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "(k-1)**2+16 = 25",
+       "var": "k",
+       "solutions": [
+        "4",
+        "-2"
+       ],
+       "domain": "real"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "set",
+    "values": [
+     "4",
+     "-2"
+    ]
+   },
+   "confidence": "high"
+  },
+  "g9math-c4-line-1": {
+   "steps": [
+    {
+     "text_md": "ميل المستقيم المعطى $=3$ والمتوازيان ميلاهما متساويان",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\dfrac{7-k}{3-1}=3 \\Rightarrow 7-k=6 \\Rightarrow k=1$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "solve",
+       "equation": "(7-k)/(3-1) = 3",
+       "var": "k",
+       "solutions": [
+        "1"
+       ],
+       "domain": "real"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "1"
+   },
+   "confidence": "high"
+  },
+  "g9math-c4-line-2": {
+   "steps": [
+    {
+     "text_md": "$2y=x+4 \\Rightarrow y=\\frac12x+2$ ، الميل $\\frac12$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "(x+4)/2",
+       "rhs": "x/2+2"
+      }
+     ]
+    },
+    {
+     "text_md": "ميل العمودي $=-2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$y+1=-2(x-2) \\Rightarrow y=-2x+3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "-2*(x-2)-1",
+       "rhs": "-2*x+3"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "equation",
+    "value": "y = -2*x + 3"
+   },
+   "confidence": "high"
+  },
+  "g9math-c5-circle-1": {
+   "steps": [
+    {
+     "text_md": "نصف القطر عمودي على المماس عند $B$: $AB^2=OA^2-r^2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$AB=\\sqrt{169-25}=\\sqrt{144}=12$ سم",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt(13**2-5**2)",
+       "rhs": "12"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "12"
+   },
+   "confidence": "high"
+  },
+  "g9math-c5-circle-2": {
+   "steps": [
+    {
+     "text_md": "العمود من المركز ينصف الوتر: نصفه $8$ سم",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$d=\\sqrt{100-64}=6$ سم",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt(10**2-8**2)",
+       "rhs": "6"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "6"
+   },
+   "confidence": "high"
+  },
+  "g9math-c5-volume-1": {
+   "steps": [
+    {
+     "text_md": "الارتفاع الجانبي $l=\\sqrt{36+64}=10$ سم",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt(6**2+8**2)",
+       "rhs": "10"
+      }
+     ]
+    },
+    {
+     "text_md": "$S=\\pi r l=\\pi\\times6\\times10=60\\pi$ سم$^2$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "pi*6*10",
+       "rhs": "60*pi"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "60*pi"
+   },
+   "confidence": "high"
+  },
+  "g9math-c5-volume-2": {
+   "steps": [
+    {
+     "text_md": "$V=\\frac43\\pi r^3=\\frac43\\pi(27)=36\\pi$ سم$^3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "4/3*pi*3**3",
+       "rhs": "36*pi"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "36*pi"
+   },
+   "confidence": "high"
+  },
+  "g9math-c6-trig-1": {
+   "steps": [
+    {
+     "text_md": "$\\cos45^\\circ=\\frac{\\sqrt2}{2}$ ، $\\tan60^\\circ=\\sqrt3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "cos(pi/4)",
+       "rhs": "sqrt(2)/2"
+      },
+      {
+       "type": "equal",
+       "lhs": "tan(pi/3)",
+       "rhs": "sqrt(3)"
+      }
+     ]
+    },
+    {
+     "text_md": "$4\\times\\frac12-3=-1$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "4*cos(pi/4)**2-tan(pi/3)**2",
+       "rhs": "-1"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "-1"
+   },
+   "confidence": "high"
+  },
+  "g9math-c6-trig-2": {
+   "steps": [
+    {
+     "text_md": "$BC=3k$ ، $AB=5k \\Rightarrow AC=4k$ (فيثاغورس)",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "sqrt(5**2-3**2)",
+       "rhs": "4"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\cos A=\\frac45$ ، $\\tan A=\\frac34$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\frac45+\\frac34=\\frac{16+15}{20}=\\frac{31}{20}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "4/5+3/4",
+       "rhs": "31/20"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "31/20"
+   },
+   "confidence": "high"
+  },
+  "g9math-c6-trig-3": {
+   "steps": [
+    {
+     "text_md": "$h=10\\sin60^\\circ=10\\times\\frac{\\sqrt3}{2}=5\\sqrt3$ م",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "10*sin(pi/3)",
+       "rhs": "5*sqrt(3)"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "5*sqrt(3)"
+   },
+   "confidence": "high"
+  },
+  "g9math-c6-trig-4": {
+   "steps": [
+    {
+     "text_md": "$\\tan\\theta=\\frac{20}{20\\sqrt3}=\\frac{1}{\\sqrt3}$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "20/(20*sqrt(3))",
+       "rhs": "1/sqrt(3)"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\theta=30^\\circ$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "atan(1/sqrt(3))*180/pi",
+       "rhs": "30"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "30"
+   },
+   "confidence": "high"
+  },
+  "g9math-c7-stats-1": {
+   "steps": [
+    {
+     "text_md": "$\\sum f=3+5+8+4=20$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "3+5+8+4",
+       "rhs": "20"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\sum fx=6+20+48+32=106$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "2*3+4*5+6*8+8*4",
+       "rhs": "106"
+      }
+     ]
+    },
+    {
+     "text_md": "$\\bar x=\\frac{106}{20}=5.3$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "106/20",
+       "rhs": "53/10"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "53/10"
+   },
+   "confidence": "high"
+  },
+  "g9math-c7-stats-2": {
+   "steps": [
+    {
+     "text_md": "مجموع القيم $=5\\times8=40$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "مجموع الأربع $=6+9+7+10=32$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "القيمة الخامسة $=40-32=8$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "5*8-(6+9+7+10)",
+       "rhs": "8"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "8"
+   },
+   "confidence": "high"
+  },
+  "g9math-c7-prob-1": {
+   "steps": [
+    {
+     "text_md": "فضاء العينة $\\{HH,HT,TH,TT\\}$ ، $n=4$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "صورة واحدة على الأقل: $3$ حالات ، $P=\\frac34$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "3/4",
+       "rhs": "3/4"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "3/4"
+   },
+   "confidence": "high"
+  },
+  "g9math-c7-prob-2": {
+   "steps": [
+    {
+     "text_md": "فضاء العينة $36$ ناتجاً",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "المجموع $\\ge10$: $(4,6),(5,5),(6,4),(5,6),(6,5),(6,6)$ أي $6$ حالات",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "note"
+      }
+     ]
+    },
+    {
+     "text_md": "$P=\\frac{6}{36}=\\frac16$",
+     "marks": 0,
+     "checks": [
+      {
+       "type": "equal",
+       "lhs": "6/36",
+       "rhs": "1/6"
+      }
+     ]
+    }
+   ],
+   "final": {
+    "kind": "value",
+    "value": "1/6"
+   },
+   "confidence": "high"
+  }
+ },
+ "post_edits": [
+  {
+   "question": "g9math-c5-circle-1",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  },
+  {
+   "question": "g9math-c5-circle-2",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  },
+  {
+   "question": "g9math-c5-volume-1",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  },
+  {
+   "question": "g9math-c5-volume-2",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  },
+  {
+   "question": "g9math-c6-trig-3",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  },
+  {
+   "question": "g9math-c6-trig-4",
+   "step": null,
+   "why": "final written as a quantity with a unit; the question asks for the number in a stated unit, so it is stored as a plain value (same number)"
+  }
+ ]
+}
