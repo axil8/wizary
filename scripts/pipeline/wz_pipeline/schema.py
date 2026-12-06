@@ -21,6 +21,7 @@ from typing import Any
 from .cas import P, ParseError, parse_equation
 from .science import in_unit, qvalue
 from .science import parse_equation as parse_chem
+from . import humanities, quran
 from .text import banned_words, has_indic_digits
 
 QUESTIONS_SCHEMA = "wizary.pipeline.questions/1"
@@ -72,6 +73,10 @@ def validate_questions(doc: dict[str, Any]) -> list[str]:
         if q.get("answer_kind") not in ANSWER_KINDS:
             errs.append(f"{qid}: answer_kind {q.get('answer_kind')!r} unknown")
         errs.extend(f"{qid}: {e}" for e in _text_rules(q.get("text_md", "")))
+        for o in (q.get("choice") or {}).get("options") or []:
+            errs.extend(f"{qid} option: {e}" for e in _text_rules(o))
+        if humanities.is_humanities(p.get("subject")):
+            errs.extend(f"{qid}: {e}" for e in humanities.validate_question(q))
     return errs
 
 
@@ -121,11 +126,26 @@ def validate_solutions(doc: dict[str, Any], questions: dict[str, Any]) -> list[s
                 errs.append(f"{qid}: final equation does not read ({exc})")
         for h in s.get("hints") or []:
             errs.extend(f"{qid} hint: {e}" for e in _text_rules(h))
+        for st in steps:
+            if st.get("accept"):
+                errs.extend(f"{qid} accept: {e}" for e in _text_rules(st["accept"]))
+        for ce in s.get("common_errors") or []:
+            for k in ("error", "why"):
+                errs.extend(f"{qid} common error: {e}" for e in _text_rules(str(ce.get(k) or "")))
+        if isinstance(final.get("value"), str):
+            errs.extend(f"{qid} final: {e}" for e in _text_rules(final["value"]))
+        if humanities.is_humanities(questions["paper"].get("subject")) and final.get("kind") not in ("choice", "text"):
+            errs.append(f"{qid}: final.kind must be choice or text in this subject")
     return errs
 
 
 def _text_rules(text: str) -> list[str]:
     out = []
+    # Quranic text only verbatim from content/quran, through a {{quran:s:a}} reference (quran.py).
+    try:
+        out.extend(quran.problems(quran.expand(text)))
+    except quran.QuranError as exc:
+        out.append(f"verse reference: {exc}")
     if has_indic_digits(text):
         out.append("Arabic-Indic or Persian digits (use 0-9)")
     for w in banned_words(text):

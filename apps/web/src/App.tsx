@@ -21,6 +21,7 @@ import { Goal } from './screens/Goal';
 import { Qabool } from './screens/Qabool';
 import { screenOn, useModules } from './lib/modules';
 import { WeeklyPaper } from './modules/paper';
+import { FamilyScreen } from './modules/family';
 
 export function App() {
   const { path, search } = useLocation();
@@ -37,6 +38,7 @@ export function App() {
   else if (path === '/teachers') screen = <Teachers />;
   else if (path === '/passes') screen = <Passes />;
   else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
+  else if ((m = match('/family/:token', path))) screen = <FamilyScreen token={m.token!} />;
   else if (path === '/review') screen = <Review />;
   else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
@@ -52,7 +54,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/');
   return (
     <main className="screen">
       {screen}

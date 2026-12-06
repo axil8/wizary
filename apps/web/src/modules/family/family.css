@@ -1,0 +1,13 @@
+/* Family card (Z21). Bars of questions per day: effort only, no target line, no colours for good or bad. */
+.fam-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-2); align-items: end; block-size: 120px; }
+.fam-days > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--space-1_5); block-size: 100%; }
+.fam-days i { display: block; inline-size: 100%; min-block-size: 3px; border-radius: 6px 6px 2px 2px; background: var(--accent); transform-origin: bottom; animation: fam-grow var(--dur-base) var(--ease) both; }
+.fam-days i.zero { background: var(--border-primary); }
+.fam-days span { font-size: var(--text-12); color: var(--text-tertiary); }
+.fam-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.fam-facts > div { background: var(--bg-tertiary); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: 2px; }
+.fam-facts b { font-size: var(--text-24); line-height: 1.2; }
+.fam-answer { background: var(--success-tint); color: var(--success); border-radius: var(--radius-md); padding: var(--space-3); font-weight: var(--weight-semibold); }
+.fam-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+@keyframes fam-grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .fam-days i { animation: none; } }

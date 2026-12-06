@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 const SAMPLE_NOTE = 'نموذج تجريبي بأسلوب الوزاري، كُتب وفُحص آلياً ثم رُوجع قبل النشر. ليس من امتحان سابق.';
 const BANNED = ['predicted', 'leaks', 'مرشحات', 'توقعات'];
 const INDIC = /[٠-٩۰-۹]/;
+const SUBJECT_AR = { biology: 'الأحياء', arabic: 'اللغة العربية', english: 'اللغة الإنكليزية', islamic: 'التربية الإسلامية' };
 const KINDS = { 'wizary.pipeline.questions/1': 'questions', 'wizary.pipeline.rubric/1': 'rubric', 'wizary.pipeline.report/1': 'report' };
 
 /** SQL literal. */
@@ -60,7 +61,7 @@ export function readRun(dir) {
   for (const x of q.questions) {
     if (!rub.has(x.id)) errs.push(`${x.id}: missing from rubric.json`);
     if (!rep.has(x.id)) errs.push(`${x.id}: missing from report.json`);
-    const texts = [x.text_md, ...(rub.get(x.id)?.steps ?? []).flatMap((s) => [s.text_md, s.accept]), ...(rub.get(x.id)?.hints ?? [])];
+    const texts = [rub.get(x.id)?.text_md ?? x.text_md, ...(rub.get(x.id)?.choice?.options ?? []), ...(rub.get(x.id)?.steps ?? []).flatMap((s) => [s.text_md, s.accept]), ...(rub.get(x.id)?.hints ?? [])];
     for (const t of texts.filter(Boolean)) {
       if (INDIC.test(t)) errs.push(`${x.id}: Arabic-Indic digits (use 0-9)`);
       for (const w of BANNED) if (t.toLowerCase().includes(w)) errs.push(`${x.id}: banned word ${w}`);
@@ -88,6 +89,8 @@ const REASONS = [
   [/^(\d+) of A's step checks could not be decided/, (m) => `${m[1]} من خطوات الحل الأول لم يستطع الفاحص الحكم عليها`],
   [/^proof with no machine-checkable step/, () => 'برهان لا يستطيع الفاحص إثبات أي خطوة فيه'],
   [/^a solver marked its own confidence low/, () => 'أحد الحلّين قال إنه غير واثق من جوابه'],
+  [/^no machine check for (\w+)/, (m) => `لا يوجد فحص آلي في ${SUBJECT_AR[m[1]] ?? 'هذه المادة'}، لذلك يصلك كل سؤال منها لتراجعه بنفسك`],
+  [/^([AB])'s final answer does not match the question writer's key/, (m) => `جواب الحل ${m[1] === 'A' ? 'الأول' : 'الثاني'} يختلف عن جواب كاتب السؤال`],
 ];
 export function reasonAr(en) {
   for (const [re, f] of REASONS) { const m = en.match(re); if (m) return f(m); }
@@ -108,6 +111,7 @@ export function pretty(s) {
 }
 function finalText(f) {
   if (!f) return null;
+  if (f.kind === 'choice' || f.kind === 'text') return [f.value, ...(f.alternates ?? [])].filter(Boolean).join(' / ');
   if (Array.isArray(f.values)) return f.kind === 'tuple' ? `(${f.values.map(pretty).join(', ')})` : `{${f.values.map(pretty).join(', ')}}`;
   if (f.value != null) return pretty(f.value);
   return f.kind === 'proof' ? 'برهان' : f.kind ?? null;
@@ -131,6 +135,7 @@ export function reviewOf(run, x) {
       model: run.solvers[s]?.model ?? null,
       final: finalText(r.finals?.[s]),
       agreesWithCas: r.agreement?.[`${s}_vs_CAS`]?.ok ?? null,
+      agreesWithKey: r.agreement?.[`${s}_vs_KEY`]?.ok ?? null,
       summary: r.steps?.[s] ?? null,
       steps: steps.map((st, i) => ({ textMd: st.text_md, marks: st.marks, state: stepState(detail[i]) })),
     };
@@ -141,6 +146,8 @@ export function reviewOf(run, x) {
     reasons: (r.reasons ?? []).map((en) => ({ en, ar: reasonAr(en) })),
     spotCheck: !!r.sampled_for_review,
     cas: finalText(r.finals?.CAS),
+    // humanities: the question writer's hidden answer (no computer proof in these subjects)
+    key: finalText(r.finals?.KEY),
     aVsB: r.agreement?.A_vs_B?.ok ?? null,
     A: side('A'),
     B: side('B'),
@@ -176,7 +183,7 @@ export function buildLoad(run, { now = Date.now() } = {}) {
     const marks = rb.steps.reduce((a, s) => a + s.marks, 0);
     const hints = (rb.hints ?? []).filter((h) => typeof h === 'string' && h.trim());
     const choice = rb.choice ?? x.choice ?? null;
-    const row = [id, paperId, x.number ?? null, x.topic, x.text_md, hints[0] ?? null, marks, x.difficulty ?? 2, past ? 'draft' : 'draft-sample', p.kind, past ? (p.source_note ?? null) : SAMPLE_NOTE, choice ? JSON.stringify(choice) : null, now, now];
+    const row = [id, paperId, x.number ?? null, x.topic, rb.text_md ?? x.text_md, hints[0] ?? null, marks, x.difficulty ?? 2, past ? 'draft' : 'draft-sample', p.kind, past ? (p.source_note ?? null) : SAMPLE_NOTE, choice ? JSON.stringify(choice) : null, now, now];
     out.push(
       `INSERT INTO question (id, paper_id, number, topic_id, text_md, hint_md, marks, difficulty, status, source_kind, source_note, choice_json, created_at, updated_at) VALUES (${row.map(lit).join(', ')}) ON CONFLICT (id) DO UPDATE SET paper_id = excluded.paper_id, number = excluded.number, topic_id = excluded.topic_id, text_md = excluded.text_md, hint_md = excluded.hint_md, marks = excluded.marks, difficulty = excluded.difficulty, status = excluded.status, source_kind = excluded.source_kind, source_note = excluded.source_note, choice_json = excluded.choice_json, updated_at = excluded.updated_at WHERE ${changed};`,
       // Hidden from this moment: a new item gets a placeholder row, a changed one loses its approval.

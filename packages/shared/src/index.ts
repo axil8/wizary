@@ -10,5 +10,6 @@ export * from './brand';
 export * from './catalog';
 export * from './paper';
 export * from './modules';
+export * from './family';
 export * from './season';
 export * from './admission';
