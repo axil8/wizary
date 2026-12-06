@@ -13,6 +13,11 @@ with plain arithmetic:
   {"kind": "tuple", "items": [...]}                       ordered (a point, (mean, median))
   {"kind": "none"}                                         prose only: marked from `accept`
 
+Science (physics, chemistry): a step's result is a number in a stated unit. The key stores the number
+the student writes (in `unit`, e.g. "uF"), with `tol`: the relative difference the self-check allows (2%),
+because the books round answers (SCIENCE_TOL). A balanced equation is stored as the tuple of its
+coefficients in written order, so "2, 1, 2" is checkable.
+
 Free variables are sampled at fixed points, so the app and the pipeline agree byte for byte.
 """
 from __future__ import annotations
@@ -23,6 +28,8 @@ import sympy as sp
 
 from .cas import P, ParseError, local_names, parse_equation
 
+SCIENCE_TOL = 0.02  # 2%: a student rounding to 2 or 3 significant figures; a wrong formula or power of ten is far outside
+SCIENCE = {"physics", "chemistry"}
 POINTS = (0.5, 1.3, 2.1)  # each free variable takes these values in turn (shifted per variable)
 
 
@@ -34,7 +41,11 @@ def _num(v: sp.Basic) -> list[float] | None:
     import math
     if not (math.isfinite(c.real) and math.isfinite(c.imag)):
         return None  # NaN or infinity never reaches the app
-    return [round(c.real, 10), round(c.imag, 10)]
+    def r(x: float) -> float:
+        # 10 decimal places, but small science values (1.69e-10) keep 10 significant figures instead
+        return float(f"{x:.10g}") if 0 < abs(x) < 1e-3 else round(x, 10)
+
+    return [r(c.real), r(c.imag)]
 
 
 def fingerprint_expr(expr: sp.Basic, kind: str = "expr") -> dict[str, Any]:
@@ -99,10 +110,38 @@ def interval_fingerprint(st: sp.Set) -> dict[str, Any]:
     return {"kind": "interval", "parts": out}
 
 
+def _science(fp: dict[str, Any], unit: str | None) -> dict[str, Any]:
+    """Rounded numbers: add the tolerance (and the unit to show) to every numeric part of a key."""
+    if fp.get("kind") in ("expr", "equation"):
+        fp = {**fp, "tol": SCIENCE_TOL}
+        if unit:
+            fp["unit"] = unit
+    elif fp.get("kind") in ("set", "tuple"):
+        fp = {**fp, "items": [_science(i, None) for i in fp["items"]]}
+        if unit:
+            fp["unit"] = unit
+    return fp
+
+
 def final_fingerprint(final: dict[str, Any] | None) -> dict[str, Any]:
     if not final:
         return {"kind": "none"}
     k = final.get("kind")
+    if k == "quantity":
+        from .science import in_unit, qvalue
+        num = in_unit(qvalue(final), final.get("unit"))
+        if num is None:
+            return {"kind": "none", "error": "quantity has no unit to write it in"}
+        fp = fingerprint_expr(sp.Float(num))
+        fp["sympy"] = str(final.get("value"))
+        return _science(fp, final.get("unit"))
+    if k == "chem_equation":
+        from .science import coefficients
+        try:
+            cs = coefficients(str(final.get("value")))
+        except ValueError as exc:
+            return {"kind": "none", "error": str(exc)}
+        return {"kind": "tuple", "sympy": str(final.get("value")), "items": [fingerprint_expr(sp.Integer(c)) for c in cs]}
     if k == "set":
         return {"kind": "set", "items": [
             {"kind": "tuple", "items": [fingerprint(x) for x in v]} if isinstance(v, list) else fingerprint(v)
@@ -128,6 +167,7 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str
     """One entry per question: steps with keys and fingerprints, hints, common errors, verdict."""
     sa = (sol_a or {}).get("solutions") or {}
     verdicts = {i["id"]: i for i in rep["items"]}
+    science = questions["paper"].get("subject") in SCIENCE
     out = []
     for q in questions["questions"]:
         s = sa.get(q["id"])
@@ -136,12 +176,21 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str
             continue
         steps = []
         for n, st in enumerate(s.get("steps") or [], 1):
+            key = fingerprint(st.get("key")) if st.get("key") is not None else {"kind": "none"}
+            if science and "=" in str(st.get("key", "")):
+                # a formula (Q = C*V): its letters are quantities, not unknowns, so the student ticks it
+                key = {"kind": "none", "sympy": str(st["key"])}
+            if science and key.get("vars"):
+                # letters in a science key are a formula or a chemical (C6H12O6), not unknowns: ticked
+                key = {"kind": "none", "sympy": str(st["key"])}
+            if science:
+                key = _science(key, st.get("unit"))
             steps.append({
                 "ord": n,
                 "marks": st.get("marks", 0),
                 "text_md": st["text_md"],
                 "accept": st.get("accept"),
-                "key": fingerprint(st.get("key")) if st.get("key") is not None else {"kind": "none"},
+                "key": key,
             })
         out.append({
             "question_id": q["id"],

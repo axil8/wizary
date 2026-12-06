@@ -354,6 +354,8 @@ function matchExprTokens(toks: Tok[], key: ExprKey): boolean {
   const n = parseExpr(dropLabel(toks));
   const vals = valuesAt(n, key);
   if (!vals || vals.length !== key.values.length) return false;
+  // Science keys carry `tol`: a rounded answer (3.33 for 10/3) is right within that relative difference.
+  if (key.tol) return vals.every((v, i) => { const k = fromKey(key.values[i]!); return finite(v) && abs(sub(v, k)) <= key.tol! * Math.max(abs(k), 1e-300); });
   return vals.every((v, i) => near(v, fromKey(key.values[i]!)));
 }
 
@@ -511,7 +513,7 @@ export type MatchVerdict = 'match' | 'wrong' | 'unreadable';
 
 /** Checks one typed line against one stored key. `unreadable` = the line is not maths we can read. */
 export function checkAnswer(input: string, key: StepKey): MatchVerdict {
-  const plain = stripUnit(input);
+  const plain = stripScienceUnit(stripUnit(input), key);
   const v = checkOnce(plain, key);
   // "55°" where the stored angle is 55: the degree sign is a label here, not a conversion.
   if (v !== 'match' && plain.includes('°') && checkOnce(plain.replace(/°/g, ''), key) === 'match') return 'match';
@@ -521,6 +523,16 @@ export function checkAnswer(input: string, key: StepKey): MatchVerdict {
 /** A unit at the end of a typed result ("10 سم", "90π cm³", "5 وحدات") is a label, not maths. */
 function stripUnit(s: string): string {
   return s.replace(/\s*(سم|ملم|كم|متر|م|وحدات|وحدة|درجة|درجات|cm|mm|km)\s*(\^?[23²³])?\s*$/u, '');
+}
+
+/** Science keys name their unit ("uF"): "48 μC" or "48 uC" typed where 48 is stored reads as 48. */
+function stripScienceUnit(s: string, key: StepKey): string {
+  const unit = 'unit' in key ? key.unit : undefined;
+  if (!unit) return s;
+  const esc = (u: string) => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  const forms = new Set([unit, unit.replace(/^u/, 'μ'), unit.replace(/^u/, 'µ'), unit.replace(/ohm/g, 'Ω'), unit.replace(/\*/g, '')]);
+  const re = new RegExp(`\\s*(${[...forms].map(esc).join('|')})\\s*$`, 'u');
+  return s.replace(re, '');
 }
 
 function checkOnce(input: string, key: StepKey): MatchVerdict {

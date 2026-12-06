@@ -17,7 +17,7 @@ import hashlib
 from datetime import date
 from typing import Any
 
-from . import checks
+from . import checks, science
 from .cas import Result
 
 SAMPLE_RATE = 10  # percent
@@ -28,13 +28,18 @@ def sampled(paper_id: str, qid: str) -> bool:
     return h % 100 < SAMPLE_RATE
 
 
-def _run_steps(sol: dict[str, Any] | None) -> list[dict[str, Any]]:
+def _run_steps(sol: dict[str, Any] | None, sci: bool = False) -> list[dict[str, Any]]:
     out = []
     for i, st in enumerate((sol or {}).get("steps") or [], 1):
         results = []
         for c in st.get("checks") or []:
+            if sci:
+                c = science.normalize_check(c, st.get("unit"))
             r = checks.run_check(c)
             results.append({"check": c, **r.as_dict()})
+        km = science.key_matches_step({**st, "checks": [science.normalize_check(c, st.get("unit")) for c in st.get("checks") or []]}) if sci else None
+        if km is not None:
+            results.append({"check": {"type": "key"}, **km.as_dict()})
         out.append({"step": i, "marks": st.get("marks", 0), "has_key": st.get("key") is not None, "results": results})
     return out
 
@@ -58,9 +63,10 @@ def _step_summary(steps: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, Any] | None, paper_id: str,
-                      generated: bool = False) -> dict[str, Any]:
+                      generated: bool = False, paper_subject: str | None = None) -> dict[str, Any]:
     reasons: list[str] = []
-    a_steps, b_steps = _run_steps(a), _run_steps(b)
+    sci = (paper_subject or "") in ("physics", "chemistry")
+    a_steps, b_steps = _run_steps(a, sci), _run_steps(b, sci)
     a_sum, b_sum = _step_summary(a_steps), _step_summary(b_steps)
     if a is None:
         reasons.append("solver A has no solution")
@@ -187,7 +193,8 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[s
     sa = (sol_a or {}).get("solutions") or {}
     sb = (sol_b or {}).get("solutions") or {}
     generated = questions["paper"].get("generator") == "variants.py" and questions["paper"].get("kind") == "sample"
-    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated) for q in questions["questions"]]
+    subj = questions["paper"].get("subject")
+    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj) for q in questions["questions"]]
     return {
         "schema": "wizary.pipeline.report/1",
         "paper": questions["paper"],

@@ -1,0 +1,1872 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format.md@e060d31dec",
+  "paper_id": "practice-g12-chemistry",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12chem-c1-thermo-1": {
+      "steps": [
+        {
+          "text_md": "$q = m c \\Delta T = 50 \\times 4.18 \\times (45-20)$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "50*4.18*(45-20)",
+              "rhs": "5225"
+            }
+          ]
+        },
+        {
+          "text_md": "$q = 5225\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "50*4.18*25",
+              "result": "5225"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5225",
+        "unit": "J"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c1-thermo-2": {
+      "steps": [
+        {
+          "text_md": "نعكس المعادلة الثانية: $CO_2 \\rightarrow CO + \\tfrac{1}{2}O_2$ ، $\\Delta H = +283\\,kJ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "نجمع مع الأولى: $\\Delta H = -393.5 + 283 = -110.5\\,kJ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "-393.5+283",
+              "rhs": "-110.5"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "-110.5",
+        "unit": "kJ"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c1-thermo-3": {
+      "steps": [
+        {
+          "text_md": "$\\Delta H = \\sum \\Delta H_f(\\text{نواتج}) - \\sum \\Delta H_f(\\text{متفاعلات})$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta H = [-393.5 + 2(-285.8)] - [-74.8 + 0]$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "(-393.5+2*(-285.8))-(-74.8)",
+              "rhs": "-890.3"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta H = -890.3\\,kJ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "-890.3",
+        "unit": "kJ"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c1-thermo-4": {
+      "steps": [
+        {
+          "text_md": "$\\Delta S = -199\\,J/K = -0.199\\,kJ/K$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "-199/1000",
+              "rhs": "-0.199"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta G = \\Delta H - T\\Delta S = -92 - 298(-0.199)$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-92-298*(-0.199)",
+              "result": "-32.7"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta G = -32.7\\,kJ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "-32.7",
+        "unit": "kJ"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c1-thermo-5": {
+      "steps": [
+        {
+          "text_md": "عند $\\Delta G = 0$: $T = \\Delta H / \\Delta S$ ، $\\Delta H = 178000\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$T = 178000 / 161 = 1105.6\\,K$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "178000/161",
+              "result": "1105.6"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1105.6",
+        "unit": "K"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c1-thermo-6": {
+      "steps": [
+        {
+          "text_md": "$\\Delta S^\\circ = \\sum S(\\text{نواتج}) - \\sum S(\\text{متفاعلات})$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta S^\\circ = 2(192.5) - [191.5 + 3(130.6)] = 385 - 583.3$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "2*192.5-(191.5+3*130.6)",
+              "rhs": "-198.3"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta S^\\circ = -198.3\\,J/K$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "-198.3",
+        "unit": "J/K"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c2-equilibrium-1": {
+      "steps": [
+        {
+          "text_md": "$K_c = \\dfrac{[HI]^2}{[H_2][I_2]}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_c = \\dfrac{(0.7)^2}{0.1 \\times 0.1} = \\dfrac{0.49}{0.01} = 49$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.7**2/(0.1*0.1)",
+              "rhs": "49"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "49"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c2-equilibrium-2": {
+      "steps": [
+        {
+          "text_md": "نفرض أن $x$ مول تفاعل: عند الاتزان $[CO]=[H_2O]=1-x$ و $[CO_2]=[H_2]=x$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_c = \\dfrac{x^2}{(1-x)^2} = 4$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x**2/(1-x)**2 = 4",
+              "var": "x",
+              "solutions": [
+                "2/3",
+                "2"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "بأخذ الجذر: $\\dfrac{x}{1-x} = 2$ ومنه $x = 2/3$ (الحل $x=2$ مرفوض لأن $x<1$)",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x/(1-x) = 2",
+              "var": "x",
+              "solutions": [
+                "2/3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$[CO_2] = 0.667\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2/3",
+              "result": "0.667"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.667",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c2-equilibrium-3": {
+      "steps": [
+        {
+          "text_md": "$K_p = K_c (RT)^{\\Delta n}$ ، $\\Delta n = 2 - 4 = -2$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$RT = 0.082 \\times 500 = 41$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.082*500",
+              "rhs": "41"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_p = 0.5 \\times (41)^{-2} = 0.5/1681 = 2.97\\times10^{-4}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.5/41**2",
+              "result": "0.000297",
+              "tol": 1e-05
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.000297"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c2-equilibrium-4": {
+      "steps": [
+        {
+          "text_md": "$K_c = \\dfrac{[SO_3]^2}{[SO_2]^2[O_2]}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_c = \\dfrac{(0.4)^2}{(0.2)^2(0.1)} = \\dfrac{0.16}{0.004} = 40$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.4**2/(0.2**2*0.1)",
+              "rhs": "40"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "40"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c2-equilibrium-5": {
+      "steps": [
+        {
+          "text_md": "عند الاتزان: $[PCl_5]=1-0.4=0.6$ و $[PCl_3]=[Cl_2]=0.4\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1-0.4",
+              "rhs": "0.6"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_c = \\dfrac{[PCl_3][Cl_2]}{[PCl_5]} = \\dfrac{0.4\\times0.4}{0.6} = 0.267$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.4*0.4/0.6",
+              "result": "0.267"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.267"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-1": {
+      "steps": [
+        {
+          "text_md": "$HCl$ حامض قوي: $[H^+] = 0.01 = 10^{-2}\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$pH = -\\log(10^{-2}) = 2$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-log(0.01,10)",
+              "result": "2"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-2": {
+      "steps": [
+        {
+          "text_md": "$[OH^-] = 0.05\\,M$ ، $pOH = -\\log(0.05) = 1.30$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-log(0.05,10)",
+              "result": "1.30"
+            }
+          ]
+        },
+        {
+          "text_md": "$pH = 14 - 1.30 = 12.70$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "14+log(0.05,10)",
+              "result": "12.70"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "12.70"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-3": {
+      "steps": [
+        {
+          "text_md": "$[H^+] = \\sqrt{K_a C} = \\sqrt{1.8\\times10^{-5}\\times0.1} = \\sqrt{1.8\\times10^{-6}}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "sqrt(1.8e-6)",
+              "result": "0.001342",
+              "tol": 1e-05
+            }
+          ]
+        },
+        {
+          "text_md": "$[H^+] = 1.34\\times10^{-3}\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$pH = -\\log(1.34\\times10^{-3}) = 2.87$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-log(sqrt(1.8e-6),10)",
+              "result": "2.87"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2.87"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-4": {
+      "steps": [
+        {
+          "text_md": "$[H^+] = K_a \\dfrac{[\\text{حامض}]}{[\\text{ملح}]} = 1.8\\times10^{-5}\\times\\dfrac{0.1}{0.2} = 9\\times10^{-6}\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1.8e-5*0.1/0.2",
+              "result": "0.000009",
+              "tol": 1e-07
+            }
+          ]
+        },
+        {
+          "text_md": "$pH = -\\log(9\\times10^{-6}) = 5.05$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-log(9e-6,10)",
+              "result": "5.05"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.05"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-5": {
+      "steps": [
+        {
+          "text_md": "$AgCl \\rightleftharpoons Ag^+ + Cl^-$ ، $[Ag^+]=[Cl^-]=s=1.3\\times10^{-5}\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$K_{sp} = s^2 = (1.3\\times10^{-5})^2 = 1.69\\times10^{-10}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "(1.3e-5)**2",
+              "result": "1.69e-10",
+              "tol": 1e-12
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.69e-10"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-6": {
+      "steps": [
+        {
+          "text_md": "$CaF_2 \\rightleftharpoons Ca^{2+} + 2F^-$ ، $K_{sp} = s(2s)^2 = 4s^3$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$4s^3 = 3.2\\times10^{-11}$ ومنه $s^3 = 8\\times10^{-12}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "3.2e-11/4",
+              "rhs": "8e-12"
+            }
+          ]
+        },
+        {
+          "text_md": "$s = 2\\times10^{-4}\\,mol/L$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "(8e-12)**(1/3)",
+              "result": "0.0002",
+              "tol": 1e-06
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2e-4",
+        "unit": "mol/L"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c3-ionic-7": {
+      "steps": [
+        {
+          "text_md": "$NH_4^+$ حامض ضعيف: $K_a = K_w/K_b = 10^{-14}/1.8\\times10^{-5} = 5.56\\times10^{-10}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1e-14/1.8e-5",
+              "result": "5.56e-10",
+              "tol": 1e-12
+            }
+          ]
+        },
+        {
+          "text_md": "$[H^+] = \\sqrt{K_a C} = \\sqrt{5.56\\times10^{-10}\\times0.1} = 7.45\\times10^{-6}\\,M$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "sqrt(1e-14/1.8e-5*0.1)",
+              "result": "0.00000745",
+              "tol": 1e-08
+            }
+          ]
+        },
+        {
+          "text_md": "$pH = -\\log(7.45\\times10^{-6}) = 5.13$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-log(sqrt(1e-14/1.8e-5*0.1),10)",
+              "result": "5.13"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5.13"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-1": {
+      "steps": [
+        {
+          "text_md": "$E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}$، النحاس هو المهبط والخارصين هو المصعد",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$E^\\circ_{cell} = 0.34 - (-0.76) = 1.10\\,V$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.34*V + 0.76*V",
+              "result": "1.1*V"
+            }
+          ],
+          "key": "1.1",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.1",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-2": {
+      "steps": [
+        {
+          "text_md": "نصف تفاعل الأكسدة: $Al \\rightarrow Al^{3+} + 3e^-$ (ضرب في 2)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Al -> Al^3+ + 3e^-"
+            }
+          ]
+        },
+        {
+          "text_md": "نصف تفاعل الاختزال: $Cu^{2+} + 2e^- \\rightarrow Cu$ (ضرب في 3)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Cu^2+ + 2e^- -> Cu"
+            }
+          ]
+        },
+        {
+          "text_md": "بجمع النصفين بتساوي عدد الإلكترونات (6): $2Al + 3Cu^{2+} \\rightarrow 2Al^{3+} + 3Cu$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2Al + 3Cu^2+ -> 2Al^3+ + 3Cu"
+            }
+          ],
+          "key": "(2, 3, 2, 3)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "2Al + 3Cu^2+ -> 2Al^3+ + 3Cu"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-3": {
+      "steps": [
+        {
+          "text_md": "$Q = It = 2 \\times 965 = 1930\\,C$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*A*965*s",
+              "result": "1930*C"
+            }
+          ],
+          "key": "1930",
+          "unit": "C"
+        },
+        {
+          "text_md": "$Cu^{2+} + 2e^- \\rightarrow Cu$: عدد مولات الإلكترونات $= 1930 / 96500 = 0.02\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1930/96500",
+              "result": "0.02"
+            }
+          ],
+          "key": "0.02"
+        },
+        {
+          "text_md": "مولات النحاس $= 0.02 / 2 = 0.01\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.02/2",
+              "result": "0.01"
+            }
+          ],
+          "key": "0.01"
+        },
+        {
+          "text_md": "كتلة النحاس $= 0.01 \\times 63.5 = 0.635\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.01*63.5",
+              "result": "0.635"
+            }
+          ],
+          "key": "0.635",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.635",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-4": {
+      "steps": [
+        {
+          "text_md": "$Ag^+ + e^- \\rightarrow Ag$: مولات الفضة $= 2.16 / 108 = 0.02\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2.16/108",
+              "result": "0.02"
+            }
+          ],
+          "key": "0.02"
+        },
+        {
+          "text_md": "مولات الإلكترونات $= 0.02\\,mol$ فتكون $Q = 0.02 \\times 96500 = 1930\\,C$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.02*96500",
+              "result": "1930"
+            }
+          ],
+          "key": "1930",
+          "unit": "C"
+        },
+        {
+          "text_md": "$t = Q / I = 1930 / 0.5 = 3860\\,s$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1930*C/(0.5*A)",
+              "result": "3860*s"
+            }
+          ],
+          "key": "3860",
+          "unit": "s"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3860",
+        "unit": "s"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-5": {
+      "steps": [
+        {
+          "text_md": "$\\Delta G^\\circ = -nFE^\\circ$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\Delta G^\\circ = -2 \\times 96500 \\times 1.10 = -212300\\,J$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-2*96500*1.10",
+              "result": "-212300",
+              "tol": 1
+            }
+          ],
+          "key": "-212300",
+          "unit": "J"
+        },
+        {
+          "text_md": "$\\Delta G^\\circ = -212.3\\,kJ$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "-212300/1000",
+              "result": "-212.3"
+            }
+          ],
+          "key": "-212.3",
+          "unit": "kJ"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "-212.3",
+        "unit": "kJ"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c4-electro-6": {
+      "steps": [
+        {
+          "text_md": "عدد مولات الإلكترونات $= 9650 / 96500 = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "9650/96500",
+              "result": "0.1"
+            }
+          ],
+          "key": "0.1"
+        },
+        {
+          "text_md": "عند المصعد: $2H_2O \\rightarrow O_2 + 4H^+ + 4e^-$، فكل $1\\,mol$ من $O_2$ يحتاج $4\\,mol$ إلكترون",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "2H2O -> O2 + 4H^+ + 4e^-"
+            }
+          ]
+        },
+        {
+          "text_md": "مولات $O_2 = 0.1 / 4 = 0.025\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.1/4",
+              "result": "0.025"
+            }
+          ],
+          "key": "0.025"
+        },
+        {
+          "text_md": "الحجم $= 0.025 \\times 22.4 = 0.56\\,L$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.025*22.4",
+              "result": "0.56"
+            }
+          ],
+          "key": "0.56",
+          "unit": "L"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.56",
+        "unit": "L"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c5-coordination-1": {
+      "steps": [
+        {
+          "text_md": "نفرض عدد تأكسد الحديد $x$: $x + 6(-1) = -3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x + 6*(-1) = -3",
+              "var": "x",
+              "solutions": [
+                "3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$x = +3$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "-3 + 6",
+              "subs": {},
+              "result": "3"
+            }
+          ],
+          "key": "3"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c5-coordination-2": {
+      "steps": [
+        {
+          "text_md": "العدد التناسقي = عدد الروابط التناسقية = عدد الليكندات المرتبطة بالذرة المركزية (كل من $NH_3$ و $Cl^-$ أحادي المخلب)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$4 + 2 = 6$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "4 + 2",
+              "subs": {},
+              "result": "6"
+            }
+          ],
+          "key": "6"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "6"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c5-coordination-3": {
+      "steps": [
+        {
+          "text_md": "الأيون المعقد $[Co(NH_3)_4Cl_2]^+$ لأن أيون $Cl^-$ خارج القوس شحنته $-1$؛ $NH_3$ متعادل و $Cl^-$ شحنته $-1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$x + 4(0) + 2(-1) = +1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x + 4*0 + 2*(-1) = 1",
+              "var": "x",
+              "solutions": [
+                "3"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$x = +3$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "1 + 2",
+              "subs": {},
+              "result": "3"
+            }
+          ],
+          "key": "3"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c5-coordination-4": {
+      "steps": [
+        {
+          "text_md": "$K_2[PtCl_6]$: شحنة الأيون المعقد $[PtCl_6]^{2-}$ لأن $2K^+$ خارج القوس",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$x + 6(-1) = -2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "x + 6*(-1) = -2",
+              "var": "x",
+              "solutions": [
+                "4"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$x = +4$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "-2 + 6",
+              "subs": {},
+              "result": "4"
+            }
+          ],
+          "key": "4"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c5-coordination-5": {
+      "steps": [
+        {
+          "text_md": "الكتل الذرية: $Cu = 63.5$، $N = 14$، $H = 1$، $S = 32$، $O = 16$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$M = 63.5 + 4(14 + 3) + 32 + 4(16)$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "chain",
+              "exprs": [
+                "63.5 + 4*(14+3*1) + 32 + 4*16",
+                "63.5 + 68 + 32 + 64",
+                "227.5"
+              ]
+            }
+          ]
+        },
+        {
+          "text_md": "$M = 227.5\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "[Cu(NH3)4]SO4",
+              "result": 227.5
+            }
+          ],
+          "key": "227.5"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "227.5",
+        "unit": "g/mol"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c6-organic-1": {
+      "steps": [
+        {
+          "text_md": "نوازن الكاربون: $3CO_2$ والهيدروجين: $4H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "عدد ذرات الأوكسجين $= 6 + 4 = 10$ فنضع $5O_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$C_3H_8 + 5O_2 \\rightarrow 3CO_2 + 4H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "C3H8 + 5O2 -> 3CO2 + 4H2O"
+            }
+          ],
+          "key": "(1, 5, 3, 4)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "C3H8 + 5O2 -> 3CO2 + 4H2O"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c6-organic-2": {
+      "steps": [
+        {
+          "text_md": "نوازن الكاربون: $2CO_2$ والهيدروجين (6 ذرات): $3H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الأوكسجين في النواتج $= 4 + 3 = 7$، وفي الكحول ذرة واحدة، فنحتاج 6 ذرات من $O_2$ أي $3O_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$C_2H_5OH + 3O_2 \\rightarrow 2CO_2 + 3H_2O$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "C2H5OH + 3O2 -> 2CO2 + 3H2O"
+            }
+          ],
+          "key": "(1, 3, 2, 3)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "C2H5OH + 3O2 -> 2CO2 + 3H2O"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c6-organic-3": {
+      "steps": [
+        {
+          "text_md": "$M(CH_3COOH) = 60$ و $M(CH_3COOC_2H_5) = 88\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CH3COOH",
+              "result": 60
+            },
+            {
+              "type": "molar_mass",
+              "formula": "CH3COOC2H5",
+              "result": 88
+            }
+          ]
+        },
+        {
+          "text_md": "مولات الحامض $= 12 / 60 = 0.2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "12/60",
+              "result": "0.2"
+            }
+          ],
+          "key": "0.2"
+        },
+        {
+          "text_md": "النسبة 1:1 فمولات الأستر $= 0.2\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "0.2"
+        },
+        {
+          "text_md": "كتلة الأستر $= 0.2 \\times 88 = 17.6\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "CH3COOH + C2H5OH -> CH3COOC2H5 + H2O",
+              "given": {
+                "CH3COOH": "12*g"
+              },
+              "find": "CH3COOC2H5",
+              "unit": "g",
+              "result": 17.6
+            }
+          ],
+          "key": "17.6",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "17.6",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c6-organic-4": {
+      "steps": [
+        {
+          "text_md": "نسبة الأوكسجين $= 100 - 40 - 6.67 = 53.33\\%$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "100-40-6.67",
+              "result": "53.33"
+            }
+          ]
+        },
+        {
+          "text_md": "المولات في $100\\,g$: $C = 40/12 = 3.33$، $H = 6.67/1 = 6.67$، $O = 53.33/16 = 3.33$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "40/12",
+              "result": "3.33"
+            },
+            {
+              "type": "approx",
+              "expr": "53.33/16",
+              "result": "3.33"
+            }
+          ]
+        },
+        {
+          "text_md": "بالقسمة على الأصغر (3.33): $C : H : O = 1 : 2 : 1$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.67/3.33",
+              "result": "2",
+              "tol": 0.01
+            }
+          ]
+        },
+        {
+          "text_md": "الصيغة الأولية $CH_2O$ وكتلتها $12 + 2 + 16 = 30$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CH2O",
+              "result": 30
+            }
+          ],
+          "key": "30"
+        },
+        {
+          "text_md": "$n = 180 / 30 = 6$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "180/30",
+              "subs": {},
+              "result": "6"
+            }
+          ],
+          "key": "6"
+        },
+        {
+          "text_md": "الصيغة الجزيئية $= (CH_2O)_6 = C_6H_{12}O_6$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "C6H12O6",
+              "result": 180
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "C6H12O6"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-1": {
+      "steps": [
+        {
+          "text_md": "$HCl + NaOH \\rightarrow NaCl + H_2O$ بنسبة 1:1، عند التكافؤ $M_aV_a = M_bV_b$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$M_a \\times 25 = 0.1 \\times 20$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "M*25 = 0.1*20",
+              "var": "M",
+              "solutions": [
+                "0.08"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$M_a = 2 / 25 = 0.08\\,M$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.1*20/25",
+              "result": "0.08"
+            }
+          ],
+          "key": "0.08",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.08",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-2": {
+      "steps": [
+        {
+          "text_md": "مولات $NaOH = 0.2 \\times 0.025 = 0.005\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.2*0.025",
+              "result": "0.005"
+            }
+          ],
+          "key": "0.005",
+          "unit": "mol"
+        },
+        {
+          "text_md": "من المعادلة: $1\\,mol\\ H_2SO_4$ يتفاعل مع $2\\,mol\\ NaOH$، فمولات الحامض $= 0.005 / 2 = 0.0025\\,mol$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+              "given": {
+                "NaOH": "0.2*M*0.025*L"
+              },
+              "find": "H2SO4",
+              "unit": "mol",
+              "result": 0.0025
+            }
+          ],
+          "key": "0.0025",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$M = n / V = 0.0025 / 0.010 = 0.25\\,M$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.0025/0.010",
+              "result": "0.25"
+            }
+          ],
+          "key": "0.25",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.25",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-3": {
+      "steps": [
+        {
+          "text_md": "$M(AgCl) = 108 + 35.5 = 143.5\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "AgCl",
+              "result": 143.5
+            }
+          ],
+          "key": "143.5"
+        },
+        {
+          "text_md": "كل $143.5\\,g$ من $AgCl$ تحتوي $35.5\\,g$ من $Cl$ (العامل الوزني)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "كتلة $Cl = 0.287 \\times 35.5 / 143.5 = 0.071\\,g$",
+          "marks": 3,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.287*35.5/143.5",
+              "result": "0.071"
+            }
+          ],
+          "key": "0.071",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.071",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-4": {
+      "steps": [
+        {
+          "text_md": "$M(CO_2) = 44$ و $M(CaCO_3) = 100\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "CO2",
+              "result": 44
+            },
+            {
+              "type": "molar_mass",
+              "formula": "CaCO3",
+              "result": 100
+            }
+          ]
+        },
+        {
+          "text_md": "مولات $CO_2 = 0.44 / 44 = 0.01\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.44/44",
+              "result": "0.01"
+            }
+          ],
+          "key": "0.01",
+          "unit": "mol"
+        },
+        {
+          "text_md": "النسبة 1:1 فمولات $CaCO_3 = 0.01\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "0.01",
+          "unit": "mol"
+        },
+        {
+          "text_md": "كتلة $CaCO_3 = 0.01 \\times 100 = 1\\,g$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "CaCO3 -> CaO + CO2",
+              "given": {
+                "CO2": "0.44*g"
+              },
+              "find": "CaCO3",
+              "unit": "g",
+              "result": 1
+            }
+          ],
+          "key": "1",
+          "unit": "g"
+        },
+        {
+          "text_md": "النسبة المئوية $= (1 / 2) \\times 100 = 50\\%$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1/2*100",
+              "result": "50"
+            }
+          ],
+          "key": "50"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "50"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-5": {
+      "steps": [
+        {
+          "text_md": "$M(NaOH) = 23 + 16 + 1 = 40\\,g/mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "molar_mass",
+              "formula": "NaOH",
+              "result": 40
+            }
+          ],
+          "key": "40"
+        },
+        {
+          "text_md": "المولات $= 4 / 40 = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "4/40",
+              "result": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$V = 250\\,mL = 0.25\\,L$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "key": "0.25",
+          "unit": "L"
+        },
+        {
+          "text_md": "$M = 0.1 / 0.25 = 0.4\\,M$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.1/0.25",
+              "result": "0.4"
+            }
+          ],
+          "key": "0.4",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-6": {
+      "steps": [
+        {
+          "text_md": "قانون التخفيف: $M_1V_1 = M_2V_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$2 \\times 50 = M_2 \\times 500$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "solve",
+              "equation": "2*50 = M*500",
+              "var": "M",
+              "solutions": [
+                "0.2"
+              ],
+              "domain": "real"
+            }
+          ]
+        },
+        {
+          "text_md": "$M_2 = 100 / 500 = 0.2\\,M$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2*50/500",
+              "result": "0.2"
+            }
+          ],
+          "key": "0.2",
+          "unit": "M"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.2",
+        "unit": "M"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-7": {
+      "steps": [
+        {
+          "text_md": "مولات $Al = 2.7 / 27 = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2.7/27",
+              "result": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "مولات $Cl_2 = 7.1 / 71 = 0.1\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "7.1/71",
+              "result": "0.1"
+            }
+          ],
+          "key": "0.1",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$0.1\\,mol\\ Al$ تحتاج $0.15\\,mol\\ Cl_2$ والمتوفر $0.1\\,mol$ فقط، إذن $Cl_2$ هو الكاشف المحدد",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.1*3/2",
+              "result": "0.15"
+            }
+          ]
+        },
+        {
+          "text_md": "مولات $AlCl_3 = 0.1 \\times 2/3 = 0.0667\\,mol$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.1*2/3",
+              "result": "0.0667",
+              "tol": 0.0005
+            }
+          ],
+          "key": "0.0667",
+          "unit": "mol"
+        },
+        {
+          "text_md": "$M(AlCl_3) = 27 + 106.5 = 133.5$، الكتلة $= 0.0667 \\times 133.5 = 8.9\\,g$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "stoich",
+              "equation": "2Al + 3Cl2 -> 2AlCl3",
+              "given": {
+                "Al": "2.7*g",
+                "Cl2": "7.1*g"
+              },
+              "find": "AlCl3",
+              "unit": "g",
+              "result": 8.9
+            }
+          ],
+          "key": "8.9",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "8.9",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-8": {
+      "steps": [
+        {
+          "text_md": "نوازن الحديد: $2Fe$، فيحتوي $Fe_2O_3$ على 3 ذرات أوكسجين تحتاج $3CO$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "ينتج $3CO_2$ فيتساوى الكاربون والأوكسجين",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$Fe_2O_3 + 3CO \\rightarrow 2Fe + 3CO_2$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Fe2O3 + 3CO -> 2Fe + 3CO2"
+            }
+          ],
+          "key": "(1, 3, 2, 3)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "Fe2O3 + 3CO -> 2Fe + 3CO2"
+      },
+      "confidence": "high"
+    },
+    "g12chem-c7-analytical-9": {
+      "steps": [
+        {
+          "text_md": "نصف الاختزال: $MnO_4^- + 8H^+ + 5e^- \\rightarrow Mn^{2+} + 4H_2O$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O"
+            }
+          ]
+        },
+        {
+          "text_md": "نصف الأكسدة: $Fe^{2+} \\rightarrow Fe^{3+} + e^-$",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "Fe^2+ -> Fe^3+ + e^-"
+            }
+          ]
+        },
+        {
+          "text_md": "نضرب نصف الأكسدة في 5 لتساوي الإلكترونات ثم نجمع",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$MnO_4^- + 5Fe^{2+} + 8H^+ \\rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O$",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "balanced",
+              "equation": "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O"
+            }
+          ],
+          "key": "(1, 5, 8, 1, 5, 4)"
+        }
+      ],
+      "final": {
+        "kind": "chem_equation",
+        "value": "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O"
+      },
+      "confidence": "high"
+    }
+  }
+}

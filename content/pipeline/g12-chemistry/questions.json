@@ -1,0 +1,665 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-chemistry",
+    "kind": "sample",
+    "subject": "chemistry",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 chemistry practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-12 scientific chemistry paper, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for balancing, stoichiometry, units and arithmetic; Zaid reviews before anything is shown. Chapter list follows our reading of the grade-12 scientific chemistry book and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g12chem-c1-thermo-1",
+      "bank_id": "g12chem-c1-thermo-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "سُخّن $50\\,g$ من الماء من $20^\\circ C$ إلى $45^\\circ C$. احسب كمية الحرارة الممتصة بوحدة الجول، علماً أن الحرارة النوعية للماء $4.18\\,J/(g\\cdot ^\\circ C)$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "50*g*4.18*J/(g*K)*25*K",
+        "unit": "J"
+      }
+    },
+    {
+      "id": "g12chem-c1-thermo-2",
+      "bank_id": "g12chem-c1-thermo-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "من المعادلتين الحراريتين الآتيتين:\n\n$C(s) + O_2(g) \\rightarrow CO_2(g) \\quad \\Delta H = -393.5\\,kJ$\n\n$CO(g) + \\tfrac{1}{2}O_2(g) \\rightarrow CO_2(g) \\quad \\Delta H = -283\\,kJ$\n\nاحسب بتطبيق قانون هيس $\\Delta H$ للتفاعل: $C(s) + \\tfrac{1}{2}O_2(g) \\rightarrow CO(g)$ بوحدة الكيلوجول.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-393.5*kJ + 283*kJ",
+        "unit": "kJ"
+      }
+    },
+    {
+      "id": "g12chem-c1-thermo-3",
+      "bank_id": "g12chem-c1-thermo-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "احسب المحتوى الحراري القياسي لتفاعل احتراق الميثان بوحدة الكيلوجول:\n\n$CH_4(g) + 2O_2(g) \\rightarrow CO_2(g) + 2H_2O(l)$\n\nعلماً أن حرارات التكوين القياسية بوحدة $kJ/mol$: $CH_4 = -74.8$ و $CO_2 = -393.5$ و $H_2O(l) = -285.8$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(-393.5 + 2*(-285.8) - (-74.8))*kJ",
+        "unit": "kJ"
+      }
+    },
+    {
+      "id": "g12chem-c1-thermo-4",
+      "bank_id": "g12chem-c1-thermo-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "لتفاعل ما عند $298\\,K$ كان $\\Delta H = -92\\,kJ$ و $\\Delta S = -199\\,J/K$. احسب التغير في الطاقة الحرة $\\Delta G$ بوحدة الكيلوجول.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-92*kJ - 298*K*(-199*J/K)",
+        "unit": "kJ"
+      }
+    },
+    {
+      "id": "g12chem-c1-thermo-5",
+      "bank_id": "g12chem-c1-thermo-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "تفاعل فيه $\\Delta H = +178\\,kJ$ و $\\Delta S = +161\\,J/K$. احسب درجة الحرارة المطلقة التي يبدأ عندها التفاعل بالحدوث تلقائياً (التي يكون عندها $\\Delta G = 0$).",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "178*kJ/(161*J/K)",
+        "unit": "K"
+      }
+    },
+    {
+      "id": "g12chem-c1-thermo-6",
+      "bank_id": "g12chem-c1-thermo-6",
+      "number": "ف1 س6",
+      "chapter": 1,
+      "topic": "g12chem-c1-thermo",
+      "difficulty": 2,
+      "text_md": "احسب التغير في الإنتروبي القياسي $\\Delta S^\\circ$ بوحدة $J/K$ للتفاعل: $N_2(g) + 3H_2(g) \\rightarrow 2NH_3(g)$، علماً أن الإنتروبي القياسي بوحدة $J/(mol\\cdot K)$: $N_2 = 191.5$ و $H_2 = 130.6$ و $NH_3 = 192.5$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(2*192.5 - 191.5 - 3*130.6)*J/K",
+        "unit": "J/K"
+      }
+    },
+    {
+      "id": "g12chem-c2-equilibrium-1",
+      "bank_id": "g12chem-c2-equilibrium-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12chem-c2-equilibrium",
+      "difficulty": 2,
+      "text_md": "للتفاعل المتزن $H_2(g) + I_2(g) \\rightleftharpoons 2HI(g)$ كانت التراكيز عند الاتزان: $[H_2] = 0.1\\,M$ و $[I_2] = 0.1\\,M$ و $[HI] = 0.7\\,M$. احسب ثابت الاتزان $K_c$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.7**2/(0.1*0.1)"
+      }
+    },
+    {
+      "id": "g12chem-c2-equilibrium-2",
+      "bank_id": "g12chem-c2-equilibrium-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12chem-c2-equilibrium",
+      "difficulty": 2,
+      "text_md": "وضع $1\\,mol$ من $CO$ و $1\\,mol$ من $H_2O$ في إناء حجمه $1\\,L$ فحصل الاتزان: $CO(g) + H_2O(g) \\rightleftharpoons CO_2(g) + H_2(g)$ وكان $K_c = 4$. احسب تركيز $CO_2$ عند الاتزان.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "sqrt(4)/(1+sqrt(4))*1*M",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c2-equilibrium-3",
+      "bank_id": "g12chem-c2-equilibrium-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12chem-c2-equilibrium",
+      "difficulty": 2,
+      "text_md": "للتفاعل $N_2(g) + 3H_2(g) \\rightleftharpoons 2NH_3(g)$ عند $500\\,K$ كان $K_c = 0.5$. احسب $K_p$ عند درجة الحرارة نفسها، علماً أن $R = 0.082\\,L\\cdot atm/(mol\\cdot K)$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.5*(0.082*500)**-2"
+      }
+    },
+    {
+      "id": "g12chem-c2-equilibrium-4",
+      "bank_id": "g12chem-c2-equilibrium-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12chem-c2-equilibrium",
+      "difficulty": 2,
+      "text_md": "للتفاعل المتزن $2SO_2(g) + O_2(g) \\rightleftharpoons 2SO_3(g)$ كانت التراكيز عند الاتزان: $[SO_2] = 0.2\\,M$ و $[O_2] = 0.1\\,M$ و $[SO_3] = 0.4\\,M$. احسب ثابت الاتزان $K_c$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.4**2/(0.2**2*0.1)"
+      }
+    },
+    {
+      "id": "g12chem-c2-equilibrium-5",
+      "bank_id": "g12chem-c2-equilibrium-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12chem-c2-equilibrium",
+      "difficulty": 2,
+      "text_md": "وضع $1\\,mol$ من $PCl_5$ في إناء حجمه $1\\,L$ فتفكك جزء منه حسب التفاعل $PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)$، ووجد عند الاتزان أن $0.4\\,mol$ منه قد تفكك. احسب ثابت الاتزان $K_c$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.4*0.4/(1-0.4)"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-1",
+      "bank_id": "g12chem-c3-ionic-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "احسب الأس الهيدروجيني $pH$ لمحلول حامض الهيدروكلوريك $HCl$ تركيزه $0.01\\,M$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-log(0.01, 10)"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-2",
+      "bank_id": "g12chem-c3-ionic-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "احسب الأس الهيدروجيني $pH$ لمحلول هيدروكسيد الصوديوم $NaOH$ تركيزه $0.05\\,M$ عند $25^\\circ C$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "14 + log(0.05, 10)"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-3",
+      "bank_id": "g12chem-c3-ionic-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "احسب الأس الهيدروجيني $pH$ لمحلول حامض الخليك $CH_3COOH$ تركيزه $0.1\\,M$، علماً أن $K_a = 1.8\\times10^{-5}$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-log(sqrt(1.8*10**-5*0.1), 10)"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-4",
+      "bank_id": "g12chem-c3-ionic-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "محلول منظم يحتوي على $0.1\\,M$ من حامض الخليك و $0.2\\,M$ من خلات الصوديوم $CH_3COONa$. احسب الأس الهيدروجيني $pH$ للمحلول، علماً أن $K_a = 1.8\\times10^{-5}$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-log(1.8*10**-5*0.1/0.2, 10)"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-5",
+      "bank_id": "g12chem-c3-ionic-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "ذوبانية كلوريد الفضة $AgCl$ في الماء $1.3\\times10^{-5}\\,mol/L$. احسب ثابت حاصل الإذابة $K_{sp}$ له.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(1.3*10**-5)**2"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-6",
+      "bank_id": "g12chem-c3-ionic-6",
+      "number": "ف3 س6",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "ثابت حاصل الإذابة لفلوريد الكالسيوم $CaF_2$ يساوي $3.2\\times10^{-11}$. احسب ذوبانيته بوحدة $mol/L$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(3.2*10**-11/4)**(1/3)*M",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c3-ionic-7",
+      "bank_id": "g12chem-c3-ionic-7",
+      "number": "ف3 س7",
+      "chapter": 3,
+      "topic": "g12chem-c3-ionic",
+      "difficulty": 2,
+      "text_md": "احسب الأس الهيدروجيني $pH$ لمحلول كلوريد الأمونيوم $NH_4Cl$ تركيزه $0.1\\,M$، علماً أن $K_b$ للأمونيا يساوي $1.8\\times10^{-5}$ و $K_w = 1\\times10^{-14}$.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-log(sqrt(10**-14/(1.8*10**-5)*0.1), 10)"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-1",
+      "bank_id": "g12chem-c4-electro-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "احسب القوة الدافعة الكهربائية القياسية لخلية دانيال $Zn|Zn^{2+}||Cu^{2+}|Cu$، علماً أن جهد الاختزال القياسي للخارصين $-0.76\\,V$ وللنحاس $+0.34\\,V$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "(0.34 - (-0.76))*V",
+        "unit": "V"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-2",
+      "bank_id": "g12chem-c4-electro-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "وازن معادلة التفاعل الأيونية الآتية التي تحدث في خلية كلفانية: $Al + Cu^{2+} \\rightarrow Al^{3+} + Cu$",
+      "marks": 4,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Al + Cu^2+ -> Al^3+ + Cu"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-3",
+      "bank_id": "g12chem-c4-electro-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "مرر تيار شدته $2\\,A$ لمدة $965\\,s$ في محلول كبريتات النحاس $CuSO_4$. احسب كتلة النحاس المترسبة على القطب السالب، علماً أن $F = 96500\\,C$ والكتلة الذرية للنحاس $63.5$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*A*965*s/(96500*C/mol)/2*63.5*g/mol",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-4",
+      "bank_id": "g12chem-c4-electro-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "احسب الزمن اللازم بالثواني لترسيب $2.16\\,g$ من الفضة من محلول نترات الفضة $AgNO_3$ بتيار شدته $0.5\\,A$، علماً أن $F = 96500\\,C$ والكتلة الذرية للفضة $108$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2.16/108*96500*C/(0.5*A)",
+        "unit": "s"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-5",
+      "bank_id": "g12chem-c4-electro-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "خلية كلفانية جهدها القياسي $1.10\\,V$ وعدد الالكترونات المنتقلة في تفاعلها $2$. احسب التغير في الطاقة الحرة القياسية $\\Delta G^\\circ$ بوحدة الكيلوجول، علماً أن $F = 96500\\,C$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-2*96500*C*1.10*V",
+        "unit": "kJ"
+      }
+    },
+    {
+      "id": "g12chem-c4-electro-6",
+      "bank_id": "g12chem-c4-electro-6",
+      "number": "ف4 س6",
+      "chapter": 4,
+      "topic": "g12chem-c4-electro",
+      "difficulty": 2,
+      "text_md": "عند التحليل الكهربائي للماء المحمض مرت كمية كهربائية مقدارها $9650\\,C$. احسب حجم غاز الأوكسجين المتحرر عند الظروف القياسية (STP) بوحدة اللتر، علماً أن $F = 96500\\,C$ والحجم المولي للغاز $22.4\\,L$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "9650/96500/4*22.4*L",
+        "unit": "L"
+      }
+    },
+    {
+      "id": "g12chem-c5-coordination-1",
+      "bank_id": "g12chem-c5-coordination-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12chem-c5-coordination",
+      "difficulty": 2,
+      "text_md": "احسب عدد التأكسد للحديد في الأيون المعقد $[Fe(CN)_6]^{3-}$، علماً أن شحنة أيون السيانيد $CN^-$ تساوي $-1$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "-3 - 6*(-1)"
+      }
+    },
+    {
+      "id": "g12chem-c5-coordination-2",
+      "bank_id": "g12chem-c5-coordination-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12chem-c5-coordination",
+      "difficulty": 2,
+      "text_md": "ما العدد التناسقي للكوبلت في الأيون المعقد $[Co(NH_3)_4Cl_2]^{+}$؟",
+      "marks": 2,
+      "answer_kind": "quantity"
+    },
+    {
+      "id": "g12chem-c5-coordination-3",
+      "bank_id": "g12chem-c5-coordination-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12chem-c5-coordination",
+      "difficulty": 2,
+      "text_md": "احسب عدد التأكسد للكوبلت في المعقد $[Co(NH_3)_4Cl_2]Cl$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "1 - 2*(-1) - 4*0"
+      }
+    },
+    {
+      "id": "g12chem-c5-coordination-4",
+      "bank_id": "g12chem-c5-coordination-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12chem-c5-coordination",
+      "difficulty": 2,
+      "text_md": "احسب عدد التأكسد للبلاتين في المعقد $K_2[PtCl_6]$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0 - 2*1 - 6*(-1)"
+      }
+    },
+    {
+      "id": "g12chem-c5-coordination-5",
+      "bank_id": "g12chem-c5-coordination-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12chem-c5-coordination",
+      "difficulty": 2,
+      "text_md": "احسب الكتلة المولية للمعقد $[Cu(NH_3)_4]SO_4$ بوحدة $g/mol$. استعمل الكتل الذرية: $Cu = 63.5$ و $N = 14$ و $H = 1$ و $S = 32$ و $O = 16$.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "molar_mass",
+        "formula": "[Cu(NH3)4]SO4"
+      }
+    },
+    {
+      "id": "g12chem-c6-organic-1",
+      "bank_id": "g12chem-c6-organic-1",
+      "number": "ف6 س1",
+      "chapter": 6,
+      "topic": "g12chem-c6-organic",
+      "difficulty": 2,
+      "text_md": "وازن معادلة احتراق البروبان: $C_3H_8 + O_2 \\rightarrow CO_2 + H_2O$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "C3H8 + O2 -> CO2 + H2O"
+      }
+    },
+    {
+      "id": "g12chem-c6-organic-2",
+      "bank_id": "g12chem-c6-organic-2",
+      "number": "ف6 س2",
+      "chapter": 6,
+      "topic": "g12chem-c6-organic",
+      "difficulty": 2,
+      "text_md": "وازن معادلة احتراق الإيثانول: $C_2H_5OH + O_2 \\rightarrow CO_2 + H_2O$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "C2H5OH + O2 -> CO2 + H2O"
+      }
+    },
+    {
+      "id": "g12chem-c6-organic-3",
+      "bank_id": "g12chem-c6-organic-3",
+      "number": "ف6 س3",
+      "chapter": 6,
+      "topic": "g12chem-c6-organic",
+      "difficulty": 2,
+      "text_md": "يتفاعل حامض الخليك مع الإيثانول لتكوين خلات الإثيل حسب المعادلة: $CH_3COOH + C_2H_5OH \\rightarrow CH_3COOC_2H_5 + H_2O$. احسب كتلة الأستر الناتجة من تفاعل $12\\,g$ من حامض الخليك تفاعلاً تاماً مع كمية كافية من الكحول. استعمل الكتل الذرية: $C = 12$ و $H = 1$ و $O = 16$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "CH3COOH + C2H5OH -> CH3COOC2H5 + H2O",
+        "given": {
+          "CH3COOH": "12*g"
+        },
+        "find": "CH3COOC2H5",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g12chem-c6-organic-4",
+      "bank_id": "g12chem-c6-organic-4",
+      "number": "ف6 س4",
+      "chapter": 6,
+      "topic": "g12chem-c6-organic",
+      "difficulty": 2,
+      "text_md": "مركب عضوي يحتوي على $40\\%$ كاربون و $6.67\\%$ هيدروجين والباقي أوكسجين، وكتلته المولية $180\\,g/mol$. جد صيغته الجزيئية. استعمل الكتل الذرية: $C = 12$ و $H = 1$ و $O = 16$.",
+      "marks": 6,
+      "answer_kind": "text"
+    },
+    {
+      "id": "g12chem-c7-analytical-1",
+      "bank_id": "g12chem-c7-analytical-1",
+      "number": "ف7 س1",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "احتاج تسحيح $25\\,mL$ من محلول حامض الهيدروكلوريك $HCl$ إلى $20\\,mL$ من محلول هيدروكسيد الصوديوم تركيزه $0.1\\,M$ للوصول إلى نقطة التكافؤ. احسب مولارية الحامض.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.1*M*20*mL/(25*mL)",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-2",
+      "bank_id": "g12chem-c7-analytical-2",
+      "number": "ف7 س2",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "احتاج تسحيح $10\\,mL$ من محلول حامض الكبريتيك $H_2SO_4$ إلى $25\\,mL$ من محلول هيدروكسيد الصوديوم تركيزه $0.2\\,M$ للتعادل التام حسب المعادلة $H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O$. احسب مولارية الحامض.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.2*M*25*mL/2/(10*mL)",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-3",
+      "bank_id": "g12chem-c7-analytical-3",
+      "number": "ف7 س3",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "في تحليل وزني رُسّب الكلوريد في نموذج على هيئة كلوريد الفضة $AgCl$ فكانت كتلة الراسب $0.287\\,g$. احسب كتلة الكلور في النموذج. استعمل الكتل الذرية: $Ag = 108$ و $Cl = 35.5$.",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.287*g*35.5/143.5",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-4",
+      "bank_id": "g12chem-c7-analytical-4",
+      "number": "ف7 س4",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "سُخّن $2\\,g$ من نموذج غير نقي من كاربونات الكالسيوم $CaCO_3$ فتحرر $0.44\\,g$ من غاز $CO_2$ حسب المعادلة $CaCO_3 \\rightarrow CaO + CO_2$. احسب النسبة المئوية لكاربونات الكالسيوم في النموذج (الشوائب لا تتفكك). استعمل الكتل الذرية: $Ca = 40$ و $C = 12$ و $O = 16$.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "0.44/44*100/2*100"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-5",
+      "bank_id": "g12chem-c7-analytical-5",
+      "number": "ف7 س5",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "أذيب $4\\,g$ من هيدروكسيد الصوديوم $NaOH$ في الماء وأكمل حجم المحلول إلى $250\\,mL$. احسب مولارية المحلول. استعمل الكتل الذرية: $Na = 23$ و $O = 16$ و $H = 1$.",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "4/40*mol/(250*mL)",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-6",
+      "bank_id": "g12chem-c7-analytical-6",
+      "number": "ف7 س6",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "خُفّف $50\\,mL$ من محلول تركيزه $2\\,M$ بإضافة الماء حتى أصبح حجمه $500\\,mL$. احسب تركيز المحلول المخفف.",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "quantity",
+        "expr": "2*M*50*mL/(500*mL)",
+        "unit": "M"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-7",
+      "bank_id": "g12chem-c7-analytical-7",
+      "number": "ف7 س7",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "يتفاعل $2.7\\,g$ من الألمنيوم مع $7.1\\,g$ من غاز الكلور حسب المعادلة $2Al + 3Cl_2 \\rightarrow 2AlCl_3$. حدد الكاشف المحدد ثم احسب كتلة $AlCl_3$ الناتجة. استعمل الكتل الذرية: $Al = 27$ و $Cl = 35.5$.",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "cas_task": {
+        "type": "stoich",
+        "equation": "2Al + 3Cl2 -> 2AlCl3",
+        "given": {
+          "Al": "2.7*g",
+          "Cl2": "7.1*g"
+        },
+        "find": "AlCl3",
+        "unit": "g"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-8",
+      "bank_id": "g12chem-c7-analytical-8",
+      "number": "ف7 س8",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "وازن معادلة اختزال أوكسيد الحديد الثلاثي في الفرن العالي: $Fe_2O_3 + CO \\rightarrow Fe + CO_2$",
+      "marks": 3,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "Fe2O3 + CO -> Fe + CO2"
+      }
+    },
+    {
+      "id": "g12chem-c7-analytical-9",
+      "bank_id": "g12chem-c7-analytical-9",
+      "number": "ف7 س9",
+      "chapter": 7,
+      "topic": "g12chem-c7-analytical",
+      "difficulty": 2,
+      "text_md": "في تسحيح أكسدة واختزال يتفاعل أيون البرمنغنات مع أيون الحديد الثنائي في وسط حامضي. وازن المعادلة الأيونية: $MnO_4^{-} + Fe^{2+} + H^{+} \\rightarrow Mn^{2+} + Fe^{3+} + H_2O$",
+      "marks": 6,
+      "answer_kind": "chem_equation",
+      "cas_task": {
+        "type": "balance",
+        "equation": "MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O"
+      }
+    }
+  ]
+}
