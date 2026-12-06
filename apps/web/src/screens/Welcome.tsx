@@ -94,7 +94,7 @@ function Question({ title, body, children }: { title: string; body?: string; chi
         <h1 className="type-display" style={{ margin: 0 }}>{title}</h1>
         {body && <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>{body}</p>}
       </div>
-      <div style={{ display: 'grid', gap: 'var(--space-2)' }}>{children}</div>
+      <div className="options" style={{ display: 'grid', gap: 'var(--space-2)' }}>{children}</div>
     </section>
   );
 }
@@ -110,6 +110,7 @@ function Option({ title, body, selected, onClick }: { title: string; body?: stri
         textAlign: 'start', cursor: 'pointer', borderColor: selected ? 'var(--accent)' : undefined,
       }}
     >
+      <span className="opt-tile" aria-hidden="true"><Icon name="book" size={20} /></span>
       <span style={{ flex: 1, display: 'grid', gap: 2 }}>
         <span className="type-section">{title}</span>
         {body && <span className="type-label">{body}</span>}

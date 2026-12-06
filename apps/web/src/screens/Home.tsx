@@ -41,8 +41,17 @@ export function Home() {
           </p>
         )}
 
+        {p.state === 'ready' && p.data.today.length > 0 && (
+          <section className="hero" aria-label="تمرين اليوم">
+            <span className="type-label" style={{ color: 'var(--accent)', fontWeight: 600 }}>تمرين اليوم</span>
+            <h2>{p.data.today.length === 1 ? 'سؤال واحد ينتظرك' : p.data.today.length === 2 ? 'سؤالان ينتظرانك' : <><span className="num">{p.data.today.length}</span> أسئلة تنتظرك</>}</h2>
+            <p className="type-label" style={{ margin: 0 }}>حلّها على ورقتك وصحّح كل خطوة. مجاني وبلا حد.</p>
+            <Link to={`/q/${p.data.today[0]!.id}`} className="btn btn-primary">ابدأ بالسؤال الأول</Link>
+          </section>
+        )}
+
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
-          <h2 className="type-title" style={{ margin: 0 }}>تمرين اليوم</h2>
+          <h2 className="type-title" style={{ margin: 0 }}>أسئلة اليوم</h2>
           {p.state === 'loading' && <SkeletonRows rows={5} />}
           {p.state === 'error' && <ErrorState error={p.error} onRetry={p.reload} />}
           {p.state === 'ready' && p.data.today.length === 0 && (
@@ -53,7 +62,7 @@ export function Home() {
               {p.data.today.map((q, i) => (
                 <li key={q.id}>
                   <Link to={`/q/${q.id}`} className="list-row" style={{ alignItems: 'center' }}>
-                    <span className="num" style={{ flex: 'none', inlineSize: 28, blockSize: 28, borderRadius: 'var(--radius-full)', background: q.reason === 'review' ? 'var(--warning-tint)' : 'var(--accent-tint)', color: q.reason === 'review' ? 'var(--warning)' : 'var(--accent)', display: 'grid', placeItems: 'center', fontSize: 'var(--text-13)', fontWeight: 600 }}>
+                    <span className="num num-dot" style={q.reason === 'review' ? { background: 'linear-gradient(135deg, #F2A541, #E97C4F)', boxShadow: '0 6px 14px -4px rgb(233 124 79 / .5)' } : undefined}>
                       {i + 1}
                     </span>
                     <div style={{ flex: 1, minInlineSize: 0, display: 'grid', gap: 2 }}>
