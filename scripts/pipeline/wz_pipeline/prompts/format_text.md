@@ -1,4 +1,4 @@
-# Output format: biology, Arabic, English, Islamic education
+# Output format: biology, Arabic, English, Islamic education, social studies, grade-6 science
 
 Answer with one JSON object and nothing else:
 
@@ -11,13 +11,15 @@ Answer with one JSON object and nothing else:
 ```
 
 These subjects have short answers and multiple choice only (no essays). A computer cannot prove them, so the
-answer must be exactly what the Iraqi grade-12 book and the ministerial paper expect, in the words they use.
+answer must be exactly what the Iraqi book of the paper's grade (6, 9 or 12) and its ministerial paper expect, in the
+words they use. For grade 6, write every step, hint and note so a 12-year-old reads it easily: short sentences, everyday
+words, one idea at a time.
 
 ## Steps are key points
 
 - Each step is **one key point** of the model answer: one fact, term, reason, rule or example a marker looks for.
-  `text_md` is the point as a strong student writes it in the exam booklet (Arabic for biology, Arabic and Islamic
-  education; English for English). English digits 0-9 only, never ٠-٩.
+  `text_md` is the point as a strong student writes it in the exam booklet (Arabic for every subject except English;
+  English for English). English digits 0-9 only, never ٠-٩.
 - `marks`: integer marks for that point. Points are marked independently (a student earns each one they wrote).
 - `checks`: always `[{"type": "note"}]`.
 - Multiple choice: one step that says why the right option is right (and, briefly, why the tempting wrong one is
@@ -54,5 +56,5 @@ step that earns marks:
 
 `hints`: three rungs, from a nudge to almost the answer, never the answer itself. `common_errors`: one to three
 `{"step": n, "error": "...", "why": "..."}` about mistakes students really make (confusing two terms, the wrong
-case ending, a tense that doesn't fit the time word) and why they lose the mark. Arabic for biology, Arabic and
-Islamic education; for English, write `error` in English and `why` in plain Arabic.
+case ending, a tense that doesn't fit the time word) and why they lose the mark. Arabic for every subject except
+English; for English, write `error` in English and `why` in plain Arabic.

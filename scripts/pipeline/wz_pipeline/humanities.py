@@ -1,4 +1,4 @@
-"""Biology, Arabic, English and Islamic education: subjects with no computer proof.
+"""Biology, Arabic, English, Islamic education, social studies and grade-6 science: subjects with no computer proof.
 
 There is nothing like SymPy for a short answer in Arabic or English, so here the checks are:
 - multiple choice: both blind solvers and the question writer's key must name the same option;
@@ -15,7 +15,8 @@ from typing import Any
 
 from .cas import Result
 
-SUBJECTS = {"biology", "arabic", "english", "islamic"}
+# grade-6 "science" is one general-science book (no calculations in the paper); "social" is history, geography and civics
+SUBJECTS = {"biology", "arabic", "english", "islamic", "social", "science"}
 LETTERS = "ABCDEF"
 AR_LETTERS = "أبجدهو"  # how an Arabic paper labels options
 
