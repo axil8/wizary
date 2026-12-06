@@ -1,0 +1,1205 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format.md@e060d31dec",
+  "paper_id": "practice-g12-physics",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12phy-c1-capacitors-1": {
+      "steps": [
+        {
+          "text_md": "$Q = CV = 4\\times10^{-6}\\times12 = 48\\,\\mu C$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*uF*12*V",
+              "result": "48*uC"
+            }
+          ],
+          "key": "48",
+          "unit": "uC"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "48",
+        "unit": "uC"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c1-capacitors-2": {
+      "steps": [
+        {
+          "text_md": "$\\frac{1}{C_{eq}} = \\frac12+\\frac13+\\frac16 = 1$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "1/2+1/3+1/6",
+              "rhs": "1"
+            }
+          ],
+          "key": "1"
+        },
+        {
+          "text_md": "$C_{eq} = 1\\,\\mu F$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1/(1/(2*uF)+1/(3*uF)+1/(6*uF))",
+              "result": "1*uF"
+            }
+          ],
+          "key": "1",
+          "unit": "uF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1",
+        "unit": "uF"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c1-capacitors-3": {
+      "steps": [
+        {
+          "text_md": "$C_{eq} = 6+3 = 9\\,\\mu F$ (توازي)",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6*uF+3*uF",
+              "result": "9*uF"
+            }
+          ],
+          "key": "9",
+          "unit": "uF"
+        },
+        {
+          "text_md": "$U = \\frac12 C_{eq}V^2 = \\frac12\\times9\\times10^{-6}\\times100 = 4.5\\times10^{-4}\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "(1/2)*(9*uF)*(10*V)**2",
+              "result": "0.00045*J"
+            }
+          ],
+          "key": "0.00045",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.00045",
+        "unit": "J"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c1-capacitors-4": {
+      "steps": [
+        {
+          "text_md": "$C = \\frac{\\varepsilon_0 A}{d} = \\frac{8.85\\times10^{-12}\\times0.02}{10^{-3}} = 1.77\\times10^{-10}\\,F = 177\\,pF$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "8.85e-12*0.02/0.001*1e12",
+              "result": 177
+            }
+          ],
+          "key": "177",
+          "unit": "pF"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "177",
+        "unit": "pF"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c1-capacitors-5": {
+      "steps": [
+        {
+          "text_md": "المتسعة مفصولة عن البطارية فالشحنة ثابتة $Q = 60\\,\\mu C$ والسعة الجديدة $C' = kC = 4\\times5 = 20\\,\\mu F$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "4*5*uF",
+              "result": "20*uF"
+            }
+          ],
+          "key": "20",
+          "unit": "uF"
+        },
+        {
+          "text_md": "$V' = \\frac{Q}{C'} = \\frac{60}{20} = 3\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "60*uC/(20*uF)",
+              "result": "3*V"
+            }
+          ],
+          "key": "3",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c2-induction-1": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon = BLv = 0.2\\times0.5\\times4 = 0.4\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.2*T*0.5*m*4*m/s",
+              "result": "0.4*V"
+            }
+          ],
+          "key": "0.4",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c2-induction-2": {
+      "steps": [
+        {
+          "text_md": "$\\Delta\\Phi = 0.01-0.03 = -0.02\\,Wb$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "0.01-0.03",
+              "rhs": "-0.02"
+            }
+          ],
+          "key": "-0.02",
+          "unit": "Wb"
+        },
+        {
+          "text_md": "$|\\varepsilon| = N\\frac{|\\Delta\\Phi|}{\\Delta t} = 200\\times\\frac{0.02}{0.1} = 40\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "200*0.02*Wb/(0.1*s)",
+              "result": "40*V"
+            }
+          ],
+          "key": "40",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "40",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c2-induction-3": {
+      "steps": [
+        {
+          "text_md": "$|\\varepsilon_L| = L\\frac{|\\Delta I|}{\\Delta t} = 0.4\\times\\frac{4}{0.02} = 80\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.4*H*4*A/(0.02*s)",
+              "result": "80*V"
+            }
+          ],
+          "key": "80",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "80",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c2-induction-4": {
+      "steps": [
+        {
+          "text_md": "$U_B = \\frac12 LI^2 = \\frac12\\times50\\times10^{-3}\\times16 = 0.4\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "(1/2)*(50*mH)*(4*A)**2",
+              "result": "0.4*J"
+            }
+          ],
+          "key": "0.4",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "J"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c2-induction-5": {
+      "steps": [
+        {
+          "text_md": "$\\varepsilon_{max} = NBA\\omega = 100\\times0.4\\times0.05\\times100 = 200\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "100*0.4*0.05*100",
+              "rhs": "200"
+            }
+          ],
+          "key": "200",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "200",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c3-ac-1": {
+      "steps": [
+        {
+          "text_md": "$V_{max} = \\sqrt2\\,V_{rms} = 1.414\\times220 \\approx 311\\,V$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "sqrt(2)*220",
+              "result": 311,
+              "tol": 1
+            }
+          ],
+          "key": "311",
+          "unit": "V"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "311",
+        "unit": "V"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c3-ac-2": {
+      "steps": [
+        {
+          "text_md": "$X_L = 2\\pi f L = 2\\times3.14\\times50\\times0.2 = 62.8\\,\\Omega$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2*3.14*50*0.2",
+              "result": 62.8
+            }
+          ],
+          "key": "62.8",
+          "unit": "ohm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "62.8",
+        "unit": "ohm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c3-ac-3": {
+      "steps": [
+        {
+          "text_md": "$X_C = \\frac{1}{2\\pi f C} = \\frac{1}{2\\times3.14\\times50\\times100\\times10^{-6}} = \\frac{1}{0.0314} \\approx 31.8\\,\\Omega$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1/(2*3.14*50*100e-6)",
+              "result": 31.8,
+              "tol": 0.1
+            }
+          ],
+          "key": "31.8",
+          "unit": "ohm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "31.8",
+        "unit": "ohm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c3-ac-4": {
+      "steps": [
+        {
+          "text_md": "$X = X_L - X_C = 60-20 = 40\\,\\Omega$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "60-20",
+              "rhs": "40"
+            }
+          ],
+          "key": "40",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$Z = \\sqrt{R^2+X^2} = \\sqrt{30^2+40^2} = 50\\,\\Omega$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "sqrt(30**2+40**2)",
+              "rhs": "50"
+            }
+          ],
+          "key": "50",
+          "unit": "ohm"
+        },
+        {
+          "text_md": "$I = \\frac{V}{Z} = \\frac{100}{50} = 2\\,A$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*V/(50*ohm)",
+              "result": "2*A"
+            }
+          ],
+          "key": "2",
+          "unit": "A"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "A"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c3-ac-5": {
+      "steps": [
+        {
+          "text_md": "$f_r = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\times3.14\\times\\sqrt{0.1\\times10\\times10^{-6}}} = \\frac{1}{6.28\\times10^{-3}} \\approx 159\\,Hz$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1/(2*3.14*sqrt(0.1*10e-6))",
+              "result": 159,
+              "tol": 1
+            }
+          ],
+          "key": "159",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "159",
+        "unit": "Hz"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c4-emwaves-1": {
+      "steps": [
+        {
+          "text_md": "$\\lambda = \\frac{c}{f} = \\frac{3\\times10^8}{100\\times10^6} = 3\\,m$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(100*MHz)",
+              "result": "3*m"
+            }
+          ],
+          "key": "3",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3",
+        "unit": "m"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c4-emwaves-2": {
+      "steps": [
+        {
+          "text_md": "$f = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\times3.14\\times\\sqrt{2\\times10^{-3}\\times8\\times10^{-9}}} = \\frac{1}{2\\times3.14\\times4\\times10^{-6}}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1/(2*3.14*sqrt(2e-3*8e-9))",
+              "result": 39809,
+              "tol": 100
+            }
+          ],
+          "key": "39809",
+          "unit": "Hz"
+        },
+        {
+          "text_md": "$f \\approx 39800\\,Hz \\approx 39.8\\,kHz$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "1/(2*3.14*sqrt(2e-3*8e-9))/1000",
+              "result": 39.8,
+              "tol": 0.1
+            }
+          ],
+          "key": "39.8",
+          "unit": "kHz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "39.8",
+        "unit": "kHz"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c4-emwaves-3": {
+      "steps": [
+        {
+          "text_md": "$f = \\frac{c}{\\lambda} = \\frac{3\\times10^8}{600\\times10^{-9}} = 5\\times10^{14}\\,Hz$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(600*nm)",
+              "result": "5*10**14*Hz"
+            }
+          ],
+          "key": "500000000000000",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "500000000000000",
+        "unit": "Hz"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c4-emwaves-4": {
+      "steps": [
+        {
+          "text_md": "$d = \\frac{ct}{2} = \\frac{3\\times10^8\\times2\\times10^{-4}}{2} = 3\\times10^4\\,m = 30\\,km$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+              "result": "30*km"
+            }
+          ],
+          "key": "30",
+          "unit": "km"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "30",
+        "unit": "km"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c4-emwaves-5": {
+      "steps": [
+        {
+          "text_md": "$\\lambda = \\frac{c}{f} = \\frac{3\\times10^8}{75\\times10^6} = 4\\,m$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "3*10**8*m/s/(75*MHz)",
+              "result": "4*m"
+            }
+          ],
+          "key": "4",
+          "unit": "m"
+        },
+        {
+          "text_md": "$L = \\frac{\\lambda}{2} = 2\\,m$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "equal",
+              "lhs": "4/2",
+              "rhs": "2"
+            }
+          ],
+          "key": "2",
+          "unit": "m"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "m"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c5-optics-1": {
+      "steps": [
+        {
+          "text_md": "$\\Delta y=\\frac{\\lambda D}{d}=\\frac{600\\times10^{-9}\\times1}{0.2\\times10^{-3}}=3\\times10^{-3}\\,m=3\\,mm$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "600*nm*1*m/(0.2*mm)",
+              "result": "3*mm"
+            }
+          ],
+          "key": "3",
+          "unit": "mm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3",
+        "unit": "mm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c5-optics-2": {
+      "steps": [
+        {
+          "text_md": "$\\lambda=\\frac{d\\,\\Delta y}{D}=\\frac{0.4\\times10^{-3}\\times2.5\\times10^{-3}}{2}=5\\times10^{-7}\\,m=500\\,nm$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "0.4*mm*2.5*mm/(2*m)",
+              "result": "500*nm"
+            }
+          ],
+          "key": "500",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "500",
+        "unit": "nm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c5-optics-3": {
+      "steps": [
+        {
+          "text_md": "$d=\\frac{1\\,cm}{5000}=2\\times10^{-6}\\,m$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "1*cm/5000",
+              "result": "2*10**(-6)*m"
+            }
+          ],
+          "key": "2e-6",
+          "unit": "m"
+        },
+        {
+          "text_md": "$d\\sin\\theta=m\\lambda$ مع $m=1$: $\\sin\\theta=\\frac{500\\times10^{-9}}{2\\times10^{-6}}=0.25$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "500*10**(-9)/(2*10**(-6))",
+              "subs": {},
+              "result": "0.25"
+            }
+          ],
+          "key": "0.25"
+        },
+        {
+          "text_md": "$\\theta=\\sin^{-1}(0.25)\\approx14.5^\\circ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "asin(0.25)*180/pi",
+              "result": "14.5",
+              "tol": "0.05"
+            }
+          ],
+          "key": "14.5"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "14.5"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c5-optics-4": {
+      "steps": [
+        {
+          "text_md": "الغشاء في الهواء: انعكاس واحد مع انقلاب طور، فشرط البناء $2nt=(m+\\tfrac12)\\lambda$ وأقل سمك عند $m=0$: $2nt=\\lambda/2$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$t=\\frac{\\lambda}{4n}=\\frac{532}{4\\times1.33}=100\\,nm$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "532*nm/(4*1.33)",
+              "result": "100*nm"
+            }
+          ],
+          "key": "100",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "100",
+        "unit": "nm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c5-optics-5": {
+      "steps": [
+        {
+          "text_md": "$\\tan\\theta_B=n=\\sqrt{3}$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "$\\theta_B=\\tan^{-1}\\sqrt{3}=60^\\circ$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "atan(sqrt(3))*180/pi",
+              "subs": {},
+              "result": "60"
+            }
+          ],
+          "key": "60"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "60"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c6-modern-1": {
+      "steps": [
+        {
+          "text_md": "$E=\\frac{hc}{\\lambda}=\\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{400\\times10^{-9}}=4.97\\times10^{-19}\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(400*nm)",
+              "result": "4.9725*10**(-19)*J"
+            }
+          ],
+          "key": "4.9725e-19",
+          "unit": "J"
+        },
+        {
+          "text_md": "$E=\\frac{4.9725\\times10^{-19}}{1.6\\times10^{-19}}\\approx3.11\\,eV$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "4.9725e-19/1.6e-19",
+              "result": "3.11"
+            }
+          ],
+          "key": "3.11",
+          "unit": "eV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3.11",
+        "unit": "eV"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c6-modern-2": {
+      "steps": [
+        {
+          "text_md": "$E=\\frac{hc}{\\lambda}=\\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{300\\times10^{-9}}=6.63\\times10^{-19}\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(300*nm)",
+              "result": "6.63*10**(-19)*J"
+            }
+          ],
+          "key": "6.63e-19",
+          "unit": "J"
+        },
+        {
+          "text_md": "$E=\\frac{6.63\\times10^{-19}}{1.6\\times10^{-19}}\\approx4.14\\,eV$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63e-19/1.6e-19",
+              "result": "4.14"
+            }
+          ],
+          "key": "4.14",
+          "unit": "eV"
+        },
+        {
+          "text_md": "$K_{max}=E-\\phi=4.14-2.5\\approx1.64\\,eV$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63e-19/1.6e-19-2.5",
+              "result": "1.64"
+            }
+          ],
+          "key": "1.64",
+          "unit": "eV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.64",
+        "unit": "eV"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c6-modern-3": {
+      "steps": [
+        {
+          "text_md": "$\\phi=2\\times1.6\\times10^{-19}=3.2\\times10^{-19}\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*1.6*10**(-19)*J",
+              "result": "3.2*10**(-19)*J"
+            }
+          ],
+          "key": "3.2e-19",
+          "unit": "J"
+        },
+        {
+          "text_md": "$f_0=\\frac{\\phi}{h}=\\frac{3.2\\times10^{-19}}{6.63\\times10^{-34}}\\approx4.83\\times10^{14}\\,Hz$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "3.2e-19/6.63e-34/1e14",
+              "result": "4.83"
+            }
+          ],
+          "key": "4.83e14",
+          "unit": "Hz"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "4.83e14",
+        "unit": "Hz"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c6-modern-4": {
+      "steps": [
+        {
+          "text_md": "$\\lambda=\\frac{h}{mv}=\\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\times2\\times10^{6}}\\approx3.64\\times10^{-10}\\,m$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63e-34/(9.11e-31*2e6)/1e-10",
+              "result": "3.64"
+            }
+          ],
+          "key": "3.64e-10",
+          "unit": "m"
+        },
+        {
+          "text_md": "$\\lambda\\approx0.364\\,nm$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "6.63e-34/(9.11e-31*2e6)/1e-9",
+              "result": "0.364"
+            }
+          ],
+          "key": "0.364",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.364",
+        "unit": "nm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c6-modern-5": {
+      "steps": [
+        {
+          "text_md": "$\\lambda_{max}=\\frac{b}{T}=\\frac{2.9\\times10^{-3}}{5800}=5\\times10^{-7}\\,m=500\\,nm$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "2.9e-3/5800/1e-9",
+              "result": "500"
+            }
+          ],
+          "key": "500",
+          "unit": "nm"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "500",
+        "unit": "nm"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c7-electronics-1": {
+      "steps": [
+        {
+          "text_md": "$I_C=\\beta I_B=100\\times20\\,\\mu A=2000\\,\\mu A=2\\,mA$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "100*20*uA",
+              "result": "2*mA"
+            }
+          ],
+          "key": "2",
+          "unit": "mA"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2",
+        "unit": "mA"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c7-electronics-2": {
+      "steps": [
+        {
+          "text_md": "$\\alpha=\\frac{I_C}{I_E}=\\frac{4.9}{5}=0.98$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "4.9/5",
+              "subs": {},
+              "result": "0.98"
+            }
+          ],
+          "key": "0.98"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "0.98"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c7-electronics-3": {
+      "steps": [
+        {
+          "text_md": "$\\beta=\\frac{\\alpha}{1-\\alpha}=\\frac{0.99}{0.01}=99$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "0.99/(1-0.99)",
+              "subs": {},
+              "result": "99"
+            }
+          ],
+          "key": "99"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "99"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c7-electronics-4": {
+      "steps": [
+        {
+          "text_md": "$A_V=\\frac{V_{out}}{V_{in}}=\\frac{4}{20\\times10^{-3}}=200$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "4/(20*10**(-3))",
+              "subs": {},
+              "result": "200"
+            }
+          ],
+          "key": "200"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "200"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c7-electronics-5": {
+      "steps": [
+        {
+          "text_md": "$A_P=A_I\\times A_V=50\\times40=2000$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "50*40",
+              "subs": {},
+              "result": "2000"
+            }
+          ],
+          "key": "2000"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "2000"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-1": {
+      "steps": [
+        {
+          "text_md": "عدد أعمار النصف $n=\\frac{20}{5}=4$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "20/5",
+              "subs": {},
+              "result": "4"
+            }
+          ],
+          "key": "4"
+        },
+        {
+          "text_md": "$m=m_0\\left(\\frac12\\right)^n=80\\times\\frac1{16}=5\\,g$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "80*g/2**4",
+              "result": "5*g"
+            }
+          ],
+          "key": "5",
+          "unit": "g"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "5",
+        "unit": "g"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-2": {
+      "steps": [
+        {
+          "text_md": "$\\frac{1600}{100}=16=2^4$ أي أن $n=4$ من أعمار النصف",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "log(1600/100)/log(2)",
+              "subs": {},
+              "result": "4"
+            }
+          ],
+          "key": "4"
+        },
+        {
+          "text_md": "$T_{1/2}=\\frac{12}{4}=3\\,h$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "12*h/4",
+              "result": "3*h"
+            }
+          ],
+          "key": "3",
+          "unit": "h"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "3",
+        "unit": "h"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-3": {
+      "steps": [
+        {
+          "text_md": "$E_B=\\Delta m\\times931=0.0304\\times931\\approx28.3\\,MeV$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "0.0304*931",
+              "result": "28.3"
+            }
+          ],
+          "key": "28.3",
+          "unit": "MeV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "28.3",
+        "unit": "MeV"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-4": {
+      "steps": [
+        {
+          "text_md": "عدد النيوكليونات $A=16$: $\\frac{E_B}{A}=\\frac{127.6}{16}\\approx7.98\\,MeV$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "approx",
+              "expr": "127.6/16",
+              "result": "7.98"
+            }
+          ],
+          "key": "7.98",
+          "unit": "MeV"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "7.98",
+        "unit": "MeV"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-5": {
+      "steps": [
+        {
+          "text_md": "$E=mc^2=2\\times10^{-6}\\times(3\\times10^{8})^2=1.8\\times10^{11}\\,J$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "units",
+              "expr": "2*10**(-6)*kg*(3*10**8*m/s)**2",
+              "result": "1.8*10**11*J"
+            }
+          ],
+          "key": "1.8e11",
+          "unit": "J"
+        }
+      ],
+      "final": {
+        "kind": "quantity",
+        "value": "1.8e11",
+        "unit": "J"
+      },
+      "confidence": "high"
+    },
+    "g12phy-c8-nuclear-6": {
+      "steps": [
+        {
+          "text_md": "$A=238-4=234$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "238-4",
+              "subs": {},
+              "result": "234"
+            }
+          ],
+          "key": "234"
+        },
+        {
+          "text_md": "$Z=92-2=90$",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "eval",
+              "expr": "92-2",
+              "subs": {},
+              "result": "90"
+            }
+          ],
+          "key": "90"
+        }
+      ],
+      "final": {
+        "kind": "tuple",
+        "values": [
+          "234",
+          "90"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

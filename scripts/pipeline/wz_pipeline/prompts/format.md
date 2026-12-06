@@ -34,6 +34,10 @@ Check types:
 | `ode` | `ode` (expression equal to 0, using `Y(x)`), `solution` (`Y(x) = ...`) | the solution satisfies the ODE |
 | `units` | `expr`, `result` (with units: `kg`, `m`, `s`, `N`, `J`, `W`, `V`, `A`, `C`, `ohm`, `Hz`, `Pa`, `K`, `mol`, `cm`, `km`, `L`, `T`, `F`, `H`, `eV`) | physics: same quantity, same dimensions |
 | `balanced` | `equation` (e.g. `2H2 + O2 -> 2H2O`) | chemistry: every element balances |
+| `dimensions` | `formula` (with `=`), `units` (a unit for every letter in it, e.g. `{"Q": "C", "C": "F", "V": "V"}`) | physics: both sides have the same units |
+| `approx` | `expr`, `result` (a rounded number), `tol` optional (default 0.005) | a computed number equals the rounded one (pH, logs, long decimals) |
+| `molar_mass` | `formula`, `result` (g/mol, a number) | chemistry: the molar mass from the school-book atomic masses |
+| `stoich` | `equation` (balanced), `given` (species → amount, e.g. `{"H2": "4*g"}`; amounts in `g`, `mol`, `L` of gas at STP, or `0.1*M*0.025*L`), `find` (species), `unit` (`g`, `mol` or `L`), `result` | chemistry: the amount through the coefficients; with several reactants given, the limiting one decides |
 | `note` | | nothing to compute |
 
 ## Final answer
@@ -47,8 +51,17 @@ One of:
 - `{"kind": "equation", "value": "x**2/25 + y**2/9 = 1"}`: an equation of a curve, line or plane
 - `{"kind": "antiderivative", "value": "x**3/3 + C", "var": "x"}`
 - `{"kind": "ode_solution", "value": "Y(x) = C1*exp(2*x)"}`
-- `{"kind": "quantity", "value": "6*N"}`: a physical quantity with its unit
+- `{"kind": "quantity", "value": "6*N", "unit": "N"}` (or `"value": "6"` with the same `unit`): a quantity, and `unit`: the unit the question asks the answer in (the student writes the number in it). A pure number (pH, Kc, a gain, an oxidation number, an angle in degrees, a percentage) is `{"kind": "quantity", "value": "2.87"}` with no unit.
+- `{"kind": "chem_equation", "value": "2H2 + O2 -> 2H2O"}`: a balanced chemical equation
 - `{"kind": "text", "value": "..."}`: only when nothing above fits (e.g. a type of conic)
 - `{"kind": "proof"}`: a "prove that" question; its steps carry the checks
 
 Answer every question you are given, in the order given. If a question is ambiguous or you are unsure, still answer, and set `"confidence": "low"` with a step `{"type": "note"}` saying why.
+
+## Physics and chemistry
+
+- **Units in checks** use these names, multiplied in: `kg`, `g`, `mg`, `m`, `cm`, `mm`, `um`, `nm`, `km`, `s`, `ms`, `h`, `N`, `J`, `kJ`, `eV`, `keV`, `MeV`, `W`, `kW`, `V`, `kV`, `mV`, `A`, `mA`, `uA`, `C`, `uC`, `nC`, `ohm`, `kohm`, `F`, `uF`, `nF`, `pF`, `H`, `mH`, `T`, `mT`, `Wb`, `Hz`, `kHz`, `MHz`, `Pa`, `atm`, `K`, `mol`, `mmol`, `L`, `mL`, `M` (mol/L), `rad`. `u` means micro: `4*uF` is 4 μF. Powers of ten as `3*10**8`. Temperatures in °C are not units: use a difference in `K`.
+- A science step that earns marks also has **`"unit"`**: the unit its result is written in, and its **`key` is the number alone in that unit**. A step `$Q = CV = 4\times10^{-6}\times12 = 48\,\mu C$` has `"key": "48", "unit": "uC"` and the check `{"type": "units", "expr": "4*uF*12*V", "result": "48*uC"}`. The pipeline proves the key equals the check's result in that unit. Leave `unit` out for a pure number (pH, Kc, a ratio).
+- **Round** as the books do (three significant figures is safe), and write the same rounded number in `key`, `result` and the final answer. Checks allow 0.5% for rounding.
+- **Chemical equations**: species separated by ` + ` with spaces, `->` between the sides (`⇌` for equilibrium), states like `(aq)` allowed, charges at the end with a caret: `Fe^3+`, `SO4^2-`, `OH^-`, an electron `e^-`. Complex ions in brackets: `[Cu(NH3)4]^2+`. Give every balancing step the check `{"type": "balanced", ...}` and the key **the tuple of coefficients in written order**, e.g. `"key": "(2, 1, 2)"` for `2H2 + O2 -> 2H2O`.
+- Use the constants and atomic masses the question gives. If it gives none, use the Iraqi book values (H 1, C 12, N 14, O 16, Na 23, Cl 35.5, Ca 40, Cu 63.5, Ag 108; $F = 96500\,C$; 22.4 L/mol at STP) and say so in the step.

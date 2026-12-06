@@ -73,7 +73,10 @@ def parse_equation(src: str, names: dict[str, Any] | None = None) -> sp.Expr:
         src = src.replace("==", "=")
     if src.count("=") == 1 and not any(op in src for op in ("<=", ">=", "!=")):
         lhs, rhs = src.split("=")
-        return sp.together(P(lhs, names) - P(rhs, names))
+        try:
+            return sp.together(P(lhs, names) - P(rhs, names))
+        except TypeError as exc:  # a letter that names a SymPy object (Q, S, N …), not a number
+            raise ParseError(f"cannot read {src!r} as an equation: {exc}") from exc
     return P(src, names)
 
 

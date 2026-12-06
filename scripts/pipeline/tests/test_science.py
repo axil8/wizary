@@ -27,6 +27,16 @@ class PhysicsTest(unittest.TestCase):
         self.assertFalse(run({"type": "dimensions", "formula": "E = C*V", "units": {"E": "J", "C": "F", "V": "V"}}).ok)
         self.assertIsNone(run({"type": "dimensions", "formula": "E = C*V", "units": {"E": "J"}}).ok)
 
+    def test_radian_is_a_number(self):
+        r = run({"type": "dimensions", "formula": "e = N*B*A*w", "units": {"e": "V", "N": "1", "B": "T", "A": "m**2", "w": "rad/s"}})
+        self.assertTrue(r.ok, r.note)
+
+    def test_solve_with_capital_unknown(self):
+        self.assertTrue(run({"type": "solve", "equation": "238 = A + 4", "var": "A", "solutions": ["234"]}).ok)
+
+    def test_bare_number_with_unit(self):
+        self.assertTrue(checks.compare_finals({"kind": "quantity", "value": "48", "unit": "uC"}, {"kind": "quantity", "value": "48*uC"}).ok)
+
     def test_photon(self):
         r = run({"type": "units", "expr": "6.63*10**-34*J*s * 3*10**8*m/s / (500*nm)", "result": "3.978*10**-19*J"})
         self.assertTrue(r.ok, r.note)

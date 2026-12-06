@@ -41,7 +41,11 @@ def _num(v: sp.Basic) -> list[float] | None:
     import math
     if not (math.isfinite(c.real) and math.isfinite(c.imag)):
         return None  # NaN or infinity never reaches the app
-    return [round(c.real, 10), round(c.imag, 10)]
+    def r(x: float) -> float:
+        # 10 decimal places, but small science values (1.69e-10) keep 10 significant figures instead
+        return float(f"{x:.10g}") if 0 < abs(x) < 1e-3 else round(x, 10)
+
+    return [r(c.real), r(c.imag)]
 
 
 def fingerprint_expr(expr: sp.Basic, kind: str = "expr") -> dict[str, Any]:
@@ -124,8 +128,8 @@ def final_fingerprint(final: dict[str, Any] | None) -> dict[str, Any]:
         return {"kind": "none"}
     k = final.get("kind")
     if k == "quantity":
-        from .science import in_unit
-        num = in_unit(str(final.get("value")), final.get("unit"))
+        from .science import in_unit, qvalue
+        num = in_unit(qvalue(final), final.get("unit"))
         if num is None:
             return {"kind": "none", "error": "quantity has no unit to write it in"}
         fp = fingerprint_expr(sp.Float(num))
@@ -173,6 +177,12 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str
         steps = []
         for n, st in enumerate(s.get("steps") or [], 1):
             key = fingerprint(st.get("key")) if st.get("key") is not None else {"kind": "none"}
+            if science and "=" in str(st.get("key", "")):
+                # a formula (Q = C*V): its letters are quantities, not unknowns, so the student ticks it
+                key = {"kind": "none", "sympy": str(st["key"])}
+            if science and key.get("vars"):
+                # letters in a science key are a formula or a chemical (C6H12O6), not unknowns: ticked
+                key = {"kind": "none", "sympy": str(st["key"])}
             if science:
                 key = _science(key, st.get("unit"))
             steps.append({

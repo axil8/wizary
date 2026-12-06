@@ -1,0 +1,6888 @@
+{
+  "schema": "wizary.pipeline.report/1",
+  "paper": {
+    "id": "practice-g12-physics",
+    "kind": "sample",
+    "subject": "physics",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 physics practice questions, by chapter",
+    "source_note": "Our own SAMPLE practice questions written for Wizary in the style of the grade-12 scientific physics paper, one set per chapter. Not a past paper, no year. Solved by two blind solvers and checked for units and arithmetic; Zaid reviews before anything is shown. Chapter list follows our reading of the grade-12 scientific physics book and should be checked against the current edition."
+  },
+  "solvers": {
+    "A": {
+      "model": "claude-opus-5-5",
+      "prompt": "solver_a.md+format.md@268e9faa79",
+      "created_at": "2026-12-06"
+    },
+    "B": {
+      "model": "claude-sonnet-5-5",
+      "prompt": "solver_b.md+format.md@e060d31dec",
+      "created_at": "2026-12-06"
+    }
+  },
+  "generated_on": "2026-12-06",
+  "metrics": {
+    "questions": 41,
+    "verified": 41,
+    "needs_review": 0,
+    "sampled_for_review": 4,
+    "review_queue": 4,
+    "g1": {
+      "definition": "share of questions with a final answer whose solver-A answer is confirmed: equal to the CAS's own answer where the CAS can compute it, otherwise equal to solver B's with no failing step",
+      "confirmed": 41,
+      "of": 41,
+      "percent": 100.0,
+      "target_percent": 98.0,
+      "passes": true
+    },
+    "a_vs_cas": {
+      "agree": 40,
+      "of": 40,
+      "percent": 100.0
+    },
+    "a_vs_b": {
+      "agree": 41,
+      "of": 41,
+      "percent": 100.0
+    },
+    "steps_A": {
+      "total": 142,
+      "machine_checked": 125,
+      "failed": 0,
+      "coverage_percent": 88.0
+    },
+    "rubric_A": {
+      "marked_steps": 140,
+      "with_key": 140,
+      "percent": 100.0,
+      "meaning": "steps a student's line can be marked against by the CAS alone, with no AI call"
+    }
+  },
+  "items": [
+    {
+      "id": "g12phy-c1-capacitors-1",
+      "number": "ف1 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "48*uC",
+          "unit": "uC"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "48",
+          "unit": "uC"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "48.0000000000*uC",
+          "unit": "uC"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "Q = C*V",
+                  "units": {
+                    "Q": "C",
+                    "C": "F",
+                    "V": "V"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*uF*12*V",
+                  "result": "48*uC"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*uF*12*V",
+                  "result": "48*uC"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*uF*12*V",
+                  "result": "48*uC"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-2",
+      "number": "ف1 س2",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "1*uF",
+          "unit": "uF"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "1",
+          "unit": "uF"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "1.00000000000*uF",
+          "unit": "uF"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "C_eq = 1/(1/C1 + 1/C2 + 1/C3)",
+                  "units": {
+                    "C_eq": "F",
+                    "C1": "F",
+                    "C2": "F",
+                    "C3": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx_chain",
+                  "exprs": [
+                    "1/2 + 1/3 + 1/6",
+                    "6/6",
+                    "1"
+                  ],
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(1/(2*uF) + 1/(3*uF) + 1/(6*uF))",
+                  "result": "1*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1/2+1/3+1/6",
+                  "result": "1",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(1/(2*uF)+1/(3*uF)+1/(6*uF))",
+                  "result": "1*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-3",
+      "number": "ف1 س3",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "4.5*10**(-4)*J",
+          "unit": "J"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.00045",
+          "unit": "J"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.000450000000000*J",
+          "unit": "J"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "C_eq = C1 + C2",
+                  "units": {
+                    "C_eq": "F",
+                    "C1": "F",
+                    "C2": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6*uF + 3*uF",
+                  "result": "9*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "PE = C*V**2/2",
+                  "units": {
+                    "PE": "J",
+                    "C": "F",
+                    "V": "V"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "9*uF*(10*V)**2/2",
+                  "result": "4.5*10**(-4)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "9*uF*(10*V)**2/2",
+                  "result": "4.5*10**(-4)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6*uF+3*uF",
+                  "result": "9*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "(1/2)*(9*uF)*(10*V)**2",
+                  "result": "0.00045*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-4",
+      "number": "ف1 س4",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "177*pF",
+          "unit": "pF"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "177",
+          "unit": "pF"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "177.000000000*pF",
+          "unit": "pF"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "C = e0*A/d",
+                  "units": {
+                    "C": "F",
+                    "e0": "F/m",
+                    "A": "m**2",
+                    "d": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+                  "result": "177*pF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+                  "result": "1.77*10**(-10)*F"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "8.85*10**(-12)*F/m*0.02*m**2/(1*mm)",
+                  "result": "177*pF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "8.85e-12*0.02/0.001*1e12",
+                  "result": 177
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c1-capacitors-5",
+      "number": "ف1 س5",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "3*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "3",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "3.00000000000*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 6,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "Ck = k*C",
+                  "units": {
+                    "Ck": "F",
+                    "k": "1",
+                    "C": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*5*uF",
+                  "result": "20*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "V = Q/C",
+                  "units": {
+                    "V": "V",
+                    "Q": "C",
+                    "C": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "60*uC/(20*uF)",
+                  "result": "3*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "60*uC/(20*uF)",
+                  "result": "3*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*5*uF",
+                  "result": "20*uF"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "60*uC/(20*uF)",
+                  "result": "3*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-1",
+      "number": "ف2 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.4*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.4",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.400000000000*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "e = v*B*L",
+                  "units": {
+                    "e": "V",
+                    "v": "m/s",
+                    "B": "T",
+                    "L": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*m/s*0.2*T*0.5*m",
+                  "result": "0.4*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*m/s*0.2*T*0.5*m",
+                  "result": "0.4*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.2*T*0.5*m*4*m/s",
+                  "result": "0.4*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-2",
+      "number": "ف2 س2",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "40*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "40",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "40.0000000000*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "e = N*Phi/t",
+                  "units": {
+                    "e": "V",
+                    "N": "1",
+                    "Phi": "Wb",
+                    "t": "s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.01*Wb - 0.03*Wb",
+                  "result": "-0.02*Wb"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "-200*(-0.02*Wb)/(0.1*s)",
+                  "result": "40*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "-200*(-0.02*Wb)/(0.1*s)",
+                  "result": "40*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.01-0.03",
+                  "result": "-0.02",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "200*0.02*Wb/(0.1*s)",
+                  "result": "40*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-3",
+      "number": "ف2 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "80*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "80",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "80.0000000000*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "e = L*I/t",
+                  "units": {
+                    "e": "V",
+                    "L": "H",
+                    "I": "A",
+                    "t": "s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1*A - 5*A",
+                  "result": "-4*A"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "-0.4*H*(-4*A)/(0.02*s)",
+                  "result": "80*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "-0.4*H*(-4*A)/(0.02*s)",
+                  "result": "80*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.4*H*4*A/(0.02*s)",
+                  "result": "80*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-4",
+      "number": "ف2 س4",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.4*J",
+          "unit": "J"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.4",
+          "unit": "J"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.400000000000*J",
+          "unit": "J"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "PE = L*I**2/2",
+                  "units": {
+                    "PE": "J",
+                    "L": "H",
+                    "I": "A"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "50*mH*(4*A)**2/2",
+                  "result": "0.4*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "50*mH*(4*A)**2/2",
+                  "result": "0.4*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "(1/2)*(50*mH)*(4*A)**2",
+                  "result": "0.4*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c2-induction-5",
+      "number": "ف2 س5",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "200*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "200",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "200.000000000*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "e = N*B*A*w",
+                  "units": {
+                    "e": "V",
+                    "N": "1",
+                    "B": "T",
+                    "A": "m**2",
+                    "w": "rad/s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*0.4*T*0.05*m**2*100/s",
+                  "result": "200*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*0.4*T*0.05*m**2*100/s",
+                  "result": "200*V"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "100*0.4*0.05*100",
+                  "result": "200",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-1",
+      "number": "ف3 س1",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "311*V",
+          "unit": "V"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "311",
+          "unit": "V"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "311.126983722*V",
+          "unit": "V"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.04%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.04%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "Vm = sqrt(2)*Veff",
+                  "units": {
+                    "Vm": "V",
+                    "Veff": "V"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "sqrt(2)*220*V",
+                  "result": "311*V"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.04%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "sqrt(2)*220",
+                  "result": 311,
+                  "tol": 1
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-2",
+      "number": "ف3 س2",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "62.8*ohm",
+          "unit": "ohm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "62.8",
+          "unit": "ohm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "62.8000000000*ohm",
+          "unit": "ohm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "XL = 2*pi*f*L",
+                  "units": {
+                    "XL": "ohm",
+                    "f": "Hz",
+                    "L": "H"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*3.14*50*Hz*0.2*H",
+                  "result": "62.8*ohm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*3.14*50*Hz*0.2*H",
+                  "result": "62.8*ohm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*3.14*50*0.2",
+                  "result": 62.8
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-3",
+      "number": "ف3 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "31.8*ohm",
+          "unit": "ohm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "31.8",
+          "unit": "ohm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "31.8471337580*ohm",
+          "unit": "ohm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.15%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.15%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "XC = 1/(2*pi*f*C)",
+                  "units": {
+                    "XC": "ohm",
+                    "f": "Hz",
+                    "C": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*50*Hz*100*uF)",
+                  "result": "31.8*ohm"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.15%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*3.14*50*100*10**(-6)",
+                  "result": "0.0314",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*50*Hz*100*uF)",
+                  "result": "31.8*ohm"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.15%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1/(2*3.14*50*100e-6)",
+                  "result": 31.8,
+                  "tol": 0.1
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-4",
+      "number": "ف3 س4",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2*A",
+          "unit": "A"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "A"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2.00000000000*A",
+          "unit": "A"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 6,
+          "checked": 6,
+          "passed": 6,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "Z = sqrt(R**2 + (XL - XC)**2)",
+                  "units": {
+                    "Z": "ohm",
+                    "R": "ohm",
+                    "XL": "ohm",
+                    "XC": "ohm"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "60*ohm - 20*ohm",
+                  "result": "40*ohm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "sqrt((30*ohm)**2 + (40*ohm)**2)",
+                  "result": "50*ohm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "sqrt((30*ohm)**2 + (40*ohm)**2)",
+                  "result": "50*ohm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "I = V/Z",
+                  "units": {
+                    "I": "A",
+                    "V": "V",
+                    "Z": "ohm"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*V/(50*ohm)",
+                  "result": "2*A"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "60-20",
+                  "result": "40",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "sqrt(30**2+40**2)",
+                  "result": "50",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*V/(50*ohm)",
+                  "result": "2*A"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c3-ac-5",
+      "number": "ف3 س5",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "159*Hz",
+          "unit": "Hz"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "159",
+          "unit": "Hz"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "159.235668790*Hz",
+          "unit": "Hz"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.15%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.15%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "f = 1/(2*pi*sqrt(L*C))",
+                  "units": {
+                    "f": "Hz",
+                    "L": "H",
+                    "C": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*sqrt(0.1*H*10*uF))",
+                  "result": "159*Hz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.15%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "sqrt(0.1*H*10*uF)",
+                  "result": "10**(-3)*s"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2*3.14*10**(-3)",
+                  "result": "6.28*10**(-3)",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*sqrt(0.1*H*10*uF))",
+                  "result": "159*Hz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.15%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1/(2*3.14*sqrt(0.1*10e-6))",
+                  "result": 159,
+                  "tol": 1
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-1",
+      "number": "ف4 س1",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "3*m",
+          "unit": "m"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "3",
+          "unit": "m"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "3.00000000000*m",
+          "unit": "m"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "lam = c/f",
+                  "units": {
+                    "lam": "m",
+                    "c": "m/s",
+                    "f": "Hz"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(100*MHz)",
+                  "result": "3*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(100*MHz)",
+                  "result": "3*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(100*MHz)",
+                  "result": "3*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-2",
+      "number": "ف4 س2",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "39.8*kHz",
+          "unit": "kHz"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "39.8",
+          "unit": "kHz"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "39.8089171974*kHz",
+          "unit": "kHz"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.02%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.02%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 5,
+          "passed": 5,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "f = 1/(2*pi*sqrt(L*C))",
+                  "units": {
+                    "f": "Hz",
+                    "L": "H",
+                    "C": "F"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+                  "result": "39.8*kHz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.02%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "sqrt(2*mH*8*nF)",
+                  "result": "4*10**(-6)*s"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+                  "result": "3.98*10**4*Hz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.02%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1/(2*3.14*sqrt(2*mH*8*nF))",
+                  "result": "39.8*kHz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.02%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1/(2*3.14*sqrt(2e-3*8e-9))",
+                  "result": 39809,
+                  "tol": 100
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1/(2*3.14*sqrt(2e-3*8e-9))/1000",
+                  "result": 39.8,
+                  "tol": 0.1
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-3",
+      "number": "ف4 س3",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "5*10**14*Hz",
+          "unit": "Hz"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "500000000000000",
+          "unit": "Hz"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "5.00000000000E+14*Hz",
+          "unit": "Hz"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "f = c/lam",
+                  "units": {
+                    "f": "Hz",
+                    "c": "m/s",
+                    "lam": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(600*nm)",
+                  "result": "5*10**14*Hz"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(600*nm)",
+                  "result": "5*10**14*Hz"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(600*nm)",
+                  "result": "5*10**14*Hz"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-4",
+      "number": "ف4 س4",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "30*km",
+          "unit": "km"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "30",
+          "unit": "km"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "30.0000000000*km",
+          "unit": "km"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "d = c*t/2",
+                  "units": {
+                    "d": "m",
+                    "c": "m/s",
+                    "t": "s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+                  "result": "30*km"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+                  "result": "3*10**4*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+                  "result": "30*km"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s*2*10**(-4)*s/2",
+                  "result": "30*km"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c4-emwaves-5",
+      "number": "ف4 س5",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2*m",
+          "unit": "m"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "m"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2.00000000000*m",
+          "unit": "m"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "lam = c/f",
+                  "units": {
+                    "lam": "m",
+                    "c": "m/s",
+                    "f": "Hz"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(75*MHz)",
+                  "result": "4*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "l = lam/2",
+                  "units": {
+                    "l": "m",
+                    "lam": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(75*MHz)/2",
+                  "result": "2*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3*10**8*m/s/(75*MHz)",
+                  "result": "4*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4/2",
+                  "result": "2",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-1",
+      "number": "ف5 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "3*mm",
+          "unit": "mm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "3",
+          "unit": "mm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "3.00000000000*mm",
+          "unit": "mm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "y = lam*L/d",
+                  "units": {
+                    "y": "m",
+                    "lam": "m",
+                    "L": "m",
+                    "d": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "600*nm*1*m/(0.2*mm)",
+                  "result": "3*mm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "600*10**(-9)*m*1*m/(0.2*10**(-3)*m)",
+                  "result": "3*mm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "600*nm*1*m/(0.2*mm)",
+                  "result": "3*mm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-2",
+      "number": "ف5 س2",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "500*nm",
+          "unit": "nm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "500",
+          "unit": "nm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "500.000000000*nm",
+          "unit": "nm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "lam = y*d/L",
+                  "units": {
+                    "y": "m",
+                    "lam": "m",
+                    "L": "m",
+                    "d": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2.5*mm*0.4*mm/(2*m)",
+                  "result": "500*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2.5*10**(-3)*m*0.4*10**(-3)*m/(2*m)",
+                  "result": "500*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.4*mm*2.5*mm/(2*m)",
+                  "result": "500*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-3",
+      "number": "ف5 س3",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "14.5"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "14.5"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "14.4775121859"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.16%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.16%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "cm/5000",
+                  "result": "2*10**(-6)*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "d*s = m0*lam",
+                  "units": {
+                    "d": "m",
+                    "s": "1",
+                    "m0": "1",
+                    "lam": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "500*10**(-9)/(2*10**(-6))",
+                  "result": "1/4",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "asin(0.25)*180/pi",
+                  "result": "14.5",
+                  "tol": 0.05
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "1*cm/5000",
+                  "result": "2*10**(-6)*m"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "500*10**(-9)/(2*10**(-6))",
+                  "subs": {},
+                  "result": "0.25"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "asin(0.25)*180/pi",
+                  "result": "14.5",
+                  "tol": "0.05"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-4",
+      "number": "ف5 س4",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "100*nm",
+          "unit": "nm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "100",
+          "unit": "nm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "100.000000000*nm",
+          "unit": "nm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "2*n*t = lam/2",
+                  "var": "t",
+                  "solutions": [
+                    "lam/(4*n)"
+                  ],
+                  "domain": "complex"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "532*nm/(4*1.33)",
+                  "result": "100*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "532/(4*1.33)",
+                  "result": "100",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "532*nm/5.32",
+                  "result": "100*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "532*nm/(4*1.33)",
+                  "result": "100*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c5-optics-5",
+      "number": "ف5 س5",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "60"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "60"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "60.0000000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "sqrt(3)/1",
+                  "result": "sqrt(3)",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "atan(sqrt(3))*180/pi",
+                  "result": "60",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": false,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "atan(sqrt(3))*180/pi",
+                  "subs": {},
+                  "result": "60"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-1",
+      "number": "ف6 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "3.11*eV",
+          "unit": "eV"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "3.11",
+          "unit": "eV"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "3.10781250000*eV",
+          "unit": "eV"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.07%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.07%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "E = h*c/lam",
+                  "units": {
+                    "E": "J",
+                    "h": "J*s",
+                    "c": "m/s",
+                    "lam": "m"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(400*nm)",
+                  "result": "4.97*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.05%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63*10**(-34)*3*10**8/(400*10**(-9))/(1.6*10**(-19))",
+                  "result": "3.11",
+                  "tol": 0.01
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4.9725*10**(-19)*J",
+                  "result": "3.11*eV"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.21%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(400*nm)",
+                  "result": "4.9725*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4.9725e-19/1.6e-19",
+                  "result": "3.11"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-2",
+      "number": "ف6 س2",
+      "marks": 6,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "1.64*eV",
+          "unit": "eV"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "1.64",
+          "unit": "eV"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "1.64375000000*eV",
+          "unit": "eV"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.23%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.23%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 5,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(300*nm)",
+                  "result": "6.63*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63*10**(-34)*3*10**8/(300*10**(-9))",
+                  "result": "6.63*10**(-19)",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63/1.6",
+                  "result": "4.14",
+                  "tol": 0.01
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-19)*J",
+                  "result": "4.14*eV"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.05%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63/1.6 - 2.5",
+                  "result": "1.64",
+                  "tol": 0.01
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-19)*J - 2.5*eV",
+                  "result": "1.64*eV"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.11%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-34)*J*s*3*10**8*m/s/(300*nm)",
+                  "result": "6.63*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63e-19/1.6e-19",
+                  "result": "4.14"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63e-19/1.6e-19-2.5",
+                  "result": "1.64"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-3",
+      "number": "ف6 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "4.83*10**14*Hz",
+          "unit": "Hz"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "4.83e14",
+          "unit": "Hz"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "4.82654600302E+14*Hz",
+          "unit": "Hz"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.07%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.07%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "f = W/h",
+                  "units": {
+                    "f": "Hz",
+                    "W": "J",
+                    "h": "J*s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*eV",
+                  "result": "3.2*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.14%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3.2*10**(-19)*J/(6.63*10**(-34)*J*s)",
+                  "result": "4.83*10**14*Hz"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.07%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*1.6*10**(-19)*J",
+                  "result": "3.2*10**(-19)*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "3.2e-19/6.63e-34/1e14",
+                  "result": "4.83"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-4",
+      "number": "ف6 س4",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.364*nm",
+          "unit": "nm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.364",
+          "unit": "nm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.363885839737*nm",
+          "unit": "nm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.03%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.03%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 4,
+          "passed": 4,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "dimensions",
+                  "formula": "lam = h/(m0*v)",
+                  "units": {
+                    "lam": "m",
+                    "h": "J*s",
+                    "m0": "kg",
+                    "v": "m/s"
+                  }
+                },
+                "ok": true,
+                "method": "dimensions"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "9.11*10**(-31)*2*10**6",
+                  "result": "1.822*10**(-24)",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "6.63*10**(-34)*J*s/(9.11*10**(-31)*kg*2*10**6*m/s)",
+                  "result": "3.64*10**(-10)*m"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.03%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "3.64*10**(-10)*m",
+                  "result": "0.364*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63e-34/(9.11e-31*2e6)/1e-10",
+                  "result": "3.64"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "6.63e-34/(9.11e-31*2e6)/1e-9",
+                  "result": "0.364"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c6-modern-5",
+      "number": "ف6 س5",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "500*nm",
+          "unit": "nm"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "500",
+          "unit": "nm"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "500.000000000*nm",
+          "unit": "nm"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2.9*10**(-3)*m*K/(5800*K)",
+                  "result": "500*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "5*10**(-7)*m",
+                  "result": "500*nm"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2.9*10**(-3)/5800",
+                  "result": "5*10**(-7)",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "2.9e-3/5800/1e-9",
+                  "result": "500"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-1",
+      "number": "ف7 س1",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2*mA",
+          "unit": "mA"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2",
+          "unit": "mA"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2.00000000000*mA",
+          "unit": "mA"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*20*uA",
+                  "result": "2*mA"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "100*20*uA",
+                  "result": "2*mA"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-2",
+      "number": "ف7 س2",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "0.98"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "0.98"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "0.980000000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 1
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4.9/5",
+                  "result": "0.98",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "4.9/5",
+                  "subs": {},
+                  "result": "0.98"
+                },
+                "ok": true,
+                "method": "numeric",
+                "note": "equal at sampled points, not proved symbolically"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-3",
+      "number": "ف7 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "99"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "99"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "99.0000000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 1
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1-0.99",
+                  "result": "0.01",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.99/(1-0.99)",
+                  "result": "99",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "0.99/(1-0.99)",
+                  "subs": {},
+                  "result": "99"
+                },
+                "ok": true,
+                "method": "numeric",
+                "note": "equal at sampled points, not proved symbolically"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-4",
+      "number": "ف7 س4",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "200"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "200"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "200.000000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "4/(20*10**(-3))",
+                  "result": "200",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              },
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "4*V/(20*mV)",
+                  "result": "200"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "4/(20*10**(-3))",
+                  "subs": {},
+                  "result": "200"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c7-electronics-5",
+      "number": "ف7 س5",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "2000"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "2000"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "2000.00000000"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "50*40",
+                  "result": "2000",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "50*40",
+                  "subs": {},
+                  "result": "2000"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-1",
+      "number": "ف8 س1",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "5*g",
+          "unit": "g"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "5",
+          "unit": "g"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "5.00000000000*g",
+          "unit": "g"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "20/5",
+                  "result": "4",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "80*g*(1/2)**4",
+                  "result": "5*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "20/5",
+                  "subs": {},
+                  "result": "4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "80*g/2**4",
+                  "result": "5*g"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-2",
+      "number": "ف8 س2",
+      "marks": 5,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": true,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "3*h",
+          "unit": "h"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "3",
+          "unit": "h"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "3.00000000000*h",
+          "unit": "h"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 4,
+          "checked": 3,
+          "passed": 3,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "1600/100",
+                  "result": "16",
+                  "tol": 0.005
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "2**n = 16",
+                  "var": "n",
+                  "solutions": [
+                    "4"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "12*h/4",
+                  "result": "3*h"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "log(1600/100)/log(2)",
+                  "subs": {},
+                  "result": "4"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "12*h/4",
+                  "result": "3*h"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-3",
+      "number": "ف8 س3",
+      "marks": 4,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "28.3*MeV",
+          "unit": "MeV"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "28.3",
+          "unit": "MeV"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "28.3024000000*MeV",
+          "unit": "MeV"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.01%)"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.01%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "0.0304*931*MeV",
+                  "result": "28.3*MeV"
+                },
+                "ok": true,
+                "method": "units",
+                "note": "equal within rounding (0.01%)"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.0304*931",
+                  "result": "28.3",
+                  "tol": 0.01
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "0.0304*931",
+                  "result": "28.3"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-4",
+      "number": "ف8 س4",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "7.975*MeV",
+          "unit": "MeV"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "7.98",
+          "unit": "MeV"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "7.97500000000*MeV",
+          "unit": "MeV"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.06%)"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units",
+          "note": "equal within rounding (0.06%)"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 2,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 2,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "127.6*MeV/16",
+                  "result": "7.975*MeV"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "approx",
+                  "expr": "127.6/16",
+                  "result": "7.98"
+                },
+                "ok": true,
+                "method": "approx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-5",
+      "number": "ف8 س5",
+      "marks": 3,
+      "answer_kind": "quantity",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "quantity",
+          "value": "1.8*10**11*J",
+          "unit": "J"
+        },
+        "B": {
+          "kind": "quantity",
+          "value": "1.8e11",
+          "unit": "J"
+        },
+        "CAS": {
+          "kind": "quantity",
+          "value": "180000000000*J",
+          "unit": "J"
+        }
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "units"
+        },
+        "A_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        },
+        "B_vs_CAS": {
+          "ok": true,
+          "method": "units"
+        }
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 1,
+          "checked": 1,
+          "passed": 1,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*mg",
+                  "result": "2*10**(-6)*kg"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*10**(-6)*kg*(3*10**8*m/s)**2",
+                  "result": "1.8*10**11*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "units",
+                  "expr": "2*10**(-6)*kg*(3*10**8*m/s)**2",
+                  "result": "1.8*10**11*J"
+                },
+                "ok": true,
+                "method": "units"
+              },
+              {
+                "check": {
+                  "type": "key"
+                },
+                "ok": true,
+                "method": "key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g12phy-c8-nuclear-6",
+      "number": "ف8 س6",
+      "marks": 3,
+      "answer_kind": "tuple",
+      "verdict": "verified",
+      "reasons": [],
+      "sampled_for_review": false,
+      "finals": {
+        "A": {
+          "kind": "tuple",
+          "values": [
+            "234",
+            "90"
+          ]
+        },
+        "B": {
+          "kind": "tuple",
+          "values": [
+            "234",
+            "90"
+          ]
+        },
+        "CAS": null
+      },
+      "agreement": {
+        "A_vs_B": {
+          "ok": true,
+          "method": "symbolic"
+        },
+        "A_vs_CAS": null,
+        "B_vs_CAS": null
+      },
+      "steps": {
+        "A": {
+          "steps": 3,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        },
+        "B": {
+          "steps": 2,
+          "checked": 2,
+          "passed": 2,
+          "failed": 0,
+          "undecided": 0,
+          "numeric_only": 0
+        }
+      },
+      "step_detail": {
+        "A": [
+          {
+            "step": 1,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "note"
+                },
+                "ok": null,
+                "method": "skipped",
+                "note": "prose step, nothing to compute"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "238 = A + 4",
+                  "var": "A",
+                  "solutions": [
+                    "234"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "marks": 1,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "solve",
+                  "equation": "92 = Z + 2",
+                  "var": "Z",
+                  "solutions": [
+                    "90"
+                  ],
+                  "domain": "real"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ],
+        "B": [
+          {
+            "step": 1,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "238-4",
+                  "subs": {},
+                  "result": "234"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "marks": 0,
+            "has_key": true,
+            "results": [
+              {
+                "check": {
+                  "type": "eval",
+                  "expr": "92-2",
+                  "subs": {},
+                  "result": "90"
+                },
+                "ok": true,
+                "method": "symbolic"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

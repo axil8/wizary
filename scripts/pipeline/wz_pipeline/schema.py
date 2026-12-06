@@ -19,7 +19,7 @@ import re
 from typing import Any
 
 from .cas import P, ParseError, parse_equation
-from .science import in_unit
+from .science import in_unit, qvalue
 from .science import parse_equation as parse_chem
 from .text import banned_words, has_indic_digits
 
@@ -28,7 +28,7 @@ SOLUTIONS_SCHEMA = "wizary.pipeline.solutions/1"
 ANSWER_KINDS = {"value", "set", "interval", "equation", "antiderivative", "ode_solution", "tuple", "choice", "text", "proof", "quantity", "chem_equation"}
 CHECK_TYPES = {"equal", "chain", "equation_equiv", "solve", "derivative", "integral", "limit", "eval",
                "satisfies", "inequality", "ode", "units", "balanced", "note",
-               "dimensions", "molar_mass", "stoich", "approx"}
+               "dimensions", "molar_mass", "stoich", "approx", "approx_chain"}
 ROUNDS = {1, 2, 3}  # 3 = the third (or special) round
 
 
@@ -85,6 +85,8 @@ def validate_solutions(doc: dict[str, Any], questions: dict[str, Any]) -> list[s
     if doc.get("paper_id") != questions["paper"]["id"]:
         errs.append(f"paper_id {doc.get('paper_id')!r} does not match {questions['paper']['id']!r}")
     qids = {q["id"] for q in questions["questions"]}
+    # physics and chemistry: a formula step's key (`Q = C*V`) is shown and ticked, not computed
+    science = questions["paper"].get("subject") in ("physics", "chemistry")
     sols = doc.get("solutions") or {}
     for qid in sols:
         if qid not in qids:
@@ -98,7 +100,7 @@ def validate_solutions(doc: dict[str, Any], questions: dict[str, Any]) -> list[s
                 errs.append(f"{qid} step {i}: text_md is required")
             if not isinstance(st.get("marks"), int) or st["marks"] < 0:
                 errs.append(f"{qid} step {i}: marks must be an integer ≥ 0")
-            if st.get("key") is not None:
+            if st.get("key") is not None and not (science and "=" in str(st["key"])):
                 try:
                     (parse_equation if "=" in str(st["key"]) else P)(str(st["key"]))
                 except ParseError as exc:
@@ -110,7 +112,7 @@ def validate_solutions(doc: dict[str, Any], questions: dict[str, Any]) -> list[s
         final = s.get("final") or {}
         if final.get("kind") not in ANSWER_KINDS:
             errs.append(f"{qid}: final.kind {final.get('kind')!r} unknown")
-        if final.get("kind") == "quantity" and in_unit(str(final.get("value")), final.get("unit")) is None:
+        if final.get("kind") == "quantity" and in_unit(qvalue(final), final.get("unit")) is None:
             errs.append(f"{qid}: final quantity {final.get('value')!r} cannot be written in unit {final.get('unit')!r}")
         if final.get("kind") == "chem_equation":
             try:

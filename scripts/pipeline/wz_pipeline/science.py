@@ -83,17 +83,29 @@ def _q(src: str, extra: dict[str, Any] | None = None) -> sp.Expr:
 
 
 def _si(expr: sp.Expr) -> sp.Expr:
-    return sp.simplify(u.convert_to(expr, _SI))
+    # a radian is a pure number in these books (ω in rad/s times seconds is an angle, not a unit)
+    return sp.simplify(u.convert_to(expr.subs(u.radian, 1), _SI))
 
 
 def _is_number(e: sp.Expr) -> bool:
     return not e.atoms(u.Quantity) and not e.free_symbols
 
 
+def _tol(t: Any) -> float:
+    """A check may loosen the rounding allowance, never tighten it below TOL (solvers round)."""
+    try:
+        return max(float(t), TOL)
+    except (TypeError, ValueError):
+        return TOL
+
+
 def quantities_equal(a: str, b: str, tol: float = TOL) -> Result:
     """Same physical quantity: same dimensions and the numbers agree within `tol` (relative)."""
+    tol = _tol(tol)
     try:
         qa, qb = _q(a), _q(b)
+        if not isinstance(qa, sp.Expr) or not isinstance(qb, sp.Expr):
+            raise ParseError(f"not a single quantity: {a} or {b}")
     except ParseError as exc:
         return Result(None, "error", str(exc))
     if qb == 0:
@@ -105,6 +117,19 @@ def quantities_equal(a: str, b: str, tol: float = TOL) -> Result:
     if abs(r - 1) <= tol:
         return Result(True, "units", "" if abs(r - 1) < 1e-9 else f"equal within rounding ({abs(r - 1) * 100:.2f}%)")
     return Result(False, "units", f"{a} is {r:.4g} times {b}")
+
+
+def qvalue(final: dict[str, Any]) -> str:
+    """A final quantity as one expression. `{"value": "48", "unit": "uC"}` (a bare number with its
+    unit beside it) and `{"value": "48*uC", "unit": "uC"}` both mean 48 μC."""
+    v, unit = str(final.get("value")), final.get("unit")
+    if unit:
+        try:
+            if _is_number(_si(_q(v))) and not _is_number(_si(_q(unit))):
+                return f"({v})*({unit})"
+        except ParseError:
+            pass
+    return v
 
 
 def in_unit(value: str, unit: str | None) -> float | None:
@@ -148,9 +173,10 @@ def dimensions(formula: str, units: dict[str, str]) -> Result:
 
 def approx(expr: str, result: str, tol: float = TOL) -> Result:
     """A computed number against a rounded written number (pH, logarithms, long decimals)."""
+    tol = _tol(tol)
     try:
         a, b = complex(sp.N(_q(expr))), complex(sp.N(_q(result)))
-    except (ParseError, TypeError, ValueError) as exc:
+    except (ParseError, TypeError, ValueError, AttributeError) as exc:
         return Result(None, "error", f"approx: {exc}")
     if b == 0:
         ok = abs(a) < 1e-12
@@ -443,15 +469,18 @@ def key_matches_step(step: dict[str, Any]) -> Result | None:
     if key is None:
         return None
     unit = step.get("unit")
+    try:
+        single = isinstance(P(str(key)), sp.Expr) and not P(str(key)).free_symbols
+    except ParseError:
+        single = False
     for c in step.get("checks") or []:
         t = c.get("type")
-        if t in ("units", "stoich") and c.get("result"):
+        if t in ("units", "stoich") and c.get("result") and single:
             want = f"({key})*({unit})" if unit else str(key)
-            r = quantities_equal(want, c["result"], float(c.get("tol", TOL)))
+            r = quantities_equal(want, str(c["result"]), c.get("tol", TOL))
             return Result(r.ok, "key", "" if r.ok else f"key {key} {unit or ''} is not the step's result {c['result']}: {r.note}")
-        if t == "approx" and c.get("result") and not unit:
-            r = approx(str(key), c["result"], float(c.get("tol", TOL)))
-            return Result(r.ok, "key", "" if r.ok else f"key {key} is not the step's result {c['result']}")
+        # approx / equal checks often prove one part of the line (the denominator), not the line's
+        # value the key holds, so they are not compared with the key.
         if t == "balanced" and c.get("equation"):
             try:
                 want_cs = coefficients(c["equation"])
@@ -462,3 +491,36 @@ def key_matches_step(step: dict[str, Any]) -> Result | None:
             ok = got_cs == want_cs
             return Result(ok, "key", "" if ok else f"key {key} is not the coefficients {want_cs} of {c['equation']}")
     return None
+
+
+def normalize_check(check: dict[str, Any], step_unit: str | None) -> dict[str, Any]:
+    """Science steps: read a check the way a solver meant it.
+    - `equal` / `chain` between plain numbers become `approx` (rounded numbers, not algebra).
+    - a `units` or `stoich` result written as a bare number takes the unit: the check's own `unit`
+      (stoich) or the step's `unit` (`{"result": "0.2", "unit": "mol"}` means 0.2 mol)."""
+    t = check.get("type")
+    try:
+        if t == "equal":
+            a, b = P(str(check["lhs"])), P(str(check["rhs"]))
+            if isinstance(a, sp.Expr) and isinstance(b, sp.Expr) and not a.free_symbols and not b.free_symbols:
+                return {"type": "approx", "expr": str(check["lhs"]), "result": str(check["rhs"]), "tol": check.get("tol", TOL)}
+        if t == "chain":
+            es = [P(str(e)) for e in check.get("exprs", [])]
+            if len(es) >= 2 and all(isinstance(e, sp.Expr) and not e.free_symbols for e in es):
+                return {"type": "approx_chain", "exprs": [str(e) for e in check["exprs"]], "tol": check.get("tol", TOL)}
+        if t in ("units", "stoich") and check.get("result") is not None:
+            unit = check.get("unit") if t == "stoich" else step_unit
+            res = _q(str(check["result"]))
+            if unit and isinstance(res, sp.Expr) and _is_number(_si(res)) and not _is_number(_si(_q(unit))):
+                return {**check, "result": f"({check['result']})*({unit})"}
+    except (ParseError, KeyError, TypeError):
+        return check
+    return check
+
+
+def approx_chain(exprs: list[str], tol: Any = TOL) -> Result:
+    for a, b in zip(exprs, exprs[1:]):
+        r = approx(a, b, tol)
+        if not r.ok:
+            return Result(r.ok, "approx", f"chain breaks: {a} → {b}. {r.note}".strip())
+    return Result(True, "approx")

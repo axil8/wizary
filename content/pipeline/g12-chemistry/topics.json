@@ -1,0 +1,51 @@
+[
+  {
+    "id": "g12chem-c1-thermo",
+    "chapter_no": 1,
+    "chapter_name": "الثرموداينمك",
+    "name": "الحرارة والمحتوى الحراري وقانون هيس والطاقة الحرة",
+    "sort": 1
+  },
+  {
+    "id": "g12chem-c2-equilibrium",
+    "chapter_no": 2,
+    "chapter_name": "الاتزان الكيميائي",
+    "name": "ثابت الاتزان والتراكيز عند الاتزان",
+    "sort": 2
+  },
+  {
+    "id": "g12chem-c3-ionic",
+    "chapter_no": 3,
+    "chapter_name": "الاتزان الأيوني",
+    "name": "الأس الهيدروجيني والمحاليل المنظمة وحاصل الإذابة",
+    "sort": 3
+  },
+  {
+    "id": "g12chem-c4-electro",
+    "chapter_no": 4,
+    "chapter_name": "الكيمياء الكهربائية",
+    "name": "جهد الخلية والتحليل الكهربائي وقوانين فاراداي",
+    "sort": 4
+  },
+  {
+    "id": "g12chem-c5-coordination",
+    "chapter_no": 5,
+    "chapter_name": "الكيمياء التناسقية",
+    "name": "عدد التأكسد والعدد التناسقي",
+    "sort": 5
+  },
+  {
+    "id": "g12chem-c6-organic",
+    "chapter_no": 6,
+    "chapter_name": "الكيمياء العضوية",
+    "name": "موازنة الاحتراق والأسترة والصيغة الجزيئية",
+    "sort": 6
+  },
+  {
+    "id": "g12chem-c7-analytical",
+    "chapter_no": 7,
+    "chapter_name": "الكيمياء التحليلية",
+    "name": "التسحيح والتحليل الوزني والمولارية",
+    "sort": 7
+  }
+]
