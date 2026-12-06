@@ -1,4 +1,5 @@
 // Product limits. Change here; the API and the UI both read them.
+import type { ExamStage } from './types';
 export const LIMITS = {
   /** Devices that may hold one PIN at the same time. */
   maxDevicesPerPin: 2,
@@ -27,7 +28,7 @@ export const LIMITS = {
 } as const;
 
 /** A PIN's season ends after its stage's last round of the year (third round, November). */
-export const SEASON_ENDS_AT: Record<6 | 9 | 12, number> = {
+export const SEASON_ENDS_AT: Record<ExamStage, number> = {
   6: Date.UTC(2027, 10, 30),
   9: Date.UTC(2027, 10, 30),
   12: Date.UTC(2027, 10, 30),
@@ -42,7 +43,7 @@ export const PACK_PRICES_IQD: Record<25 | 50 | 100, number> = { 25: 250_000, 50:
  * Grades 9 and 6: one pass for the whole grade. Integer IQD. null = not sold.
  */
 export type PassKind = 'subject' | 'branch';
-export const PASS_PRICES_IQD: Record<6 | 9 | 12, Record<PassKind, number | null>> = {
+export const PASS_PRICES_IQD: Record<ExamStage, Record<PassKind, number | null>> = {
   12: { subject: 25_000, branch: 50_000 },
   9: { subject: null, branch: 20_000 },
   6: { subject: null, branch: 15_000 },

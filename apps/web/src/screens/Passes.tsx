@@ -1,7 +1,7 @@
 // Student passes: one subject or the whole year's set, paid through wayl.
 // Until payments open (GET /api/passes → open=false) the buy button says so and does nothing.
 import { useMemo, useState } from 'react';
-import { formatNumber, isoDate, stageAr, type Branch, type ExamSubject, type Stage } from '@wizary/shared';
+import { formatNumber, isExamStage, isoDate, stageAr, type Branch, type ExamStage, type ExamSubject, type Stage } from '@wizary/shared';
 import { api, ApiErr, useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { errorText } from '../lib/errors';
@@ -10,7 +10,7 @@ import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
 
 type Kind = 'subject' | 'branch';
-interface PassesInfo { open: boolean; prices: Record<Stage, Record<Kind, number | null>> }
+interface PassesInfo { open: boolean; prices: Record<ExamStage, Record<Kind, number | null>> }
 type Exam = ExamSubject & { questionCount: number };
 
 const SAVED = 'wz_passes';
@@ -30,11 +30,12 @@ export function Passes() {
   const info = useApi<PassesInfo>('/api/passes');
   const exams = useApi<{ exams: Exam[] }>('/api/exams');
   const years = useMemo(() => {
-    const live = exams.data?.exams.filter((e) => e.live) ?? [];
+    // Only the ministerial years are sold (Z23): other grades are free practice and have no price.
+    const live = exams.data?.exams.filter((e) => e.live && isExamStage(e.stage)) ?? [];
     const keys = [...new Set(live.map((e) => `${e.stage}:${e.branch}`))];
     return keys.map((k) => {
       const [stage, branch] = k.split(':') as [string, Branch];
-      return { stage: Number(stage) as Stage, branch, subjects: live.filter((e) => `${e.stage}:${e.branch}` === k) };
+      return { stage: Number(stage) as ExamStage, branch, subjects: live.filter((e) => `${e.stage}:${e.branch}` === k) };
     });
   }, [exams.data]);
   const [yearKey, setYearKey] = useState<string | null>(null);

@@ -1,0 +1,100 @@
+# Words the app may use with young students (grades 1-6, age bands early and primary). Z23.
+# One word per line, without vowel marks; a test strips و ف ب ل ك ال and these endings: ه ها ك ي ني نا (and ة written as ت before them).
+# Built from high-frequency words of the Iraqi primary reading books' level (our desk judgement, no expert
+# review: solo and AI only). A new word in a young-band line must be added here on purpose, after asking:
+# would a 7-year-old read it, or a parent reading along?
+# --- everyday
+من
+أين
+ماذا
+متى
+كم
+هل
+لا
+نعم
+في
+على
+إلى
+عن
+مع
+ثم
+أو
+إذا
+حتى
+بعد
+قبل
+تحت
+فوق
+هنا
+هذا
+هذه
+كل
+واحد
+واحدة
+آخر
+أخرى
+أكثر
+أول
+أولا
+الآن
+اليوم
+مرة
+ثانية
+وحد
+# --- school
+سؤال
+أسئلة
+حل
+حللت
+حللته
+جواب
+درس
+درسا
+دفتر
+كتاب
+صف
+مادة
+درجة
+خطوة
+تالية
+تالي
+طلاب
+طالب
+مساعدة
+مكتوبة
+مراجعة
+تحميل
+# --- verbs (as written in the lines)
+ساعد
+ساعدني
+أعطني
+أرني
+أبدأ
+أفعل
+جرب
+حاول
+تحاول
+اضغط
+افتح
+ارجع
+قارن
+صحح
+أخف
+احتجت
+انتهت
+توقفت
+ينتظر
+يخطئ
+يعمل
+لم
+أخذت
+أحسنت
+حفظنا
+نضيف
+توجد
+# --- describing
+مفتوح
+مقفل
+جديد
+صحيح
+خطأ

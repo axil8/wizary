@@ -1,9 +1,9 @@
 // The subject catalogue for the landing page and the welcome flow: every exam subject with how many
 // approved, published and sample questions it has. Counts only, no question text, no model call.
 import { Hono } from 'hono';
-import type { CatalogEntry } from '@wizary/shared';
+import type { CatalogEntry, CatalogResponse } from '@wizary/shared';
 import type { AppEnv } from '../app';
-import { loadExamSubjects } from '../lib/bank';
+import { loadExamSubjects, loadGrades } from '../lib/bank';
 import { PUBLIC_WHERE } from './public';
 
 export const catalog = new Hono<AppEnv>();
@@ -14,7 +14,8 @@ const APPROVED = `q.status = 'approved' AND NOT EXISTS (SELECT 1 FROM pipeline_i
 catalog.get('/catalog', async (c) => {
   const db = c.env.DB;
   const showSamples = c.env.SHOW_SAMPLES === '1';
-  const [exams, counts] = await Promise.all([
+  const [grades, exams, counts] = await Promise.all([
+    loadGrades(db),
     loadExamSubjects(db),
     db
       .prepare(
@@ -33,5 +34,5 @@ catalog.get('/catalog', async (c) => {
     return { ...e, approved: n?.approved ?? 0, published: n?.published ?? 0, samples: showSamples ? (n?.samples ?? 0) : 0 };
   });
   c.header('Cache-Control', 'public, max-age=300');
-  return c.json({ subjects });
+  return c.json({ grades, subjects } satisfies CatalogResponse);
 });

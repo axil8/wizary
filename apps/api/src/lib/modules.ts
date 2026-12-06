@@ -1,7 +1,7 @@
 // Module switches on the server (ZF). One middleware closes every API path of a switched-off module with a
 // 404; the web app reads GET /api/modules and hides the module's screens and links.
 import type { Context, Next } from 'hono';
-import { MODULE_IDS, MODULES, moduleKey, stageKey, type ModuleId, type ModuleState } from '@wizary/shared';
+import { MODULE_IDS, MODULES, moduleKey, type ModuleId, type ModuleState } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import type { Env } from '../env';
 
@@ -58,8 +58,9 @@ export async function moduleState(env: Env): Promise<ModuleState> {
   const modules = Object.fromEntries(
     MODULE_IDS.map((id) => [id, envAllows(env, id) && (sw.get(moduleKey(id)) ?? MODULES[id].defaultOn)]),
   ) as Record<ModuleId, boolean>;
-  const stage = (n: number) => sw.get(stageKey(n)) ?? true;
-  return { modules, stages: { '6': stage(6), '9': stage(9), '12': stage(12) } };
+  const { results } = await env.DB.prepare('SELECT stage, live FROM grade').all<{ stage: number; live: number }>();
+  const stages = Object.fromEntries(results.map((g) => [String(g.stage), g.live === 1]));
+  return { modules, stages };
 }
 
 /** Middleware: a path owned by a switched-off module answers 404 before any route runs. One row read. */

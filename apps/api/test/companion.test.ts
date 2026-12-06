@@ -82,7 +82,7 @@ describe('companion module', () => {
 
   it('refuses a bad filter or a since outside two days', async () => {
     const c = makeClient(env, { now: () => T0 }, '10.1.0.6');
-    for (const q of ['?stage=7', '?subject=math', '?exam=g9-math', `?since=${T0 + 1}`, `?since=${T0 - 3 * DAY}`, '?since=abc']) {
+    for (const q of ['?stage=13', '?subject=math', '?exam=g9-math', `?since=${T0 + 1}`, `?since=${T0 - 3 * DAY}`, '?since=abc']) {
       expect((await c.call('GET', `/api/companion${q}`)).status, q).toBe(400);
     }
   });
