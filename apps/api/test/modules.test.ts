@@ -32,6 +32,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   photo_marking: [['POST', '/api/uploads', { contentType: 'image/jpeg', bytes: 1000 }], ['POST', '/api/mark', { questionId: 's-001', imageKey: 'x' }], ['GET', '/api/img/abc']],
   tutor: [['POST', '/api/tutor', { questionId: 's-001', message: 'ليش؟', history: [] }]],
   weekly_paper: [['GET', '/api/offline/pack'], ['GET', '/api/paper/weekly'], ['POST', '/api/paper/submit', {}]],
+  family: [['GET', '/api/family/link'], ['POST', '/api/family/link'], ['DELETE', '/api/family/link'], ['GET', '/api/family/card/abc'], ['GET', '/api/family/review/abc'], ['POST', '/api/family/review/abc/later', { questionId: 's-001' }]],
 };
 
 const setSwitch = (key: string, on: boolean) => makeClient(env).call('POST', '/api/admin/switches', { key, on }, auth);
@@ -76,6 +77,12 @@ describe('module registry', () => {
 describe.each(MODULE_IDS)('module %s', (id) => {
   it('is reachable while on, 404 everywhere while off, and back when switched on', async () => {
     const c = makeClient(env, {}, `198.51.100.${MODULE_IDS.indexOf(id) + 10}`);
+    if (!MODULES[id].defaultOn) {
+      // An unfinished module starts off: closed until Zaid switches it on.
+      const [m0, p0, b0] = PROBES[id][0]!;
+      expect((await c.call(m0, p0, b0)).json?.code, `${p0} before it is switched on`).toBe('module_off');
+      expect((await setSwitch(`module:${id}`, true)).status).toBe(200);
+    }
     for (const [method, path, body] of PROBES[id]) {
       const r = await c.call(method, path, body);
       expect(isClosed(r, path.startsWith('/api/')) && r.json?.code === 'module_off', `${method} ${path} while on`).toBe(false);

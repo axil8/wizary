@@ -21,6 +21,7 @@ export const MODULE_IDS = [
   'photo_marking',
   'tutor',
   'weekly_paper',
+  'family',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -59,6 +60,7 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   passes: { id: 'passes', nameAr: 'اشتراك الطالب', descAr: 'الطالب يشترك بنفسه بمادة أو بالسنة كاملة.', defaultOn: true, screens: ['/passes', '/pass/:token'] },
   photo_marking: { id: 'photo_marking', nameAr: 'تصحيح بالصورة (مدفوع)', descAr: 'يصوّر الطالب حلّه ويصحّحه ذكاء اصطناعي. له كلفة لكل صورة.', defaultOn: true, needsEnv: 'PHOTO_MARKING', screens: [] },
   weekly_paper: { id: 'weekly_paper', nameAr: 'ورقة الأسبوع وبدون نت', descAr: 'ورقة كاملة بوقت الامتحان كل أسبوع، وحفظ المادة والحلول على الجهاز لوضع الطيران.', defaultOn: true, screens: ['/paper'] },
+  family: { id: 'family', nameAr: 'بطاقة الأهل', descAr: 'الطالب يشارك رابطاً مع أهله يعرض جهد الأسبوع ومراجعة معاً للصغار. بلا حساب وبلا أسماء.', defaultOn: false, screens: ['/family/:token'] },
   tutor: { id: 'tutor', nameAr: 'المعلّم الذكي (مدفوع)', descAr: 'محادثة ذكاء اصطناعي حول السؤال. له كلفة لكل رسالة.', defaultOn: true, needsEnv: 'TUTOR_LIVE', screens: [] },
 };
 
