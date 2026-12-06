@@ -2,7 +2,7 @@
 // today's short plan, the target average, and every subject's readiness. Built from stored data only; the
 // target, expected marks and the plan stay on this device (lib/companion.ts).
 import { useEffect, useMemo } from 'react';
-import { DAILY_MINUTES, EXAM_DATES, average, baghdadDay, baghdadDayStart, buildPlan, daysUntilExam, isExamStage, marksToTarget, stageAr, type QuestionSummary, type StudyChoice } from '@wizary/shared';
+import { DAILY_MINUTES, EXAM_DATES, average, baghdadDay, baghdadDayStart, buildPlan, dayDiff, daysUntilExam, isExamStage, roundOneStart, marksToTarget, stageAr, type QuestionSummary, type StudyChoice } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSession } from '../lib/session';
@@ -10,6 +10,7 @@ import { S } from '../lib/strings';
 import { readChoice } from '../lib/study';
 import { usePrefs, type DeviceTask } from '../lib/companion';
 import { useModuleOn } from '../lib/modules';
+import { useCalendar } from '../lib/calendar';
 import { MathText } from '../components/Math';
 import { ShareLinks } from '../modules/share';
 import { Icon } from '../components/Icon';
@@ -38,6 +39,7 @@ export function Companion() {
   const mockOn = useModuleOn('mock');
   const paperOn = useModuleOn('weekly_paper');
   const [prefs, setPrefs] = usePrefs();
+  const calendar = useCalendar();
   const q = useApi<CompanionData>(choice ? companionPath(choice, now) : null);
   const today = baghdadDay(now);
   const subjects = q.state === 'ready' && choice ? mySubjects(q.data.subjects, choice) : [];
@@ -70,9 +72,11 @@ export function Companion() {
     );
   }
 
-  const days = daysUntilExam(choice.stage, now);
+  // Z27: the dates are settings (/dates); the built-in 2027 guesses are only the fallback before the first read.
+  const r1 = roundOneStart(calendar, choice.stage, now);
+  const days = r1 ? dayDiff(today, r1.day) : daysUntilExam(choice.stage, now);
   // Z23: a grade without a national exam has no countdown; the card is left out.
-  const confirmed = isExamStage(choice.stage) ? EXAM_DATES[choice.stage].confirmed : false;
+  const confirmed = r1 ? r1.confirmed : isExamStage(choice.stage) ? EXAM_DATES[choice.stage].confirmed : false;
   const plan = !fresh ? prefs.plan : null;
   const done = new Set(q.state === 'ready' ? q.data.doneSince : []);
   const doneCount = plan ? plan.tasks.filter((t) => done.has(t.questionId)).length : 0;

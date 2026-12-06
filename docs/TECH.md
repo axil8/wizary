@@ -53,7 +53,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0012_all_grades.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0014_exam_calendar.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -154,7 +154,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (18 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`, `exam_history`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (21 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`, `exam_history`, `share_cards`, `referral`, `exam_season`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Grades and subjects:** `examOpenWhere(alias)` = `live = 1` and the grade's `grade.live = 1` (Z23; was the `stage:<n>` feature switch); it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
@@ -180,6 +180,16 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **On the device only** (`lib/companion.ts`, key `wz.companion`): target average, expected mark per subject, daily minutes (15/25/40/60), and today's plan frozen per Baghdad day so it does not reshuffle. Ticks come from the server (`doneSince`). "Delete my data" in settings clears it.
 - **Not here:** admission minimums (Z22 قبول, dated history only), and no live AI.
 - **Tests:** `packages/shared/test/season.test.ts` (dates, average, plan order and budget), `apps/api/test/companion.test.ts` (off by default, per-subject counts, today's ticks, due mistakes, other device sees nothing, stage/subject switches, bad filters), plus the `companion` row in `modules.test.ts`.
+
+### Exam season mode (Z27, migration 0014)
+
+- **Module `exam_season`, default off** (waits for Zaid to see it and check the dates). On: `/home` renders `modules/season/SeasonHome.tsx`, which shows a season screen when the calendar says so and falls back to the companion or the old home otherwise. It owns `/season/results` and `GET /api/season/*`.
+- **Dates are data, not code.** `exam_window` (grade × round × year: first and last day, results day, `confirmed` + `source_url` (a CHECK: confirmed needs a source), results site, internet-cut hours) and `exam_sitting` (exam subject × day; a trigger refuses a paper outside its round or of another grade; deleted with its round). Seeded with ASSUMED 2027 rounds 1 and 2 for grades 6, 9, 12 (round 1 = `EXAM_DATES`; results and round 2 from the 2026 pattern; cut 06:00–08:00), all unconfirmed. Zaid edits them on `/dates` (linked from `/switches`; admin token): `GET /api/admin/calendar`, `PUT/DELETE /api/admin/calendar/window`, `PUT/DELETE /api/admin/calendar/sitting`. Moving a round away from its papers answers 409 `papers_outside_round`.
+- **`GET /api/calendar`** is core (not gated, cached 10 min): this and last year's rounds and papers. The companion's countdown reads round 1 from it too (`roundOneStart`); `EXAM_DATES` is only the fallback before the first read.
+- **Phases** (pure, `packages/shared/src/exam-season.ts` `seasonPhase`, per Baghdad day): `quiet` from `QUIET_DAYS` (7, assumed) before a round's first day to its last (today's paper, the next one, the student's own timetable; review only: due mistakes then the next paper's questions, at most 3; no plan, mock, weekly paper, share or invite); `waiting` until results day (forever while it is unknown); `results` (type your marks) until `AFTER_DAYS` (30) after results day or the end of the next round; `passed` for 30 days; `retake`: once marks are typed with subjects to sit again, the next round's track opens by itself (countdown, today's plan from `buildPlan` over those subjects only), then that round's quiet week with only those papers. A later round never shows for a student who typed no subjects for it.
+- **Results** (`/season/results`, `modules/season/Results.tsx`): marks 0–100 per subject of the student's stage and branch (a later round: only the subjects carried into it); average; subjects under `PASS_MARK` (50, assumed for every grade) are ticked for the next round and the student can change the ticks. Kept on the phone only (`wz.season`), cleared by "delete my data".
+- **Internet cut.** The module state (`wz.modules`), the calendar (`wz.calendar`), subject names and the day's lists (`wz.season`) are kept on the phone, so the season screen opens offline; while online in the quiet week the student's remaining subjects are saved as offline packs by themselves (needs `weekly_paper`). `GET /api/season/subjects?stage&branch&since&exams=a,b` (≤ 20 ids) is the companion's read (`lib/companion.ts companionData`) limited to those subjects.
+- **Tests:** `packages/shared/test/exam-season.test.ts` (every phase and its edges, Baghdad day), `apps/api/test/season.test.ts` (seed, admin auth, validation reasons, DB CHECKs and trigger, cascade, module off by default, subject filter), the `exam_season` row in `modules.test.ts`. Browser walk: `scripts/e2e/season.cjs` (moves the browser clock through a grade-9 season at 390 px, including an exam morning offline).
 
 ### قبول admission guide (Z22, no migration)
 

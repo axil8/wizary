@@ -27,6 +27,7 @@ export const MODULE_IDS = [
   'exam_history',
   'share_cards',
   'referral',
+  'exam_season',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -78,6 +79,10 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   share_cards: { id: 'share_cards', nameAr: 'بطاقة المشاركة', descAr: 'صورة لأسبوع الطالب يرسلها لأصدقائه: الدرجات التي استرجعها والأسئلة التي حلّها. بلا اسم وبلا درجة من 100.', defaultOn: false, screens: ['/share'] },
   // Z26. Off until Zaid decides PLAN-2027 §H.11. The extras are photo markings, so it also waits for photo_marking.
   referral: { id: 'referral', nameAr: 'رمز الدعوة', descAr: 'رمز يعطيه الطالب لصديقه: الصديق يأخذ 3 تصحيحات بالصورة مجاناً، وصاحب الرمز 3 بعد أن يحل صديقه سؤالاً (حتى 5 أصدقاء). يعمل فقط والتصحيح بالصورة مشغّل.', defaultOn: false, screens: ['/invite', '/r/:code'] },
+  // Z27. Off until Zaid has seen it and checked the dates on /dates (all 2027 dates are assumed until the ministry
+  // announces). With it on, /home becomes the quiet exam-week screen, the results flow or the next round's track
+  // when the calendar says so, and the usual home the rest of the year.
+  exam_season: { id: 'exam_season', nameAr: 'موسم الامتحانات', descAr: 'في أسبوع الامتحانات تصير الرئيسية هادئة: مادة الغد فقط ومراجعة أخطائها، والمواد محفوظة على الجهاز لوقت قطع النت. بعد النتائج: إدخال الدرجات على الجهاز، ومسار الدور الثاني يفتح وحده لمن عنده مواد.', defaultOn: false, screens: ['/season/results'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);

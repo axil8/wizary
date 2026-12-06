@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { gradeLabel, type Stage } from '@wizary/shared';
 import { api, ApiErr } from '../lib/api';
 import { refreshModules } from '../lib/modules';
+import { Link } from '../lib/router';
 import { Icon } from '../components/Icon';
 import { AppBar, ErrorState, Num, SkeletonRows } from '../components/ui';
 
@@ -83,6 +84,7 @@ export function Switches() {
         {d && (
           <>
             <p className="type-label" style={{ margin: 0 }}>أي قسم تطفئه يختفي من التطبيق فوراً عند الطلاب، ويرجع كما كان عندما تشغّله.</p>
+            <Link to="/dates" className="btn btn-secondary btn-block"><Icon name="clock" size={20} /> مواعيد الامتحانات والنتائج</Link>
 
             <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
               <h2 className="type-section" style={{ margin: 0 }}>الأقسام</h2>

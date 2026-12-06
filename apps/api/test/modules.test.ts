@@ -37,6 +37,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   admission: [['GET', '/api/admission']],
   exam_history: [['GET', '/api/history'], ['GET', '/api/history/g9-math']],
   share_cards: [['GET', '/api/share/week']],
+  exam_season: [['GET', '/api/season/subjects?stage=9&branch=general&exams=g9-math']],
   referral: [['GET', '/api/referral'], ['POST', '/api/referral/code'], ['POST', '/api/referral/redeem', { code: 'ABCDEF' }]],
 };
 
@@ -55,7 +56,7 @@ describe('module registry', () => {
   });
 
   it('core paths belong to no module', () => {
-    for (const p of ['/api/health', '/api/modules', '/api/exams', '/api/catalog', '/api/session', '/api/pin/redeem', '/api/device/release', '/api/data/delete', '/api/webhooks/wayl', '/api/admin/switches', '/robots.txt']) {
+    for (const p of ['/api/health', '/api/modules', '/api/exams', '/api/catalog', '/api/session', '/api/pin/redeem', '/api/device/release', '/api/data/delete', '/api/webhooks/wayl', '/api/admin/switches', '/api/calendar', '/api/admin/calendar', '/robots.txt']) {
       expect(moduleForPath(p), p).toBeNull();
     }
   });
@@ -72,6 +73,7 @@ describe('module registry', () => {
     expect(moduleForScreen('/history')).toBe('exam_history');
     expect(moduleForScreen('/history/g12-sci-math')).toBe('exam_history');
     expect(moduleForScreen('/home')).toBe('progress');
+    expect(moduleForScreen('/season/results')).toBe('exam_season');
     for (const core of ['/', '/about', '/start', '/pin', '/settings', '/review', '/switches']) expect(moduleForScreen(core), core).toBeNull();
   });
 

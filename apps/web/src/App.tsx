@@ -25,6 +25,8 @@ import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
 import { InviteScreen, RedeemScreen, ShareScreen } from './modules/share';
+import { SeasonHome, SeasonResults } from './modules/season';
+import { Dates } from './screens/Dates';
 
 export function App() {
   const { path, search } = useLocation();
@@ -50,7 +52,11 @@ export function App() {
   else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
   else if (path === '/start') screen = <Welcome />;
-  else if (path === '/home') screen = companionOn ? <Companion /> : <Home />;
+  // Z27: with exam season on, /home is the quiet exam week, the results flow or the next round's track when the
+  // calendar says so; the rest of the year it falls back to the usual home.
+  else if (path === '/home') screen = modules.modules.exam_season ? <SeasonHome fallback={companionOn ? <Companion /> : <Home />} /> : companionOn ? <Companion /> : <Home />;
+  else if (path === '/season/results') screen = <SeasonResults />;
+  else if (path === '/dates') screen = <Dates />;
   else if (path === '/goal') screen = <Goal />;
   else if (path === '/qabool') screen = <Qabool />;
   else if (path === '/mistakes') screen = <Mistakes />;
@@ -63,7 +69,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/') && !path.startsWith('/r/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/dates', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/') && !path.startsWith('/family/') && !path.startsWith('/r/');
   return (
     <main className="screen">
       {screen}
