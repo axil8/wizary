@@ -14,3 +14,4 @@ export * from './family';
 export * from './season';
 export * from './admission';
 export * from './history';
+export * from './share';

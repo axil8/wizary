@@ -11,6 +11,7 @@ import { readChoice } from '../lib/study';
 import { usePrefs, type DeviceTask } from '../lib/companion';
 import { useModuleOn } from '../lib/modules';
 import { MathText } from '../components/Math';
+import { ShareLinks } from '../modules/share';
 import { Icon } from '../components/Icon';
 import { AppBar, Count, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
 
@@ -152,6 +153,8 @@ export function Companion() {
             <span style={{ color: 'var(--icon-secondary)' }}><Icon name="chevron" size={18} /></span>
           </Link>
         )}
+
+        <ShareLinks />
 
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-section" style={{ margin: 0 }}>موادي</h2>

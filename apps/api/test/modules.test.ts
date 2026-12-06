@@ -36,6 +36,8 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   companion: [['GET', '/api/companion']],
   admission: [['GET', '/api/admission']],
   exam_history: [['GET', '/api/history'], ['GET', '/api/history/g9-math']],
+  share_cards: [['GET', '/api/share/week']],
+  referral: [['GET', '/api/referral'], ['POST', '/api/referral/code'], ['POST', '/api/referral/redeem', { code: 'ABCDEF' }]],
 };
 
 const setSwitch = (key: string, on: boolean) => makeClient(env).call('POST', '/api/admin/switches', { key, on }, auth);

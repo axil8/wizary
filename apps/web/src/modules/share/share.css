@@ -1,0 +1,9 @@
+/* Share and referral (Z26). Logical properties only. */
+.share-preview { display: block; inline-size: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--bg-tertiary); }
+img.share-preview { background: none; }
+.share-check { display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; cursor: pointer; }
+.share-check input { inline-size: 22px; block-size: 22px; accent-color: var(--accent); flex: none; }
+.share-code { font-size: 40px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); text-align: center; }
+.share-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.share-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.share-stats > div { background: var(--bg-secondary); border-radius: var(--radius-md); padding: var(--space-3); display: grid; gap: var(--space-1); }
