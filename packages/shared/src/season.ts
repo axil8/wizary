@@ -1,6 +1,6 @@
 // The exam-year companion (Z20): countdown, target average and today's plan. Pure functions only, shared by
 // the API tests and the web app. Nothing here is personal: the target and expected marks stay on the device.
-import type { Stage } from './types';
+import type { ExamStage, Stage } from './types';
 
 /**
  * First day of round 1 of the ministerial exam, per stage. The 2027 timetable is not announced yet (the 2026
@@ -8,7 +8,7 @@ import type { Stage } from './types';
  * the screen says «موعد تقديري». When the ministry announces, change the date, set confirmed and the source.
  * Grade 12 uses the earlier end of the 2–13 June range, so a countdown is never longer than the real one.
  */
-export const EXAM_DATES: Record<Stage, { round1: string; confirmed: boolean; sourceUrl: string | null }> = {
+export const EXAM_DATES: Record<ExamStage, { round1: string; confirmed: boolean; sourceUrl: string | null }> = {
   6: { round1: '2027-05-12', confirmed: false, sourceUrl: null },
   9: { round1: '2027-05-20', confirmed: false, sourceUrl: null },
   12: { round1: '2027-06-02', confirmed: false, sourceUrl: null },
@@ -29,8 +29,10 @@ export function baghdadDayStart(now: number): number {
 }
 
 /** Whole days from today (Baghdad) to the exam day; 0 on the day itself, negative after it. */
-export function daysUntilExam(stage: Stage, now: number): number {
-  const exam = Date.parse(`${EXAM_DATES[stage].round1}T00:00:00Z`) - BAGHDAD;
+export function daysUntilExam(stage: Stage, now: number): number | null {
+  const date = (EXAM_DATES as Partial<Record<number, { round1: string }>>)[stage];
+  if (!date) return null; // grades without a national exam (Z23) have no countdown
+  const exam = Date.parse(`${date.round1}T00:00:00Z`) - BAGHDAD;
   return Math.round((exam - baghdadDayStart(now)) / DAY);
 }
 

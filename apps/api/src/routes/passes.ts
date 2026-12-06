@@ -3,7 +3,7 @@
 import { Hono } from 'hono';
 import * as v from 'valibot';
 import { vValidator } from '@hono/valibot-validator';
-import { PASS_PRICES_IQD, formatPin } from '@wizary/shared';
+import { PASS_PRICES_IQD, formatPin, isExamStage } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import { secret } from '../env';
 import { fail } from '../lib/http';
@@ -36,8 +36,10 @@ passes.post('/passes', vValidator('json', BuySchema, (r) => { if (!r.success) fa
   if (body.kind === 'subject') {
     const e = await c.env.DB.prepare(`SELECT id, stage, branch, name_ar, ${examOpenWhere('exam_subject')} AS live FROM exam_subject WHERE id = ?1`)
       .bind(body.examSubjectId)
-      .first<{ id: string; stage: 6 | 9 | 12; branch: 'general' | 'scientific' | 'literary'; name_ar: string; live: number }>();
+      .first<{ id: string; stage: number; branch: 'general' | 'scientific' | 'literary'; name_ar: string; live: number }>();
     if (!e || !e.live) fail(404, 'subject_not_found');
+    // Z23: grades without a national exam are free practice; nothing is sold for them.
+    if (!isExamStage(e.stage)) fail(400, 'pass_kind_not_sold');
     target = { kind: 'subject', stage: e.stage, branch: e.branch, examSubjectId: e.id };
     label = e.id;
   } else {

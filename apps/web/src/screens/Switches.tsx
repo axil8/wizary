@@ -1,7 +1,7 @@
-// Internal: Zaid's switches (ZF). Every module, stage and exam subject, on or off, from his phone.
+// Internal: Zaid's switches (ZF). Every module, every grade 1-12 (Z23) and exam subject, on or off, from his phone.
 // Same admin token as /review (sessionStorage only). A change applies on the student's next screen load.
 import { useCallback, useEffect, useState } from 'react';
-import type { Stage } from '@wizary/shared';
+import { gradeLabel, type Stage } from '@wizary/shared';
 import { api, ApiErr } from '../lib/api';
 import { refreshModules } from '../lib/modules';
 import { Icon } from '../components/Icon';
@@ -9,11 +9,10 @@ import { AppBar, ErrorState, Num, SkeletonRows } from '../components/ui';
 
 interface Mod { id: string; nameAr: string; descAr: string; defaultOn: boolean; switchOn: boolean; changed: boolean; needsEnv: string | null; envReady: boolean; on: boolean }
 interface Subj { id: string; stage: Stage; branch: string; nameAr: string; on: boolean; questions: number }
-interface Page { modules: Mod[]; stages: { stage: Stage; on: boolean }[]; subjects: Subj[]; log: { key: string; on: boolean; at: number; by: string }[] }
+interface Page { modules: Mod[]; stages: { stage: Stage; on: boolean; ministerial: boolean }[]; subjects: Subj[]; log: { key: string; on: boolean; at: number; by: string }[] }
 
 const BRANCH_AR: Record<string, string> = { scientific: 'العلمي', literary: 'الأدبي', general: '' };
-const STAGE_AR: Record<Stage, string> = { 12: 'السادس الإعدادي', 9: 'الثالث المتوسط', 6: 'السادس الابتدائي' };
-const stageAr = (s: Stage) => STAGE_AR[s];
+const stageAr = (s: Stage) => gradeLabel(s);
 
 function readToken() {
   try { return sessionStorage.getItem('wz_admin') ?? ''; } catch { return ''; }
@@ -101,10 +100,11 @@ export function Switches() {
             </section>
 
             <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
-              <h2 className="type-section" style={{ margin: 0 }}>المراحل</h2>
+              <h2 className="type-section" style={{ margin: 0 }}>الصفوف</h2>
+              <p className="type-label" style={{ margin: 0 }}>صف مطفأ لا يراه الطالب، ولا مواده. أي صف جديد يبدأ مطفأ حتى يجهز محتواه.</p>
               <div className="card divided" style={{ padding: 0, overflow: 'hidden' }}>
                 {d.stages.map((s) => (
-                  <Row key={s.stage} title={stageAr(s.stage)}>
+                  <Row key={s.stage} title={stageAr(s.stage)} body={s.ministerial ? 'امتحان وزاري' : undefined}>
                     <Toggle on={s.on} label={stageAr(s.stage)} disabled={busy !== null} onChange={(on) => set(`stage:${s.stage}`, on)} />
                   </Row>
                 ))}
@@ -112,8 +112,9 @@ export function Switches() {
             </section>
 
             {d.stages.map((st) => (
-              <section key={st.stage} style={{ display: 'grid', gap: 'var(--space-2)' }}>
-                <h2 className="type-section" style={{ margin: 0 }}>مواد {stageAr(st.stage)}{!st.on && <span className="badge badge-neutral" style={{ marginInlineStart: 'var(--space-2)' }}>المرحلة مطفأة</span>}</h2>
+              // Grades that are off fold away, so twelve grades stay one short page on a phone.
+              <details key={st.stage} open={st.on} style={{ display: 'grid', gap: 'var(--space-2)' }}>
+                <summary className="type-section" style={{ cursor: 'pointer', minBlockSize: 44, display: 'flex', alignItems: 'center' }}>مواد {stageAr(st.stage)}{!st.on && <span className="badge badge-neutral" style={{ marginInlineStart: 'var(--space-2)' }}>الصف مطفأ</span>}</summary>
                 <div className="card divided" style={{ padding: 0, overflow: 'hidden' }}>
                   {d.subjects.filter((s) => s.stage === st.stage).map((s) => {
                     const name = [s.nameAr, BRANCH_AR[s.branch]].filter(Boolean).join(' · ');
@@ -124,7 +125,7 @@ export function Switches() {
                     );
                   })}
                 </div>
-              </section>
+              </details>
             ))}
           </>
         )}

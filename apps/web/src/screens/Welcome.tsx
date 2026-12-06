@@ -1,7 +1,8 @@
-// The welcome flow (/start): one question per screen. Which year, which branch (grade 12 only), which
-// subjects. The answer stays on this device (lib/study.ts); no name, school or phone is ever asked.
+// The welcome flow (/start): one question per screen. Which year (every switched-on grade 1-12, Z23), which
+// branch (grades with two tracks), which subjects. The answer stays on this device (lib/study.ts); no name, school or phone is ever asked.
 import { useMemo, useState } from 'react';
-import { BRANCH_AR, STAGE_CHOICES, hasContent, stageAr, subjectsFor, type Branch, type CatalogEntry, type Stage } from '@wizary/shared';
+import { FALLBACK_GRADES, defaultBand, gradeLabel, gradeNote, hasContent, sortGrades, stageAr, subjectsFor, type Branch, type CatalogResponse, type GradeInfo, type Stage } from '@wizary/shared';
+import { setBand } from '../lib/band';
 import { useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { S } from '../lib/strings';
@@ -16,15 +17,19 @@ export function Welcome() {
   const [stage, setStage] = useState<Stage | null>(saved?.stage ?? null);
   const [branch, setBranch] = useState<Branch | null>(saved?.branch ?? null);
   const [step, setStep] = useState<Step>('stage');
-  const catalog = useApi<{ subjects: CatalogEntry[] }>('/api/catalog');
-  const twoBranches = stage === 12;
+  const catalog = useApi<CatalogResponse>('/api/catalog');
+  // Only switched-on grades are offered. Until the catalogue answers, today's three ministerial years.
+  const grades = useMemo(() => sortGrades((catalog.data?.grades ?? FALLBACK_GRADES).filter((g) => g.live)), [catalog.data]);
+  const grade = grades.find((g) => g.stage === stage) ?? null;
+  const twoBranches = (grade?.branches.length ?? 0) > 1;
   const total = twoBranches ? 3 : 2;
   const index = step === 'stage' ? 1 : step === 'branch' ? 2 : total;
 
-  const pickStage = (s: Stage) => {
-    setStage(s);
-    if (s === 12) {
-      if (branch === 'general') setBranch(null);
+  const pickStage = (g: GradeInfo) => {
+    setStage(g.stage);
+    setBand(g.band); // Z23: type size and wording follow the grade from the next screen on
+    if (g.branches.length > 1) {
+      if (branch === null || !g.branches.includes(branch)) setBranch(null);
       setStep('branch');
     } else {
       setBranch('general');
@@ -52,22 +57,26 @@ export function Welcome() {
 
       {step === 'stage' && (
         <Question title="بأي صف أنت؟" body="نرتّب لك الأسئلة على امتحانك. لا نطلب اسماً ولا رقم هاتف.">
-          {STAGE_CHOICES.map((s) => (
-            <Option key={s.stage} title={s.label} body={s.note} selected={stage === s.stage} onClick={() => pickStage(s.stage)} />
+          {grades.filter((g) => g.ministerial).map((g) => (
+            <Option key={g.stage} title={gradeLabel(g.stage)} body={gradeNote(g)} selected={stage === g.stage} onClick={() => pickStage(g)} />
+          ))}
+          {grades.some((g) => !g.ministerial) && <h2 className="type-label" style={{ margin: 'var(--space-2) 0 0' }}>صفوف أخرى</h2>}
+          {grades.filter((g) => !g.ministerial).map((g) => (
+            <Option key={g.stage} title={gradeLabel(g.stage)} body={gradeNote(g)} selected={stage === g.stage} onClick={() => pickStage(g)} />
           ))}
         </Question>
       )}
 
       {step === 'branch' && (
-        <Question title="أي فرع؟" body="السادس الإعدادي فرعان منذ 2023-2024.">
-          {(['scientific', 'literary'] as const).map((b) => (
-            <Option key={b} title={`السادس ${BRANCH_AR[b]}`} selected={branch === b} onClick={() => pickBranch(b)} />
+        <Question title="أي فرع؟" body={`${stage ? gradeLabel(stage) : ''} فرعان: العلمي والأدبي.`}>
+          {(grade?.branches ?? []).map((b) => (
+            <Option key={b} title={stageAr(stage!, b)} selected={branch === b} onClick={() => pickBranch(b)} />
           ))}
         </Question>
       )}
 
       {step === 'subjects' && stage && branch && (
-        <Subjects stage={stage} branch={branch} catalog={catalog} initial={saved?.stage === stage && saved.branch === branch ? saved.subjects : null} />
+        <Subjects stage={stage} branch={branch} band={grade?.band ?? defaultBand(stage)} catalog={catalog} initial={saved?.stage === stage && saved.branch === branch ? saved.subjects : null} />
       )}
 
       <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
@@ -111,14 +120,14 @@ function Option({ title, body, selected, onClick }: { title: string; body?: stri
 }
 
 /** What a subject has today, in words (never colour alone). */
-function status(e: CatalogEntry): { text: React.ReactNode; tone: 'ok' | 'sample' | 'neutral' } {
+function status(e: CatalogResponse['subjects'][number]): { text: React.ReactNode; tone: 'ok' | 'sample' | 'neutral' } {
   if (e.approved > 0) return { text: <>جاهزة · <Questions n={e.approved} /></>, tone: 'ok' };
   if (e.samples > 0) return { text: 'أسئلة تجريبية', tone: 'sample' };
   return { text: 'قيد التحضير', tone: 'neutral' };
 }
 
-function Subjects({ stage, branch, catalog, initial }: {
-  stage: Stage; branch: Branch; catalog: ReturnType<typeof useApi<{ subjects: CatalogEntry[] }>>; initial: string[] | null;
+function Subjects({ stage, branch, band, catalog, initial }: {
+  stage: Stage; branch: Branch; band: GradeInfo['band']; catalog: ReturnType<typeof useApi<CatalogResponse>>; initial: string[] | null;
 }) {
   const list = useMemo(() => (catalog.data ? subjectsFor(catalog.data.subjects, stage, branch) : []), [catalog.data, stage, branch]);
   // Default: what was picked before, else every subject that has questions today.
@@ -134,6 +143,7 @@ function Subjects({ stage, branch, catalog, initial }: {
   const start = () => {
     const subjects = list.filter((e) => chosen.has(e.id));
     saveChoice({ stage, branch, subjects: subjects.map((e) => e.id) });
+    setBand(band);
     const first = subjects.find((e) => e.live && hasContent(e));
     navigate(first ? `/bank?exam=${first.id}` : '/home');
   };

@@ -34,7 +34,8 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace
 /** The exam subject id (migration 0003) for a pipeline paper. */
 export function examSubjectOf(paper) {
   if (paper.exam_subject_id) return paper.exam_subject_id;
-  if (paper.stage === 12) return `g12-${paper.branch === 'literary' ? 'lit' : 'sci'}-${paper.subject}`;
+  // Grades 10-12 have branches (Z23): g11-sci-physics, g10-lit-history. Grade 12 papers without a branch are scientific.
+  if (paper.stage >= 10) return `g${paper.stage}-${paper.branch === 'literary' ? 'lit' : 'sci'}-${paper.subject}`;
   return `g${paper.stage}-${paper.subject}`;
 }
 
