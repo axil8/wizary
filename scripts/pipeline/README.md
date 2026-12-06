@@ -55,9 +55,10 @@ The format is the same for every subject. What the computer can prove differs:
 | Maths | every algebraic step and the final answer (SymPy) |
 | Physics | the maths, plus units and dimensions (`units`, `dimensions` checks; `quantity` answers in a stated unit) |
 | Chemistry | the maths, plus balanced equations with charges, molar mass, stoichiometry and limiting reagent (`balanced`, `molar_mass`, `stoich`, `approx`; `chem_equation` answers) |
+| Biology, Arabic, English, Islamic education | none: `choice` and `text` answers only; both solvers and the writer's hidden key (`choice.correct`, `expected`) must agree, short answers compared after normalising spelling or by a third model's `solutions/judge.json`; every item goes to Zaid (`humanities.py`, `prompts/format_text.md`) |
 
 Science answers are rounded in the books, so number comparisons allow 0.5% in the pipeline and 2% in the student's self-check. Long sets can be split: `run.py prompt <paper> --solver A --chapters 1,2,3`, then `run.py wrap <paper> --solver A --model <model> part1.json part2.json`.
-| Biology, languages, Islamic studies | none: two solvers must agree (`text`/`choice` answers), and all of these go to Zaid's queue until a better check exists |
+
 
 ## Files
 
@@ -67,5 +68,7 @@ Science answers are rounded in the books, so number comparisons allow 0.5% in th
 - `wz_pipeline/science.py`: units, dimensions, balancing, molar mass, stoichiometry, rounded numbers.
 - `wz_pipeline/report.py`, `rubric.py`, `schema.py`, `providers.py`, `text.py` (digits and banned words).
 - `wz_pipeline/prompts/`: extraction, solver A, solver B, the shared output format.
+
+Quranic text only through `{{quran:surah:verse}}` references, expanded verbatim from `content/quran` (Tanzil, CC BY 3.0); anything else that matches a verse is a schema error (`quran.py`).
 
 Rules carried from AGENTS.md: English digits only; never the banned framing words; a past paper needs year, round and a public https `source_url`; samples never carry a year; we store transcribed questions and our own solutions, never the PDFs or photos.

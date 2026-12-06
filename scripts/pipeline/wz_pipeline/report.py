@@ -68,7 +68,8 @@ def _step_summary(steps: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, Any] | None, paper_id: str,
-                      generated: bool = False, paper_subject: str | None = None) -> dict[str, Any]:
+                      generated: bool = False, paper_subject: str | None = None,
+                      judged: dict[str, Any] | None = None) -> dict[str, Any]:
     reasons: list[str] = []
     sci = (paper_subject or "") in ("physics", "chemistry")
     a_steps, b_steps = _run_steps(a, sci), _run_steps(b, sci)
@@ -114,14 +115,20 @@ def evaluate_question(q: dict[str, Any], a: dict[str, Any] | None, b: dict[str, 
         if key_final:
             key_a = humanities.compare((a or {}).get("final"), key_final) if a else None
             key_b = humanities.compare((b or {}).get("final"), key_final) if b else None
-            if key_a is not None and key_a.ok is not True:
-                reasons.append(f"A's final answer does not match the question writer's key ({key_a.note or key_a.method})")
-            if key_b is not None and key_b.ok is not True:
-                reasons.append(f"B's final answer does not match the question writer's key ({key_b.note or key_b.method})")
+            if judged and key_a is not None and key_final.get("kind") == "text":
+                key_a = humanities.judged(key_a, judged.get("1v3"), judged.get("note"))
     if a and b:
         ab = humanities.compare(a.get("final"), b.get("final")) if hum else checks.compare_finals(a.get("final"), b.get("final"), q.get("ode"))
+        if hum and judged and (a.get("final") or {}).get("kind") == "text":
+            ab = humanities.judged(ab, judged.get("1v2"), judged.get("note"))
+            if key_b is not None and key_b.ok is not True and ab.ok and key_a is not None and key_a.ok:
+                key_b = Result(True, "judge", "B = A and A = the writer's key, as judged")
         if not is_proof and ab.ok is not True:
             reasons.append(f"A and B disagree on the final answer ({ab.note or ab.method})")
+    if key_a is not None and key_a.ok is not True:
+        reasons.append(f"A's final answer does not match the question writer's key ({key_a.note or key_a.method})")
+    if key_b is not None and key_b.ok is not True:
+        reasons.append(f"B's final answer does not match the question writer's key ({key_b.note or key_b.method})")
 
     # In the humanities a step is a key point the student ticks; it has no computable result by design.
     unkeyed = [] if hum else [n for n, st in enumerate((a or {}).get("steps") or [], 1) if st.get("marks", 0) > 0 and st.get("key") is None]
@@ -219,19 +226,22 @@ def metrics(items: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[str, Any] | None) -> dict[str, Any]:
+def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, sol_b: dict[str, Any] | None,
+          judge: dict[str, Any] | None = None) -> dict[str, Any]:
     pid = questions["paper"]["id"]
     sa = (sol_a or {}).get("solutions") or {}
     sb = (sol_b or {}).get("solutions") or {}
     generated = questions["paper"].get("generator") == "variants.py" and questions["paper"].get("kind") == "sample"
     subj = questions["paper"].get("subject")
-    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj) for q in questions["questions"]]
+    jd = (judge or {}).get("items") or {}
+    items = [evaluate_question(q, sa.get(q["id"]), sb.get(q["id"]), pid, generated, subj, jd.get(q["id"])) for q in questions["questions"]]
     return {
         "schema": "wizary.pipeline.report/1",
         "paper": questions["paper"],
         "solvers": {
             "A": {k: (sol_a or {}).get(k) for k in ("model", "prompt", "created_at")},
             "B": {k: (sol_b or {}).get(k) for k in ("model", "prompt", "created_at")},
+            **({"judge": {k: judge.get(k) for k in ("model", "created_at", "question")}} if judge else {}),
         },
         "generated_on": date.today().isoformat(),
         "metrics": metrics(items),

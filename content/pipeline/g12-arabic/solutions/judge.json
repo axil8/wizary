@@ -1,0 +1,74 @@
+{
+  "schema": "wizary.pipeline.judge/1",
+  "model": "claude-haiku-5-5",
+  "paper_id": "practice-g12-arabic",
+  "created_at": "2026-12-06",
+  "question": "Would a ministry marker give both answers full marks as the same answer? 1 = solver A, 2 = solver B, 3 = the question writer's key. Labels were hidden from the judge.",
+  "items": {
+    "g12ara-c1-istifham-4": {
+      "1v2": true,
+      "1v3": true
+    },
+    "g12ara-c1-istifham-5": {
+      "1v2": true,
+      "1v3": false,
+      "note": "Answer 3 drops the sign of building (sukun) on كم and the sign of nasb (fatha) on the tamyiz."
+    },
+    "g12ara-c2-nafy-4": {
+      "1v2": true,
+      "1v3": true
+    },
+    "g12ara-c2-nafy-5": {
+      "1v2": true,
+      "1v3": false,
+      "note": "Answer 3 omits the sign of nasb (fatha) on the khabar."
+    },
+    "g12ara-c3-tawkid-4": {
+      "1v2": false,
+      "1v3": false,
+      "note": "Answer 1 does not state that the word is mudaf, and answer 3 drops the pronoun's function and the sign."
+    },
+    "g12ara-c3-tawkid-5": {
+      "1v2": false,
+      "1v3": false,
+      "note": "Answer 1 names the lam in the khabar as al-lam al-mazlaqa, which is wrong because that lam is in its original place."
+    },
+    "g12ara-c4-taqdim-4": {
+      "1v2": false,
+      "1v3": false,
+      "note": "Answer 1 does not state that the word is mudaf, and answer 3 drops the pronoun's function and the sign."
+    },
+    "g12ara-c4-taqdim-5": {
+      "1v2": true,
+      "1v3": true
+    },
+    "g12ara-c5-madh-4": {
+      "1v2": true,
+      "1v3": false,
+      "note": "Answer 3 omits the sign of nasb (fatha)."
+    },
+    "g12ara-c5-madh-5": {
+      "1v2": false,
+      "1v3": false,
+      "note": "Answer 1 makes the whole clause the khabar muqaddam and misses the mukhassas as mubtada' muakhkhar, and answer 3 also omits it."
+    },
+    "g12ara-c6-taajjub-4": {
+      "1v2": true,
+      "1v3": true
+    },
+    "g12ara-c6-taajjub-5": {
+      "1v2": true,
+      "1v3": false,
+      "note": "Answer 3 omits the sign of nasb (fatha)."
+    },
+    "g12ara-c7-nida-4": {
+      "1v2": false,
+      "1v3": true,
+      "note": "Answer 2 omits the type 'munada mufrad 'alam' from the i'rab."
+    },
+    "g12ara-c7-nida-5": {
+      "1v2": true,
+      "1v3": true
+    }
+  }
+}

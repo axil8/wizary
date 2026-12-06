@@ -137,8 +137,16 @@ def validate_question(q: dict[str, Any]) -> list[str]:
             errs.append("choice.options: 2 to 6 non-empty options")
         elif not isinstance(ch.get("correct"), int) or not 0 <= ch["correct"] < len(opts):
             errs.append("choice.correct: the 0-based index of the right option")
-        elif len({norm(o) for o in opts}) != len(opts):
+        elif len({" ".join(o.split()) for o in opts}) != len(opts):  # options may differ only in vowel marks (grammar)
             errs.append("choice.options: two options are the same")
     if kind == "text" and not (q.get("expected") or {}).get("value"):
         errs.append("expected.value: the writer's short answer is required for a text question")
     return errs
+
+
+def judged(code: Result, same: Any, note: str | None) -> Result:
+    """A short answer's code comparison, replaced by a third model's reading of the meaning (solutions/judge.json).
+    The code only matches near-identical wording; the judge decides whether a marker would give both full marks."""
+    if code.ok is True or same is None:
+        return code
+    return Result(bool(same), "judge", "same meaning (third model as marker)" if same else (note or "different meaning (third model as marker)"))

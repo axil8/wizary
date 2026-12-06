@@ -1,0 +1,777 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-biology",
+    "kind": "sample",
+    "subject": "biology",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 biology practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific biology paper, eight per chapter. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Chapter list follows our reading of the current book and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g12bio-c1-cell-1",
+      "bank_id": "g12bio-c1-cell-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 1,
+      "text_md": "العالمان اللذان صاغا نظرية الخلية، أحدهما عالم نبات والآخر عالم حيوان، هما:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "شلايدن وشوان",
+          "واطسن وكريك",
+          "هوك وليفنهوك",
+          "مندل ومورغان"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-2",
+      "bank_id": "g12bio-c1-cell-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 2,
+      "text_md": "تختلف الخلية بدائية النواة عن الخلية حقيقية النواة بأنها لا تحتوي على:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "رايبوسومات",
+          "غشاء نووي",
+          "غشاء بلازمي",
+          "مادة وراثية"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-3",
+      "bank_id": "g12bio-c1-cell-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 2,
+      "text_md": "كلما زاد حجم الخلية فإن نسبة مساحة سطحها إلى حجمها:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تزداد",
+          "تبقى ثابتة",
+          "تقل",
+          "تتضاعف"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-4",
+      "bank_id": "g12bio-c1-cell-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 2,
+      "text_md": "في الانقسام الخيطي تصطف الكروموسومات على خط استواء الخلية في الطور:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التمهيدي",
+          "الانفصالي",
+          "النهائي",
+          "الاستوائي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-5",
+      "bank_id": "g12bio-c1-cell-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 3,
+      "text_md": "يحدث العبور (تبادل القطع بين الكروماتيدات غير الشقيقة) في الانقسام الاختزالي خلال الطور:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التمهيدي الأول",
+          "الاستوائي الثاني",
+          "الانفصالي الأول",
+          "النهائي الثاني"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-6",
+      "bank_id": "g12bio-c1-cell-6",
+      "number": "ف1 س6",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 1,
+      "text_md": "خلية جسمية في الإنسان فيها 46 كروموسوماً. كم كروموسوماً في كل خلية ناتجة من انقسامها الاختزالي؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "23",
+        "alternates": [
+          "23 كروموسوماً"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-7",
+      "bank_id": "g12bio-c1-cell-7",
+      "number": "ف1 س7",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 2,
+      "text_md": "ميّز بين الانتشار البسيط والنقل الفعال من حيث الحاجة إلى الطاقة.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الانتشار البسيط لا يحتاج طاقة؛ النقل الفعال يحتاج طاقة (ATP)",
+        "alternates": [
+          "الانتشار من التركيز العالي إلى الواطئ دون طاقة؛ النقل الفعال عكس منحدر التركيز ويستهلك ATP"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c1-cell-8",
+      "bank_id": "g12bio-c1-cell-8",
+      "number": "ف1 س8",
+      "chapter": 1,
+      "topic": "g12bio-c1-cell",
+      "difficulty": 2,
+      "text_md": "علّل: تُوصف المايتوكوندريا بأنها محطات توليد الطاقة في الخلية.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنها موقع التنفس الخلوي الهوائي الذي ينتج ATP",
+        "alternates": [
+          "لأنها تنتج معظم ATP الخلية",
+          "فيها تتم أكسدة الغذاء وتحرير الطاقة بشكل ATP"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-1",
+      "bank_id": "g12bio-c2-tissues-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 1,
+      "text_md": "النسيج النباتي الذي ينقل الماء والأملاح من الجذر إلى الأوراق هو:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "اللحاء",
+          "الخشب",
+          "البشرة",
+          "الكولنكيمي"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-2",
+      "bank_id": "g12bio-c2-tissues-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 2,
+      "text_md": "الأنسجة التي تسبب نمو النبات طولاً هي الأنسجة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المرستيمية الجانبية",
+          "البرنكيمية",
+          "المرستيمية القمية",
+          "السكلرنكيمية"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-3",
+      "bank_id": "g12bio-c2-tissues-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 2,
+      "text_md": "النسيج العضلي المخطط الذي ينقبض بشكل لاإرادي هو النسيج العضلي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الهيكلي",
+          "الأملس",
+          "الحشوي",
+          "القلبي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-4",
+      "bank_id": "g12bio-c2-tissues-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 1,
+      "text_md": "يُصنَّف الدم ضمن الأنسجة:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الضامة",
+          "الطلائية",
+          "العصبية",
+          "العضلية"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-5",
+      "bank_id": "g12bio-c2-tissues-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 3,
+      "text_md": "خلايا تقع بجانب عناصر الأنابيب الغربالية في اللحاء وتساعدها في أداء وظيفتها هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخلايا الحارسة",
+          "الخلايا المرافقة",
+          "ألياف اللحاء",
+          "القصيبات"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-6",
+      "bank_id": "g12bio-c2-tissues-6",
+      "number": "ف2 س6",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 1,
+      "text_md": "ما وظيفة الخلايا الحارسة في بشرة الورقة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تنظيم فتح الثغور وغلقها",
+        "alternates": [
+          "التحكم في فتح وغلق الثغور لتبادل الغازات والنتح"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-7",
+      "bank_id": "g12bio-c2-tissues-7",
+      "number": "ف2 س7",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 2,
+      "text_md": "اذكر نوعي النسيج الطلائي حسب عدد طبقات خلاياه.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "طلائي بسيط؛ طلائي مطبق",
+        "alternates": [
+          "بسيط (طبقة واحدة)؛ مطبق أو طبقي (عدة طبقات)",
+          "simple؛ stratified"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c2-tissues-8",
+      "bank_id": "g12bio-c2-tissues-8",
+      "number": "ف2 س8",
+      "chapter": 2,
+      "topic": "g12bio-c2-tissues",
+      "difficulty": 1,
+      "text_md": "ما اسم الخلية التي تمثل الوحدة التركيبية والوظيفية للنسيج العصبي؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "العصبون",
+        "alternates": [
+          "الخلية العصبية",
+          "النيورون",
+          "neuron"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-1",
+      "bank_id": "g12bio-c3-repro-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 1,
+      "text_md": "الطريقة الشائعة لتكاثر البكتيريا لاجنسياً هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التبرعم",
+          "التجدد",
+          "الانشطار الثنائي",
+          "التكاثر العذري"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-2",
+      "bank_id": "g12bio-c3-repro-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 2,
+      "text_md": "في دورة حياة الحزازيات يكون الطور السائد (الأكبر والأطول عمراً) هو الطور:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "البوغي",
+          "الجنيني",
+          "اليرقي",
+          "المشيجي"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-3",
+      "bank_id": "g12bio-c3-repro-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 3,
+      "text_md": "نسيج السويداء في بذور النباتات الزهرية يكون من حيث عدد المجموعات الكروموسومية:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "ثلاثي المجموعة (3n)",
+          "أحادي المجموعة (1n)",
+          "ثنائي المجموعة (2n)",
+          "رباعي المجموعة (4n)"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-4",
+      "bank_id": "g12bio-c3-repro-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 2,
+      "text_md": "تنتج ذكور نحل العسل من بيوض غير مخصبة، ويسمى هذا النوع من التكاثر:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الخنوثة",
+          "التكاثر العذري",
+          "الانشطار",
+          "التبرعم"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-5",
+      "bank_id": "g12bio-c3-repro-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 1,
+      "text_md": "بعد الإخصاب في النبات الزهري تتكوّن البذرة من:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المبيض",
+          "الميسم",
+          "البويضة",
+          "الكأس"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-6",
+      "bank_id": "g12bio-c3-repro-6",
+      "number": "ف3 س6",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 3,
+      "text_md": "ما المقصود بالإخصاب المضاعف في النباتات الزهرية؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "اتحاد نواة ذكرية بالبيضة لتكوين اللاقحة (2n)؛ واتحاد النواة الذكرية الثانية بالنواتين القطبيتين لتكوين نواة السويداء (3n)",
+        "alternates": [
+          "نطفة تخصب البيضة فتتكون اللاقحة، ونطفة ثانية تتحد مع النواتين القطبيتين فتتكون السويداء",
+          "double fertilization"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-7",
+      "bank_id": "g12bio-c3-repro-7",
+      "number": "ف3 س7",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 2,
+      "text_md": "ما المقصود بتعاقب الأجيال في النبات؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تعاقب طور بوغي (2n) ينتج أبواغاً؛ مع طور مشيجي (1n) ينتج أمشاجاً في دورة الحياة",
+        "alternates": [
+          "تناوب الجيل البوغي ثنائي المجموعة والجيل المشيجي أحادي المجموعة",
+          "alternation of generations"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c3-repro-8",
+      "bank_id": "g12bio-c3-repro-8",
+      "number": "ف3 س8",
+      "chapter": 3,
+      "topic": "g12bio-c3-repro",
+      "difficulty": 2,
+      "text_md": "ما المقصود بالخنوثة؟ واذكر مثالاً لحيوان خنثى.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "وجود الجهازين التناسليين الذكري والأنثوي في الفرد نفسه؛ دودة الأرض",
+        "alternates": [
+          "الفرد يحمل المناسل الذكرية والأنثوية معاً؛ الدودة الشريطية",
+          "hermaphroditism؛ دودة الأرض"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c4-development-1",
+      "bank_id": "g12bio-c4-development-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 1,
+      "text_md": "ينتج التوأمان المتماثلان من:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "بيضتين مخصبتين بنطفتين",
+          "بيضة واحدة مخصبة بنطفتين",
+          "بيضتين مخصبتين بنطفة واحدة",
+          "لاقحة واحدة تنقسم إلى جنينين"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12bio-c4-development-2",
+      "bank_id": "g12bio-c4-development-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 2,
+      "text_md": "الطبقة الجرثومية التي يتكوّن منها الجهاز العصبي هي:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الأديم الخارجي",
+          "الأديم المتوسط",
+          "الأديم الداخلي",
+          "الكيس المحي"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c4-development-3",
+      "bank_id": "g12bio-c4-development-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 2,
+      "text_md": "مرحلة جنينية يكون فيها الجنين كرة مجوفة من الخلايا تسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "المورولا (التويتة)",
+          "البلاستولا (الأريمة)",
+          "الكاسترولا (المعيدة)",
+          "اللاقحة (الزايكوت)"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c4-development-4",
+      "bank_id": "g12bio-c4-development-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 2,
+      "text_md": "التقنية التي تُخصَّب فيها البيضة بالنطفة في المختبر ثم تُعاد إلى رحم الأم تسمى:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التلقيح داخل الرحم",
+          "الاستنساخ",
+          "أطفال الأنابيب",
+          "التكاثر العذري"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c4-development-5",
+      "bank_id": "g12bio-c4-development-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 3,
+      "text_md": "أُنتجت النعجة دوللي بالاستنساخ عن طريق:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "إخصاب بيضة واحدة بنطفتين مختلفتين",
+          "انقسام لاقحة واحدة إلى جنينين منفصلين",
+          "تحفيز بيضة غير مخصبة على الانقسام عذرياً",
+          "نقل نواة خلية جسمية إلى بيضة منزوعة النواة"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12bio-c4-development-6",
+      "bank_id": "g12bio-c4-development-6",
+      "number": "ف4 س6",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 2,
+      "text_md": "ما المقصود بتمايز الخلايا؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "تخصص الخلايا الجنينية في التركيب والوظيفة لتكوين أنسجة مختلفة",
+        "alternates": [
+          "تحول الخلايا غير المتخصصة إلى خلايا متخصصة تركيباً ووظيفة",
+          "differentiation"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c4-development-7",
+      "bank_id": "g12bio-c4-development-7",
+      "number": "ف4 س7",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 2,
+      "text_md": "اذكر اثنين من مسببات التشوهات الخلقية.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "أي اثنين من: عوامل وراثية؛ أدوية ومواد كيميائية؛ إشعاع؛ إصابة الأم بفايروس (الحصبة الألمانية)؛ التدخين أو الكحول؛ سوء تغذية الأم",
+        "alternates": [
+          "الطفرات والخلل الكروموسومي؛ الأشعة السينية",
+          "العقاقير؛ الأمراض الفايروسية أثناء الحمل"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c4-development-8",
+      "bank_id": "g12bio-c4-development-8",
+      "number": "ف4 س8",
+      "chapter": 4,
+      "topic": "g12bio-c4-development",
+      "difficulty": 3,
+      "text_md": "علّل: قد يختلف التوأمان غير المتماثلين في الجنس.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأنهما ينتجان من إخصاب بيضتين مختلفتين بنطفتين مختلفتين فيختلف تركيبهما الوراثي",
+        "alternates": [
+          "كل منهما من بيضة ونطفة مستقلتين، فقد تحمل إحدى النطفتين X والأخرى Y"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-1",
+      "bank_id": "g12bio-c5-genetics-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 1,
+      "text_md": "عند تضريب نباتي بازاليا طويلين غير متماثلي الجينات ($Tt \\times Tt$) تكون نسبة الطرز المظهرية في الأبناء:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "3 طويلة : 1 قصيرة",
+          "1 طويلة : 1 قصيرة",
+          "جميعها طويلة",
+          "1 طويلة : 3 قصيرة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-2",
+      "bank_id": "g12bio-c5-genetics-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 2,
+      "text_md": "في نبات شب الليل (سيادة غير تامة) ضُرّب نبات أحمر الأزهار مع أبيض الأزهار، ثم ضُرّبت أفراد الجيل الأول فيما بينها. نسبة ألوان الجيل الثاني:",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "3 أحمر : 1 أبيض",
+          "1 أحمر : 2 وردي : 1 أبيض",
+          "جميعها وردية",
+          "1 أحمر : 1 أبيض"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-3",
+      "bank_id": "g12bio-c5-genetics-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 3,
+      "text_md": "امرأة سليمة حاملة لجين عمى الألوان ($X^C X^c$) تزوجت رجلاً سليماً ($X^C Y$). ما احتمال إصابة أي ابن ذكر لهما بعمى الألوان؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "25%",
+          "صفر",
+          "50%",
+          "100%"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-4",
+      "bank_id": "g12bio-c5-genetics-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 2,
+      "text_md": "ضُرّب نباتا بازاليا ثنائيا الهجين ($YyRr \\times YyRr$)، الأصفر ($Y$) سائد على الأخضر والأملس ($R$) سائد على المجعد. ما نسبة الطرز المظهرية في الأبناء؟ وما نسبة الأبناء الخضراء المجعدة؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "9 : 3 : 3 : 1؛ 1/16",
+        "alternates": [
+          "9:3:3:1؛ واحد من 16",
+          "9:3:3:1؛ 6.25%"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-5",
+      "bank_id": "g12bio-c5-genetics-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 3,
+      "text_md": "رجل فصيلة دمه A غير متماثل الجينات ($I^A i$) تزوج امرأة فصيلة دمها B غير متماثلة الجينات ($I^B i$). ما احتمال أن يولد لهما طفل فصيلة دمه O؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "1/4",
+        "alternates": [
+          "25%",
+          "0.25",
+          "واحد من أربعة"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-6",
+      "bank_id": "g12bio-c5-genetics-6",
+      "number": "ف5 س6",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 2,
+      "text_md": "ضُرّب نبات بازاليا طويل مع نبات قصير ($tt$)، فكان نصف الأبناء طويلاً ونصفهم قصيراً. ما التركيب الوراثي للأب الطويل؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "$Tt$",
+        "alternates": [
+          "Tt",
+          "غير متماثل الجينات (Tt)",
+          "هجين Tt"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-7",
+      "bank_id": "g12bio-c5-genetics-7",
+      "number": "ف5 س7",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 1,
+      "text_md": "اكتب تسلسل القواعد النتروجينية في الشريط المكمل لشريط DNA الآتي: ATGCCA",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "TACGGT",
+        "alternates": [
+          "T A C G G T"
+        ]
+      }
+    },
+    {
+      "id": "g12bio-c5-genetics-8",
+      "bank_id": "g12bio-c5-genetics-8",
+      "number": "ف5 س8",
+      "chapter": 5,
+      "topic": "g12bio-c5-genetics",
+      "difficulty": 2,
+      "text_md": "علّل: الإصابة بنزف الدم (الهيموفيليا) أكثر شيوعاً في الذكور منها في الإناث.",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "لأن الجين متنحٍ محمول على الكروموسوم X، وللذكر X واحد فيكفي جين واحد لإصابته، أما الأنثى فتحتاج جينين",
+        "alternates": [
+          "الذكر XY يظهر عليه الجين المتنحي المفرد على X، والأنثى XX تكون غالباً حاملة فقط"
+        ]
+      }
+    }
+  ]
+}

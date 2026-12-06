@@ -1,0 +1,1970 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-arabic",
+    "kind": "sample",
+    "subject": "arabic",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 arabic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific Arabic language (grammar) paper, one set per grammar topic. Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The seven topics (الاستفهام، النفي، التوكيد، التقديم والتأخير، المدح والذم، التعجب، النداء) follow the ministry's scientific-branch grammar list as reported for 2022-23; it is not confirmed for 2027 and should be checked against the current book and ministry statement. Quranic verses are inserted by reference from the Tanzil text."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12ara-c1-istifham-1",
+      "number": "ف1 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«هل» يُطلب بها التصديق فقط، أي معرفة ثبوت النسبة أو نفيها، وجوابها بنعم أو لا؛ أما التصوّر (تعيين أحد الأمرين) فيُطلب بالهمزة لا بهل.",
+          "accept": "اختيار التصديق فقط، مع أن جواب هل يكون بنعم أو لا.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر بماذا يُجاب عن السؤال بهل.",
+        "الجواب بنعم أو لا يدل على طلب معرفة ثبوت النسبة أو نفيها.",
+        "الأداة التي تطلب التصوّر والتصديق معاً هي الهمزة، فما الذي يبقى لهل؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التصوّر والتصديق معاً",
+          "why": "هذا حكم الهمزة وحدها، أما هل فلا يُطلب بها إلا التصديق."
+        }
+      ],
+      "choice": {
+        "options": [
+          "التصديق فقط",
+          "التصوّر فقط",
+          "التصوّر والتصديق معاً",
+          "تعيين أحد الأمرين"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c1-istifham-2",
+      "number": "ف1 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«كيف» اسم استفهام مبني على الفتح في محل رفع خبر مقدم، و«حالُ» مبتدأ مؤخر مرفوع؛ لأن اسم الاستفهام له الصدارة فتقدّم الخبر وجوباً، وليست حالاً لأن بعدها اسماً لا فعلاً.",
+          "accept": "اختيار أنها اسم استفهام مبني في محل رفع خبر مقدم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى ما جاء بعد «كيف»: اسم أم فعل؟",
+        "إذا جاء بعد كيف اسم مرفوع كان هو المبتدأ.",
+        "اسم الاستفهام له الصدارة فيتقدّم وهو في موقع الخبر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابها حالاً منصوبة المحل",
+          "why": "تكون كيف حالاً إذا جاء بعدها فعل تام، أما هنا فبعدها اسم فهي خبر مقدم."
+        },
+        {
+          "step": 1,
+          "error": "إعرابها مبتدأ",
+          "why": "المبتدأ هو «حالُ» المعرفة بالإضافة، وكيف هي الخبر الذي تقدّم لأن له الصدارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "اسم استفهام مبني في محل رفع مبتدأ",
+          "اسم استفهام مبني في محل رفع خبر مقدم",
+          "اسم استفهام مبني في محل نصب حال",
+          "ظرف زمان مبني في محل نصب"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c1-istifham-3",
+      "number": "ف1 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الهمزة هنا لطلب التصوّر، لأن الفعل (التحطيم) معلوم الوقوع، والسؤال عن الفاعل، ولذلك ولي الهمزةَ المسؤولُ عنه وهو الضمير «أنت»؛ ولو كان السؤال عن الفعل لقيل: أفعلتَ هذا؟",
+          "accept": "اختيار التصوّر والمسؤول عنه الفاعل، مع ذكر أن المسؤول عنه يلي الهمزة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الكلمة التي جاءت بعد الهمزة مباشرة.",
+        "المسؤول عنه في طلب التصوّر يلي الهمزة.",
+        "هل كان القوم يشكّون في وقوع الفعل أم في مَن فعله؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التصديق والمسؤول عنه الفعل",
+          "why": "الفعل وقع وهم يعلمونه، وإنما يسألون عن فاعله، والذي يلي الهمزة هو الضمير لا الفعل."
+        }
+      ],
+      "text_md": "في الآية الكريمة: ﴿قالوا ءَأَنتَ فَعَلتَ هٰذا بِـٔالِهَتِنا يٰإِبرٰهيمُ﴾ [الأنبياء: 62، نص تنزيل tanzil.net]\nالاستفهام بالهمزة هنا يُطلب به:",
+      "choice": {
+        "options": [
+          "التصديق، والمسؤول عنه هو الفعل",
+          "التصوّر، والمسؤول عنه هو المفعول",
+          "التصوّر، والمسؤول عنه هو الفاعل",
+          "التصديق، والمسؤول عنه هو النسبة"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c1-istifham-4",
+      "number": "ف1 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "اسم استفهام مبني على السكون في محل رفع مبتدأ",
+          "alternates": [
+            "اسم استفهام مبني في محل رفع مبتدأ"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«مَنْ»: اسم استفهام مبني على السكون",
+          "accept": "ذكر أنها اسم استفهام مبني على السكون.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "في محل رفع مبتدأ، وجملة «كتب الرسالة» في محل رفع خبر.",
+          "accept": "ذكر أنها في محل رفع مبتدأ (وتقبل زيادة أن الجملة الفعلية بعدها خبر).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد نوع الكلمة أولاً: حرف أم اسم.",
+        "بعد «مَن» فعل لازم أم متعدٍّ استوفى مفعوله؟",
+        "إذا جاء بعد اسم الاستفهام فعل استوفى مفعوله أُعرب اسم الاستفهام مبتدأ."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إعرابها فاعلاً مقدماً",
+          "why": "الفاعل لا يتقدّم على فعله، والفاعل ضمير مستتر في كتب يعود على مَن."
+        },
+        {
+          "step": 2,
+          "error": "إعرابها مفعولاً به",
+          "why": "الفعل استوفى مفعوله «الرسالة» فلا مكان لمفعول آخر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c1-istifham-5",
+      "number": "ف1 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A's final answer does not match the question writer's key (Answer 3 drops the sign of building (sukun) on كم and the sign of nasb (fatha) on the tamyiz.)",
+        "B's final answer does not match the question writer's key (كم: اسم استفهام مبني على السكون في محل نصب مفعول به مقدم؛ كتاباً: تمييز منصوب بالفتحة vs كم: اسم استفهام مبني في محل نصب مفعول به مقدم؛ كتاباً: تمييز منصوب)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "كم: اسم استفهام مبني على السكون في محل نصب مفعول به مقدم؛ كتاباً: تمييز منصوب بالفتحة",
+          "alternates": [
+            "كم: مفعول به مقدم مبني في محل نصب؛ كتاباً: تمييز منصوب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«كَمْ»: اسم استفهام مبني على السكون",
+          "accept": "ذكر أنها اسم استفهام (كم الاستفهامية) مبني على السكون.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "في محل نصب مفعول به مقدم للفعل «قرأتَ».",
+          "accept": "ذكر أنها في محل نصب مفعول به مقدم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "«كتاباً»: تمييز",
+          "accept": "ذكر أنها تمييز (تمييز كم الاستفهامية).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "منصوب وعلامة نصبه الفتحة الظاهرة.",
+          "accept": "ذكر النصب وعلامته الفتحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الفعل «قرأ» متعدٍّ: أين مفعوله في الجملة؟",
+        "اسم الاستفهام له الصدارة فيتقدّم وإن كان مفعولاً.",
+        "الاسم المنصوب بعد كم الاستفهامية يبيّن المعدود المبهم."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إعراب كم مبتدأ",
+          "why": "الفعل بعدها متعدٍّ لم يستوفِ مفعوله، فكم هي المفعول به المقدم."
+        },
+        {
+          "step": 3,
+          "error": "إعراب كتاباً مفعولاً به أو حالاً",
+          "why": "المفعول هو كم، وكتاباً يفسّر إبهام العدد فهو تمييز."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c2-nafy-1",
+      "number": "ف2 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«لم» حرف نفي وجزم وقلب: تنفي المضارع وتجزمه وتقلب زمنه إلى الماضي؛ أما النفي والنصب والاستقبال فصفة «لن».",
+          "accept": "اختيار حرف نفي وجزم وقلب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما حركة آخر المضارع بعد «لم»؟",
+        "إلى أيّ زمن ينصرف معنى المضارع بعد «لم»؟",
+        "ميّزها من «لن» التي تنصب وتخلص للمستقبل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "الخلط بين لم ولن",
+          "why": "لن تنصب وتخلص المضارع للاستقبال، أما لم فتجزمه وتقلبه إلى الماضي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "نفي ونصب واستقبال",
+          "نفي غير عامل",
+          "نفي يعمل عمل ليس",
+          "نفي وجزم وقلب"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c2-nafy-2",
+      "number": "ف2 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«لا» نافية للجنس، لأنها دخلت على نكرة «ريب» متصلة بها وبُني اسمها على الفتح، ونفت الريب عن جنسه كله نفياً مستغرقاً.",
+          "accept": "اختيار النافية للجنس مع ذكر أن اسمها نكرة مبني على الفتح.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى حركة الاسم الذي بعد «لا».",
+        "اسم نكرة مفرد متصل بلا جاء مبنياً على الفتح.",
+        "أيّ أنواع «لا» تنفي الجنس كله نفياً عاماً؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدّها عاملة عمل ليس",
+          "why": "لا العاملة عمل ليس يكون اسمها مرفوعاً، وهنا الاسم مبني على الفتح."
+        }
+      ],
+      "text_md": "ما نوع «لا» في الآية الكريمة: ﴿ذٰلِكَ الكِتٰبُ لا رَيبَ فيهِ هُدًى لِلمُتَّقينَ﴾ [البقرة: 2، نص تنزيل tanzil.net]",
+      "choice": {
+        "options": [
+          "النافية للجنس",
+          "النافية غير العاملة",
+          "الناهية الجازمة",
+          "النافية العاملة عمل ليس"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c2-nafy-3",
+      "number": "ف2 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصحيح «لم يَدْعُ» بحذف حرف العلة (الواو) لأن المضارع معتل الآخر يُجزم بحذف حرف العلة، وبقيت الضمة دليلاً عليه.",
+          "accept": "اختيار «لم يدعُ» وتعليله بأن المعتل الآخر يُجزم بحذف حرف العلة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«لم» تجزم المضارع، فما علامة جزم المعتل الآخر؟",
+        "آخر الفعل «يدعو» حرف علة.",
+        "المعتل الآخر يُجزم بحذف آخره."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إبقاء الواو «لم يدعو»",
+          "why": "إبقاء حرف العلة يترك الفعل بلا علامة جزم بعد أداة جازمة."
+        },
+        {
+          "step": 1,
+          "error": "كتابة «لم يدعوا» بواو وألف",
+          "why": "هذه واو الجماعة، والفاعل مفرد ظاهر هو الطالب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "لم يَدْعو الطالبُ زميلَه",
+          "لم يَدْعُ الطالبُ زميلَه",
+          "لم يَدْعوا الطالبُ زميلَه",
+          "لم يَدْعى الطالبُ زميلَه"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c2-nafy-4",
+      "number": "ف2 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "اسم لا النافية للجنس مبني على الفتح في محل نصب",
+          "alternates": [
+            "اسم لا مبني على الفتح في محل نصب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«طالبَ»: اسم «لا» النافية للجنس",
+          "accept": "ذكر أنه اسم لا النافية للجنس.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "مبني على الفتح في محل نصب (و«غائبٌ» خبرها مرفوع).",
+          "accept": "ذكر أنه مبني على الفتح في محل نصب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد نوع «لا» من الاسم الذي بعدها.",
+        "الاسم نكرة مفرد غير مضاف ومتصل بلا.",
+        "اسم لا النافية للجنس المفرد يُبنى على ما يُنصب به."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول: منصوب وعلامة نصبه الفتحة",
+          "why": "اسم لا المفرد مبني على الفتح في محل نصب وليس معرباً."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c2-nafy-5",
+      "number": "ف2 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "خبر ما الحجازية منصوب وعلامة نصبه الفتحة",
+          "alternates": [
+            "خبر ما العاملة عمل ليس منصوب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«محموداً»: خبر «ما» الحجازية النافية العاملة عمل ليس",
+          "accept": "ذكر أنه خبر ما العاملة عمل ليس (ما الحجازية).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "منصوب وعلامة نصبه الفتحة الظاهرة.",
+          "accept": "ذكر النصب وعلامته الفتحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«ما» هنا دخلت على جملة اسمية، فما عملها؟",
+        "الاسم بعدها مرفوع والثاني منصوب، كعمل فعل ناسخ.",
+        "«ما» تعمل عمل ليس إذا تأخر خبرها ولم يُنقض نفيها بإلا."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابه حالاً أو خبر المبتدأ",
+          "why": "ما الحجازية ترفع الاسم وتنصب الخبر كليس، فهو خبرها لا خبر مبتدأ."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c3-tawkid-1",
+      "number": "ف3 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التوكيد معنوي بلفظَي «كلّ» و«أجمعون»، وهما من ألفاظ التوكيد المعنوي، لا تكرار فيهما للفظ الملائكة.",
+          "accept": "اختيار التوكيد المعنوي مع ذكر لفظي كل وأجمعين.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل كُرّر لفظ «الملائكة» نفسه؟",
+        "«كل» و«أجمع» من ألفاظ مخصوصة للتوكيد.",
+        "التوكيد بألفاظ محفوظة غير تكرار اللفظ له اسم آخر غير اللفظي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار التوكيد اللفظي",
+          "why": "اللفظي يكون بإعادة اللفظ نفسه، وهنا لم يُكرّر المؤكَّد."
+        }
+      ],
+      "text_md": "ما نوع التوكيد في الآية الكريمة: ﴿فَسَجَدَ المَلٰئِكَةُ كُلُّهُم أَجمَعونَ﴾ [الحجر: 30، نص تنزيل tanzil.net]",
+      "choice": {
+        "options": [
+          "توكيد لفظي",
+          "توكيد بالقسم",
+          "توكيد معنوي",
+          "توكيد بنون التوكيد"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c3-tawkid-2",
+      "number": "ف3 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في «قابلتُ المديرَ نفسَه» جاءت «نفس» بعد المؤكَّد مطابقة له في الإعراب ومضافة إلى ضمير يعود عليه، فهي توكيد معنوي؛ وفي الجمل الأخرى جاءت متقدمة أو بلا ضمير فليست توكيداً.",
+          "accept": "اختيار «قابلت المدير نفسه» مع ذكر شرط التأخر والإضافة إلى ضمير المؤكَّد.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "التوكيد يأتي بعد المؤكَّد لا قبله.",
+        "يجب أن تتصل «نفس» بضمير يعود على المؤكَّد.",
+        "ابحث عن الجملة التي تبعت فيها نفس اسماً قبلها في إعرابه."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «جاء نفس المدير»",
+          "why": "نفس هنا متقدمة ومضافة إلى اسم ظاهر فهي فاعل لا توكيد."
+        }
+      ],
+      "choice": {
+        "options": [
+          "جاء نفسُ المديرِ",
+          "نفسُ المديرِ طيبةٌ",
+          "حفظتُ نفسَ القصيدةِ",
+          "قابلتُ المديرَ نفسَه"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c3-tawkid-3",
+      "number": "ف3 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الصحيح «حضر الطالبان كلاهما»: «كلا» للمثنى المذكر، وتُعرب إعراب المثنى إذا أضيفت إلى ضمير، فتُرفع بالألف توكيداً للفاعل المرفوع.",
+          "accept": "اختيار «كلاهما» مع ذكر أنها مرفوعة بالألف تبعاً للمؤكَّد المرفوع.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المؤكَّد مثنى مذكر، فأيّ لفظ يؤكده؟",
+        "«الطالبان» فاعل مرفوع، والتوكيد يتبعه.",
+        "كلا المضافة إلى الضمير تُرفع بالألف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «كليهما»",
+          "why": "الياء علامة نصب أو جر، والمؤكَّد مرفوع."
+        },
+        {
+          "step": 1,
+          "error": "اختيار «كلتاهما»",
+          "why": "كلتا للمثنى المؤنث والطالبان مذكر."
+        }
+      ],
+      "choice": {
+        "options": [
+          "حضرَ الطالبانِ كلاهما",
+          "حضرَ الطالبانِ كليهما",
+          "حضرَ الطالبانِ كلُّهم",
+          "حضرَ الطالبانِ كلتاهما"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c3-tawkid-4",
+      "number": "ف3 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 1 does not state that the word is mudaf, and answer 3 drops the pronoun's function and the sign.)",
+        "A's final answer does not match the question writer's key (Answer 1 does not state that the word is mudaf, and answer 3 drops the pronoun's function and the sign.)",
+        "B's final answer does not match the question writer's key (توكيد معنوي منصوب بالفتحة وهو مضاف والهاء ضمير مبني في محل جر مضاف إليه vs توكيد معنوي منصوب)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "توكيد معنوي منصوب بالفتحة، وهم في محل جر مضاف إليه",
+          "alternates": [
+            "توكيد منصوب وعلامة نصبه الفتحة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«كلَّهم»: توكيد معنوي منصوب وعلامة نصبه الفتحة",
+          "accept": "ذكر أنه توكيد معنوي منصوب بالفتحة (تابع للمفعول به الطلاب).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وهو مضاف، و«هم» ضمير متصل مبني على السكون في محل جر مضاف إليه.",
+          "accept": "ذكر أن الضمير هم في محل جر مضاف إليه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما موقع «الطلاب» في الجملة؟",
+        "التوكيد يتبع المؤكَّد في إعرابه.",
+        "لا تنسَ إعراب الضمير المتصل بكل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابه بدلاً أو مفعولاً به ثانياً",
+          "why": "كل بعد المؤكَّد ومضافة إلى ضميره من ألفاظ التوكيد المعنوي."
+        },
+        {
+          "step": 2,
+          "error": "إغفال إعراب الضمير",
+          "why": "الإعراب الكامل يتطلب ذكر المضاف إليه، فتسقط درجته."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c3-tawkid-5",
+      "number": "ف3 س5",
+      "marks": 6,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 1 names the lam in the khabar as al-lam al-mazlaqa, which is wrong because that lam is in its original place.)",
+        "B's final answer does not match the question writer's key (القسم؛ إنَّ؛ اللام (لام التوكيد) vs القسم (والله)؛ إنّ؛ اللام في «لَنورٌ»)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "القسم؛ إنّ؛ اللام المزحلقة",
+          "alternates": [
+            "واو القسم؛ إنّ؛ لام الابتداء",
+            "واللهِ؛ إنَّ؛ اللام"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "القسم: الواو في «واللهِ» حرف قسم وجر.",
+          "accept": "ذكر القسم أو واو القسم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "«إنَّ»: حرف توكيد ونصب.",
+          "accept": "ذكر إنّ.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 2,
+          "text_md": "اللام في «لَنورٌ»: اللام المزحلقة (لام الابتداء) الداخلة على خبر إنّ.",
+          "accept": "ذكر اللام المزحلقة أو لام الابتداء أو لام التوكيد.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ من أول الجملة: ما الذي يُقسَم به؟",
+        "انظر إلى الحرف الناسخ في الجملة.",
+        "انظر إلى الحرف الداخل على خبر الحرف الناسخ."
+      ],
+      "common_errors": [
+        {
+          "step": 3,
+          "error": "عدّ اللام لام الجر",
+          "why": "اللام دخلت على خبر إنّ المرفوع وهي للتوكيد وتُسمّى المزحلقة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c4-taqdim-1",
+      "number": "ف4 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«إياك» ضمير منفصل مبني في محل نصب مفعول به مقدم للفعل «نعبد» والفاعل مستتر، فقُدّم المفعول به على الفعل والفاعل لإفادة الاختصاص.",
+          "accept": "اختيار تقديم المفعول به على الفعل والفاعل مع ذكر أن إياك مفعول به مقدم.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أعرب «إياك» أولاً.",
+        "إياك ضمير نصب منفصل.",
+        "ما الذي جاء بعد الضمير: فعل وفاعل أم مبتدأ؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدّه تقديم الخبر على المبتدأ",
+          "why": "الجملة فعلية، وإياك ضمير نصب فهو مفعول به لا خبر."
+        }
+      ],
+      "text_md": "في الآية الكريمة: ﴿إِيّاكَ نَعبُدُ وَإِيّاكَ نَستَعينُ﴾ [الفاتحة: 5، نص تنزيل tanzil.net]\nما الذي قُدِّم؟",
+      "choice": {
+        "options": [
+          "الخبر على المبتدأ",
+          "المفعول به على الفعل والفاعل",
+          "الفاعل على الفعل",
+          "الحال على صاحبها"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c4-taqdim-2",
+      "number": "ف4 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قُدّم الخبر وجوباً لأن المبتدأ «رجلٌ» نكرة محضة والخبر شبه جملة (جار ومجرور)، ولا يصح الابتداء بالنكرة هنا إلا بتقديم الخبر.",
+          "accept": "اختيار أن المبتدأ نكرة والخبر شبه جملة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى نوع المبتدأ: معرفة أم نكرة؟",
+        "وما نوع الخبر هنا؟",
+        "متى يجب تقديم الخبر إذا كان المبتدأ نكرة؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار أن الخبر له الصدارة",
+          "why": "الخبر هنا جار ومجرور، وليس اسم استفهام له الصدارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخبر اسم له الصدارة",
+          "المبتدأ اتصل به ضمير يعود على الخبر",
+          "المبتدأ نكرة والخبر شبه جملة",
+          "المبتدأ محصور بإنّما"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c4-taqdim-3",
+      "number": "ف4 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "في «قرأ الكتابَ صاحبُه» اتصل بالفاعل ضمير يعود على المفعول به، فوجب تقديم المفعول لئلا يعود الضمير على متأخر لفظاً ورتبة؛ أما «قرأ الكتابَ الطالبُ» فالتقديم فيه جائز.",
+          "accept": "اختيار «قرأ الكتاب صاحبه» مع ذكر اتصال الفاعل بضمير يعود على المفعول.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فرّق بين التقديم الجائز والواجب.",
+        "ابحث عن ضمير متصل بالفاعل.",
+        "على من يعود الضمير في الفاعل؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «قرأ الكتاب الطالب»",
+          "why": "التقديم فيه جائز لا واجب، إذ لا مانع من تأخير المفعول."
+        }
+      ],
+      "choice": {
+        "options": [
+          "قرأ الطالبُ الكتابَ",
+          "الكتابَ قرأ الطالبُ",
+          "قرأ الكتابَ الطالبُ",
+          "قرأ الكتابَ صاحبُه"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c4-taqdim-4",
+      "number": "ف4 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 1 does not state that the word is mudaf, and answer 3 drops the pronoun's function and the sign.)",
+        "B's final answer does not match the question writer's key (مبتدأ مؤخر مرفوع بالضمة وهو مضاف والهاء مضاف إليه vs مبتدأ مؤخر مرفوع)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مبتدأ مؤخر مرفوع بالضمة، والهاء في محل جر مضاف إليه",
+          "alternates": [
+            "مبتدأ مؤخر مرفوع وعلامة رفعه الضمة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«صاحبُ»: مبتدأ مؤخر مرفوع وعلامة رفعه الضمة",
+          "accept": "ذكر أنه مبتدأ مؤخر مرفوع بالضمة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "وهو مضاف، والهاء ضمير متصل مبني في محل جر مضاف إليه (و«في الدار» شبه جملة في محل رفع خبر مقدم).",
+          "accept": "ذكر أن الهاء في محل جر مضاف إليه.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة اسمية بدأت بشبه جملة.",
+        "شبه الجملة المتقدّمة هي الخبر.",
+        "المبتدأ اتصل به ضمير يعود على جزء من الخبر فتأخّر وجوباً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابه فاعلاً",
+          "why": "لا فعل في الجملة، فهو مبتدأ مؤخر."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c4-taqdim-5",
+      "number": "ف4 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "لأن الخبر اسم استفهام له الصدارة",
+          "alternates": [
+            "الخبر اسم استفهام",
+            "أين لها الصدارة"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "قُدّم الخبر «أين» وجوباً لأنه اسم استفهام، واسم الاستفهام له الصدارة في الكلام.",
+          "accept": "ذكر أن الخبر اسم استفهام له الصدارة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد الخبر في الجملة.",
+        "ما نوع الكلمة «أين»؟",
+        "بعض الأسماء لها حق التقدّم في أول الكلام."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "التعليل بأن المبتدأ نكرة",
+          "why": "المبتدأ «كتابك» معرفة بالإضافة، والسبب أن الخبر اسم استفهام."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c5-madh-1",
+      "number": "ف5 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«بئس» فعل ماض جامد لإنشاء الذم؛ أما نعم وحبذا فللمدح، وعسى للرجاء.",
+          "accept": "اختيار بئس.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فرّق بين أفعال المدح والذم.",
+        "نعم وحبذا للمدح.",
+        "عسى من أفعال الرجاء لا الذم."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار حبذا",
+          "why": "حبذا للمدح، وضدها في الذم «لا حبذا»."
+        }
+      ],
+      "choice": {
+        "options": [
+          "بئسَ",
+          "نِعْمَ",
+          "حبّذا",
+          "عسى"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c5-madh-2",
+      "number": "ف5 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "المخصوص بالمدح «الصدقُ» لأنه الاسم المرفوع بعد فاعل نعم وهو المقصود بالمدح؛ أما «الخلقُ» فهو الفاعل.",
+          "accept": "اختيار الصدق مع التمييز بينه وبين الفاعل الخلق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أعرب «الخلق» أولاً.",
+        "الاسم الذي يلي الفاعل في أسلوب المدح له اسم خاص.",
+        "اسأل: ما الذي مُدح تحديداً؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الخلق",
+          "why": "الخلق فاعل نعم، والمخصوص هو الاسم الذي يأتي بعده."
+        }
+      ],
+      "choice": {
+        "options": [
+          "الخلق",
+          "الصدق",
+          "نِعْمَ",
+          "ليس في الجملة مخصوص"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c5-madh-3",
+      "number": "ف5 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "فاعل «نعم» يكون معرفاً بأل، أو مضافاً إلى المعرف بأل، أو ضميراً مستتراً يفسّره تمييز؛ و«طالبُ العلمِ» مضاف إلى المعرف بأل فهو صحيح، والمخصوص «المجتهدُ».",
+          "accept": "اختيار «نعم طالب العلم المجتهد» مع ذكر أن الفاعل مضاف إلى معرف بأل.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تذكّر الصور التي يأتي عليها فاعل نعم.",
+        "النكرة المرفوعة واسم الإشارة والمضاف إلى الضمير لا تصلح فاعلاً لها.",
+        "ابحث عن فاعل مضاف إلى اسم فيه أل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «نعم طالبنا المجتهد»",
+          "why": "الفاعل مضاف إلى ضمير، والمطلوب أن يُضاف إلى المعرف بأل."
+        }
+      ],
+      "choice": {
+        "options": [
+          "نِعْمَ طالبٌ مجتهدٌ",
+          "نِعْمَ هذا الطالبُ",
+          "نِعْمَ طالبُ العلمِ المجتهدُ",
+          "نِعْمَ طالبُنا المجتهدُ"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c5-madh-4",
+      "number": "ف5 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "تمييز منصوب وعلامة نصبه الفتحة",
+          "alternates": [
+            "تمييز منصوب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«خُلُقاً»: تمييز منصوب وعلامة نصبه الفتحة",
+          "accept": "ذكر أنه تمييز منصوب بالفتحة.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "يفسّر الفاعل الضمير المستتر في «نعم» تقديره هو.",
+          "accept": "ذكر أن الفاعل ضمير مستتر والتمييز يفسّره.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أين فاعل «نعم» في هذه الجملة؟",
+        "الفاعل ضمير مستتر مبهم يحتاج إلى ما يفسّره.",
+        "النكرة المنصوبة التي تزيل الإبهام لها باب معروف."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابه حالاً أو مفعولاً به",
+          "why": "نعم فعل لازم جامد، والنكرة المنصوبة بعده تفسّر فاعله المستتر فهي تمييز."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c5-madh-5",
+      "number": "ف5 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 1 makes the whole clause the khabar muqaddam and misses the mukhassas as mubtada' muakhkhar, and answer 3 also omits it.)",
+        "A's final answer does not match the question writer's key (Answer 1 makes the whole clause the khabar muqaddam and misses the mukhassas as mubtada' muakhkhar, and answer 3 also omits it.)",
+        "B's final answer does not match the question writer's key (حبّ فعل ماضٍ جامد لإنشاء المدح، وذا اسم إشارة فاعل في محل رفع؛ العملُ مخصوص بالمدح مبتدأ مؤخر vs حبَّ: فعل ماضٍ مبني على الفتح؛ ذا: اسم إشارة مبني على السكون في محل رفع فاعل)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "حبّ: فعل ماض جامد للمدح مبني على الفتح؛ ذا: اسم إشارة في محل رفع فاعل؛ والجملة في محل رفع خبر مقدم",
+          "alternates": [
+            "حبّ فعل ماض للمدح وذا فاعله والجملة خبر مقدم"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«حبّ»: فعل ماض جامد لإنشاء المدح مبني على الفتح.",
+          "accept": "ذكر أن حبّ فعل ماض جامد للمدح مبني على الفتح.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "«ذا»: اسم إشارة مبني على السكون في محل رفع فاعل.",
+          "accept": "ذكر أن ذا اسم إشارة في محل رفع فاعل.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 3,
+          "marks": 1,
+          "text_md": "والجملة الفعلية «حبّذا» في محل رفع خبر مقدم.",
+          "accept": "ذكر أن جملة حبذا في محل رفع خبر مقدم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 4,
+          "marks": 1,
+          "text_md": "و«العملُ» مبتدأ مؤخر مرفوع وعلامة رفعه الضمة (وهو المخصوص بالمدح).",
+          "accept": "ذكر أن العمل مبتدأ مؤخر (المخصوص بالمدح).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "«حبذا» كلمة مركبة من جزأين، أعرب كلاً منهما.",
+        "الجزء الأول فعل جامد والثاني اسم إشارة.",
+        "بعد إعراب الجزأين بيّن موقع الجملة كلها من المخصوص بعدها."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "إعراب «ذا» مفعولاً به أو مبتدأ",
+          "why": "حبّ فعل لازم في المدح، وذا هو فاعله."
+        },
+        {
+          "step": 3,
+          "error": "إغفال محل الجملة",
+          "why": "الإعراب الكامل يذكر أن الجملة خبر مقدم للمخصوص."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c6-taajjub-1",
+      "number": "ف6 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«أسمِعْ بهم وأبصِرْ» صيغة تعجب قياسية على وزن «أفعِلْ به»، والمعنى: ما أشدّ سمعهم وبصرهم يوم القيامة.",
+          "accept": "اختيار صيغة أفعِل به.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى وزن الفعل «أسمِعْ».",
+        "بعده باء داخلة على الضمير.",
+        "للتعجب صيغتان قياسيتان، فأيّهما على هذا الوزن؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدّها فعل أمر أو صيغة سماعية",
+          "why": "لفظها لفظ الأمر ومعناها التعجب، وهي إحدى الصيغتين القياسيتين."
+        }
+      ],
+      "text_md": "ما صيغة التعجب في الآية الكريمة: ﴿أَسمِع بِهِم وَأَبصِر يَومَ يَأتونَنا لٰكِنِ الظّٰلِمونَ اليَومَ فى ضَلٰلٍ مُبينٍ﴾ [مريم: 38، نص تنزيل tanzil.net]",
+      "choice": {
+        "options": [
+          "ما أفْعَلَه",
+          "صيغة سماعية",
+          "المدح بنِعْمَ",
+          "أفْعِلْ به"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c6-taajjub-2",
+      "number": "ف6 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«احمرّ» يدل على لون وهو غير ثلاثي، فلا يُصاغ منه التعجب مباشرة، بل بفعل مساعد مثل «أشدّ» ثم مصدره منصوباً: ما أشدّ احمرارَ الوردِ!",
+          "accept": "اختيار «ما أشد احمرار الورد» مع ذكر أن الفعل غير ثلاثي ويدل على لون.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل «احمرّ» ثلاثي؟ وعلى ماذا يدل؟",
+        "ما لا يُصاغ منه التعجب مباشرة نستعين له بفعل مساعد.",
+        "بعد الفعل المساعد يأتي مصدر الفعل الأصلي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار «ما أحمر الورد»",
+          "why": "لا يُصاغ التعجب مباشرة من الدال على لون أو من غير الثلاثي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "ما أشدَّ احمرارَ الوردِ!",
+          "ما أحمرَ الوردَ!",
+          "ما أحمرَ احمرارَ الوردِ!",
+          "أحمِرْ بالوردِ!"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c6-taajjub-3",
+      "number": "ف6 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«ما» التعجبية اسم نكرة تامة بمعنى شيء عظيم، مبني على السكون في محل رفع مبتدأ، وجملة «أجمل الربيع» في محل رفع خبر.",
+          "accept": "اختيار ما التعجبية نكرة تامة في محل رفع مبتدأ.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة فيها علامة تعجب، فما نوع «ما»؟",
+        "ما التعجبية اسم لا حرف.",
+        "تُعرب في أول الجملة الاسمية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدّها نافية",
+          "why": "النافية حرف، والجملة هنا تعجب لا نفي، وما فيها اسم."
+        }
+      ],
+      "choice": {
+        "options": [
+          "حرف نفي مبني على السكون",
+          "اسم تعجب نكرة تامة مبني في محل رفع مبتدأ",
+          "اسم استفهام مبني في محل رفع مبتدأ",
+          "اسم موصول مبني في محل رفع مبتدأ"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c6-taajjub-4",
+      "number": "ف6 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "ما أصدقَ الصديقَ!",
+          "alternates": [
+            "ما أصدق الصديق"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«صدق» ثلاثي تام متصرف مثبت مبني للمعلوم قابل للتفاوت، فيُصاغ منه التعجب مباشرة: «ما أصدقَ».",
+          "accept": "صوغ «ما أصدقَ» مباشرة من الفعل.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "ما أصدقَ الصديقَ! (بنصب المتعجَّب منه).",
+          "accept": "كتابة الجملة «ما أصدقَ الصديقَ!» بنصب الصديق.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "تحقّق من شروط صوغ التعجب في الفعل «صدق».",
+        "إذا توافرت الشروط صُغ «ما أفعلَ» من حروفه مباشرة.",
+        "المتعجَّب منه بعد «ما أفعلَ» يكون منصوباً."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "رفع المتعجب منه «ما أصدقَ الصديقُ»",
+          "why": "المتعجب منه مفعول به منصوب لأفعل."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c6-taajjub-5",
+      "number": "ف6 س5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "مفعول به منصوب وعلامة نصبه الفتحة",
+          "alternates": [
+            "مفعول به منصوب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«البحرَ»: مفعول به",
+          "accept": "ذكر أنه مفعول به (المتعجب منه).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "منصوب وعلامة نصبه الفتحة الظاهرة.",
+          "accept": "ذكر النصب وعلامته الفتحة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أعرب «أوسعَ» أولاً.",
+        "أفعل التعجب فعل ماض فاعله مستتر.",
+        "الاسم المنصوب بعده يقع عليه الفعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إعرابه تمييزاً",
+          "why": "هو المتعجب منه وإعرابه مفعول به لأفعل التعجب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c7-nida-1",
+      "number": "ف7 س1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "الهمزة لنداء القريب؛ أما أيا وهيا فلنداء البعيد، ووا للندبة.",
+          "accept": "اختيار الهمزة.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أدوات النداء تختلف بحسب قرب المنادى وبعده.",
+        "أيا وهيا تمدّان الصوت لمسافة بعيدة.",
+        "أقصر الأدوات لفظاً للأقرب."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار وا",
+          "why": "وا أداة ندبة للمتفجَّع عليه لا لنداء القريب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "أيا",
+          "هيا",
+          "الهمزة",
+          "وا"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c7-nida-2",
+      "number": "ف7 س2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«أيّ» منادى نكرة مقصودة مبني على الضم في محل نصب، و«ها» للتنبيه، و«الناسُ» بدل أو نعت مرفوع.",
+          "accept": "اختيار منادى نكرة مقصودة مبني على الضم في محل نصب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أيّ هنا وقعت بعد يا مباشرة.",
+        "حركة آخرها الضم، فهل هي معربة أم مبنية؟",
+        "يُتوصل بها إلى نداء ما فيه أل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "عدّها منادى مضافاً منصوباً",
+          "why": "أيّ هنا مضمومة غير مضافة، وها حرف تنبيه لا مضاف إليه."
+        }
+      ],
+      "text_md": "في الآية الكريمة: ﴿يٰأَيُّهَا النّاسُ اعبُدوا رَبَّكُمُ الَّذى خَلَقَكُم وَالَّذينَ مِن قَبلِكُم لَعَلَّكُم تَتَّقونَ﴾ [البقرة: 21، نص تنزيل tanzil.net]\nما إعراب «أيّ» في «يا أيُّها»؟",
+      "choice": {
+        "options": [
+          "منادى مضاف منصوب",
+          "اسم موصول مبني في محل رفع",
+          "منادى علم منصوب",
+          "منادى نكرة مقصودة مبني على الضم في محل نصب"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c7-nida-3",
+      "number": "ف7 س3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "«طالبَ» منادى مضاف إلى «العلم»، ولذلك جاء منصوباً بالفتحة.",
+          "accept": "اختيار المضاف.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "ما الذي جاء بعد المنادى مباشرة؟",
+        "«العلم» مجرور بعده.",
+        "المنادى الذي يليه مضاف إليه يكون منصوباً."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "اختيار الشبيه بالمضاف",
+          "why": "الشبيه بالمضاف يتصل به معمول كالجار والمجرور، أما هنا فبعده مضاف إليه مجرور."
+        }
+      ],
+      "choice": {
+        "options": [
+          "مضاف",
+          "مفرد علم",
+          "نكرة مقصودة",
+          "شبيه بالمضاف"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c7-nida-4",
+      "number": "ف7 س4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid",
+        "A and B disagree on the final answer (Answer 2 omits the type 'munada mufrad 'alam' from the i'rab.)"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "منادى مفرد علم مبني على الضم في محل نصب",
+          "alternates": [
+            "منادى علم مبني على الضم في محل نصب"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "«عليُّ»: منادى مفرد علم",
+          "accept": "ذكر أنه منادى مفرد علم.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "مبني على الضم في محل نصب.",
+          "accept": "ذكر البناء على الضم في محل نصب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد نوع المنادى: علم أم نكرة أم مضاف؟",
+        "المنادى المفرد العلم مبني لا معرب.",
+        "يُبنى على ما يُرفع به، ومحلّه النصب."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "قول: مرفوع وعلامة رفعه الضمة",
+          "why": "المفرد العلم في النداء مبني على الضم في محل نصب، لا مرفوع."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12ara-c7-nida-5",
+      "number": "ف7 س5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for arabic: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "يا محمدانِ؛ لأن المنادى العلم المثنى يُبنى على الألف في محل نصب",
+          "alternates": [
+            "يا محمدان",
+            "يا محمدانِ أقبلا"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "التصحيح: «يا محمدانِ أقبِلا».",
+          "accept": "كتابة «يا محمدان» بالألف.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "التعليل: المنادى مثنى علم (مفرد علم في باب النداء) فيُبنى على ما يُرفع به وهو الألف في محل نصب، لا بالياء.",
+          "accept": "ذكر أن المنادى العلم المثنى يُبنى على الألف لأنه يُرفع بها، في محل نصب.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد نوع المنادى: علم مثنى غير مضاف.",
+        "المنادى المفرد العلم يُبنى على ما يُرفع به.",
+        "بماذا يُرفع المثنى؟"
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "إبقاء الياء ظناً أن المنادى منصوب",
+          "why": "المنادى العلم مبني على علامة الرفع في محل نصب، والياء علامة نصب للمعرب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

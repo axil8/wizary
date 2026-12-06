@@ -1,0 +1,773 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@9f688226ae",
+  "paper_id": "practice-g12-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12eng-c1-tenses-1": {
+      "steps": [
+        {
+          "text_md": "Past continuous for an action in progress interrupted by another past action (when it rang).",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c1-tenses-2": {
+      "steps": [
+        {
+          "text_md": "By the time + past simple requires past perfect for the earlier action.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c1-tenses-3": {
+      "steps": [
+        {
+          "text_md": "Used to + base verb expresses a past habit that no longer exists.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c1-tenses-4": {
+      "steps": [
+        {
+          "text_md": "Since + point in time requires present perfect.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "have known",
+        "alternates": [
+          "'ve known"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c1-tenses-5": {
+      "steps": [
+        {
+          "text_md": "Past simple for the shorter action, past continuous for the longer background action.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "came; were talking",
+        "alternates": [
+          "came, were talking"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c2-passive-1": {
+      "steps": [
+        {
+          "text_md": "Past simple passive with a past date: was built.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c2-passive-2": {
+      "steps": [
+        {
+          "text_md": "Future passive: will be + past participle.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c2-passive-3": {
+      "steps": [
+        {
+          "text_md": "Present continuous passive: are being painted.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c2-passive-4": {
+      "steps": [
+        {
+          "text_md": "Present perfect passive: have been + past participle.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "The letters have been typed by the secretary.",
+        "alternates": [
+          "The letters have been typed."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c2-passive-5": {
+      "steps": [
+        {
+          "text_md": "Present simple passive: is spoken.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "English is spoken all over the world.",
+        "alternates": [
+          "English is spoken all over the world by people."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c3-conditionals-1": {
+      "steps": [
+        {
+          "text_md": "Type 1: if + present, will + base.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c3-conditionals-2": {
+      "steps": [
+        {
+          "text_md": "Type 2: if I were you.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c3-conditionals-3": {
+      "steps": [
+        {
+          "text_md": "Type 3: would have + past participle.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c3-conditionals-4": {
+      "steps": [
+        {
+          "text_md": "Type 3 if-clause: had + past participle.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "hadn't missed",
+        "alternates": [
+          "had not missed"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c3-conditionals-5": {
+      "steps": [
+        {
+          "text_md": "Type 2 unreal present condition.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "If I had a car, I could drive you to the airport.",
+        "alternates": [
+          "If I had a car, I would drive you to the airport.",
+          "If I had a car, I'd drive you to the airport."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c4-reported-1": {
+      "steps": [
+        {
+          "text_md": "Backshift: am becomes was.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c4-reported-2": {
+      "steps": [
+        {
+          "text_md": "Reported wh-question uses statement order and backshift: where I lived.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c4-reported-3": {
+      "steps": [
+        {
+          "text_md": "Negative command: told + object + not to + verb.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c4-reported-4": {
+      "steps": [
+        {
+          "text_md": "Yes/no question: if/whether + backshift present perfect to past perfect.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Huda asked me if I had finished my homework.",
+        "alternates": [
+          "Huda asked me whether I had finished my homework."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c4-reported-5": {
+      "steps": [
+        {
+          "text_md": "will becomes would, my becomes his, tomorrow becomes the next day.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Omar said that he would visit his uncle the next day.",
+        "alternates": [
+          "Omar said that he would visit his uncle the following day."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c5-relative-1": {
+      "steps": [
+        {
+          "text_md": "Possessive: whose car.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c5-relative-2": {
+      "steps": [
+        {
+          "text_md": "Place: where.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c5-relative-3": {
+      "steps": [
+        {
+          "text_md": "Thing: which.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c5-relative-4": {
+      "steps": [
+        {
+          "text_md": "Non-defining clause about a person: who.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "who",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g12eng-c5-relative-5": {
+      "steps": [
+        {
+          "text_md": "Whose joins possession.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I met a girl whose brother is a famous footballer.",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g12eng-c6-modals-1": {
+      "steps": [
+        {
+          "text_md": "No obligation: needn't.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c6-modals-2": {
+      "steps": [
+        {
+          "text_md": "Negative deduction: can't be at home.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c6-modals-3": {
+      "steps": [
+        {
+          "text_md": "Advice: should.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c6-modals-4": {
+      "steps": [
+        {
+          "text_md": "have + object + past participle, in past.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I had my car repaired by a mechanic yesterday.",
+        "alternates": [
+          "I had my car repaired yesterday."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c6-modals-5": {
+      "steps": [
+        {
+          "text_md": "Prohibition.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "mustn't",
+        "alternates": [
+          "must not"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c7-vocab-1": {
+      "steps": [
+        {
+          "text_md": "il- before l: illegal.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c7-vocab-2": {
+      "steps": [
+        {
+          "text_md": "The film causes the feeling: boring.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c7-vocab-3": {
+      "steps": [
+        {
+          "text_md": "Fill in a form.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c7-vocab-4": {
+      "steps": [
+        {
+          "text_md": "Adjective after was/very.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "careful",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g12eng-c7-vocab-5": {
+      "steps": [
+        {
+          "text_md": "Milk is uncountable.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "much",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g12eng-c8-functions-1": {
+      "steps": [
+        {
+          "text_md": "Contrast clause with subject and verb: Although.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c8-functions-2": {
+      "steps": [
+        {
+          "text_md": "Sentence connector after full stop: However.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12eng-c8-functions-3": {
+      "steps": [
+        {
+          "text_md": "Reason.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "because",
+        "alternates": []
+      },
+      "confidence": "high"
+    },
+    "g12eng-c8-functions-4": {
+      "steps": [
+        {
+          "text_md": "Despite + gerund or noun.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Despite being ill, he went to work.",
+        "alternates": [
+          "Despite his illness, he went to work.",
+          "Despite the fact that he was ill, he went to work."
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12eng-c8-functions-5": {
+      "steps": [
+        {
+          "text_md": "Why don't we... suggests an activity.",
+          "marks": 0,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "suggestion",
+        "alternates": [
+          "a suggestion"
+        ]
+      },
+      "confidence": "high"
+    }
+  }
+}

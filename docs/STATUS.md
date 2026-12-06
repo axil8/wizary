@@ -44,6 +44,15 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## Z10 — grade-12 biology, Arabic, English and Islamic education self-check items (2026-12-06)
+
+- 150 practice items of our own, labelled «نموذج تجريبي»: biology 40 (5 chapters), Arabic grammar 35 (the 7 scientific-branch topics), English 40 (by skill: tenses, passive, conditionals, reported speech, relative clauses, modals, word building, functions and linking words), Islamic education 35 (Quran and its meaning, belief, the Prophet's life, worship and dealings, character). 87 multiple choice, 63 short answers. No essays.
+- Each item has a model answer split into key points with marks (the student ticks the points they wrote), three hints and "why this loses marks" notes.
+- Two AI solvers answered each set without seeing each other or the writer's answer. Multiple choice: all three agree on 87 of 87. Short answers: a third model, acting as a marker, found all three the same on 54 of 63; the 9 others are mostly Arabic «إعراب» answers where one version leaves out a detail (the sign of the case, «مضاف»).
+- No computer can prove these subjects, so all 150 are in Zaid's review queue (loaded on the local database only; loading on the live site needs his yes). The four subjects stay switched off.
+- Quran: verse text is never typed by us or the AI. It is copied word for word from the Tanzil Project text (free licence, credited with a link to tanzil.net on every verse), checked against a second independent copy (0 differences). The pipeline refuses any verse words that don't come from that file.
+- To confirm: the chapter and lesson lists are our reading of the books (biology from an Iraqi course site; Arabic from the ministry's 2022-23 statement; English and Islamic education by area, because the current lesson lists could not be found online).
+
 ## Z8 — grade-12 physics and chemistry practice sets (2026-12-06)
 
 - 41 physics questions (8 chapters) and 42 chemistry questions (7 chapters), our own, labelled «نموذج تجريبي». Each has worked steps with a mark split, a checkable result per step, three hints and "why" notes.
