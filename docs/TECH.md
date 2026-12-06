@@ -53,7 +53,7 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0010_feature_switches.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0011_family_link.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -269,6 +269,15 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Not offline:** home progress, the map, the notebook, passes and PIN entry still need the network and show their usual "no internet" state.
 - **Privacy:** the pack holds bank content only. "Delete my practice" in Settings also clears the outbox, hint state and any paper in progress on the phone. The solutions sit on the phone in the pack; the app still hides them until an attempt, but a determined student could read them from storage (the same solutions are public on `/solution/<id>` for past papers).
 
+### Family card (Z21)
+
+- **Module `family`, default off** (ZF registry; screen `/family/:token`; API `/api/family/*`). Worker: `apps/api/src/routes/family.ts`. App: `apps/web/src/modules/family/` (`ShareCard` in Settings, `FamilyScreen` for the parent). Shared types and Baghdad-day helpers: `packages/shared/src/family.ts`. No AI, no cost.
+- **The link.** `POST /api/family/link` makes a 32-byte random token, returned once; D1 keeps only its SHA-256 (`family_link`, migration 0011). One live link per student (partial unique index): a new link stops the old one. `GET /api/family/link` tells the student when it was made and last opened; `DELETE` stops it. "Delete my practice" deletes the student's links too. The owner is the same `p:`/`d:` owner as `attempt`; nothing about the parent is stored.
+- **The card** (`GET /api/family/card/:token`): the last 7 Baghdad days. Per day the number of marked questions (any source); days active; distinct questions; **fixed** = questions with full marks this week that lost marks at an earlier attempt; subjects touched; subjects of the student's main year (stage and branch with most attempts) that have visible questions and were not opened this week, with days since last opened; **tonight's question** = the latest fixed question, else the newest notebook card. Effort only: no score, no readiness, no rank. Subject and stage switches apply (`examOpenWhere`, `visibleWhere`).
+- **Review together** (stages 6 and 9, `FAMILY_REVIEW_STAGES`): `GET /api/family/review/:token` gives 5 questions (due notebook cards first, then untried ones, rotated daily) with the answer for the parent (correct choice or last worked step). "نراجعها لاحقاً" → `POST .../later` puts the question in the notebook (box 1, due in 3 days); no attempt or mark is stored, so the card's numbers count only the student's own work.
+- **Abuse brake:** 120 card or review requests per IP per hour (`rate_limit`), on top of unguessable tokens. A parent's phone keeps the links it opened in `localStorage` (`wz_family_links`, max 6) to switch between children; the server never links them.
+- **Not built:** minutes studied (the app does not track time; the prototype's minutes became questions), and any push or message to the parent.
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
@@ -347,3 +356,4 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |
 | 2026-12-06 | Weekly paper built on the device from the offline pack, not served by the API | One code path online and in airplane mode; the server re-marks every hand-in from its own keys, so a tampered device gains nothing on the server |
 | 2026-12-06 | No new attempt source for the weekly paper: recorded as `mock` | A new source needs a rebuild of `attempt` (CHECK constraint) for no gain; the notebook and readiness treat both the same |
+| 2026-12-06 | Family card counts questions, not minutes; parent review stores no attempt | No time tracking exists and a guessed minute count would mislead; oral answers to a parent are not the student's written work |
