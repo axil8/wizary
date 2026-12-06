@@ -13,8 +13,8 @@ type Load<T> = { state: 'idle' | 'loading' | 'ready' | 'error'; data?: T; error?
 interface QueueItem { id: string; status: string; source_kind: string; text_md: string; marks: number; number: string | null; year: number | null; round: number | null; reports: number; run_id: string | null; queue_why: 'unproven' | 'spot-check' | 'none' | null }
 interface Run { run_id: string; run_title: string; source_kind: string; total: number; queued: number; queue_open: number; rest_open: number; released: number; rejected: number }
 type StepState = 'proved' | 'failed' | 'unchecked';
-interface Side { model: string | null; final: string | null; agreesWithCas: boolean | null; steps: { textMd: string; marks: number; state: StepState }[] }
-interface Pipeline { runTitle: string; verdict: string; queueWhy: string; released: boolean; review: { reasons: { en: string; ar: string }[]; cas: string | null; aVsB: boolean | null; A: Side; B: Side } }
+interface Side { model: string | null; final: string | null; agreesWithCas: boolean | null; agreesWithKey?: boolean | null; steps: { textMd: string; marks: number; state: StepState }[] }
+interface Pipeline { runTitle: string; verdict: string; queueWhy: string; released: boolean; review: { reasons: { en: string; ar: string }[]; cas: string | null; key?: string | null; aVsB: boolean | null; A: Side; B: Side } }
 interface Detail {
   question: { id: string; text_md: string; status: string; source_kind: string; marks: number; year: number | null; round: number | null; source_url: string | null; stage: number; subject_ar: string };
   steps: { ord: number; text_md: string; marks: number; checkable: number }[];
@@ -200,16 +200,21 @@ function Item({ id, headers, onClose, onDone }: { id: string; headers: Record<st
                 {(['A', 'B'] as const).map((s) => (
                   <div key={s} className="tint" style={{ display: 'grid', gap: 'var(--space-1)', minInlineSize: 0 }}>
                     <span className="type-label">{s === 'A' ? 'الحل الأول' : 'الحل الثاني'}</span>
-                    <bdi dir="ltr" className="num" style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{r[s].final ?? '—'}</bdi>
+                    <bdi dir="auto" className="num" style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{r[s].final ?? '—'}</bdi>
                   </div>
                 ))}
               </div>
               <p className="type-body" style={{ margin: 0, display: 'flex', gap: 'var(--space-1_5)', alignItems: 'center', color: r.aVsB === false ? 'var(--error)' : undefined }}>
                 <Icon name={r.aVsB === false ? 'x' : 'check'} /> {r.aVsB === false ? 'الحلّان مختلفان' : r.aVsB ? 'الحلّان متطابقان' : 'لا جواب واحد للمقارنة'}
               </p>
-              <p className="type-body" style={{ margin: 0 }}>
+              {r.key != null && (
+                <p className="type-body" style={{ margin: 0 }}>
+                  جواب كاتب السؤال: <bdi dir="auto" style={{ fontWeight: 600 }}>{r.key}</bdi> {r.A.agreesWithKey === false ? '(يخالف الحل الأول)' : r.A.agreesWithKey ? '(يطابق الحل الأول)' : ''}
+                </p>
+              )}
+              {r.key == null && <p className="type-body" style={{ margin: 0 }}>
                 فاحص الرياضيات: {r.cas ? (<><bdi dir="ltr" className="num">{r.cas}</bdi> {r.A.agreesWithCas === false ? '(يخالف الحل الأول)' : r.A.agreesWithCas ? '(يطابق)' : ''}</>) : 'لا يحسب الجواب بنفسه في هذا السؤال'}
-              </p>
+              </p>}
             </section>
 
             <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
