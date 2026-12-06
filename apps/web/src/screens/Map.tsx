@@ -54,6 +54,10 @@ export function MapScreen() {
               <p className="type-meta" style={{ margin: 0 }}>
                 هذا سجل لما مضى فقط. الامتحان قد يأتي من أي موضوع في المنهج.
               </p>
+              {/* Z16: hidden by itself while the exam_history module is off. */}
+              <Link to="/history" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>
+                سجل الأدوار: كل مادة بالسنة والدور <Icon name="chevron" size={16} />
+              </Link>
               <Link to="/map/backtest" className="btn btn-ghost" style={{ justifySelf: 'start', paddingInline: 0 }}>
                 كيف نختبر دقة هذا السجل؟ <Icon name="chevron" size={16} />
               </Link>
