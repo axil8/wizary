@@ -5,7 +5,7 @@
 // The marking rules live in packages/shared/src/paper.ts (markSelfCheck), so the app marks the same way offline.
 import { Hono } from 'hono';
 import { vValidator } from '@hono/valibot-validator';
-import { CheckRequestSchema, checkFormOf, markSelfCheck } from '@wizary/shared';
+import { CheckRequestSchema, checkFormOf, markSelfCheck, type StepProbe } from '@wizary/shared';
 import type { AppEnv } from '../app';
 import type { Env } from '../env';
 import { getCaller } from '../lib/caller';
@@ -52,4 +52,14 @@ check.post('/check', vValidator('json', CheckRequestSchema, bad), async (c) => {
     now,
   });
   return c.json({ result });
+});
+
+/** Guiding questions (Z28, module `guided`): stored, so the app checks the pick itself and no model runs. */
+check.get('/probes/:id', async (c) => {
+  const q = await mustLoad(c.env, c.req.param('id'));
+  const { results } = await c.env.DB.prepare('SELECT step_ord, sort, ask_md, options_json, correct, after_md FROM step_probe WHERE question_id = ?1 ORDER BY step_ord, sort')
+    .bind(q.id)
+    .all<{ step_ord: number; sort: 1 | 2; ask_md: string; options_json: string; correct: number; after_md: string }>();
+  const probes: StepProbe[] = results.map((r) => ({ step: r.step_ord, sort: r.sort, askMd: r.ask_md, options: JSON.parse(r.options_json) as string[], correct: r.correct, afterMd: r.after_md }));
+  return c.json({ probes });
 });

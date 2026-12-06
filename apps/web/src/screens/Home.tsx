@@ -20,6 +20,7 @@ const firstLine = (md: string) => (md.length > 90 ? md.slice(0, md.lastIndexOf('
 export function Home() {
   const mockOn = useModuleOn('mock');
   const paperOn = useModuleOn('weekly_paper');
+  const levelsOn = useModuleOn('levels');
   const p = useApi<Progress>('/api/progress');
   const s = useSession();
   return (
@@ -94,6 +95,17 @@ export function Home() {
         </section>
 
         <ShareLinks />
+
+        {levelsOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+          <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
+            <span style={{ color: 'var(--accent)' }}><Icon name="book" size={24} /></span>
+            <div style={{ flex: 1 }}>
+              <h2 className="type-section" style={{ margin: 0 }}>مستواك بكل موضوع</h2>
+              <p className="type-meta" style={{ margin: 0 }}>من 0 إلى 5. المستوى يرتفع لما تحل بدون تلميح، وبأيام مختلفة.</p>
+            </div>
+          </div>
+          <Link to="/levels" className="btn btn-secondary btn-block">شوف مستواك</Link>
+        </section>}
 
         {paperOn && <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>

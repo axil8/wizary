@@ -21,6 +21,8 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   bank: [['GET', '/api/topics'], ['GET', '/api/questions'], ['GET', '/api/questions/s-001'], ['POST', '/api/questions/s-001/hints', { rung: 1 }], ['POST', '/api/attempts', { questionId: 's-001', score: 1, source: 'self' }]],
   self_check: [['GET', '/api/check/s-001'], ['POST', '/api/check', { questionId: 's-001', answers: [] }]],
   similar: [['GET', '/api/similar/s-001']],
+  guided: [['GET', '/api/probes/s-001']],
+  levels: [['GET', '/api/levels']],
   progress: [['GET', '/api/progress']],
   notebook: [['GET', '/api/mistakes']],
   mock: [['GET', '/api/mock'], ['POST', '/api/mock/submit', { answers: [] }]],

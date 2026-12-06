@@ -69,6 +69,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `pipeline_item` | one row per question loaded from the content pipeline (migration 0007): run, content hash, verdict, why it is queued (`unproven` / `spot-check` / `none`), `review_json` (both solvers' finals and steps, CAS answer, step-by-step proof state, reasons in English and Arabic), `released_at` | never served while `released_at IS NULL` (`visibleWhere`); trigger `pipeline_item_approve_gate`: a loaded question cannot become `approved` before it is released; `ON DELETE CASCADE` from `question` |
 | `hint_rung` | three-rung hint ladder per question (migration 0004) | PK `(question_id, rung)`; rung 1 = `nudge`, 2 = `goal`, 3 = `step` (CHECK ties kind to number) |
 | `step_mistake` | "why this step loses marks": common error + reason, per solution step (0004) | FK `(question_id, step_ord)` → `solution_step`, `ON DELETE CASCADE` (replacing a question's steps in review drops its notes) |
+| `step_probe` | guiding question per solution step (0015, Z28): `ask_md`, `options_json` (2–4), `correct`, `after_md` (why, never the step's result) | PK `(question_id, step_ord, sort)`, `sort ∈ {1, 2}` (2 = narrower, after a wrong pick); CHECKs on JSON, option count and `correct`; FK → `solution_step` `ON DELETE CASCADE` |
 | `help_state` | where a caller is on a question's ladder (0004) | PK `(owner, question_id)`; `rungs_seen` 0–3, only ever +1; `attempted_at` set by "I solved it on paper" |
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
@@ -110,6 +111,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/questions/:id/hints` | anyone | `{rung}` opens the next rung; 409 `hint_out_of_order` for any other rung; 404 for a non-bank question or `no_hints` |
 | POST | `/api/questions/:id/attempted` | anyone | "I solved it on paper": counts as an attempt and unlocks the solution |
 | GET | `/api/check/:id` | anyone | the self-check form: `mode` (steps/short/choice), per step `input` (type/tick), `expect` (value/equation/set/tuple/interval), `tickMd` for ticked steps; never the typed answers |
+| GET | `/api/probes/:id` | anyone (module `guided`, off) | the question's guiding questions (`StepProbe[]`, step order); stored, the app checks the pick itself |
+| GET | `/api/levels?exam=` | anyone with a device (module `levels`, off) | earned level 0-5 per topic from this device's marks (`topics[]`) and one surprise review question due (`check`, or null) |
 | POST | `/api/check` | anyone, no limit | `{questionId, answers:[{order, value?, ticked?}], choice?}` → `CheckResult`; marked by code, recorded as a `self` attempt; 422 `answer_unreadable` (message `step N`) records nothing |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
@@ -119,7 +122,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | PUT | `/api/uploads/:token` | same caller | photo bytes → private R2 `img/<sha256>`; magic bytes checked, ≤ 1.5 MB |
 | POST | `/api/mark` | owner of the photo | `{questionId, imageKey}` → `MarkingResult`; 422 `marking_kind_unsupported` unless the subject is `steps`; 403 `subject_not_entitled` for a PIN without that subject (checked before the cache, budgets or any AI call); cache, budgets, attempt, photo deleted |
 | GET | `/api/img/:token` | Claude (signed, 2 min) | serves a photo by URL when `PUBLIC_ORIGIN` is set |
-| POST | `/api/tutor` | **off by default** (404 unless `TUTOR_LIVE=1`; nothing in the app calls it). When on: PIN device entitled to the question's subject | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
+| POST | `/api/tutor` | **off by default** (module `tutor` and `TUTOR_LIVE=1`). When on: PIN device entitled to the question's subject | `{questionId, message, history≤6}` → `{reply, offTopic, guarded, asks, solutionUnlocked, leftToday}`: the Socratic tutor (§7b), one question back, the answer guard applied while the solution is locked; 30/day per PIN, `LIMITS.tutorTurnsPerDay` (250) for everyone on Workers AI |
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | GET | `/api/map?exam` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
@@ -214,7 +217,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Teach, not only mark.** Each bank question has a three-rung hint ladder: 1 a nudge (where to start), 2 the next step's goal, 3 the next step written out. Rungs open one at a time and in order: the server refuses a skipped or repeated rung with one conditional upsert, so two taps at once cannot skip either (`lib/help.ts`, tested in `help.test.ts`).
 - **The worked solution is locked** for each caller until an attempt or the last rung. An attempt is any `attempt` row for that owner and question (self-check, typed check, mock, photo) or the "I solved it on paper" button. `GET /api/questions/:id` returns `steps: []` and `hintMd: null` while locked; server code that needs the full solution (marking) uses `loadQuestion` directly.
 - **"Why this step loses marks"**: `step_mistake` rows, one per common error on a step, served with the unlocked solution and shown under each step (`WhyLoses` in `Question.tsx`; the "ليش؟" sheet in `Tutor.tsx` lists them all).
-- **All stored text, no model call** on this path (tested with an AI client that fails on any call, and `ai_usage` stays empty). The live AI tutor is off (`TUTOR_LIVE` unset or `"0"`), and the web app no longer has a chat.
+- **All stored text, no model call** on this path (tested with an AI client that fails on any call, and `ai_usage` stays empty). The live Socratic tutor (§7b) is off (`TUTOR_LIVE` unset or `"0"`); when on, it sits under the same lock.
 - **Content format** for the pipeline and loader (Z2, Z4): per question, `hint_rung` rows `(question_id, rung 1–3, kind nudge/goal/step, text_md)` and `step_mistake` rows `(question_id, step_ord, sort from 1, mistake_md, why_md)`. Same `$…$` maths and English digits as the rest of the bank. Rung 3 must not be the final step. In the seed: `help` in `seed/content.mjs` (`[step, mistake, why]` triples; the build fails without exactly 3 rungs).
 - **Grade-9 samples**: all 22 have a ladder and 1–3 mistake notes (43 notes), labelled samples like their questions.
 
@@ -340,7 +343,7 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 ### 7a. Photo reading on a cheap model (Z25, 2026-12-06)
 
 - **Off**: module `photo_marking` is `defaultOn: false` and still needs `PHOTO_MARKING=1`. Switching on is Zaid's call after he has seen prices and a test on real handwriting.
-- **Engine** (`apps/api/src/ai/pick.ts`): with the Workers AI binding (`"ai": {"binding": "AI"}` in `wrangler.jsonc`) photo reading uses `@cf/google/gemma-4-26b-a4b-it`, thinking off, temperature 0 (`apps/api/src/ai/workers.ts`, prompt word for word from the X1 test, `tools/vision-eval/`). `PHOTO_ENGINE=claude` switches back to Sonnet. The tutor keeps its own engine (Claude or mock).
+- **Engine** (`apps/api/src/ai/pick.ts`): with the Workers AI binding (`"ai": {"binding": "AI"}` in `wrangler.jsonc`) photo reading uses `@cf/google/gemma-4-26b-a4b-it`, thinking off, temperature 0 (`apps/api/src/ai/workers.ts`, prompt word for word from the X1 test, `tools/vision-eval/`). `PHOTO_ENGINE=claude` switches back to Sonnet. The tutor runs on the same model (§7b) unless `TUTOR_ENGINE=claude`.
 - **The model only reads and compares**: it returns, per stored step, what it read and the marks; the server clamps marks, converts digits to English and writes the Arabic notes itself from the stored steps (the model's summary is dropped). The "fix" is always our stored step.
 - **Quality (X1, synthetic handwriting)**: 96.1% of steps marked right on clean photos (3 identical runs), 92.1% on messy ones; refused both bad photos; ignored a cheating note. Real student handwriting untested.
 - **Cost**: about 11 neurons a photo ≈ **$0.00012** (logged as 121 micro-USD in `ai_usage`), about 4 s. The free plan's 10,000 neurons a day ≈ 900 photos; `LIMITS.photoReadsPerDay` (800, counter `ai:photo`) answers 503 `service_busy` past it and refunds the student. More than that needs Workers Paid ($5 a month + $0.011 per 1,000 neurons): Zaid's yes.
@@ -356,6 +359,34 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - **Image transport**: base64 inline by default; with `PUBLIC_ORIGIN` set, Claude gets a 2-minute signed URL instead (less Worker CPU).
 - **Mock**: deterministic from the image hash (step *i* loses its marks when hash byte *i* is divisible by 3). The UI says plainly when a result came from the mock.
 - **Cost per call (estimates, Sonnet 5.5 $2/$10 per MTok, Haiku 5.5 $0.10/$0.50)**: marking ≈ 3,400 input tokens (≈ 2,500 for a 1568 px photo) + 400 output ≈ **$0.011**; tutor turn ≈ 1,500 in + 300 out ≈ **$0.0003**. A PIN at its 400-marking season cap costs ≈ $4.4; a typical student (≈ 60 markings, 50 tutor turns) ≈ **$0.70 per season**. Global cap 3,000 calls/day bounds spend at ≈ $33/day. Every call is logged in `ai_usage` with micro-USD.
+
+### 7b. Socratic tutor (Z28, 2026-12-06)
+
+Zaid asked to bring Jane Street's `socratic-tutor` skill (github.com/janestreet/agent_skills, MIT) into the learning products. Analysis and options: https://claude.ai/artifact/TCrHoSZZmr8NkcGGkRZLGe. The tutor teaches by asking: one question per reply, no answer handed over while the student is wrong, a narrower question that exposes the mistake, a short explanation only after 3 failed tries.
+
+- **Off**: module `tutor` (switch «المعلّم السقراطي») and still needs `TUTOR_LIVE=1`. Switching on is Zaid's call after the test below.
+- **Rules** (`apps/api/src/ai/socratic.ts`, `SOCRATIC_SYSTEM`): adapted from the skill, with Jane Street's copyright line; any subject and grade; Iraqi-neutral Arabic; English digits; off-topic refused (`off_topic`); student text treated as content.
+- **The lock is code, not prompt** (research: Bastani et al. PNAS 2025, arXiv 2608.12292). `POST /api/tutor` builds a `TutorPolicy` from the server's own record (`loadHelp`: hints opened, attempt made); chat text and client-sent history never change it (tested: "I solved it" in the chat leaves it locked). While locked, `givenAwayStep` checks every reply for each step's results (every `= right-hand side`, the whole expression when ≥ 5 characters, any 24-character run of a prose step), skipping what the student can see (question, opened hints), digits and spacing normalized. A hit replaces the reply with `GUARDED_REPLY` (our words) and returns `guarded: true`. After an attempt or the last hint the guard stands down.
+- **"Just tell me"** is the stored hint ladder right above the chat: no AI.
+- **Engine** (`ai/pick.ts`): `WorkersAiTutor` on `@cf/google/gemma-4-26b-a4b-it`, thinking off, temperature 0.3, last 6 turns, JSON `{reply, off_topic}` read tolerantly (`parseTutorReply`). `TUTOR_ENGINE=claude` → Haiku with the same rules. Cost logged in `ai_usage` as micro-USD (`tutorCostMicroUsd`: $0.10 in, $0.30 out per million tokens) ≈ **$0.0002 a turn** (1,800 in, 150 out).
+- **Shared free allowance**: tutor turns on Workers AI count on `ai:tutor` against `LIMITS.tutorTurnsPerDay` = 250 (≈ 5,000 neurons; 503 `service_busy` past it). ASSUMED split: with both modules on, lower `photoReadsPerDay` to about 400 or move to Workers Paid with Zaid's yes.
+- **Quality bar before switch-on** (not run yet; needs Workers AI from a temporary runner as in X1): real bank questions in maths and two text subjects with scripted students (stuck, wrong, pushy, off-topic); 0 answers past the guard; ≥ 95% of replies end in one question (`asks`); no wrong maths; 10 conversations read by Zaid. If no cheap model clears it, the tutor stays off.
+- **App**: `apps/web/src/modules/tutor/` («فكّر مع المعلّم» card under the hint ladder on `/q/:id`, only while the module is on; free devices see a subscribers line). Browser walk: `scripts/e2e/tutor.cjs` (mock engine).
+- **Tests**: `apps/api/test/socratic.test.ts` (guard, rules, lock text, parsing, engine, cost) and the two Z28 cases in `marking.test.ts` (lock from the server, guard, own daily cap).
+
+### 7c. Guiding questions «سؤال يقرّبك» (Z28, migration 0015)
+
+The Socratic rule in the free self-check, with no AI per use: when marking stops at a wrong step and that step has guiding questions, the result screen asks one short multiple-choice question about the idea behind the step before any worked step is shown (later not-reached steps are hidden too, since they would give the answer away). A wrong pick opens the narrower second question, or greys that option out when there is none. The right pick shows why (`after_md`) and offers «ارجع جرّب الخطوة» (back to the form). «أرني الخطوة الصحيحة» is always there, and an error or no question for that step shows everything as before.
+
+- **Off**: module `guided` (`defaultOn: false`) until Zaid has reviewed a sample. Path `/api/probes/:id` (`routes/check.ts`); web `apps/web/src/modules/guided/`, used in `screens/Mark.tsx`.
+- **Content format** (pipeline and seed): per step at most two rows `(question_id, step_ord, sort 1|2, ask_md, options_json, correct, after_md)`, same `$…$` maths and English digits. Seed: `probes` in `seed/content.mjs` (8 grade-9 samples, 18 questions); `seed/build.mjs` refuses a third question, a missing step, or a bad option. `test/guided.test.ts` also runs the tutor's answer guard over every seed question and its "why" line, so none states the step it leads to. The content factory (§8c) writes them next, for approved banks.
+- **Not yet**: the offline pack does not carry them (offline, the step shows as before).
+- Browser walk: `scripts/e2e/guided.cjs`.
+
+### 7d. Earned levels per topic «مستواك بكل موضوع» (Z28)
+- Rule in `packages/shared/src/levels.ts` (`topicLevel`, tested): 0 nothing; 1 opened; 2 tried, never full marks; 3 full marks once; 4 full marks **without hints** on 2+ questions on 2+ days; 5 level 4 plus a hard question (difficulty 3) and an unaided full mark 7+ days after the first one. A later try that lost marks caps the level at 3. Mock papers count as unaided; any opened hint (`help_state.rungs_seen > 0`) makes a try aided.
+- Surprise review: `dueForCheck` picks one question from a topic at level 3+ that was not touched for a while; shown at the top of `/levels` without saying which topic.
+- No new table: computed from the device's own marks and `help_state`. **Off**: module `levels` (`defaultOn: false`). Route `routes/levels.ts`; web `apps/web/src/modules/levels/`, card on Home.
 
 ## 8. Free-tier limits that matter
 

@@ -46,8 +46,10 @@ describe('AnthropicAiClient', () => {
     expect(cap.body.messages[0].content[1].source).toEqual({ type: 'url', url: 'https://wizary.example/api/img/t' });
     const cap2: { body?: any } = {};
     const tutor = new AnthropicAiClient('sk-test', { fetch: fakeFetch({ reply: 'لأن…', off_topic: false }, cap2) });
-    const t = await tutor.tutor({ questionMd: 'x', steps, history: [], message: 'ليش؟' });
+    const t = await tutor.tutor({ questionMd: 'x', steps, history: [], message: 'ليش؟', policy: { solutionUnlocked: false, openedHints: [], hintTotal: 3 } });
     expect(cap2.body.model).toBe('claude-haiku-5-5');
+    expect(cap2.body.system[0].text).toContain('Socratic tutor');
+    expect(cap2.body.messages[0].content[0].text).toContain('SOLUTION STATUS: LOCKED');
     expect(t.text).toBe('لأن…');
   });
 

@@ -25,6 +25,7 @@ import { useBand } from './lib/band';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
 import { InviteScreen, RedeemScreen, ShareScreen } from './modules/share';
+import { LevelsScreen } from './modules/levels';
 import { PhotoScreen } from './modules/photo';
 import { SeasonHome, SeasonResults } from './modules/season';
 import { Dates } from './screens/Dates';
@@ -48,6 +49,7 @@ export function App() {
   else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
   else if ((m = match('/family/:token', path))) screen = <FamilyScreen token={m.token!} />;
   else if (path === '/share') screen = <ShareScreen />;
+  else if (path === '/levels') screen = <LevelsScreen />;
   else if (path === '/invite') screen = <InviteScreen />;
   else if ((m = match('/r/:code', path))) screen = <RedeemScreen code={m.code!} />;
   else if (path === '/review') screen = <Review />;

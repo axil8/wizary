@@ -11,6 +11,7 @@ import { Icon } from '../components/Icon';
 import { AppBar, Count, ErrorState, Marks, Num, SampleBadge } from '../components/ui';
 import { SimilarQuestions } from '../components/Similar';
 import { useModuleOn } from '../lib/modules';
+import { TutorChat } from '../modules/tutor';
 
 function Disclosure({ title, icon, children, defaultOpen = false }: { title: string; icon: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -174,6 +175,7 @@ export function QuestionScreen({ id }: { id: string }) {
 
 function QuestionBody({ q: initial }: { q: QuestionDetail }) {
   const markOn = useModuleOn('self_check');
+  const tutorOn = useModuleOn('tutor');
   const [q, setQ] = useState(initial);
   const help = q.help;
   const unlocked = help ? help.solutionUnlocked : q.steps.length > 0;
@@ -199,6 +201,8 @@ function QuestionBody({ q: initial }: { q: QuestionDetail }) {
         {q.sourceKind === 'sample' && <p className="type-meta" style={{ margin: 0 }}>{S.sampleNote}</p>}
 
         {help && help.rungTotal > 0 && <HintLadder q={q} onChange={setQ} />}
+
+        {tutorOn && help && <TutorChat q={q} />}
 
         {unlocked ? (
           <Disclosure title={S.solution} icon="check" defaultOpen={help?.unlockedBy === 'ladder'}>
