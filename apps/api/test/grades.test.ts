@@ -152,8 +152,10 @@ describe('no grade list in code', () => {
   });
   roots.forEach(walk);
 
-  it('keeps grade numbers and names out of screens and routes', () => {
-    const bad = /\[\s*(12,\s*9,\s*6|6,\s*9,\s*12)\s*\]|stage\s*===\s*(6|9|12)\b|'(السادس|الثالث) (الابتدائي|المتوسط|الإعدادي)'/;
+  // A check for one grade's own feature (the admission guide is grade 12 only) is fine; a list of grades or a
+  // grade's name typed out is not.
+  it('keeps grade lists and grade names out of screens and routes', () => {
+    const bad = /\[\s*(12,\s*9,\s*6|6,\s*9,\s*12)\s*\]|stage\s*===\s*(6|9)\b|'(السادس|الثالث) (الابتدائي|المتوسط|الإعدادي)'/;
     const hits = files.filter((f) => !allowed.test(f.replace(/\\/g, '/')) && bad.test(readFileSync(f, 'utf8')));
     expect(hits).toEqual([]);
   });

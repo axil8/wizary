@@ -168,6 +168,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Reading level (absorbs Z18):** every word of the young lines must be in `content/wordlists/young-ar.txt` (clitics و ف ب ل ك ال and endings stripped), early sentences ≤ 8 words, primary ≤ 12, never longer than the line they replace (`apps/web/test/wording.test.ts`). The list is our own desk judgement, no expert review.
 - **Browser walk:** `scripts/e2e/grades.cjs` (against `wrangler dev`): grade 6 at 390 px → band primary, 18px text, plain wording, 54px keys, no sideways scroll; grade 2 (when on) → early; grade 12 → back to base.
 - **Loader:** `scripts/pipeline/load.mjs` names subjects of grades 10–12 with their branch (`g11-sci-physics`).
+- **Family card (Z21):** `familyStageAr` names any grade; «نراجع معاً» (`FAMILY_REVIEW_STAGES`) now covers grades 1–9, not only 6 and 9.
 
 ### Exam-year companion (Z20, no migration)
 

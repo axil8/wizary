@@ -2,12 +2,16 @@
 // link the student shares. Effort only: days, questions worked, mistakes fixed, subjects touched. Never a
 // rank, a predicted grade or a name. Everything here is computed from stored attempts: no AI.
 // Baghdad days: `baghdadDay` and `baghdadDayStart` in season.ts.
+import { gradeLabel, isGradeNumber } from './grades';
 
 export const FAMILY_DAYS = 7;
 /** Questions in one "review together" session (younger students, a parent reading aloud). */
 export const FAMILY_REVIEW_SIZE = 5;
-/** Stages offered "review together": the parent reads the question aloud. Grade 12 studies alone. */
-export const FAMILY_REVIEW_STAGES = [6, 9] as const;
+/**
+ * Stages offered "review together": the parent reads the question aloud. Every grade up to 9 (Z23 widened it
+ * from 6 and 9); grades 10-12 study alone.
+ */
+export const FAMILY_REVIEW_STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export interface FamilyLinkStatus {
   /** null when the student has no live link. The link itself is shown only once, when made. */
@@ -47,7 +51,7 @@ export interface FamilyNightQuestion {
 
 export interface FamilyCard {
   /** The student's main year, from where most of their work is; null before any work. */
-  stage: 6 | 9 | 12 | null;
+  stage: number | null;
   branch: 'general' | 'scientific' | 'literary' | null;
   from: string;
   to: string;
@@ -74,8 +78,8 @@ export interface FamilyReviewQuestion {
 }
 
 export const familyStageAr = (stage: number | null, branch?: string | null): string => {
-  if (stage === 12) return branch === 'literary' ? 'السادس الإعدادي · أدبي' : branch === 'scientific' ? 'السادس الإعدادي · علمي' : 'السادس الإعدادي';
-  if (stage === 9) return 'الثالث المتوسط';
-  if (stage === 6) return 'السادس الابتدائي';
-  return 'طالب';
+  // Z23: any grade 1-12, named from its number.
+  if (stage === null || !isGradeNumber(stage)) return 'طالب';
+  const tag = branch === 'literary' ? ' · أدبي' : branch === 'scientific' ? ' · علمي' : '';
+  return `${gradeLabel(stage)}${tag}`;
 };
