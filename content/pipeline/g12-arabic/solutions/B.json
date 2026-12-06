@@ -1,0 +1,703 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@9f688226ae",
+  "paper_id": "practice-g12-arabic",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12ara-c1-istifham-1": {
+      "steps": [
+        {
+          "text_md": "«هل» تختص بطلب التصديق فقط (الجواب نعم أو لا)، أما الهمزة فتأتي للتصور والتصديق.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c1-istifham-2": {
+      "steps": [
+        {
+          "text_md": "«كيف» اسم استفهام مبني على الفتح، و«حالك» مبتدأ مؤخر، فهي خبر مقدم في محل رفع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c1-istifham-3": {
+      "steps": [
+        {
+          "text_md": "السؤال عن الفاعل (من فعل ذلك؟) لأن الفعل متحقق، فهو تصور والمسؤول عنه الفاعل وهو الاسم الواقع بعد الهمزة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c1-istifham-4": {
+      "steps": [
+        {
+          "text_md": "«مَنْ» اسم استفهام مبني على السكون في محل رفع مبتدأ، و«كتبَ الرسالةَ» جملة خبر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اسم استفهام مبني على السكون في محل رفع مبتدأ"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c1-istifham-5": {
+      "steps": [
+        {
+          "text_md": "«كَمْ»: اسم استفهام مبني على السكون في محل نصب مفعول به مقدم للفعل «قرأتَ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "«كتاباً»: تمييز منصوب وعلامة نصبه الفتحة الظاهرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "كم: اسم استفهام مبني على السكون في محل نصب مفعول به مقدم؛ كتاباً: تمييز منصوب بالفتحة"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c2-nafy-1": {
+      "steps": [
+        {
+          "text_md": "«لم» حرف نفي وجزم وقلب: ينفي ويجزم المضارع ويقلب زمنه إلى الماضي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c2-nafy-2": {
+      "steps": [
+        {
+          "text_md": "«لا» هنا نافية للجنس لأن اسمها «ريب» نكرة مبنية على الفتح تنفي الجنس كله.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c2-nafy-3": {
+      "steps": [
+        {
+          "text_md": "«لم» تجزم المضارع المعتل الآخر بحذف حرف العلة فيبقى «يدعُ» بالضمة دليلاً على الواو المحذوفة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c2-nafy-4": {
+      "steps": [
+        {
+          "text_md": "«طالبَ» اسم «لا» النافية للجنس مبني على الفتح في محل نصب، والخبر «غائبٌ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "اسم لا النافية للجنس مبني على الفتح في محل نصب"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c2-nafy-5": {
+      "steps": [
+        {
+          "text_md": "«ما» الحجازية تعمل عمل ليس: «الكسلُ» اسمها مرفوع، و«محموداً» خبرها منصوب بالفتحة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "خبر «ما» منصوب بالفتحة",
+        "alternates": [
+          "خبر ما الحجازية منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c3-tawkid-1": {
+      "steps": [
+        {
+          "text_md": "«كلهم» و«أجمعون» من ألفاظ التوكيد المعنوي (كل، جميع، أجمع...) تؤكد الشمول.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c3-tawkid-2": {
+      "steps": [
+        {
+          "text_md": "«نفس» توكيد معنوي حين تأتي بعد المؤكَّد مضافة إلى ضمير يطابقه: «المديرَ نفسَه».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c3-tawkid-3": {
+      "steps": [
+        {
+          "text_md": "«كلا» للمثنى المذكر فيطابق «الطالبان» وهو مرفوع فيكون «كلاهما» توكيداً مرفوعاً بالألف؛ «كليهما» للنصب والجر، و«كلتا» للمؤنث، و«كلهم» للجمع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c3-tawkid-4": {
+      "steps": [
+        {
+          "text_md": "«كلَّهم»: توكيد معنوي منصوب وعلامة نصبه الفتحة، وهو مضاف والهاء ضمير متصل مبني في محل جر بالإضافة، والميم علامة الجمع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "توكيد معنوي منصوب بالفتحة وهو مضاف والهاء ضمير مبني في محل جر مضاف إليه"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c3-tawkid-5": {
+      "steps": [
+        {
+          "text_md": "القسم (واو القسم، «والله»).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "«إنَّ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "لام التوكيد (اللام في «لَنورٌ»).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "القسم؛ إنَّ؛ اللام (لام التوكيد)",
+        "alternates": [
+          "الواو للقسم؛ إنّ؛ لام التوكيد"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c4-taqdim-1": {
+      "steps": [
+        {
+          "text_md": "قُدِّم المفعول به «إياك» على الفعل والفاعل «نعبد» لإفادة الاختصاص والحصر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c4-taqdim-2": {
+      "steps": [
+        {
+          "text_md": "المبتدأ «رجلٌ» نكرة والخبر شبه جملة «في البيت»، فيجب تقديم الخبر لئلا يلتبس الخبر بالصفة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c4-taqdim-3": {
+      "steps": [
+        {
+          "text_md": "في «قرأ الكتابَ صاحبُه» اتصل بالفاعل ضمير يعود على المفعول، فيجب تقديم المفعول لئلا يعود الضمير على متأخر لفظاً ورتبة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c4-taqdim-4": {
+      "steps": [
+        {
+          "text_md": "«صاحبُها» مبتدأ مؤخر مرفوع بالضمة وهو مضاف، والهاء ضمير مبني في محل جر مضاف إليه، والخبر «في الدارِ» شبه جملة مقدم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مبتدأ مؤخر مرفوع بالضمة وهو مضاف والهاء مضاف إليه"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c4-taqdim-5": {
+      "steps": [
+        {
+          "text_md": "لأن الخبر «أين» اسم استفهام، وله الصدارة في الكلام فيجب تقديمه.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأن الخبر اسم استفهام وله الصدارة",
+        "alternates": [
+          "لأنه اسم استفهام"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c5-madh-1": {
+      "steps": [
+        {
+          "text_md": "«بئس» فعل ذم؛ أما نعم وحبذا فللمدح وعسى من أفعال الرجاء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c5-madh-2": {
+      "steps": [
+        {
+          "text_md": "الفاعل هو «الخلق» والمخصوص بالمدح هو «الصدق» الذي جاء بعد الفاعل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c5-madh-3": {
+      "steps": [
+        {
+          "text_md": "فاعل «نعم» يكون اسماً معرفاً بأل أو مضافاً إلى معرف بأل أو ضميراً مستتراً مفسراً بتمييز؛ وفي «طالبُ العلمِ» مضاف إلى المعرف بأل. أما اسم الإشارة والمضاف إلى الضمير فلا يصحان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c5-madh-4": {
+      "steps": [
+        {
+          "text_md": "«خُلُقاً» تمييز منصوب بالفتحة يفسر الفاعل الضمير المستتر في «نعم»، و«الوفاءُ» مخصوص بالمدح.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تمييز منصوب بالفتحة",
+        "alternates": [
+          "تمييز منصوب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c5-madh-5": {
+      "steps": [
+        {
+          "text_md": "«حبَّ»: فعل ماضٍ جامد لإنشاء المدح مبني على الفتح، و«ذا»: اسم إشارة مبني على السكون في محل رفع فاعل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "«العملُ»: المخصوص بالمدح، مبتدأ مؤخر مرفوع بالضمة، وجملة «حبذا» في محل رفع خبر مقدم (أو خبر لمبتدأ محذوف تقديره: هو العمل).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "حبّ فعل ماضٍ جامد لإنشاء المدح، وذا اسم إشارة فاعل في محل رفع؛ العملُ مخصوص بالمدح مبتدأ مؤخر"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c6-taajjub-1": {
+      "steps": [
+        {
+          "text_md": "«أسمِعْ بهم وأبصِرْ» على صيغة «أفعِلْ به» (صيغة قياسية ثانية للتعجب).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c6-taajjub-2": {
+      "steps": [
+        {
+          "text_md": "«احمرَّ» فعل لون فلا يُتعجب منه مباشرة، بل يؤتى بـ«ما أشدَّ» ثم المصدر «احمرارَ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c6-taajjub-3": {
+      "steps": [
+        {
+          "text_md": "«ما» التعجبية: اسم نكرة تامة بمعنى شيء عظيم، مبني في محل رفع مبتدأ، وجملة «أجملَ الربيعَ» خبر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c6-taajjub-4": {
+      "steps": [
+        {
+          "text_md": "ما أصدقَ الصديقَ!",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "ما أصدقَ الصديقَ!"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c6-taajjub-5": {
+      "steps": [
+        {
+          "text_md": "«البحرَ» مفعول به منصوب بالفتحة لـ«أوسعَ».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مفعول به منصوب بالفتحة",
+        "alternates": [
+          "مفعول به لفعل التعجب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c7-nida-1": {
+      "steps": [
+        {
+          "text_md": "الهمزة لنداء القريب؛ أيا وهيا ووا لنداء البعيد.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c7-nida-2": {
+      "steps": [
+        {
+          "text_md": "«أيّ» منادى نكرة مقصودة مبني على الضم في محل نصب، و«ها» للتنبيه، و«الناس» بدل أو نعت لأيّ.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c7-nida-3": {
+      "steps": [
+        {
+          "text_md": "«طالبَ» منادى مضاف إلى «العلم» فهو منصوب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12ara-c7-nida-4": {
+      "steps": [
+        {
+          "text_md": "«عليُّ» منادى علم مفرد مبني على الضم في محل نصب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "منادى مبني على الضم في محل نصب",
+        "alternates": [
+          "منادى علم مفرد مبني على الضم في محل نصب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12ara-c7-nida-5": {
+      "steps": [
+        {
+          "text_md": "الصواب: «يا محمدانِ أقبلا».",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "العلم المثنى منادى مفرد فيُبنى على ما يُرفع به وهو الألف في محل نصب، ولا يُنصب بالياء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "يا محمدانِ أقبلا؛ لأن المنادى المفرد العلم المثنى يُبنى على الألف في محل نصب"
+      },
+      "confidence": "high"
+    }
+  }
+}

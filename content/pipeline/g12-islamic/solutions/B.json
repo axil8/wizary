@@ -1,0 +1,810 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@9f688226ae",
+  "paper_id": "practice-g12-islamic",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12isl-c1-quran-1": {
+      "steps": [
+        {
+          "text_md": "الغاية من الصيام الوصول إلى التقوى كما في {{quran:2:183}}؛ وبقية الخيارات ليست الغاية المنصوص عليها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-2": {
+      "steps": [
+        {
+          "text_md": "المريض (الذي يشق عليه الصوم أو يضرّه) يفطر ويقضي أيامًا أخر، كما في {{quran:2:184}}.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "المسافر يفطر ويقضي أيامًا أخر.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "المريض؛ المسافر",
+        "alternates": [
+          "المسافر؛ المريض"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-3": {
+      "steps": [
+        {
+          "text_md": "السِّنة هي النعاس الذي يسبق النوم، والنوم أعمق منها؛ فنفى الله عن نفسه الاثنين كما في {{quran:2:255}}.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-4": {
+      "steps": [
+        {
+          "text_md": "القيّوم: القائم بنفسه، الذي لا يحتاج إلى أحد، المقيم لغيره والقائم على تدبير شؤون خلقه كلهم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "القائم بنفسه المقيم لغيره",
+        "alternates": [
+          "القائم على كل شيء ومدبّر أمر الخلق",
+          "الدائم القيام بتدبير الخلق"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-5": {
+      "steps": [
+        {
+          "text_md": "البرّ الحقيقي في {{quran:2:177}} هو الإيمان الصادق مقرونًا بالعمل الصالح (الإنفاق، الصلاة، الزكاة، الوفاء بالعهد، الصبر)، وليس مجرد التوجه إلى جهة ولا إيمانًا بلا عمل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-6": {
+      "steps": [
+        {
+          "text_md": "كل حبة تُخرج 7 سنابل، وفي كل واحدة منها 100 حبة، فيكون 7 × 100 = 700 ضعف، كما في {{quran:2:261}}.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c1-quran-7": {
+      "steps": [
+        {
+          "text_md": "الأمر الأول الذي يبطل الصدقة: المنّ.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الأمر الثاني: الأذى.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "معنى المنّ: أن يعدّد المتصدق إحسانه ويذكّر الفقير بما أعطاه ويتفضّل عليه به، فيجرح كرامته ويحبط أجر الصدقة ({{quran:2:264}}).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "المنّ والأذى؛ المنّ: تعداد النعمة على المتصدَّق عليه وتذكيره بها",
+        "alternates": [
+          "المن والأذى"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-1": {
+      "steps": [
+        {
+          "text_md": "الصمد: السيد الذي يُقصد في الحوائج وتُرفع إليه الحاجات وهو غني عن كل أحد ({{quran:112:2}}).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-2": {
+      "steps": [
+        {
+          "text_md": "التوحيد: إفراد الله تعالى وحده بالعبادة والربوبية والألوهية والأسماء والصفات، واعتقاد أنه واحد لا شريك له.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "إفراد الله تعالى بالعبادة والربوبية والأسماء والصفات واعتقاد أنه واحد لا شريك له",
+        "alternates": [
+          "الإيمان بأن الله واحد لا شريك له"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-3": {
+      "steps": [
+        {
+          "text_md": "الآية ({{quran:33:40}}) تدل على أن محمدًا ﷺ خاتم النبيين، فلا نبي بعده؛ والخيار A يخالفها.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-4": {
+      "steps": [
+        {
+          "text_md": "أولو العزم خمسة: نوح وإبراهيم وموسى وعيسى ومحمد عليهم الصلاة والسلام؛ يُذكر منهم اثنان، مثل نوح.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "والثاني مثل إبراهيم (أو موسى أو عيسى أو محمد ﷺ).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "نوح؛ إبراهيم",
+        "alternates": [
+          "موسى؛ عيسى",
+          "محمد؛ نوح",
+          "إبراهيم؛ موسى",
+          "عيسى؛ محمد"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-5": {
+      "steps": [
+        {
+          "text_md": "الآية ({{quran:2:285}}) تقرر الإيمان بجميع الرسل دون تفريق بينهم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-6": {
+      "steps": [
+        {
+          "text_md": "التصديق الجازم بأن هناك يومًا تنتهي فيه الدنيا وهو يوم القيامة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "ويشمل الإيمان بما يكون فيه: البعث والنشور والحساب والميزان والجزاء، ثم الجنة والنار.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "التصديق الجازم بيوم القيامة وما فيه من البعث والحساب والجزاء والجنة والنار",
+        "alternates": [
+          "الإيمان بيوم القيامة وما يكون فيه"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c2-aqeedah-7": {
+      "steps": [
+        {
+          "text_md": "الآيتان ({{quran:99:7-8}}) تدلان على أن الإنسان يُجازى على كل عمل مهما صغُر، خيرًا كان أو شرًّا.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-1": {
+      "steps": [
+        {
+          "text_md": "كانت الهجرة النبوية سنة 622 م (السنة 1 هـ).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-2": {
+      "steps": [
+        {
+          "text_md": "وقعت غزوة بدر الكبرى في السابع عشر من رمضان من السنة 2 للهجرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-3": {
+      "steps": [
+        {
+          "text_md": "عُقد صلح الحديبية في السنة 6 للهجرة (ذي القعدة).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "عُقد بين النبي ﷺ والمسلمين وبين قريش (مندوبها سهيل بن عمرو).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "السنة 6 هـ؛ بين المسلمين (النبي ﷺ) وقريش",
+        "alternates": [
+          "السادسة للهجرة؛ بين النبي ﷺ وقريش"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-4": {
+      "steps": [
+        {
+          "text_md": "أول مسجد بناه النبي ﷺ عند وصوله مهاجرًا هو مسجد قباء، ثم بنى المسجد النبوي في المدينة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-5": {
+      "steps": [
+        {
+          "text_md": "كان فتح مكة في شهر رمضان.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "في السنة 8 للهجرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "رمضان؛ السنة 8 هـ",
+        "alternates": [
+          "رمضان من السنة الثامنة للهجرة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-6": {
+      "steps": [
+        {
+          "text_md": "نزل الوحي أول مرة في غار حراء بجبل النور قرب مكة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "غار حراء",
+        "alternates": [
+          "حراء"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c3-seerah-7": {
+      "steps": [
+        {
+          "text_md": "هدف المؤاخاة تقوية الروابط بين المسلمين وتحقيق التكافل في المجتمع الجديد؛ والبقية لم تكن مقصودة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-1": {
+      "steps": [
+        {
+          "text_md": "الصوم في اللغة الإمساك عن الشيء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-2": {
+      "steps": [
+        {
+          "text_md": "الزكاة في اللغة: النماء والزيادة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "والمعنى الثاني: الطهارة والتزكية (وكذلك البركة).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "النماء والزيادة؛ الطهارة",
+        "alternates": [
+          "النماء؛ التطهير",
+          "الطهارة؛ البركة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-3": {
+      "steps": [
+        {
+          "text_md": "مصارف الزكاة في {{quran:9:60}} ثمانية أصناف تعدّها الآية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-4": {
+      "steps": [
+        {
+          "text_md": "شرط وجوب الحج الاستطاعة ({{quran:3:97}}): القدرة البدنية والمالية على الوصول إلى البيت.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الاستطاعة",
+        "alternates": [
+          "القدرة على الحج بدنيًا وماليًا"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-5": {
+      "steps": [
+        {
+          "text_md": "الآية ({{quran:2:275}}) تقرر أن الله أحلّ البيع وحرّم الربا ورفضت قول من ساوى بينهما.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-6": {
+      "steps": [
+        {
+          "text_md": "أمرت الآية ({{quran:5:1}}) المؤمنين بالوفاء بالعقود.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "العقود: العهود والمواثيق التي بين الإنسان وربه وبينه وبين الناس (كعقود البيع والزواج والإيجار)، والتي لا تخالف الشرع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الوفاء بالعقود؛ العقود: العهود والمواثيق",
+        "alternates": [
+          "أوفوا بالعقود؛ العهود والالتزامات"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c4-ibadat-7": {
+      "steps": [
+        {
+          "text_md": "الرخصة للمريض والمسافر في {{quran:2:185}} مقصدها التيسير على الناس ورفع الحرج؛ وهي مع القضاء لا إسقاط بلا قضاء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-1": {
+      "steps": [
+        {
+          "text_md": "النهي عن كلمة «أف» (أقل الإيذاء) في {{quran:17:23}} يدل بالأولى على تحريم ما هو أشد منها من الإيذاء كالنهر والضرب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-2": {
+      "steps": [
+        {
+          "text_md": "خفض جناح الذل لهما من الرحمة، أي التواضع لهما ولين الجانب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "الدعاء لهما بالرحمة جزاء تربيتهما له صغيرًا ({{quran:17:24}}).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "خفض جناح الذل لهما (التواضع واللين)؛ الدعاء لهما بالرحمة",
+        "alternates": [
+          "التواضع لهما؛ الدعاء لهما"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-3": {
+      "steps": [
+        {
+          "text_md": "الخلق الذي تأمر به في أولها أداء الأمانات إلى أهلها ({{quran:4:58}})، ثم الحكم بالعدل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-4": {
+      "steps": [
+        {
+          "text_md": "النهي عن كثير من الظن (سوء الظن بالناس).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "النهي عن التجسس (تتبّع عورات الناس وأسرارهم).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "النهي عن الغيبة ({{quran:49:12}}).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "سوء الظن؛ التجسس؛ الغيبة",
+        "alternates": [
+          "الظن؛ التجسس؛ الاغتياب"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-5": {
+      "steps": [
+        {
+          "text_md": "من حقوق الجار كفّ الأذى عنه والإحسان إليه، قريبًا كان أو بعيدًا؛ والبقية لا تجوز.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-6": {
+      "steps": [
+        {
+          "text_md": "الصدق: مطابقة القول للواقع، أي الإخبار بالشيء على حقيقته، ويكون في القول والعمل والنية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "مطابقة القول للواقع والإخبار بالشيء على حقيقته",
+        "alternates": [
+          "قول الحق وموافقة الخبر للحقيقة"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12isl-c5-akhlaq-7": {
+      "steps": [
+        {
+          "text_md": "معيار التفاضل عند الله التقوى ({{quran:49:13}})، لا النسب ولا المال ولا القبيلة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    }
+  },
+  "post_edits": [
+    {
+      "question": "g12isl-c1-quran-6",
+      "step": 1,
+      "why": "reworded after solving: the step restated verse words by hand; the verse now comes only from its reference (content/quran)"
+    },
+    {
+      "question": "g12isl-c4-ibadat-3",
+      "step": 1,
+      "why": "reworded after solving: the step restated verse words by hand; the verse now comes only from its reference (content/quran)"
+    }
+  ]
+}

@@ -16,26 +16,41 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from . import humanities, quran
+
 PROMPTS = Path(__file__).parent / "prompts"
 API_URL = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODELS = {"A": "claude-opus-5-5", "B": "claude-sonnet-5-5"}
 
 
-def system_prompt(solver: str) -> str:
+def _format_file(subject: str | None) -> str:
+    return "format_text.md" if humanities.is_humanities(subject) else "format.md"
+
+
+def system_prompt(solver: str, subject: str | None = None) -> str:
     role = (PROMPTS / f"solver_{solver.lower()}.md").read_text(encoding="utf-8")
-    fmt = (PROMPTS / "format.md").read_text(encoding="utf-8")
+    fmt = (PROMPTS / _format_file(subject)).read_text(encoding="utf-8")
     return role.strip() + "\n\n" + fmt.strip() + "\n"
 
 
-def prompt_id(solver: str) -> str:
-    h = hashlib.sha256(system_prompt(solver).encode()).hexdigest()[:10]
-    return f"solver_{solver.lower()}.md+format.md@{h}"
+def prompt_id(solver: str, subject: str | None = None) -> str:
+    h = hashlib.sha256(system_prompt(solver, subject).encode()).hexdigest()[:10]
+    return f"solver_{solver.lower()}.md+{_format_file(subject)}@{h}"
 
 
 def questions_for_solver(questions: dict[str, Any]) -> list[dict[str, Any]]:
-    """What a solver may see: the question, never the CAS task or another solver's work."""
+    """What a solver may see: the question (verses put in verbatim) and the options, never the CAS task,
+    the writer's key or another solver's work."""
     keep = ("id", "number", "text_md", "marks", "answer_kind")
-    return [{k: q[k] for k in keep if k in q} for q in questions["questions"]]
+    out = []
+    for q in questions["questions"]:
+        x = {k: q[k] for k in keep if k in q}
+        x["text_md"] = quran.expand(x.get("text_md", ""))
+        opts = (q.get("choice") or {}).get("options")
+        if opts:
+            x["options"] = {humanities.LETTERS[i]: quran.expand(o) for i, o in enumerate(opts)}
+        out.append(x)
+    return out
 
 
 def user_prompt(questions: dict[str, Any]) -> str:
@@ -56,7 +71,7 @@ def solve_with_api(questions: dict[str, Any], solver: str, model: str | None, ye
     body = {
         "model": model,
         "max_tokens": 32000,
-        "system": system_prompt(solver),
+        "system": system_prompt(solver, questions["paper"].get("subject")),
         "messages": [{"role": "user", "content": user_prompt(questions)}],
     }
     req = urllib.request.Request(
@@ -77,7 +92,7 @@ def wrap(solutions: dict[str, Any], questions: dict[str, Any], solver: str, mode
         "schema": "wizary.pipeline.solutions/1",
         "solver": solver,
         "model": model,
-        "prompt": prompt_id(solver),
+        "prompt": prompt_id(solver, questions["paper"].get("subject")),
         "paper_id": questions["paper"]["id"],
         "created_at": date.today().isoformat(),
         "solutions": solutions,

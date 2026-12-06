@@ -1,0 +1,2126 @@
+{
+  "schema": "wizary.pipeline.rubric/1",
+  "paper": {
+    "id": "practice-g12-english",
+    "kind": "sample",
+    "subject": "english",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 english practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific English paper (grammar, vocabulary and language functions). Not a past paper, no year. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. Organised by skill, not by book unit, because the units of the current English for Iraq 6th preparatory edition were not confirmed; the skill list should be checked against the current edition."
+  },
+  "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+  "items": [
+    {
+      "question_id": "g12eng-c1-tenses-1",
+      "number": "U1 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: was having**. The past continuous shows an action in progress (having a shower) when a short action (rang, past simple) interrupted it. \"had had\" is wrong because the shower was in progress, not finished before the call.",
+          "accept": "Choosing A (was having) because the action was in progress in the past when another action happened.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لاحظ أن الفعل rang في الماضي البسيط.",
+        "كان الاستحمام مستمراً لحظة رنين الهاتف.",
+        "استخدم زمن الماضي المستمر (was/were + ing) للحدث المستمر الذي قطعه حدث قصير."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"had had\" (past perfect).",
+          "why": "الماضي التام يعني أن الحدث انتهى قبل الآخر، لكن هنا الحدث كان مستمراً لحظة الرنين."
+        }
+      ],
+      "choice": {
+        "options": [
+          "was having",
+          "have had",
+          "am having",
+          "had had"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c1-tenses-2",
+      "number": "U1 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: had already left**. \"By the time\" + past simple (arrived) needs the past perfect for the action finished before it. \"has already left\" is present perfect and does not fit a past time.",
+          "accept": "Choosing B (had already left): past perfect for the earlier of two past actions.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى زمن الفعل arrived.",
+        "أي الحدثين وقع أولاً: وصولنا أم مغادرة القطار؟",
+        "الحدث الأسبق في الماضي يأخذ had + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"has already left\".",
+          "why": "المضارع التام لا يأتي مع حدث في الماضي البسيط بعد By the time."
+        }
+      ],
+      "choice": {
+        "options": [
+          "has already left",
+          "had already left",
+          "already leaves",
+          "is already leaving"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c1-tenses-3",
+      "number": "U1 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: used to catch**. \"used to + infinitive\" expresses a past habit that no longer happens (\"he doesn't any more\"). \"is used to catching\" means \"is accustomed to\", which is a different meaning.",
+          "accept": "Choosing C (used to catch): a past habit that has stopped.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة تتحدث عن عادة في الماضي.",
+        "العادة توقفت الآن (doesn't any more).",
+        "استخدم used to مع المصدر بدون to إضافية أو ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"is used to catching\".",
+          "why": "be used to + ing تعني الاعتياد على شيء، لا عادة ماضية انتهت."
+        },
+        {
+          "step": 1,
+          "error": "Choosing \"use to catch\".",
+          "why": "في الجملة المثبتة يكتب used بالـ d."
+        }
+      ],
+      "choice": {
+        "options": [
+          "is used to catching",
+          "use to catch",
+          "used to catch",
+          "was used to catch"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c1-tenses-4",
+      "number": "U1 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "have known",
+          "alternates": [
+            "'ve known",
+            "I have known"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 1,
+          "text_md": "**have known**: I have known Ali since we were children.",
+          "accept": "Writing the present perfect: have known (or I've known).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 1,
+          "text_md": "\"since\" + a starting point in the past shows a state that began then and continues now, so we use the present perfect; \"know\" is a stative verb, so not the continuous.",
+          "accept": "Using the present perfect simple, not continuous, because of \"since\" and the stative verb know.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى الكلمة since.",
+        "الحالة بدأت في الماضي وما زالت مستمرة.",
+        "استخدم have + التصريف الثالث للفعل know."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"have been knowing\" or \"knew\".",
+          "why": "know فعل حالة لا يأتي بصيغة الاستمرار، والماضي البسيط لا يدل على الاستمرار حتى الآن."
+        },
+        {
+          "step": 1,
+          "error": "\"have knew\".",
+          "why": "التصريف الثالث للفعل know هو known."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c1-tenses-5",
+      "number": "U1 Q5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "came؛ were talking",
+          "alternates": [
+            "When the teacher came in, the students were talking loudly."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**came**: the short action that interrupted, in the past simple.",
+          "accept": "Writing \"came\" (past simple).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "**were talking**: the action already in progress, in the past continuous.",
+          "accept": "Writing \"were talking\" (past continuous); \"had been talking\" may also be accepted.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة تبدأ بـ When وتتحدث عن الماضي.",
+        "أي الحدثين كان مستمراً، وأيهما قصير قاطع؟",
+        "الحدث القصير بالماضي البسيط، والمستمر بـ was/were + ing."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "\"was talking\".",
+          "why": "الفاعل students جمع، فنستخدم were."
+        },
+        {
+          "step": 1,
+          "error": "\"was coming\".",
+          "why": "دخول المعلم حدث قصير قاطع فيأتي بالماضي البسيط."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c2-passive-1",
+      "number": "U2 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**D: was built**. The bridge receives the action (passive) and \"in 1950\" is a finished past time, so past simple passive. \"has been built\" cannot go with a definite past date.",
+          "accept": "Choosing D (was built): past simple passive.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجسر لا يبني نفسه.",
+        "in 1950 زمن ماضٍ محدد.",
+        "المبني للمجهول في الماضي البسيط: was/were + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"has been built\".",
+          "why": "المضارع التام لا يأتي مع تاريخ ماضٍ محدد."
+        }
+      ],
+      "choice": {
+        "options": [
+          "built",
+          "has been built",
+          "is built",
+          "was built"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c2-passive-2",
+      "number": "U2 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: will be announced**. Future passive = will + be + past participle. The results do not announce themselves.",
+          "accept": "Choosing A (will be announced).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "النتائج لا تُعلن نفسها.",
+        "next week تدل على المستقبل.",
+        "المبني للمجهول في المستقبل: will + be + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"will be announce\".",
+          "why": "بعد be يجب التصريف الثالث announced."
+        }
+      ],
+      "choice": {
+        "options": [
+          "will be announced",
+          "will announce",
+          "will been announced",
+          "will be announce"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c2-passive-3",
+      "number": "U2 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: are being painted**. \"at the moment\" needs the present continuous, and the windows receive the action: am/is/are + being + past participle.",
+          "accept": "Choosing B (are being painted): present continuous passive.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "at the moment تدل على حدث يجري الآن.",
+        "النوافذ لا تطلي، بل تُطلى.",
+        "المبني للمجهول في المضارع المستمر: are + being + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"are painting\".",
+          "why": "هذا مبني للمعلوم ويعني أن النوافذ هي التي تطلي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "are painting",
+          "are being painted",
+          "have painted",
+          "were painted"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c2-passive-4",
+      "number": "U2 Q4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "The letters have been typed by the secretary.",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Keep the present perfect: **The letters have been typed**",
+          "accept": "Writing \"have been typed\" with the plural subject The letters.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Add the agent: **by the secretary.**",
+          "accept": "Ending with \"by the secretary\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "حدّد زمن الفعل has typed.",
+        "المفعول به the letters صار فاعلاً وهو جمع.",
+        "استخدم have + been + التصريف الثالث ثم by + الفاعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"The letters has been typed\".",
+          "why": "The letters جمع فنستخدم have."
+        },
+        {
+          "step": 1,
+          "error": "\"The letters were typed\".",
+          "why": "يجب الحفاظ على زمن الجملة الأصلية (المضارع التام)."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c2-passive-5",
+      "number": "U2 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "English is spoken all over the world.",
+          "alternates": [
+            "English is spoken all over the world by people."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**English is spoken all over the world.** Present simple passive: is + spoken; \"by people\" is left out because the agent is general.",
+          "accept": "Writing \"English is spoken all over the world\" (with or without \"by people\").",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الفعل speak في المضارع البسيط.",
+        "English مفرد.",
+        "استخدم is + التصريف الثالث للفعل speak."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"English is spoke\".",
+          "why": "التصريف الثالث للفعل speak هو spoken."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c3-conditionals-1",
+      "number": "U3 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: will cancel**. First conditional: If + present simple (rains), will + infinitive, for a real possible future. \"would cancel\" belongs to the second conditional.",
+          "accept": "Choosing C (will cancel): first conditional.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الفعل بعد If في المضارع البسيط.",
+        "الحدث ممكن في المستقبل.",
+        "الحالة الأولى: will + المصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"would cancel\".",
+          "why": "would تأتي مع الماضي البسيط بعد If (الحالة الثانية)."
+        }
+      ],
+      "choice": {
+        "options": [
+          "would cancel",
+          "would have cancelled",
+          "will cancel",
+          "cancelled"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c3-conditionals-2",
+      "number": "U3 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**D: were**. Second conditional (would study) needs the past simple after If; with \"be\", \"were\" is used for all persons in advice: If I were you.",
+          "accept": "Choosing D (were).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لاحظ would study في جواب الشرط.",
+        "هذه الحالة الثانية (غير واقعية).",
+        "في تقديم النصيحة نقول If I ... you مع صيغة ماضي be الخاصة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"had been\".",
+          "why": "had been للحالة الثالثة وجوابها would have + التصريف الثالث."
+        }
+      ],
+      "choice": {
+        "options": [
+          "am",
+          "will be",
+          "had been",
+          "were"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c3-conditionals-3",
+      "number": "U3 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: would have caught**. Third conditional: If + past perfect (had left), would have + past participle, for an imagined past.",
+          "accept": "Choosing A (would have caught).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الفعل بعد If في الماضي التام.",
+        "الحديث عن الأمس، أي ماضٍ لم يحدث.",
+        "الحالة الثالثة: would have + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"would catch\".",
+          "why": "would + مصدر للحالة الثانية، لا تتناسب مع had left."
+        }
+      ],
+      "choice": {
+        "options": [
+          "would have caught",
+          "would catch",
+          "will catch",
+          "had caught"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c3-conditionals-4",
+      "number": "U3 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "hadn't missed",
+          "alternates": [
+            "had not missed"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**hadn't missed** (had not missed): third conditional, because the result is \"would have been\" and the time is \"last week\".",
+          "accept": "Writing \"hadn't missed\" or \"had not missed\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "انظر إلى جواب الشرط would have been.",
+        "هذه الحالة الثالثة.",
+        "بعد If نستخدم الماضي التام المنفي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"didn't miss\".",
+          "why": "الماضي البسيط للحالة الثانية، أما هنا فالجواب would have been."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c3-conditionals-5",
+      "number": "U3 Q5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "If I had a car, I could drive you to the airport.",
+          "alternates": [
+            "If I had a car, I would drive you to the airport."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Second conditional, opposite of the present fact (don't have → had): **If I had a car,**",
+          "accept": "Writing \"If I had a car\" (positive, past simple).",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Result with could/would (can't → could): **I could drive you to the airport.**",
+          "accept": "Writing \"I could drive you to the airport\" or \"I would drive you to the airport\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملتان حقيقة في الحاضر.",
+        "نتخيل عكس الحقيقة: المنفي يصبح مثبتاً.",
+        "الحالة الثانية: If + ماضٍ بسيط، ثم could/would + مصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"If I don't have a car, I can't...\".",
+          "why": "هذا يعيد الحقيقة ولا يعبّر عن حالة متخيلة عكسها."
+        },
+        {
+          "step": 2,
+          "error": "\"I can drive you\".",
+          "why": "في الحالة الثانية يتغير can إلى could."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c4-reported-1",
+      "number": "U4 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: was**. The reporting verb is past (said), so the present \"am\" moves one tense back to \"was\".",
+          "accept": "Choosing B (was): backshift of am to was.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "فعل القول said في الماضي.",
+        "الأزمنة ترجع خطوة إلى الماضي.",
+        "am في الكلام المباشر تتحول إلى صيغتها الماضية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"is\".",
+          "why": "مع said في الماضي يتغير زمن الفعل إلى الماضي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "is",
+          "was",
+          "has been",
+          "will be"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c4-reported-2",
+      "number": "U4 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: where I lived**. A reported question uses statement word order (subject + verb), no \"do/did\", and the tense moves back (live → lived).",
+          "accept": "Choosing C (where I lived).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "السؤال المنقول لا يكون بصيغة سؤال.",
+        "احذف do وضع الفاعل قبل الفعل.",
+        "غيّر زمن الفعل خطوة إلى الماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"where did I live\".",
+          "why": "في الكلام المنقول لا نستخدم ترتيب السؤال ولا did."
+        }
+      ],
+      "choice": {
+        "options": [
+          "where did I live",
+          "where do I live",
+          "where I lived",
+          "where lived I"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c4-reported-3",
+      "number": "U4 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**D: not to open**. A negative command is reported with told + object + not to + infinitive.",
+          "accept": "Choosing D (not to open).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الجملة أمر منفي.",
+        "الأمر يُنقل بالمصدر مع to.",
+        "النفي يأتي قبل to."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"to not opening\".",
+          "why": "بعد to يأتي المصدر لا ing، والنفي not يسبق to."
+        }
+      ],
+      "choice": {
+        "options": [
+          "to not opening",
+          "don't open",
+          "not opening",
+          "not to open"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c4-reported-4",
+      "number": "U4 Q4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "Huda asked me if I had finished my homework.",
+          "alternates": [
+            "Huda asked me whether I had finished my homework."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Yes/no question is reported with **if** (or whether) and statement order: Huda asked me if I",
+          "accept": "Using \"if\" or \"whether\" with statement order and the pronoun I.",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Backshift and change the pronoun: have finished → **had finished my homework.**",
+          "accept": "Writing \"had finished my homework\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "السؤال يُجاب بنعم أو لا.",
+        "نستخدم كلمة ربط خاصة بهذا النوع ونرتب الجملة كجملة خبرية.",
+        "المضارع التام يتحول إلى الماضي التام، وyour تتحول إلى my."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"Huda asked me had I finished...\".",
+          "why": "يجب استخدام if/whether وترتيب الجملة الخبرية."
+        },
+        {
+          "step": 2,
+          "error": "\"...your homework\".",
+          "why": "الضمير يتغير حسب المتكلم، فتصبح my."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c4-reported-5",
+      "number": "U4 Q5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "Omar said that he would visit his uncle the next day.",
+          "alternates": [
+            "Omar said that he would visit his uncle the following day."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Pronoun and tense: I → he, will → **would**: Omar said that he would visit his uncle",
+          "accept": "Writing \"he would visit his uncle\".",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Time word: tomorrow → **the next day** (or the following day).",
+          "accept": "Writing \"the next day\" or \"the following day\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "غيّر الضمائر لتناسب الراوي.",
+        "will ترجع خطوة إلى الماضي.",
+        "كلمة tomorrow لها بديل في الكلام المنقول."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "Keeping \"tomorrow\".",
+          "why": "كلمات الزمن تتغير في الكلام المنقول."
+        },
+        {
+          "step": 1,
+          "error": "\"he will visit my uncle\".",
+          "why": "يجب تغيير will إلى would وmy إلى his."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c5-relative-1",
+      "number": "U5 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: whose**. \"whose\" shows possession (the man's car) and is followed by a noun.",
+          "accept": "Choosing A (whose).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "بعد الفراغ يأتي اسم car.",
+        "السيارة تعود للرجل.",
+        "استخدم ضمير الوصل الدال على الملكية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"who\".",
+          "why": "who لا تدل على الملكية ولا يأتي بعدها اسم مملوك."
+        }
+      ],
+      "choice": {
+        "options": [
+          "whose",
+          "who",
+          "which",
+          "whom"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c5-relative-2",
+      "number": "U5 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: where**. \"where\" refers to a place and the clause is complete (my father was born there).",
+          "accept": "Choosing B (where), or noting \"in which\" is equivalent.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "village اسم مكان.",
+        "الجملة بعد الفراغ كاملة.",
+        "استخدم ضمير الوصل الخاص بالمكان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"which\".",
+          "why": "which تحتاج حرف جر (in which) لأن الجملة بعدها كاملة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "which",
+          "where",
+          "who",
+          "whose"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c5-relative-3",
+      "number": "U5 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: which**. \"which\" refers to a thing (the book) and is the object of borrowed.",
+          "accept": "Choosing C (which).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "book شيء لا شخص.",
+        "الفراغ يشير إلى الشيء الذي استعرته.",
+        "استخدم ضمير الوصل الخاص بالأشياء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"who\".",
+          "why": "who للأشخاص فقط."
+        }
+      ],
+      "choice": {
+        "options": [
+          "who",
+          "where",
+          "which",
+          "whose"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c5-relative-4",
+      "number": "U5 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": true,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "who",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**who**: Dr Karim is a person and the subject of \"teaches\"; in a non-defining clause (between commas) \"that\" is not used.",
+          "accept": "Writing \"who\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "Dr Karim شخص.",
+        "الضمير يكون فاعلاً للفعل teaches.",
+        "بين الفاصلتين لا نستخدم that."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"that\".",
+          "why": "that لا تستخدم في الجملة الوصفية غير المحددة بين فاصلتين."
+        },
+        {
+          "step": 1,
+          "error": "\"which\".",
+          "why": "which للأشياء لا للأشخاص."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c5-relative-5",
+      "number": "U5 Q5",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "I met a girl whose brother is a famous footballer.",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Replace \"Her\" with the possessive relative **whose**.",
+          "accept": "Using \"whose\" in place of \"her\".",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Join directly after \"a girl\": **I met a girl whose brother is a famous footballer.**",
+          "accept": "Writing the full joined sentence correctly.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلمة Her تدل على الملكية.",
+        "ابحث عن ضمير وصل يدل على الملكية.",
+        "ضع ضمير الوصل مكان Her مباشرة بعد a girl."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"I met a girl who her brother...\".",
+          "why": "لا نجمع بين ضمير الوصل وضمير الملكية، والصحيح whose."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c6-modals-1",
+      "number": "U6 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**D: needn't**. It is not necessary to bring a dictionary because one is available. \"mustn't\" would mean it is forbidden.",
+          "accept": "Choosing D (needn't): no necessity.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "المتكلم عنده قاموس لك.",
+        "هل إحضار القاموس ضروري أم ممنوع؟",
+        "اختر الفعل الدال على عدم الضرورة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"mustn't\".",
+          "why": "mustn't تعني المنع، لا عدم الضرورة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "mustn't",
+          "must",
+          "have to",
+          "needn't"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c6-modals-2",
+      "number": "U6 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: can't**. Negative deduction: the evidence (lights off, no answer) makes us sure they are not at home. \"must\" would mean we are sure they are at home.",
+          "accept": "Choosing A (can't): logical deduction that something is impossible.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الأدلة تشير إلى نتيجة.",
+        "نحن متأكدون أنهم ليسوا في البيت.",
+        "استخدم فعل الاستنتاج المنفي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"must\".",
+          "why": "must للاستنتاج المثبت، والأدلة هنا تدل على النفي."
+        }
+      ],
+      "choice": {
+        "options": [
+          "can't",
+          "must",
+          "needn't",
+          "should"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c6-modals-3",
+      "number": "U6 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: should**. \"should\" gives advice: seeing a doctor is the right thing to do with a high fever.",
+          "accept": "Choosing B (should): advice.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "عنده حمى شديدة.",
+        "الجملة تقدم نصيحة.",
+        "اختر فعل النصيحة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"needn't\".",
+          "why": "needn't تعني لا داعي، وهذا عكس المعنى المطلوب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "needn't",
+          "should",
+          "can't",
+          "mustn't"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c6-modals-4",
+      "number": "U6 Q4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "I had my car repaired yesterday.",
+          "alternates": [
+            "I had my car repaired by a mechanic yesterday.",
+            "I got my car repaired yesterday."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "Structure have + object + past participle in the past: **I had my car repaired**",
+          "accept": "Writing \"I had my car repaired\".",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Keep the time (and optionally the agent): **(by a mechanic) yesterday.**",
+          "accept": "Ending with \"yesterday\", with or without \"by a mechanic\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "أنت لم تصلح السيارة بنفسك.",
+        "استخدم have في الماضي لأن الحدث كان أمس.",
+        "الترتيب: had + المفعول + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"I had repaired my car\".",
+          "why": "هذا ماضٍ تام ويعني أنك أصلحتها بنفسك؛ المفعول يأتي قبل التصريف الثالث."
+        },
+        {
+          "step": 1,
+          "error": "\"I have my car repaired\".",
+          "why": "الحدث في الماضي (yesterday) فنستخدم had."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c6-modals-5",
+      "number": "U6 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "mustn't",
+          "alternates": [
+            "must not"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**mustn't**: it is forbidden (\"against the rules\"). \"don't have to\" only means it is not necessary.",
+          "accept": "Choosing \"mustn't\" (must not).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "اقرأ الجملة الثانية جيداً.",
+        "الأمر مخالف للقوانين، أي ممنوع.",
+        "اختر الكلمة الدالة على المنع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"don't have to\".",
+          "why": "don't have to تعني عدم الضرورة، لا المنع."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c7-vocab-1",
+      "number": "U7 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: illegal**. Adjectives beginning with \"l\" take the negative prefix il- (illegal, illogical).",
+          "accept": "Choosing C (illegal).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "نحتاج بادئة نفي.",
+        "الكلمة تبدأ بحرف l.",
+        "البادئة تتغير حسب الحرف الأول، مثل illogical."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"unlegal\".",
+          "why": "un- لا تستخدم مع legal؛ الكلمات المبدوءة بـ l تأخذ il-."
+        }
+      ],
+      "choice": {
+        "options": [
+          "unlegal",
+          "inlegal",
+          "illegal",
+          "imlegal"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c7-vocab-2",
+      "number": "U7 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "D"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**D: boring**. The -ing adjective describes the thing that causes the feeling (the film); \"bored\" describes how a person feels.",
+          "accept": "Choosing D (boring).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الصفة تصف الفيلم لا الشخص.",
+        "الفيلم هو سبب الشعور.",
+        "الصفة المنتهية بـ ing تصف مسبب الشعور."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"bored\".",
+          "why": "bored تصف شعور الشخص، والفيلم هو المسبب."
+        }
+      ],
+      "choice": {
+        "options": [
+          "bored",
+          "bore",
+          "boredom",
+          "boring"
+        ],
+        "correct": 3
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c7-vocab-3",
+      "number": "U7 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "A"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A: fill in**. \"fill in a form\" means to write the information in its spaces. \"fill up\" is for filling a container.",
+          "accept": "Choosing A (fill in); \"fill out\" means the same.",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "الكلام عن استمارة.",
+        "نكتب المعلومات في فراغاتها.",
+        "اختر حرف الجر الذي يأتي مع fill للاستمارات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"fill up\".",
+          "why": "fill up تعني ملء وعاء أو خزان، لا استمارة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "fill in",
+          "fill up",
+          "fill off",
+          "fill down"
+        ],
+        "correct": 0
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c7-vocab-4",
+      "number": "U7 Q4",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "careful",
+          "alternates": [
+            "caring"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**careful**: after \"very\" we need an adjective; care + -ful = careful, matching \"gently\".",
+          "accept": "Writing \"careful\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "بعد was very نحتاج صفة.",
+        "المعنى إيجابي يناسب gently.",
+        "أضف لاحقة صفة إلى care."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"carefully\" or \"careless\".",
+          "why": "carefully حال لا صفة، وcareless عكس المعنى."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c7-vocab-5",
+      "number": "U7 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "much",
+          "alternates": []
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**much**: milk is uncountable, so \"much\" (in negatives and questions); \"many\" is for plural countable nouns.",
+          "accept": "Choosing \"much\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "هل يمكن عدّ الحليب؟",
+        "milk اسم غير معدود.",
+        "اختر الكلمة التي تأتي مع غير المعدود."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"many\".",
+          "why": "many للأسماء المعدودة الجمع، وmilk غير معدود."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c8-functions-1",
+      "number": "U8 Q1",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "B"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**B: Although**. A full clause (it was raining) follows, so a conjunction of contrast is needed. \"Despite\" takes a noun or -ing, not a clause.",
+          "accept": "Choosing B (Although).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "العلاقة بين الجزأين تضاد.",
+        "بعد الفراغ جملة كاملة فيها فاعل وفعل.",
+        "اختر أداة التضاد التي يأتي بعدها جملة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Despite\".",
+          "why": "Despite يأتي بعدها اسم أو ing لا جملة كاملة."
+        }
+      ],
+      "choice": {
+        "options": [
+          "Despite",
+          "Although",
+          "However",
+          "Because"
+        ],
+        "correct": 1
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c8-functions-2",
+      "number": "U8 Q2",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "choice",
+          "value": "C"
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**C: However**. It links two separate sentences with contrast and is followed by a comma.",
+          "accept": "Choosing C (However).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لاحظ النقطة قبل الفراغ والفاصلة بعده.",
+        "المعنى تضاد.",
+        "اختر أداة التضاد التي تبدأ جملة جديدة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Although\".",
+          "why": "Although تربط جملتين في جملة واحدة ولا يأتي بعدها فاصلة هكذا."
+        }
+      ],
+      "choice": {
+        "options": [
+          "Although",
+          "Despite",
+          "However",
+          "Because"
+        ],
+        "correct": 2
+      },
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c8-functions-3",
+      "number": "U8 Q3",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "because",
+          "alternates": [
+            "as",
+            "since"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**because**: the second clause gives the reason for failing.",
+          "accept": "Writing \"because\" (or \"as\" / \"since\").",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لماذا رسب؟",
+        "الجزء الثاني يعطي السبب.",
+        "اختر أداة سبب يأتي بعدها جملة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"because of\".",
+          "why": "because of يأتي بعدها اسم لا جملة."
+        },
+        {
+          "step": 1,
+          "error": "\"so\".",
+          "why": "so تدل على النتيجة لا السبب."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c8-functions-4",
+      "number": "U8 Q4",
+      "marks": 4,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "Despite being ill, he went to work.",
+          "alternates": [
+            "Despite his illness, he went to work.",
+            "Despite the fact that he was ill, he went to work."
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "After \"Despite\" use a noun or -ing form, not a clause: **Despite being ill** (or Despite his illness),",
+          "accept": "Writing \"Despite being ill\", \"Despite his illness\" or \"Despite the fact that he was ill\".",
+          "key": {
+            "kind": "none"
+          }
+        },
+        {
+          "ord": 2,
+          "marks": 2,
+          "text_md": "Keep the main clause: **he went to work.**",
+          "accept": "Writing \", he went to work\".",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "Despite لا يأتي بعدها فاعل وفعل.",
+        "حوّل he was ill إلى اسم أو صيغة ing.",
+        "يمكن استخدام being أو اسم المرض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"Despite he was ill\".",
+          "why": "Despite يأتي بعدها اسم أو ing لا جملة كاملة."
+        },
+        {
+          "step": 1,
+          "error": "\"Despite of being ill\".",
+          "why": "لا يأتي of بعد Despite."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    },
+    {
+      "question_id": "g12eng-c8-functions-5",
+      "number": "U8 Q5",
+      "marks": 2,
+      "verdict": "needs-review",
+      "sampled_for_review": false,
+      "reasons": [
+        "no machine check for english: every item is reviewed by Zaid"
+      ],
+      "final": {
+        "answer": {
+          "kind": "text",
+          "value": "a suggestion",
+          "alternates": [
+            "suggestion",
+            "suggesting"
+          ]
+        },
+        "check": {
+          "kind": "none"
+        }
+      },
+      "steps": [
+        {
+          "ord": 1,
+          "marks": 2,
+          "text_md": "**A suggestion**: \"Why don't we ...?\" proposes an idea for the speaker and the listener to do together.",
+          "accept": "Writing \"a suggestion\" (suggesting).",
+          "key": {
+            "kind": "none"
+          }
+        }
+      ],
+      "hints": [
+        "لاحظ الضمير we.",
+        "المتكلم يقترح فكرة لنفسه وللسامع معاً.",
+        "Why don't we...? صيغة شائعة لهذه الوظيفة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"an offer\".",
+          "why": "العرض يكون للقيام بشيء للآخرين مثل Shall I...? أما هنا فهي فكرة مشتركة."
+        }
+      ],
+      "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري"
+    }
+  ]
+}

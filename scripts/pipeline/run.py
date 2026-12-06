@@ -50,7 +50,8 @@ def check_paper(folder: Path) -> dict | None:
         for e in errs:
             print(f"  - {e}", file=sys.stderr)
         return None
-    rep = report.build(q, sols["A"], sols["B"])
+    # humanities: a third model's judgement of short answers' meaning, when present (wz_pipeline/humanities.py)
+    rep = report.build(q, sols["A"], sols["B"], load(folder / "solutions" / "judge.json"))
     dump(folder / "report.json", rep)
     (folder / "report.md").write_text(report.to_markdown(rep), encoding="utf-8")
     dump(folder / "rubric.json", rubric.build(q, sols["A"], rep))
@@ -120,7 +121,7 @@ def main(argv: list[str]) -> int:
                  providers.wrap({i: sols[i] for i in order if i in sols}, q, a.solver, a.model))
             return 1 if missing else 0
         if argv[0] == "prompt":
-            print(providers.system_prompt(a.solver))
+            print(providers.system_prompt(a.solver, q["paper"].get("subject")))
             print("---\n" + providers.user_prompt(q))
             return 0
         doc = providers.solve_with_api(q, a.solver, a.model, a.yes_spend)

@@ -1,0 +1,1443 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "A",
+  "model": "claude-opus-5-5",
+  "prompt": "solver_a.md+format_text.md@53f354d771",
+  "paper_id": "practice-g12-english",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12eng-c1-tenses-1": {
+      "steps": [
+        {
+          "text_md": "**A: was having**. The past continuous shows an action in progress (having a shower) when a short action (rang, past simple) interrupted it. \"had had\" is wrong because the shower was in progress, not finished before the call.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (was having) because the action was in progress in the past when another action happened."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "لاحظ أن الفعل rang في الماضي البسيط.",
+        "كان الاستحمام مستمراً لحظة رنين الهاتف.",
+        "استخدم زمن الماضي المستمر (was/were + ing) للحدث المستمر الذي قطعه حدث قصير."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"had had\" (past perfect).",
+          "why": "الماضي التام يعني أن الحدث انتهى قبل الآخر، لكن هنا الحدث كان مستمراً لحظة الرنين."
+        }
+      ]
+    },
+    "g12eng-c1-tenses-2": {
+      "steps": [
+        {
+          "text_md": "**B: had already left**. \"By the time\" + past simple (arrived) needs the past perfect for the action finished before it. \"has already left\" is present perfect and does not fit a past time.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (had already left): past perfect for the earlier of two past actions."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى زمن الفعل arrived.",
+        "أي الحدثين وقع أولاً: وصولنا أم مغادرة القطار؟",
+        "الحدث الأسبق في الماضي يأخذ had + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"has already left\".",
+          "why": "المضارع التام لا يأتي مع حدث في الماضي البسيط بعد By the time."
+        }
+      ]
+    },
+    "g12eng-c1-tenses-3": {
+      "steps": [
+        {
+          "text_md": "**C: used to catch**. \"used to + infinitive\" expresses a past habit that no longer happens (\"he doesn't any more\"). \"is used to catching\" means \"is accustomed to\", which is a different meaning.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (used to catch): a past habit that has stopped."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة تتحدث عن عادة في الماضي.",
+        "العادة توقفت الآن (doesn't any more).",
+        "استخدم used to مع المصدر بدون to إضافية أو ing."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"is used to catching\".",
+          "why": "be used to + ing تعني الاعتياد على شيء، لا عادة ماضية انتهت."
+        },
+        {
+          "step": 1,
+          "error": "Choosing \"use to catch\".",
+          "why": "في الجملة المثبتة يكتب used بالـ d."
+        }
+      ]
+    },
+    "g12eng-c1-tenses-4": {
+      "steps": [
+        {
+          "text_md": "**have known**: I have known Ali since we were children.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing the present perfect: have known (or I've known)."
+        },
+        {
+          "text_md": "\"since\" + a starting point in the past shows a state that began then and continues now, so we use the present perfect; \"know\" is a stative verb, so not the continuous.",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using the present perfect simple, not continuous, because of \"since\" and the stative verb know."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "have known",
+        "alternates": [
+          "'ve known",
+          "I have known"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى الكلمة since.",
+        "الحالة بدأت في الماضي وما زالت مستمرة.",
+        "استخدم have + التصريف الثالث للفعل know."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"have been knowing\" or \"knew\".",
+          "why": "know فعل حالة لا يأتي بصيغة الاستمرار، والماضي البسيط لا يدل على الاستمرار حتى الآن."
+        },
+        {
+          "step": 1,
+          "error": "\"have knew\".",
+          "why": "التصريف الثالث للفعل know هو known."
+        }
+      ]
+    },
+    "g12eng-c1-tenses-5": {
+      "steps": [
+        {
+          "text_md": "**came**: the short action that interrupted, in the past simple.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"came\" (past simple)."
+        },
+        {
+          "text_md": "**were talking**: the action already in progress, in the past continuous.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"were talking\" (past continuous); \"had been talking\" may also be accepted."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "came؛ were talking",
+        "alternates": [
+          "When the teacher came in, the students were talking loudly."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة تبدأ بـ When وتتحدث عن الماضي.",
+        "أي الحدثين كان مستمراً، وأيهما قصير قاطع؟",
+        "الحدث القصير بالماضي البسيط، والمستمر بـ was/were + ing."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "\"was talking\".",
+          "why": "الفاعل students جمع، فنستخدم were."
+        },
+        {
+          "step": 1,
+          "error": "\"was coming\".",
+          "why": "دخول المعلم حدث قصير قاطع فيأتي بالماضي البسيط."
+        }
+      ]
+    },
+    "g12eng-c2-passive-1": {
+      "steps": [
+        {
+          "text_md": "**D: was built**. The bridge receives the action (passive) and \"in 1950\" is a finished past time, so past simple passive. \"has been built\" cannot go with a definite past date.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (was built): past simple passive."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجسر لا يبني نفسه.",
+        "in 1950 زمن ماضٍ محدد.",
+        "المبني للمجهول في الماضي البسيط: was/were + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"has been built\".",
+          "why": "المضارع التام لا يأتي مع تاريخ ماضٍ محدد."
+        }
+      ]
+    },
+    "g12eng-c2-passive-2": {
+      "steps": [
+        {
+          "text_md": "**A: will be announced**. Future passive = will + be + past participle. The results do not announce themselves.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (will be announced)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "النتائج لا تُعلن نفسها.",
+        "next week تدل على المستقبل.",
+        "المبني للمجهول في المستقبل: will + be + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"will be announce\".",
+          "why": "بعد be يجب التصريف الثالث announced."
+        }
+      ]
+    },
+    "g12eng-c2-passive-3": {
+      "steps": [
+        {
+          "text_md": "**B: are being painted**. \"at the moment\" needs the present continuous, and the windows receive the action: am/is/are + being + past participle.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (are being painted): present continuous passive."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "at the moment تدل على حدث يجري الآن.",
+        "النوافذ لا تطلي، بل تُطلى.",
+        "المبني للمجهول في المضارع المستمر: are + being + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"are painting\".",
+          "why": "هذا مبني للمعلوم ويعني أن النوافذ هي التي تطلي."
+        }
+      ]
+    },
+    "g12eng-c2-passive-4": {
+      "steps": [
+        {
+          "text_md": "Keep the present perfect: **The letters have been typed**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"have been typed\" with the plural subject The letters."
+        },
+        {
+          "text_md": "Add the agent: **by the secretary.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Ending with \"by the secretary\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "The letters have been typed by the secretary.",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "حدّد زمن الفعل has typed.",
+        "المفعول به the letters صار فاعلاً وهو جمع.",
+        "استخدم have + been + التصريف الثالث ثم by + الفاعل."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"The letters has been typed\".",
+          "why": "The letters جمع فنستخدم have."
+        },
+        {
+          "step": 1,
+          "error": "\"The letters were typed\".",
+          "why": "يجب الحفاظ على زمن الجملة الأصلية (المضارع التام)."
+        }
+      ]
+    },
+    "g12eng-c2-passive-5": {
+      "steps": [
+        {
+          "text_md": "**English is spoken all over the world.** Present simple passive: is + spoken; \"by people\" is left out because the agent is general.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"English is spoken all over the world\" (with or without \"by people\")."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "English is spoken all over the world.",
+        "alternates": [
+          "English is spoken all over the world by people."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الفعل speak في المضارع البسيط.",
+        "English مفرد.",
+        "استخدم is + التصريف الثالث للفعل speak."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"English is spoke\".",
+          "why": "التصريف الثالث للفعل speak هو spoken."
+        }
+      ]
+    },
+    "g12eng-c3-conditionals-1": {
+      "steps": [
+        {
+          "text_md": "**C: will cancel**. First conditional: If + present simple (rains), will + infinitive, for a real possible future. \"would cancel\" belongs to the second conditional.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (will cancel): first conditional."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "الفعل بعد If في المضارع البسيط.",
+        "الحدث ممكن في المستقبل.",
+        "الحالة الأولى: will + المصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"would cancel\".",
+          "why": "would تأتي مع الماضي البسيط بعد If (الحالة الثانية)."
+        }
+      ]
+    },
+    "g12eng-c3-conditionals-2": {
+      "steps": [
+        {
+          "text_md": "**D: were**. Second conditional (would study) needs the past simple after If; with \"be\", \"were\" is used for all persons in advice: If I were you.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (were)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "لاحظ would study في جواب الشرط.",
+        "هذه الحالة الثانية (غير واقعية).",
+        "في تقديم النصيحة نقول If I ... you مع صيغة ماضي be الخاصة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"had been\".",
+          "why": "had been للحالة الثالثة وجوابها would have + التصريف الثالث."
+        }
+      ]
+    },
+    "g12eng-c3-conditionals-3": {
+      "steps": [
+        {
+          "text_md": "**A: would have caught**. Third conditional: If + past perfect (had left), would have + past participle, for an imagined past.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (would have caught)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الفعل بعد If في الماضي التام.",
+        "الحديث عن الأمس، أي ماضٍ لم يحدث.",
+        "الحالة الثالثة: would have + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"would catch\".",
+          "why": "would + مصدر للحالة الثانية، لا تتناسب مع had left."
+        }
+      ]
+    },
+    "g12eng-c3-conditionals-4": {
+      "steps": [
+        {
+          "text_md": "**hadn't missed** (had not missed): third conditional, because the result is \"would have been\" and the time is \"last week\".",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"hadn't missed\" or \"had not missed\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "hadn't missed",
+        "alternates": [
+          "had not missed"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "انظر إلى جواب الشرط would have been.",
+        "هذه الحالة الثالثة.",
+        "بعد If نستخدم الماضي التام المنفي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"didn't miss\".",
+          "why": "الماضي البسيط للحالة الثانية، أما هنا فالجواب would have been."
+        }
+      ]
+    },
+    "g12eng-c3-conditionals-5": {
+      "steps": [
+        {
+          "text_md": "Second conditional, opposite of the present fact (don't have → had): **If I had a car,**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"If I had a car\" (positive, past simple)."
+        },
+        {
+          "text_md": "Result with could/would (can't → could): **I could drive you to the airport.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"I could drive you to the airport\" or \"I would drive you to the airport\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "If I had a car, I could drive you to the airport.",
+        "alternates": [
+          "If I had a car, I would drive you to the airport."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملتان حقيقة في الحاضر.",
+        "نتخيل عكس الحقيقة: المنفي يصبح مثبتاً.",
+        "الحالة الثانية: If + ماضٍ بسيط، ثم could/would + مصدر."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"If I don't have a car, I can't...\".",
+          "why": "هذا يعيد الحقيقة ولا يعبّر عن حالة متخيلة عكسها."
+        },
+        {
+          "step": 2,
+          "error": "\"I can drive you\".",
+          "why": "في الحالة الثانية يتغير can إلى could."
+        }
+      ]
+    },
+    "g12eng-c4-reported-1": {
+      "steps": [
+        {
+          "text_md": "**B: was**. The reporting verb is past (said), so the present \"am\" moves one tense back to \"was\".",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (was): backshift of am to was."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "فعل القول said في الماضي.",
+        "الأزمنة ترجع خطوة إلى الماضي.",
+        "am في الكلام المباشر تتحول إلى صيغتها الماضية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"is\".",
+          "why": "مع said في الماضي يتغير زمن الفعل إلى الماضي."
+        }
+      ]
+    },
+    "g12eng-c4-reported-2": {
+      "steps": [
+        {
+          "text_md": "**C: where I lived**. A reported question uses statement word order (subject + verb), no \"do/did\", and the tense moves back (live → lived).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (where I lived)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "السؤال المنقول لا يكون بصيغة سؤال.",
+        "احذف do وضع الفاعل قبل الفعل.",
+        "غيّر زمن الفعل خطوة إلى الماضي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"where did I live\".",
+          "why": "في الكلام المنقول لا نستخدم ترتيب السؤال ولا did."
+        }
+      ]
+    },
+    "g12eng-c4-reported-3": {
+      "steps": [
+        {
+          "text_md": "**D: not to open**. A negative command is reported with told + object + not to + infinitive.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (not to open)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "الجملة أمر منفي.",
+        "الأمر يُنقل بالمصدر مع to.",
+        "النفي يأتي قبل to."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"to not opening\".",
+          "why": "بعد to يأتي المصدر لا ing، والنفي not يسبق to."
+        }
+      ]
+    },
+    "g12eng-c4-reported-4": {
+      "steps": [
+        {
+          "text_md": "Yes/no question is reported with **if** (or whether) and statement order: Huda asked me if I",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using \"if\" or \"whether\" with statement order and the pronoun I."
+        },
+        {
+          "text_md": "Backshift and change the pronoun: have finished → **had finished my homework.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"had finished my homework\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Huda asked me if I had finished my homework.",
+        "alternates": [
+          "Huda asked me whether I had finished my homework."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "السؤال يُجاب بنعم أو لا.",
+        "نستخدم كلمة ربط خاصة بهذا النوع ونرتب الجملة كجملة خبرية.",
+        "المضارع التام يتحول إلى الماضي التام، وyour تتحول إلى my."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"Huda asked me had I finished...\".",
+          "why": "يجب استخدام if/whether وترتيب الجملة الخبرية."
+        },
+        {
+          "step": 2,
+          "error": "\"...your homework\".",
+          "why": "الضمير يتغير حسب المتكلم، فتصبح my."
+        }
+      ]
+    },
+    "g12eng-c4-reported-5": {
+      "steps": [
+        {
+          "text_md": "Pronoun and tense: I → he, will → **would**: Omar said that he would visit his uncle",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"he would visit his uncle\"."
+        },
+        {
+          "text_md": "Time word: tomorrow → **the next day** (or the following day).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"the next day\" or \"the following day\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Omar said that he would visit his uncle the next day.",
+        "alternates": [
+          "Omar said that he would visit his uncle the following day."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "غيّر الضمائر لتناسب الراوي.",
+        "will ترجع خطوة إلى الماضي.",
+        "كلمة tomorrow لها بديل في الكلام المنقول."
+      ],
+      "common_errors": [
+        {
+          "step": 2,
+          "error": "Keeping \"tomorrow\".",
+          "why": "كلمات الزمن تتغير في الكلام المنقول."
+        },
+        {
+          "step": 1,
+          "error": "\"he will visit my uncle\".",
+          "why": "يجب تغيير will إلى would وmy إلى his."
+        }
+      ]
+    },
+    "g12eng-c5-relative-1": {
+      "steps": [
+        {
+          "text_md": "**A: whose**. \"whose\" shows possession (the man's car) and is followed by a noun.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (whose)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "بعد الفراغ يأتي اسم car.",
+        "السيارة تعود للرجل.",
+        "استخدم ضمير الوصل الدال على الملكية."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"who\".",
+          "why": "who لا تدل على الملكية ولا يأتي بعدها اسم مملوك."
+        }
+      ]
+    },
+    "g12eng-c5-relative-2": {
+      "steps": [
+        {
+          "text_md": "**B: where**. \"where\" refers to a place and the clause is complete (my father was born there).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (where), or noting \"in which\" is equivalent."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "village اسم مكان.",
+        "الجملة بعد الفراغ كاملة.",
+        "استخدم ضمير الوصل الخاص بالمكان."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"which\".",
+          "why": "which تحتاج حرف جر (in which) لأن الجملة بعدها كاملة."
+        }
+      ]
+    },
+    "g12eng-c5-relative-3": {
+      "steps": [
+        {
+          "text_md": "**C: which**. \"which\" refers to a thing (the book) and is the object of borrowed.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (which)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "book شيء لا شخص.",
+        "الفراغ يشير إلى الشيء الذي استعرته.",
+        "استخدم ضمير الوصل الخاص بالأشياء."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"who\".",
+          "why": "who للأشخاص فقط."
+        }
+      ]
+    },
+    "g12eng-c5-relative-4": {
+      "steps": [
+        {
+          "text_md": "**who**: Dr Karim is a person and the subject of \"teaches\"; in a non-defining clause (between commas) \"that\" is not used.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"who\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "who",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "Dr Karim شخص.",
+        "الضمير يكون فاعلاً للفعل teaches.",
+        "بين الفاصلتين لا نستخدم that."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"that\".",
+          "why": "that لا تستخدم في الجملة الوصفية غير المحددة بين فاصلتين."
+        },
+        {
+          "step": 1,
+          "error": "\"which\".",
+          "why": "which للأشياء لا للأشخاص."
+        }
+      ]
+    },
+    "g12eng-c5-relative-5": {
+      "steps": [
+        {
+          "text_md": "Replace \"Her\" with the possessive relative **whose**.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Using \"whose\" in place of \"her\"."
+        },
+        {
+          "text_md": "Join directly after \"a girl\": **I met a girl whose brother is a famous footballer.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing the full joined sentence correctly."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I met a girl whose brother is a famous footballer.",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "الكلمة Her تدل على الملكية.",
+        "ابحث عن ضمير وصل يدل على الملكية.",
+        "ضع ضمير الوصل مكان Her مباشرة بعد a girl."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"I met a girl who her brother...\".",
+          "why": "لا نجمع بين ضمير الوصل وضمير الملكية، والصحيح whose."
+        }
+      ]
+    },
+    "g12eng-c6-modals-1": {
+      "steps": [
+        {
+          "text_md": "**D: needn't**. It is not necessary to bring a dictionary because one is available. \"mustn't\" would mean it is forbidden.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (needn't): no necessity."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "المتكلم عنده قاموس لك.",
+        "هل إحضار القاموس ضروري أم ممنوع؟",
+        "اختر الفعل الدال على عدم الضرورة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"mustn't\".",
+          "why": "mustn't تعني المنع، لا عدم الضرورة."
+        }
+      ]
+    },
+    "g12eng-c6-modals-2": {
+      "steps": [
+        {
+          "text_md": "**A: can't**. Negative deduction: the evidence (lights off, no answer) makes us sure they are not at home. \"must\" would mean we are sure they are at home.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (can't): logical deduction that something is impossible."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الأدلة تشير إلى نتيجة.",
+        "نحن متأكدون أنهم ليسوا في البيت.",
+        "استخدم فعل الاستنتاج المنفي."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"must\".",
+          "why": "must للاستنتاج المثبت، والأدلة هنا تدل على النفي."
+        }
+      ]
+    },
+    "g12eng-c6-modals-3": {
+      "steps": [
+        {
+          "text_md": "**B: should**. \"should\" gives advice: seeing a doctor is the right thing to do with a high fever.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (should): advice."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "عنده حمى شديدة.",
+        "الجملة تقدم نصيحة.",
+        "اختر فعل النصيحة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"needn't\".",
+          "why": "needn't تعني لا داعي، وهذا عكس المعنى المطلوب."
+        }
+      ]
+    },
+    "g12eng-c6-modals-4": {
+      "steps": [
+        {
+          "text_md": "Structure have + object + past participle in the past: **I had my car repaired**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"I had my car repaired\"."
+        },
+        {
+          "text_md": "Keep the time (and optionally the agent): **(by a mechanic) yesterday.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Ending with \"yesterday\", with or without \"by a mechanic\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "I had my car repaired yesterday.",
+        "alternates": [
+          "I had my car repaired by a mechanic yesterday.",
+          "I got my car repaired yesterday."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "أنت لم تصلح السيارة بنفسك.",
+        "استخدم have في الماضي لأن الحدث كان أمس.",
+        "الترتيب: had + المفعول + التصريف الثالث."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"I had repaired my car\".",
+          "why": "هذا ماضٍ تام ويعني أنك أصلحتها بنفسك؛ المفعول يأتي قبل التصريف الثالث."
+        },
+        {
+          "step": 1,
+          "error": "\"I have my car repaired\".",
+          "why": "الحدث في الماضي (yesterday) فنستخدم had."
+        }
+      ]
+    },
+    "g12eng-c6-modals-5": {
+      "steps": [
+        {
+          "text_md": "**mustn't**: it is forbidden (\"against the rules\"). \"don't have to\" only means it is not necessary.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing \"mustn't\" (must not)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "mustn't",
+        "alternates": [
+          "must not"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "اقرأ الجملة الثانية جيداً.",
+        "الأمر مخالف للقوانين، أي ممنوع.",
+        "اختر الكلمة الدالة على المنع."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"don't have to\".",
+          "why": "don't have to تعني عدم الضرورة، لا المنع."
+        }
+      ]
+    },
+    "g12eng-c7-vocab-1": {
+      "steps": [
+        {
+          "text_md": "**C: illegal**. Adjectives beginning with \"l\" take the negative prefix il- (illegal, illogical).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (illegal)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "نحتاج بادئة نفي.",
+        "الكلمة تبدأ بحرف l.",
+        "البادئة تتغير حسب الحرف الأول، مثل illogical."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"unlegal\".",
+          "why": "un- لا تستخدم مع legal؛ الكلمات المبدوءة بـ l تأخذ il-."
+        }
+      ]
+    },
+    "g12eng-c7-vocab-2": {
+      "steps": [
+        {
+          "text_md": "**D: boring**. The -ing adjective describes the thing that causes the feeling (the film); \"bored\" describes how a person feels.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing D (boring)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high",
+      "hints": [
+        "الصفة تصف الفيلم لا الشخص.",
+        "الفيلم هو سبب الشعور.",
+        "الصفة المنتهية بـ ing تصف مسبب الشعور."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"bored\".",
+          "why": "bored تصف شعور الشخص، والفيلم هو المسبب."
+        }
+      ]
+    },
+    "g12eng-c7-vocab-3": {
+      "steps": [
+        {
+          "text_md": "**A: fill in**. \"fill in a form\" means to write the information in its spaces. \"fill up\" is for filling a container.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing A (fill in); \"fill out\" means the same."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high",
+      "hints": [
+        "الكلام عن استمارة.",
+        "نكتب المعلومات في فراغاتها.",
+        "اختر حرف الجر الذي يأتي مع fill للاستمارات."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"fill up\".",
+          "why": "fill up تعني ملء وعاء أو خزان، لا استمارة."
+        }
+      ]
+    },
+    "g12eng-c7-vocab-4": {
+      "steps": [
+        {
+          "text_md": "**careful**: after \"very\" we need an adjective; care + -ful = careful, matching \"gently\".",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"careful\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "careful",
+        "alternates": [
+          "caring"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "بعد was very نحتاج صفة.",
+        "المعنى إيجابي يناسب gently.",
+        "أضف لاحقة صفة إلى care."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"carefully\" or \"careless\".",
+          "why": "carefully حال لا صفة، وcareless عكس المعنى."
+        }
+      ]
+    },
+    "g12eng-c7-vocab-5": {
+      "steps": [
+        {
+          "text_md": "**much**: milk is uncountable, so \"much\" (in negatives and questions); \"many\" is for plural countable nouns.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing \"much\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "much",
+        "alternates": []
+      },
+      "confidence": "high",
+      "hints": [
+        "هل يمكن عدّ الحليب؟",
+        "milk اسم غير معدود.",
+        "اختر الكلمة التي تأتي مع غير المعدود."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"many\".",
+          "why": "many للأسماء المعدودة الجمع، وmilk غير معدود."
+        }
+      ]
+    },
+    "g12eng-c8-functions-1": {
+      "steps": [
+        {
+          "text_md": "**B: Although**. A full clause (it was raining) follows, so a conjunction of contrast is needed. \"Despite\" takes a noun or -ing, not a clause.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing B (Although)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high",
+      "hints": [
+        "العلاقة بين الجزأين تضاد.",
+        "بعد الفراغ جملة كاملة فيها فاعل وفعل.",
+        "اختر أداة التضاد التي يأتي بعدها جملة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Despite\".",
+          "why": "Despite يأتي بعدها اسم أو ing لا جملة كاملة."
+        }
+      ]
+    },
+    "g12eng-c8-functions-2": {
+      "steps": [
+        {
+          "text_md": "**C: However**. It links two separate sentences with contrast and is followed by a comma.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Choosing C (However)."
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high",
+      "hints": [
+        "لاحظ النقطة قبل الفراغ والفاصلة بعده.",
+        "المعنى تضاد.",
+        "اختر أداة التضاد التي تبدأ جملة جديدة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "Choosing \"Although\".",
+          "why": "Although تربط جملتين في جملة واحدة ولا يأتي بعدها فاصلة هكذا."
+        }
+      ]
+    },
+    "g12eng-c8-functions-3": {
+      "steps": [
+        {
+          "text_md": "**because**: the second clause gives the reason for failing.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"because\" (or \"as\" / \"since\")."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "because",
+        "alternates": [
+          "as",
+          "since"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "لماذا رسب؟",
+        "الجزء الثاني يعطي السبب.",
+        "اختر أداة سبب يأتي بعدها جملة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"because of\".",
+          "why": "because of يأتي بعدها اسم لا جملة."
+        },
+        {
+          "step": 1,
+          "error": "\"so\".",
+          "why": "so تدل على النتيجة لا السبب."
+        }
+      ]
+    },
+    "g12eng-c8-functions-4": {
+      "steps": [
+        {
+          "text_md": "After \"Despite\" use a noun or -ing form, not a clause: **Despite being ill** (or Despite his illness),",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"Despite being ill\", \"Despite his illness\" or \"Despite the fact that he was ill\"."
+        },
+        {
+          "text_md": "Keep the main clause: **he went to work.**",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \", he went to work\"."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Despite being ill, he went to work.",
+        "alternates": [
+          "Despite his illness, he went to work.",
+          "Despite the fact that he was ill, he went to work."
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "Despite لا يأتي بعدها فاعل وفعل.",
+        "حوّل he was ill إلى اسم أو صيغة ing.",
+        "يمكن استخدام being أو اسم المرض."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"Despite he was ill\".",
+          "why": "Despite يأتي بعدها اسم أو ing لا جملة كاملة."
+        },
+        {
+          "step": 1,
+          "error": "\"Despite of being ill\".",
+          "why": "لا يأتي of بعد Despite."
+        }
+      ]
+    },
+    "g12eng-c8-functions-5": {
+      "steps": [
+        {
+          "text_md": "**A suggestion**: \"Why don't we ...?\" proposes an idea for the speaker and the listener to do together.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ],
+          "accept": "Writing \"a suggestion\" (suggesting)."
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "a suggestion",
+        "alternates": [
+          "suggestion",
+          "suggesting"
+        ]
+      },
+      "confidence": "high",
+      "hints": [
+        "لاحظ الضمير we.",
+        "المتكلم يقترح فكرة لنفسه وللسامع معاً.",
+        "Why don't we...? صيغة شائعة لهذه الوظيفة."
+      ],
+      "common_errors": [
+        {
+          "step": 1,
+          "error": "\"an offer\".",
+          "why": "العرض يكون للقيام بشيء للآخرين مثل Shall I...? أما هنا فهي فكرة مشتركة."
+        }
+      ]
+    }
+  }
+}

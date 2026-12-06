@@ -1,0 +1,870 @@
+{
+  "schema": "wizary.pipeline.solutions/1",
+  "solver": "B",
+  "model": "claude-sonnet-5-5",
+  "prompt": "solver_b.md+format_text.md@9f688226ae",
+  "paper_id": "practice-g12-biology",
+  "created_at": "2026-12-06",
+  "solutions": {
+    "g12bio-c1-cell-1": {
+      "steps": [
+        {
+          "text_md": "شلايدن (عالم نبات) وشوان (عالم حيوان) صاغا نظرية الخلية؛ هوك وليفنهوك اكتشفا الخلية والكائنات الدقيقة فقط.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-2": {
+      "steps": [
+        {
+          "text_md": "الخلية بدائية النواة لا نواة حقيقية لها ولا غشاء نووي، لكن فيها رايبوسومات وغشاء بلازمي ومادة وراثية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-3": {
+      "steps": [
+        {
+          "text_md": "بزيادة الحجم يزداد الحجم أسرع من مساحة السطح، فتقل نسبة المساحة إلى الحجم.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-4": {
+      "steps": [
+        {
+          "text_md": "تصطف الكروموسومات على خط الاستواء في الطور الاستوائي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-5": {
+      "steps": [
+        {
+          "text_md": "العبور يحدث في الطور التمهيدي الأول عند تزاوج الكروموسومات المتماثلة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-6": {
+      "steps": [
+        {
+          "text_md": "الانقسام الاختزالي يختزل عدد الكروموسومات إلى النصف، فكل خلية ناتجة أحادية المجموعة (n)، 46÷2 = 23",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "23 كروموسوماً",
+        "alternates": [
+          "23"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-7": {
+      "steps": [
+        {
+          "text_md": "الانتشار البسيط لا يحتاج إلى طاقة (ATP) لأن المواد تنتقل مع انحدار التركيز من المنطقة الأعلى تركيزاً إلى الأقل",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "النقل الفعال يحتاج إلى طاقة (ATP) لأن المواد تنتقل ضد انحدار التركيز بمساعدة بروتينات ناقلة",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "الانتشار البسيط لا يحتاج طاقة؛ النقل الفعال يحتاج طاقة (ATP)"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c1-cell-8": {
+      "steps": [
+        {
+          "text_md": "لأنها موقع التنفس الخلوي الهوائي الذي تُحلَّل فيه الجزيئات الغذائية كالكلوكوز",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "وينتج عنه معظم ATP (الطاقة) التي تحتاجها الخلية",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنها موقع التنفس الخلوي وتنتج معظم ATP",
+        "alternates": [
+          "لأنها تنتج الطاقة على شكل ATP"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-1": {
+      "steps": [
+        {
+          "text_md": "الخشب ينقل الماء والأملاح المعدنية من الجذر إلى الأوراق، أما اللحاء فينقل الغذاء المصنَّع.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-2": {
+      "steps": [
+        {
+          "text_md": "الأنسجة المرستيمية القمية في قمم السيقان والجذور تسبب النمو الطولي، والجانبية تسبب النمو القطري.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-3": {
+      "steps": [
+        {
+          "text_md": "العضلة القلبية مخططة وانقباضها لاإرادي، بينما الهيكلية مخططة إرادية والملساء غير مخططة لاإرادية.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-4": {
+      "steps": [
+        {
+          "text_md": "الدم نسيج ضام سائل (خلاياه في بلازما).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-5": {
+      "steps": [
+        {
+          "text_md": "الخلايا المرافقة تجاور عناصر الأنابيب الغربالية وتساعدها في نقل الغذاء.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-6": {
+      "steps": [
+        {
+          "text_md": "تتحكم في فتح الثغور وغلقها",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "لتنظيم تبادل الغازات وفقدان الماء (النتح)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "فتح وغلق الثغور",
+        "alternates": [
+          "تنظيم فتحة الثغر"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-7": {
+      "steps": [
+        {
+          "text_md": "النسيج الطلائي البسيط (طبقة واحدة من الخلايا)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "النسيج الطلائي الطبقي أو المتعدد الطبقات (أكثر من طبقة)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "بسيط (طبقة واحدة)؛ طبقي (عدة طبقات)",
+        "alternates": [
+          "بسيط؛ مطبق"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c2-tissues-8": {
+      "steps": [
+        {
+          "text_md": "الخلية العصبية (العصبون) هي الوحدة التركيبية والوظيفية للنسيج العصبي",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "العصبون",
+        "alternates": [
+          "الخلية العصبية",
+          "Neuron"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-1": {
+      "steps": [
+        {
+          "text_md": "البكتيريا تتكاثر لاجنسياً بالانشطار الثنائي.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-2": {
+      "steps": [
+        {
+          "text_md": "في الحزازيات الطور المشيجي هو السائد، والطور البوغي صغير يعتمد عليه.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-3": {
+      "steps": [
+        {
+          "text_md": "السويداء تنتج من اتحاد نواة ذكرية (n) مع النواتين القطبيتين (n+n) فتكون 3n.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-4": {
+      "steps": [
+        {
+          "text_md": "التكاثر العذري هو تكوّن فرد جديد من بيضة غير مخصبة، كذكور النحل.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-5": {
+      "steps": [
+        {
+          "text_md": "البويضة المخصبة (بعد الإخصاب) تتحول إلى البذرة، والمبيض يتحول إلى الثمرة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-6": {
+      "steps": [
+        {
+          "text_md": "اتحاد نواة ذكرية (n) مع البيضة (n) لتكوين اللاقحة (2n) التي تكوّن الجنين",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "واتحاد النواة الذكرية الثانية مع النواتين القطبيتين لتكوين السويداء (3n)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "حدوث إخصابين: نواة ذكرية مع البيضة تكوّن اللاقحة 2n، ونواة ذكرية ثانية مع النواتين القطبيتين تكوّن السويداء 3n"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-7": {
+      "steps": [
+        {
+          "text_md": "تعاقب طورين في دورة حياة النبات: الطور المشيجي (n) الذي ينتج الأمشاج",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "والطور البوغي (2n) الذي ينتج الأبواغ بالانقسام الاختزالي، ويتعاقبان بانتظام",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تعاقب الطور المشيجي (n) والطور البوغي (2n) في دورة حياة النبات"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c3-repro-8": {
+      "steps": [
+        {
+          "text_md": "الخنوثة: وجود الجهازين التناسليين الذكري والأنثوي في الفرد نفسه",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "مثال: دودة الأرض (أو الهايدرا، الدودة الشريطية)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "وجود الجهازين التناسليين الذكري والأنثوي في فرد واحد؛ دودة الأرض",
+        "alternates": [
+          "دودة الأرض",
+          "الهايدرا"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-1": {
+      "steps": [
+        {
+          "text_md": "التوأم المتماثل ينتج من لاقحة واحدة (بيضة ونطفة) تنقسم إلى جنينين، وغير المتماثل من بيضتين ونطفتين.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-2": {
+      "steps": [
+        {
+          "text_md": "الجهاز العصبي يتكوّن من الأديم الخارجي (مع الجلد).",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-3": {
+      "steps": [
+        {
+          "text_md": "البلاستولا (الأريمة) كرة مجوفة من الخلايا، والمورولا كتلة مصمتة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-4": {
+      "steps": [
+        {
+          "text_md": "الإخصاب في المختبر وإعادة الجنين إلى الرحم هي تقنية أطفال الأنابيب.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-5": {
+      "steps": [
+        {
+          "text_md": "دوللي استُنسخت بنقل نواة خلية جسمية (ضرع) إلى بيضة منزوعة النواة.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "D"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-6": {
+      "steps": [
+        {
+          "text_md": "تحول الخلايا المتشابهة غير المتخصصة إلى خلايا مختلفة في الشكل والوظيفة (متخصصة)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "تحول الخلايا الجنينية المتشابهة إلى خلايا متخصصة في الشكل والوظيفة",
+        "alternates": [
+          "تخصص الخلايا"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-7": {
+      "steps": [
+        {
+          "text_md": "العوامل الوراثية (طفرات واختلال الكروموسومات)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "العوامل البيئية: الإشعاع أو الأدوية أو الكحول والتدخين أو الإصابة بالفيروسات كالحصبة الألمانية أثناء الحمل",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "عوامل وراثية (طفرات)؛ عوامل بيئية (إشعاع، أدوية، عدوى الأم)",
+        "alternates": [
+          "الإشعاع؛ الأدوية",
+          "الإشعاع؛ الإصابة بالحصبة الألمانية"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c4-development-8": {
+      "steps": [
+        {
+          "text_md": "لأنهما ينتجان من بيضتين مختلفتين أُخصبتا بنطفتين مختلفتين، فقد تحمل إحدى النطف X والأخرى Y",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنهما من بيضتين ونطفتين مختلفتين فقد يختلف كروموسوم الجنس"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-1": {
+      "steps": [
+        {
+          "text_md": "Tt×Tt يعطي 1TT:2Tt:1tt أي 3 طويل : 1 قصير.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "A"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-2": {
+      "steps": [
+        {
+          "text_md": "السيادة غير التامة: F1 كلها وردية (Rr)، وF2 بنسبة 1 أحمر : 2 وردي : 1 أبيض.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "B"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-3": {
+      "steps": [
+        {
+          "text_md": "الابن الذكر يرث Y من الأب وX من الأم، فاحتمال X^c هو 1/2 = 50%.",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "choice",
+        "value": "C"
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-4": {
+      "steps": [
+        {
+          "text_md": "النسبة المظهرية 9 أصفر أملس : 3 أصفر مجعد : 3 أخضر أملس : 1 أخضر مجعد",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "نسبة الأخضر المجعد 1/16 (6.25%)",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "9:3:3:1؛ الأخضر المجعد 1/16",
+        "alternates": [
+          "1/16",
+          "6.25%"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-5": {
+      "steps": [
+        {
+          "text_md": "الأمشاج: I^A وi من الأب؛ I^B وi من الأم، فالطفل O يحتاج ii",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "احتمال ii = 1/2 × 1/2 = 1/4 = 25%",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "1/4 (25%)",
+        "alternates": [
+          "25%",
+          "ربع"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-6": {
+      "steps": [
+        {
+          "text_md": "الأب الطويل يعطي نصف أبنائه قصاراً (tt) فيجب أن يحمل t، فتركيبه Tt",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "Tt",
+        "alternates": [
+          "غير متماثل الجينات"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-7": {
+      "steps": [
+        {
+          "text_md": "A تقابل T وT تقابل A وG تقابل C وC تقابل G وA تقابل T",
+          "marks": 2,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "TACGGT",
+        "alternates": [
+          "3'-TACGGT-5'"
+        ]
+      },
+      "confidence": "high"
+    },
+    "g12bio-c5-genetics-8": {
+      "steps": [
+        {
+          "text_md": "لأن جين الهيموفيليا متنحٍّ محمول على كروموسوم X",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        },
+        {
+          "text_md": "والذكر لديه X واحد فيظهر المرض بجين متنحٍّ واحد، أما الأنثى فتحتاج جينين متنحيين (وإلا كانت حاملة)",
+          "marks": 1,
+          "checks": [
+            {
+              "type": "note"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "kind": "text",
+        "value": "لأنه جين متنحٍّ مرتبط بكروموسوم X والذكر يملك X واحداً"
+      },
+      "confidence": "high"
+    }
+  }
+}

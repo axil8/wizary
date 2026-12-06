@@ -26,7 +26,9 @@ from typing import Any
 
 import sympy as sp
 
+from . import humanities
 from .cas import P, ParseError, local_names, parse_equation
+from .quran import expand as _q
 
 SCIENCE_TOL = 0.02  # 2%: a student rounding to 2 or 3 significant figures; a wrong formula or power of ten is far outside
 SCIENCE = {"physics", "chemistry"}
@@ -188,8 +190,8 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str
             steps.append({
                 "ord": n,
                 "marks": st.get("marks", 0),
-                "text_md": st["text_md"],
-                "accept": st.get("accept"),
+                "text_md": _q(st["text_md"]),
+                "accept": _q(st["accept"]) if st.get("accept") else st.get("accept"),
                 "key": key,
             })
         out.append({
@@ -201,8 +203,11 @@ def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str
             "reasons": v.get("reasons", []),
             "final": {"answer": s.get("final"), "check": final_fingerprint(s.get("final"))},
             "steps": steps,
-            "hints": s.get("hints") or [],
-            "common_errors": s.get("common_errors") or [],
+            "hints": [_q(h) for h in s.get("hints") or []],
+            "common_errors": [{k: _q(v) if k in ("error", "why") and isinstance(v, str) else v for k, v in e.items()} for e in s.get("common_errors") or []],
+            # Quran references put in verbatim (quran.py); the multiple-choice key the self-check uses
+            **({"text_md": _q(q["text_md"])} if "{{quran:" in q.get("text_md", "") else {}),
+            **({"choice": {"options": [_q(o) for o in q["choice"]["options"]], "correct": q["choice"]["correct"]}} if humanities.is_humanities(questions["paper"].get("subject")) and q.get("choice") else {}),
             "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري",
         })
     return {

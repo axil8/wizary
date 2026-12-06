@@ -1,0 +1,58 @@
+[
+  {
+    "id": "g12eng-c1-tenses",
+    "chapter_no": 1,
+    "chapter_name": "Tenses / الأزمنة",
+    "name": "Past simple and past continuous, present perfect, past perfect, used to",
+    "sort": 1
+  },
+  {
+    "id": "g12eng-c2-passive",
+    "chapter_no": 2,
+    "chapter_name": "Passive voice / المبني للمجهول",
+    "name": "Passive forms in present, past, perfect, continuous and future",
+    "sort": 2
+  },
+  {
+    "id": "g12eng-c3-conditionals",
+    "chapter_no": 3,
+    "chapter_name": "Conditionals / الجمل الشرطية",
+    "name": "First, second and third conditionals",
+    "sort": 3
+  },
+  {
+    "id": "g12eng-c4-reported",
+    "chapter_no": 4,
+    "chapter_name": "Reported speech / الكلام المنقول",
+    "name": "Reporting statements, questions and commands",
+    "sort": 4
+  },
+  {
+    "id": "g12eng-c5-relative",
+    "chapter_no": 5,
+    "chapter_name": "Relative clauses / جمل الصلة",
+    "name": "who, which, whose, where, that; defining and non-defining",
+    "sort": 5
+  },
+  {
+    "id": "g12eng-c6-modals",
+    "chapter_no": 6,
+    "chapter_name": "Modal verbs / الأفعال الناقصة",
+    "name": "Obligation, advice, deduction, and have something done",
+    "sort": 6
+  },
+  {
+    "id": "g12eng-c7-vocab",
+    "chapter_no": 7,
+    "chapter_name": "Vocabulary and word formation / المفردات وتكوين الكلمات",
+    "name": "Prefixes, suffixes, -ed/-ing adjectives, phrasal verbs, quantifiers",
+    "sort": 7
+  },
+  {
+    "id": "g12eng-c8-functions",
+    "chapter_no": 8,
+    "chapter_name": "Language functions and linking words / وظائف اللغة وأدوات الربط",
+    "name": "Requests, offers, suggestions, advice; although, however, despite, so, because",
+    "sort": 8
+  }
+]

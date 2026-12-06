@@ -1,0 +1,671 @@
+{
+  "schema": "wizary.pipeline.questions/1",
+  "paper": {
+    "id": "practice-g12-islamic",
+    "kind": "sample",
+    "subject": "islamic",
+    "stage": 12,
+    "branch": "scientific",
+    "title": "Our own grade-12 islamic practice items, by chapter",
+    "source_note": "Our own SAMPLE practice items written for Wizary in the style of the grade-12 scientific Islamic education paper, organised by area (Quran and tafsir, creed, seerah, worship and transactions, ethics). Not a past paper, no year. Verses are shown by reference only and filled from the Tanzil text. Only points agreed by Sunni and Shia scholars are asked. Solved by two blind solvers and compared with the writer's key; no computer proof exists for this subject, so Zaid reviews every item before anything is shown. The lesson list of the current book is UNCONFIRMED (it is known to open with verses from Surat al-Baqarah); the areas follow our reading and should be checked against the current edition."
+  },
+  "questions": [
+    {
+      "id": "g12isl-c1-quran-1",
+      "bank_id": "g12isl-c1-quran-1",
+      "number": "ف1 س1",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:2:183}}\nما الغاية من فرض الصيام كما تبيّنها الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الوصول بالصائم إلى التقوى",
+          "تقليل ما ينفقه الناس على الطعام",
+          "تقوية البدن وتحمّل الجوع وحده",
+          "اتّباع عادة الأمم السابقة"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-2",
+      "bank_id": "g12isl-c1-quran-2",
+      "number": "ف1 س2",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:2:184}}\nاذكر الفئتين اللتين رخّصت لهما الآية الكريمة في الإفطار مع قضاء ما أفطرتا من أيام أخرى.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المريض؛ المسافر",
+        "alternates": [
+          "من كان مريضًا؛ من كان على سفر"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-3",
+      "bank_id": "g12isl-c1-quran-3",
+      "number": "ف1 س3",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "في آية الكرسي: {{quran:2:255}}\nما معنى كلمة «سِنَةٌ» في الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "النوم العميق الطويل",
+          "التعب والإرهاق",
+          "النعاس الذي يسبق النوم",
+          "الغفلة والنسيان"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-4",
+      "bank_id": "g12isl-c1-quran-4",
+      "number": "ف1 س4",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "في آية الكرسي: {{quran:2:255}}\nما معنى اسم الله «القَيّوم»؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "القائم بنفسه المدبّر لأمور خلقه",
+        "alternates": [
+          "الدائم القيام بتدبير الخلق",
+          "القائم بذاته المقيم لغيره"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-5",
+      "bank_id": "g12isl-c1-quran-5",
+      "number": "ف1 س5",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:2:177}}\nعلى أيّ أساس تقيم الآية الكريمة معنى البِرّ الحقيقي؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "التوجّه إلى جهة معيّنة في الصلاة وحده",
+          "كثرة المال والجاه بين الناس",
+          "الإيمان في القلب دون عمل ظاهر",
+          "الإيمان الصادق مع العمل الصالح معًا"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-6",
+      "bank_id": "g12isl-c1-quran-6",
+      "number": "ف1 س6",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:2:261}}\nبحسب المثل الذي ضربته الآية الكريمة، كم يبلغ ثواب الحبّة الواحدة المُنفَقة في سبيل الله؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "700 ضعف",
+          "70 ضعفًا",
+          "100 ضعف",
+          "7 أضعاف"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12isl-c1-quran-7",
+      "bank_id": "g12isl-c1-quran-7",
+      "number": "ف1 س7",
+      "chapter": 1,
+      "topic": "g12isl-c1-quran",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:2:264}}\nاذكر الأمرين اللذين يُبطلان الصدقة كما بيّنت الآية الكريمة، ووضّح معنى الأول منهما.",
+      "marks": 6,
+      "answer_kind": "text",
+      "expected": {
+        "value": "المنّ؛ الأذى؛ المنّ: تذكير الآخذ بالعطاء وتعداده عليه",
+        "alternates": [
+          "المنّ والأذى؛ المنّ أن يذكّر المعطي الفقير بما أعطاه"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-1",
+      "bank_id": "g12isl-c2-aqeedah-1",
+      "number": "ف2 س1",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:112:1-4}}\nما معنى اسم الله «الصَّمَد»؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الذي لا بداية لوجوده",
+          "الذي يُقصد في الحوائج وهو غنيّ عن كل أحد",
+          "الذي لا تدركه الأبصار",
+          "الذي خلق كل شيء بقدر"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-2",
+      "bank_id": "g12isl-c2-aqeedah-2",
+      "number": "ف2 س2",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 1,
+      "text_md": "ما المقصود بالتوحيد؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الاعتقاد بأن الله واحد لا شريك له وإفراده بالعبادة",
+        "alternates": [
+          "إفراد الله تعالى بالعبادة مع الإيمان بوحدانيته"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-3",
+      "bank_id": "g12isl-c2-aqeedah-3",
+      "number": "ف2 س3",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:33:40}}\nما العقيدة التي يتّفق عليها المسلمون وتدلّ عليها الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أن النبوة مستمرة بعد النبي ﷺ",
+          "أن الرسالات السابقة لم تكن من الله",
+          "أن الإيمان بالرسل غير واجب",
+          "أن محمدًا ﷺ آخر الأنبياء فلا نبيّ بعده"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-4",
+      "bank_id": "g12isl-c2-aqeedah-4",
+      "number": "ف2 س4",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 1,
+      "text_md": "اذكر اثنين من أولي العزم من الرسل.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "نوح؛ إبراهيم؛ موسى؛ عيسى؛ محمد ﷺ (أيّ اثنين)",
+        "alternates": [
+          "أيّ اثنين من: نوح، إبراهيم، موسى، عيسى، محمد ﷺ"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-5",
+      "bank_id": "g12isl-c2-aqeedah-5",
+      "number": "ف2 س5",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:2:285}}\nما المبدأ الذي تقرّره الآية الكريمة في الإيمان بالرسل؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الإيمان بجميع الرسل دون تفريق بينهم",
+          "الإيمان برسول هذه الأمة وحده",
+          "الإيمان بالرسل الذين ذُكرت أسماؤهم فقط",
+          "الإيمان بالكتب دون الرسل"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-6",
+      "bank_id": "g12isl-c2-aqeedah-6",
+      "number": "ف2 س6",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "ما المقصود بالإيمان باليوم الآخر؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التصديق الجازم بالبعث بعد الموت والحساب والجزاء بالجنة أو النار",
+        "alternates": [
+          "الإيمان بالبعث والحساب والجزاء يوم القيامة"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c2-aqeedah-7",
+      "bank_id": "g12isl-c2-aqeedah-7",
+      "number": "ف2 س7",
+      "chapter": 2,
+      "topic": "g12isl-c2-aqeedah",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:99:7-8}}\nما الذي تدلّ عليه الآيتان الكريمتان من أمور اليوم الآخر؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أن الحساب يكون على الأعمال الكبيرة فقط",
+          "أن الإنسان يُجازى على كل عمل مهما صغُر",
+          "أن الجزاء يكون في الدنيا دون الآخرة",
+          "أن الأعمال الصغيرة لا تُكتب على صاحبها"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-1",
+      "bank_id": "g12isl-c3-seerah-1",
+      "number": "ف3 س1",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 1,
+      "text_md": "في أيّ عام ميلادي كانت هجرة النبي ﷺ من مكة إلى المدينة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "610 م",
+          "630 م",
+          "622 م",
+          "632 م"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-2",
+      "bank_id": "g12isl-c3-seerah-2",
+      "number": "ف3 س2",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 2,
+      "text_md": "متى وقعت غزوة بدر الكبرى؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "في شوال من السنة 3 للهجرة",
+          "في شوال من السنة 5 للهجرة",
+          "في رمضان من السنة 8 للهجرة",
+          "في رمضان من السنة 2 للهجرة"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-3",
+      "bank_id": "g12isl-c3-seerah-3",
+      "number": "ف3 س3",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 2,
+      "text_md": "في أيّ سنة هجرية عُقد صلح الحديبية؟ وبين مَن عُقد؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "السنة 6 للهجرة؛ بين النبي ﷺ والمسلمين وقريش",
+        "alternates": [
+          "6 هـ؛ المسلمون وقريش"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-4",
+      "bank_id": "g12isl-c3-seerah-4",
+      "number": "ف3 س4",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 2,
+      "text_md": "ما أول مسجد بناه النبي ﷺ حين وصل مهاجرًا إلى المدينة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "مسجد القبلتين",
+          "مسجد قباء",
+          "المسجد النبوي",
+          "مسجد الفتح"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-5",
+      "bank_id": "g12isl-c3-seerah-5",
+      "number": "ف3 س5",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 2,
+      "text_md": "في أيّ شهر وأيّ سنة هجرية كان فتح مكة؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "رمضان؛ السنة 8 للهجرة",
+        "alternates": [
+          "شهر رمضان سنة 8 هـ"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-6",
+      "bank_id": "g12isl-c3-seerah-6",
+      "number": "ف3 س6",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 1,
+      "text_md": "في أيّ غار نزل الوحي على النبي ﷺ أول مرة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "غار حراء",
+        "alternates": [
+          "حراء"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c3-seerah-7",
+      "bank_id": "g12isl-c3-seerah-7",
+      "number": "ف3 س7",
+      "chapter": 3,
+      "topic": "g12isl-c3-seerah",
+      "difficulty": 3,
+      "text_md": "بعد الهجرة آخى النبي ﷺ بين المهاجرين والأنصار. ما الهدف الأبرز من المؤاخاة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تقوية الروابط بين المسلمين وتحقيق التكافل في المجتمع الجديد",
+          "تقسيم المدينة إلى أحياء للمهاجرين وأخرى للأنصار",
+          "إعداد جيش للخروج إلى مكة فورًا",
+          "إلزام الأنصار بترك أعمالهم للمهاجرين"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-1",
+      "bank_id": "g12isl-c4-ibadat-1",
+      "number": "ف4 س1",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 1,
+      "text_md": "ما معنى الصوم في اللغة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الانقطاع للعبادة",
+          "التطهير والتزكية",
+          "الإمساك",
+          "النماء والزيادة"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-2",
+      "bank_id": "g12isl-c4-ibadat-2",
+      "number": "ف4 س2",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 2,
+      "text_md": "ما معنى الزكاة في اللغة؟ اذكر معنيين.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "النماء؛ الطهارة",
+        "alternates": [
+          "الزيادة؛ التطهير",
+          "النمو والبركة؛ الطهارة"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-3",
+      "bank_id": "g12isl-c4-ibadat-3",
+      "number": "ف4 س3",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:9:60}}\nكم عدد مصارف الزكاة التي حدّدتها الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-4",
+      "bank_id": "g12isl-c4-ibadat-4",
+      "number": "ف4 س4",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:3:97}}\nما شرط وجوب الحج الذي نصّت عليه الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الاستطاعة",
+        "alternates": [
+          "القدرة على الحج"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-5",
+      "bank_id": "g12isl-c4-ibadat-5",
+      "number": "ف4 س5",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:2:275}}\nما الحكم الذي تقرّره الآية الكريمة في البيع والربا؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "تحريم البيع والربا معًا",
+          "حِلّ البيع وتحريم الربا",
+          "تساوي البيع والربا في الحكم",
+          "إباحة الربا القليل دون الكثير"
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-6",
+      "bank_id": "g12isl-c4-ibadat-6",
+      "number": "ف4 س6",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:5:1}}\nبمَ أمرت الآية الكريمة المؤمنين في مطلعها؟ وما المقصود بالعقود؟",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "الوفاء بالعقود؛ العقود: العهود والالتزامات التي يلتزم بها الإنسان مع ربه ومع الناس",
+        "alternates": [
+          "الوفاء بالعهود؛ كل ما التزم به الإنسان من عهود ومواثيق"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c4-ibadat-7",
+      "bank_id": "g12isl-c4-ibadat-7",
+      "number": "ف4 س7",
+      "chapter": 4,
+      "topic": "g12isl-c4-ibadat",
+      "difficulty": 3,
+      "text_md": "قال تعالى: {{quran:2:185}}\nما المقصد الذي تبيّنه الآية الكريمة من الرخصة للمريض والمسافر؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "إسقاط الصوم عن المريض بلا قضاء",
+          "زيادة أيام الصوم على المسافر",
+          "التيسير على الناس ورفع الحرج عنهم",
+          "تخفيف أجر الصائم في السفر"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-1",
+      "bank_id": "g12isl-c5-akhlaq-1",
+      "number": "ف5 س1",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:17:23}}\nنهت الآية الكريمة عن قول «أُفٍّ» للوالدين، فما الذي يُفهم من هذا النهي؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "أن ما هو أشدّ منها من الإيذاء محرّم من باب أولى",
+          "أن الإيذاء بالفعل مباح ما دام بلا قول",
+          "أن النهي خاص بالوالدين في حال الشباب",
+          "أن النهي خاص بالأم دون الأب"
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-2",
+      "bank_id": "g12isl-c5-akhlaq-2",
+      "number": "ف5 س2",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:17:24}}\nاذكر أمرين أمرت بهما الآية الكريمة في معاملة الوالدين.",
+      "marks": 4,
+      "answer_kind": "text",
+      "expected": {
+        "value": "التواضع لهما ومعاملتهما برحمة؛ الدعاء لهما بالرحمة",
+        "alternates": [
+          "لين الجانب لهما رحمةً بهما؛ أن يدعو الله أن يرحمهما"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-3",
+      "bank_id": "g12isl-c5-akhlaq-3",
+      "number": "ف5 س3",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 1,
+      "text_md": "قال تعالى: {{quran:4:58}}\nما الخُلق الذي تأمر به الآية الكريمة في أولها؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الصدق في الحديث",
+          "الصبر على الشدائد",
+          "أداء الأمانة إلى أصحابها",
+          "الحياء من الناس"
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-4",
+      "bank_id": "g12isl-c5-akhlaq-4",
+      "number": "ف5 س4",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:49:12}}\nاذكر ثلاثة أمور نهت عنها الآية الكريمة.",
+      "marks": 6,
+      "answer_kind": "text",
+      "expected": {
+        "value": "سوء الظن؛ التجسس؛ الغيبة",
+        "alternates": [
+          "كثير من الظن؛ التجسس؛ الاغتياب"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-5",
+      "bank_id": "g12isl-c5-akhlaq-5",
+      "number": "ف5 س5",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "أيّ مما يأتي من حقوق الجار في الإسلام؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الاطّلاع على شؤونه الخاصة",
+          "الانتفاع بماله دون إذنه",
+          "الإحسان إليه إن كان قريبًا فقط",
+          "كفّ الأذى عنه والإحسان إليه"
+        ],
+        "correct": 3
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-6",
+      "bank_id": "g12isl-c5-akhlaq-6",
+      "number": "ف5 س6",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 1,
+      "text_md": "ما المقصود بالصدق؟",
+      "marks": 2,
+      "answer_kind": "text",
+      "expected": {
+        "value": "مطابقة القول للواقع والحقيقة",
+        "alternates": [
+          "أن يخبر الإنسان بما يوافق الحقيقة"
+        ]
+      }
+    },
+    {
+      "id": "g12isl-c5-akhlaq-7",
+      "bank_id": "g12isl-c5-akhlaq-7",
+      "number": "ف5 س7",
+      "chapter": 5,
+      "topic": "g12isl-c5-akhlaq",
+      "difficulty": 2,
+      "text_md": "قال تعالى: {{quran:49:13}}\nما معيار التفاضل بين الناس عند الله كما تقرّره الآية الكريمة؟",
+      "marks": 2,
+      "answer_kind": "choice",
+      "choice": {
+        "options": [
+          "الحسب والنسب",
+          "التقوى",
+          "كثرة المال",
+          "كثرة العدد والقبيلة"
+        ],
+        "correct": 1
+      }
+    }
+  ]
+}
