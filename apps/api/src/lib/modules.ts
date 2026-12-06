@@ -24,6 +24,7 @@ export const MODULE_ROUTES: Record<ModuleId, RegExp[]> = {
   photo_marking: [/^\/api\/uploads(\/.*)?$/, /^\/api\/mark$/, /^\/api\/img(\/.*)?$/],
   tutor: [/^\/api\/tutor$/],
   guided: [/^\/api\/probes\/[^/]+$/],
+  levels: [/^\/api\/levels$/],
   weekly_paper: [/^\/api\/offline\/pack$/, /^\/api\/paper(\/.*)?$/],
   family: [/^\/api\/family(\/.*)?$/],
   companion: [/^\/api\/companion$/],

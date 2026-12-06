@@ -112,6 +112,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | POST | `/api/questions/:id/attempted` | anyone | "I solved it on paper": counts as an attempt and unlocks the solution |
 | GET | `/api/check/:id` | anyone | the self-check form: `mode` (steps/short/choice), per step `input` (type/tick), `expect` (value/equation/set/tuple/interval), `tickMd` for ticked steps; never the typed answers |
 | GET | `/api/probes/:id` | anyone (module `guided`, off) | the question's guiding questions (`StepProbe[]`, step order); stored, the app checks the pick itself |
+| GET | `/api/levels?exam=` | anyone with a device (module `levels`, off) | earned level 0-5 per topic from this device's marks (`topics[]`) and one surprise review question due (`check`, or null) |
 | POST | `/api/check` | anyone, no limit | `{questionId, answers:[{order, value?, ticked?}], choice?}` → `CheckResult`; marked by code, recorded as a `self` attempt; 422 `answer_unreadable` (message `step N`) records nothing |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
@@ -381,6 +382,11 @@ The Socratic rule in the free self-check, with no AI per use: when marking stops
 - **Content format** (pipeline and seed): per step at most two rows `(question_id, step_ord, sort 1|2, ask_md, options_json, correct, after_md)`, same `$…$` maths and English digits. Seed: `probes` in `seed/content.mjs` (8 grade-9 samples, 18 questions); `seed/build.mjs` refuses a third question, a missing step, or a bad option. `test/guided.test.ts` also runs the tutor's answer guard over every seed question and its "why" line, so none states the step it leads to. The content factory (§8c) writes them next, for approved banks.
 - **Not yet**: the offline pack does not carry them (offline, the step shows as before).
 - Browser walk: `scripts/e2e/guided.cjs`.
+
+### 7d. Earned levels per topic «مستواك بكل موضوع» (Z28)
+- Rule in `packages/shared/src/levels.ts` (`topicLevel`, tested): 0 nothing; 1 opened; 2 tried, never full marks; 3 full marks once; 4 full marks **without hints** on 2+ questions on 2+ days; 5 level 4 plus a hard question (difficulty 3) and an unaided full mark 7+ days after the first one. A later try that lost marks caps the level at 3. Mock papers count as unaided; any opened hint (`help_state.rungs_seen > 0`) makes a try aided.
+- Surprise review: `dueForCheck` picks one question from a topic at level 3+ that was not touched for a while; shown at the top of `/levels` without saying which topic.
+- No new table: computed from the device's own marks and `help_state`. **Off**: module `levels` (`defaultOn: false`). Route `routes/levels.ts`; web `apps/web/src/modules/levels/`, card on Home.
 
 ## 8. Free-tier limits that matter
 

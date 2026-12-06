@@ -21,6 +21,7 @@ export const MODULE_IDS = [
   'photo_marking',
   'tutor',
   'guided',
+  'levels',
   'weekly_paper',
   'family',
   'companion',
@@ -72,6 +73,8 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   tutor: { id: 'tutor', nameAr: 'المعلّم السقراطي (مدفوع)', descAr: 'يسأل الطالب سؤالاً بعد سؤال حتى يصل للحل بنفسه، ولا يعطي الجواب قبل المحاولة. كلفة صغيرة لكل رسالة.', defaultOn: false, needsEnv: 'TUTOR_LIVE', screens: [] },
   // Z28. Off until Zaid has reviewed a sample of the guiding questions. Stored text, no AI: costs nothing per use.
   guided: { id: 'guided', nameAr: 'سؤال يقرّبك', descAr: 'إذا أخطأ الطالب في خطوة، يسأله التطبيق سؤالاً قصيراً يوصله للفكرة قبل أن يرى الخطوة الصحيحة. مجاني وبلا ذكاء اصطناعي.', defaultOn: false, screens: [] },
+  // Z28. Off until Zaid has seen it. Computed from marked work only; no AI.
+  levels: { id: 'levels', nameAr: 'مستواك بكل موضوع', descAr: 'مستوى من 0 إلى 5 لكل موضوع، يرتفع فقط بحلول صحيحة بلا تلميح في سؤالين ويومين مختلفين، وينزل إذا ضاعت الدرجة بالمراجعة. الموضوع القوي يرجع منه سؤال بعد أسبوع.', defaultOn: false, screens: ['/levels'] },
   // Z20. Off until Zaid has seen it and accepts the assumed 2027 exam dates (season.ts EXAM_DATES). It needs
   // `progress` too: the companion replaces the home screen, which belongs to progress.
   companion: { id: 'companion', nameAr: 'رفيق السنة الوزارية', descAr: 'الرئيسية تصير رفيق السنة: العدّ للامتحان، جاهزية كل مادة، خطة اليوم، والمعدّل الذي تستهدفه. إذا أُطفئ تعود الرئيسية القديمة.', defaultOn: false, screens: ['/goal'] },

@@ -22,6 +22,7 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   self_check: [['GET', '/api/check/s-001'], ['POST', '/api/check', { questionId: 's-001', answers: [] }]],
   similar: [['GET', '/api/similar/s-001']],
   guided: [['GET', '/api/probes/s-001']],
+  levels: [['GET', '/api/levels']],
   progress: [['GET', '/api/progress']],
   notebook: [['GET', '/api/mistakes']],
   mock: [['GET', '/api/mock'], ['POST', '/api/mock/submit', { answers: [] }]],
