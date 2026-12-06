@@ -14,12 +14,17 @@ import { Landing } from './screens/Landing';
 import { TeacherPack, Teachers } from './screens/Teachers';
 import { Review } from './screens/Review';
 import { PassPage, Passes } from './screens/Passes';
+import { Switches } from './screens/Switches';
+import { ModuleOff } from './screens/ModuleOff';
+import { screenOn, useModules } from './lib/modules';
 
 export function App() {
   const { path, search } = useLocation();
+  const modules = useModules();
   let screen;
   let m: Record<string, string> | null;
-  if ((m = match('/q/:id/mark', path))) screen = <MarkScreen id={m.id!} />;
+  if (!screenOn(modules, path)) screen = <ModuleOff />;
+  else if ((m = match('/q/:id/mark', path))) screen = <MarkScreen id={m.id!} />;
   else if ((m = match('/q/:id', path))) screen = <QuestionScreen id={m.id!} />;
   else if (path.startsWith('/bank')) screen = <Bank search={search} />;
   else if ((m = match('/teacher/:token', path))) screen = <TeacherPack token={m.token!} />;
@@ -27,6 +32,7 @@ export function App() {
   else if (path === '/passes') screen = <Passes />;
   else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
   else if (path === '/review') screen = <Review />;
+  else if (path === '/switches') screen = <Switches />;
   else if (path === '/' || path === '/about') screen = <Landing />;
   else if (path === '/start') screen = <Welcome />;
   else if (path === '/home') screen = <Home />;
@@ -37,7 +43,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/switches', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/');
   return (
     <main className="screen">
       {screen}

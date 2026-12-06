@@ -42,6 +42,14 @@
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
 
+## ZF — module switches (2026-12-06)
+
+- **What Zaid can do now:** open `/switches` on his phone (same code as `/review`) and switch any of 13 parts of the app on or off: question bank, free self-check, similar questions, home and progress, mistakes notebook, mock exam, question history map, report a mistake, public solution pages, teacher packs, student passes, and the two paid AI parts (photo marking, AI tutor). Also each stage (6, 9, 12) and each of the 28 subjects. A part switched off disappears from the app (its links and tab go, its screen says «غير متاح حالياً») and its API answers "not found". Every change is logged.
+- Everything already built is on, as before. The two paid AI parts stay locked unless their server setting is on as well.
+- **Changed behaviour:** a subject's questions now show only while that subject is on (before, `live` only decided what passes were sold). Today only grade-9 maths and grade-12 scientific maths are on, so physics and chemistry practice (Z8) stays hidden until Zaid switches those subjects on.
+- **For Zaid:** the page needs the admin code (`ADMIN_TOKEN`), which is not set on the live site yet, same as `/review`.
+- Tests: `apps/api/test/modules.test.ts`, one per module (on → works, off → 404 on every path, back on → works), plus stages, subjects, the paid lock, the token and the append-only log.
+
 ## Z7 — similar questions and the mistakes notebook (2026-12-05)
 
 - When a student loses marks, they can say which step went wrong, and the app offers a similar question straight away: first the same question with other numbers, then another from the same topic.

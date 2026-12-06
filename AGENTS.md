@@ -39,6 +39,15 @@ These rules apply to every agent (Claude Code, Cursor, Codex and the rest). They
 
 Design: read `DESIGN.md` first; it selects the design system (spine skill, studio) and the token overrides.
 
+## Modules and switches (Zaid, 2026-12-06)
+Every feature is a module that Zaid can switch on or off from his phone (`/switches`, admin token). Build every new feature this way, from day one.
+- **Registry:** `packages/shared/src/modules.ts` (id, Arabic name and line, default, screens). Its API paths: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`. One middleware (`moduleGate`) answers 404 `module_off` for any path of a switched-off module; the web app reads `GET /api/modules`, and `Link` and `App` hide its links and screens.
+- **A new module:** add its registry row, its API paths and a `PROBES` row in `apps/api/test/modules.test.ts` (the test fails until every path family is probed). No migration: the database stores only switches Zaid changed (`feature_switch`). Default **off** until it is finished, tested and its content approved by Zaid.
+- **Stages and subjects** are switches too: `stage:<6|9|12>` and each `exam_subject.live`. Every student-facing query filters through `visibleWhere` / `examOpenWhere` (`apps/api/src/lib/bank.ts`); a new query over questions, topics or subjects must use them. A new grade or subject is a data row, never code.
+- **Paid AI modules** (`photo_marking`, `tutor`) also need their server setting (`PHOTO_MARKING` / `TUTOR_LIVE` = `1`), so a tap on the phone never starts spending.
+- **Core, never switched:** health, `/api/modules`, `/api/exams`, PIN and session, data delete, the wayl webhook (payments already made must land), admin and review.
+- Students have no accounts, so there are no per-user switches.
+
 ## Solo and AI only (Zaid, 2026-12-05)
 Standing rule for everything built here, until Zaid says otherwise: it is Zaid, the AI and the tools.
 - No hires, teachers, human checkers, partners, field sales, interviews, quote calls or other third parties with people, in how the product is made, checked, sold or run.

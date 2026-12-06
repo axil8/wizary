@@ -6,6 +6,7 @@
 import { Hono, type Context } from 'hono';
 import type { AppEnv } from '../app';
 import { stageAr, type Branch, type Round, type Stage } from '@wizary/shared';
+import { examOpenWhere } from '../lib/bank';
 import { esc, examLabel, marksAr, md, num, page, paperLabel, plain, stepsAr } from '../lib/render';
 
 export const publicPages = new Hono<AppEnv>();
@@ -15,7 +16,8 @@ export const publicPages = new Hono<AppEnv>();
  * visibleWhere: approved, from a real paper, and released by Zaid if it came through the pipeline.
  */
 export const PUBLIC_WHERE = `q.status = 'approved' AND q.source_kind = 'past-paper' AND q.paper_id IS NOT NULL AND p.id IS NOT NULL
-  AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = q.id AND pi.released_at IS NULL)`;
+  AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = q.id AND pi.released_at IS NULL)
+  AND ${examOpenWhere('e')}`;
 
 const FROM = `FROM question q JOIN topic t ON t.id = q.topic_id JOIN exam_subject e ON e.id = t.exam_subject_id
   JOIN paper p ON p.id = q.paper_id`;

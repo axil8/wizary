@@ -51,13 +51,13 @@ docs/                PRD, research, stack study, TECH (this), STATUS, design/moo
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0009_similar_notebook.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0010_feature_switches.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 | Table | Purpose | Key rules |
 |---|---|---|
-| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = open to students. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
+| `exam_subject` | one examined subject of one stage and branch (migration 0003), e.g. `g12-sci-math` | `stage ∈ 6/9/12`; `branch ∈ general/scientific/literary` (grade 12 must be scientific or literary, 6 and 9 must be general); `marking_kind ∈ steps/short/choice/essay`; `live` = the subject's switch (ZF): its questions are served and its passes sold only while on. Catalogue of 28 subjects seeded by the migration; live: `g9-math`, `g12-sci-math` |
 | `topic` | chapter + topic tree, per exam subject | `exam_subject_id NOT NULL` (FK); chapter numbers repeat across subjects |
 | `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
 | `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
@@ -79,6 +79,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
 | `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
+| `feature_switch` | switches Zaid changed (migration 0010): `module:<id>` and `stage:<6\|9\|12>` | only overrides are stored; a missing row = the module's default in code (`packages/shared/src/modules.ts`), a stage defaults on |
+| `switch_log` | every switch change (module, stage, `subject:<id>`), who and when (0010) | append-only (triggers) |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
 | `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
@@ -95,6 +97,9 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | Method | Path | Who | What |
 |---|---|---|---|
 | GET | `/api/health` | anyone | liveness |
+| GET | `/api/modules` | anyone | effective state of every module and stage switch (the web app hides screens from it) |
+| GET | `/api/admin/switches` | admin | every module (switch, default, server setting), stage and subject (with question count), last 20 changes |
+| POST | `/api/admin/switches` | admin | `{key: 'module:<id>' \| 'stage:<n>' \| 'subject:<exam id>', on}`; 404 `unknown_switch`; writes `switch_log` |
 | GET | `/api/exams` | anyone | every exam subject (stage, branch, subject, Arabic name, marking kind, live) with its visible question count |
 | GET | `/api/topics?stage&branch&subject&exam` | anyone | topics with visible question counts |
 | GET | `/api/questions?stage&branch&subject&exam&topic&chapter&year&round&difficulty` | anyone | visible questions; each carries `examSubjectId`, `stage`, `branch`, `subject` |
@@ -138,6 +143,15 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/papers/:exam` | anyone (HTML) | that subject's papers, newest first, each with its questions; 404 when none is public |
 | GET | `/solution/:id` | anyone (HTML) | one approved past-paper question: text, hint ladder, worked solution with marks and why notes, link to the free self-check (`/q/:id`), source link, disclaimer; 404 otherwise |
 | GET | `/sitemap.xml`, `/robots.txt` | crawlers | the public pages only; robots keeps `/api/`, `/review`, `/teacher/` out |
+
+### Module switches (ZF, migration 0010)
+
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (13 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, PIN/session, data delete, wayl webhook, admin) belong to no module.
+- **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
+- **Stages and subjects:** `examOpenWhere(alias)` = `live = 1` and the stage not switched off; it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
+- **Web:** `lib/modules.ts` loads `/api/modules` once per page load (defaults until it answers). `Link` renders nothing for a switched-off screen, so tabs and buttons disappear by themselves; `App` shows `ModuleOff` for a direct visit; sections that call a module's API inline (similar questions, report, the mock card, the self-check button) check `useModuleOn`. `/switches` is Zaid's phone page (admin token in `sessionStorage`, shared with `/review`).
+- **Tests:** `apps/api/test/modules.test.ts`: for each module, every path family answers while on, 404 while off, and again when back on; the registry test fails if a module path has no probe.
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -303,4 +317,5 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-05 | Practice questions and variants from code templates, not a model | $0, deterministic, and every step is proven by the CAS; a second solver adds nothing when the steps are computed |
 | 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
 | 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
+| 2026-12-06 | Module registry in code, only overrides in D1; subject switch = `exam_subject.live` | A new module needs no migration; one switch per subject instead of two that can disagree |
 | 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
