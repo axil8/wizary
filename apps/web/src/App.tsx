@@ -19,6 +19,7 @@ import { ModuleOff } from './screens/ModuleOff';
 import { Companion } from './screens/Companion';
 import { Goal } from './screens/Goal';
 import { Qabool } from './screens/Qabool';
+import { HistoryExam, HistoryIndex } from './screens/History';
 import { screenOn, useModules } from './lib/modules';
 import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
@@ -51,6 +52,8 @@ export function App() {
   else if (path === '/paper') screen = <WeeklyPaper search={search} />;
   else if (path === '/map') screen = <MapScreen />;
   else if (path === '/map/backtest') screen = <BacktestScreen />;
+  else if (path === '/history') screen = <HistoryIndex />;
+  else if ((m = match('/history/:exam', path))) screen = <HistoryExam exam={m.exam!} />;
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
