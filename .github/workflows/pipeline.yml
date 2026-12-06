@@ -1,0 +1,27 @@
+name: Content pipeline
+
+on:
+  pull_request:
+    paths: ['scripts/pipeline/**', 'content/pipeline/**', '.github/workflows/pipeline.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/pipeline/**', 'content/pipeline/**']
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/pipeline/requirements.txt
+      - run: python3 -m unittest discover -s scripts/pipeline/tests
+      # Generated practice questions and similar-question variants (Z7): fail if a committed file is stale.
+      - run: python3 scripts/pipeline/variants.py --check
+      # Validates every paper and rebuilds its report; fails on a schema error or a stale committed report.
+      - run: python3 scripts/pipeline/run.py content/pipeline
+      - run: git diff --exit-code -- content/pipeline ':(exclude)content/pipeline/**/report.md' ':(exclude)content/pipeline/**/report.json' ':(exclude)content/pipeline/summary.md'

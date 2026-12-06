@@ -1,5 +1,6 @@
 name: seed-samples
 # Loads the 22 SAMPLE questions (labelled «نموذج تجريبي», status draft-sample) into the LIVE database.
+# Do not run after scripts/pipeline/load.mjs has loaded samples-g9: REPLACE drops their review state and check keys.
 # Run by hand: Actions → seed-samples → Run workflow. Questions and topics are INSERT OR REPLACE; steps may duplicate on a re-run.
 on:
   workflow_dispatch:

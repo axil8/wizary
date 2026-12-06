@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ApiError } from '@wizary/shared';
 
 export class ApiErr extends Error {
-  constructor(public status: number, public code: string, public retryAfterSec?: number) {
+  constructor(public status: number, public code: string, public retryAfterSec?: number, public detail?: string) {
     super(code);
   }
 }
@@ -21,7 +21,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     throw new ApiErr(0, 'network');
   }
   const json = (await res.json().catch(() => null)) as (T & Partial<ApiError>) | null;
-  if (!res.ok) throw new ApiErr(res.status, json?.code ?? 'http_' + res.status, json?.retryAfterSec);
+  if (!res.ok) throw new ApiErr(res.status, json?.code ?? 'http_' + res.status, json?.retryAfterSec, json?.error);
   return json as T;
 }
 

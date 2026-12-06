@@ -3,6 +3,8 @@ import { api } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { refreshSession, useSession } from '../lib/session';
 import { AppBar, Footer, Num } from '../components/ui';
+import { S } from '../lib/strings';
+import { StudyChoiceRow } from './Welcome';
 import { isoDate } from '@wizary/shared';
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
@@ -30,6 +32,7 @@ export function Settings() {
     <>
       <AppBar title="الإعدادات" back="/home" />
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-5)' }}>
+        <StudyChoiceRow />
         <section style={{ display: 'grid', gap: 'var(--space-2)' }}>
           <h2 className="type-label" style={{ margin: 0 }}>الاشتراك</h2>
           <div className="card divided" style={{ paddingBlock: 0 }}>
@@ -39,16 +42,17 @@ export function Settings() {
                 <Row label="الحالة" value={<span className="badge badge-ok">مفعّل</span>} />
                 <Row label="ينتهي في" value={<Num>{isoDate(s.session.expiresAt!)}</Num>} />
                 <Row label="الأجهزة" value={<Num>{s.session.devicesUsed} / {s.maxDevices}</Num>} />
-                <Row label="تصحيحات اليوم المتبقية" value={<Num>{s.session.markingsLeftToday}</Num>} />
-                <Row label="تصحيحات الموسم المتبقية" value={<Num>{s.session.markingsLeftSeason}</Num>} />
+                <div style={{ paddingBlock: 'var(--space-3)' }}>
+                  <Link to="/passes" className="btn btn-secondary btn-block">أضف مواد لاشتراكك</Link>
+                </div>
               </>
             )}
             {s?.session.kind === 'free' && (
               <>
                 <Row label="الحالة" value="تجربة مجانية" />
-                <Row label="تصحيحات اليوم المتبقية" value={<Num>{s.session.markingsLeftToday}</Num>} />
-                <div style={{ paddingBlock: 'var(--space-3)' }}>
-                  <Link to="/pin" className="btn btn-primary btn-block">أدخل رمز الاشتراك</Link>
+                <div style={{ paddingBlock: 'var(--space-3)', display: 'grid', gap: 'var(--space-2)' }}>
+                  <Link to="/passes" className="btn btn-primary btn-block">اشترك بنفسك</Link>
+                  <Link to="/pin" className="btn btn-ghost btn-block">عندي رمز اشتراك</Link>
                 </div>
               </>
             )}
@@ -59,7 +63,7 @@ export function Settings() {
           <h2 className="type-label" style={{ margin: 0 }}>هذا الجهاز</h2>
           <div className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>
             <p className="type-meta" style={{ margin: 0 }}>
-              لا نحفظ اسماً ولا رقم هاتف. نحفظ فقط تدريبك مربوطاً برمز عشوائي على هذا الجهاز. صور الحل تُحذف بعد التصحيح مباشرة.
+              لا نحفظ اسماً ولا رقم هاتف. نحفظ فقط تدريبك مربوطاً برمز عشوائي على هذا الجهاز.
             </p>
             {s?.session.kind === 'pin' && (
               <button className="btn btn-secondary btn-block" onClick={() => setConfirm('release')}>حرّر هذا الجهاز من الرمز</button>
@@ -70,9 +74,9 @@ export function Settings() {
         </section>
 
         <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
-          <h2 className="type-section" style={{ margin: 0 }}>عن وزاري</h2>
+          <h2 className="type-section" style={{ margin: 0 }}>عن {S.appName}</h2>
           <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            أداة تدريب مستقلة. الأسئلة المعلّمة «نموذج تجريبي» كتبناها للعرض ولم يراجعها مدرّس بعد.
+            أداة تدريب مستقلة. الأسئلة المعلّمة «نموذج تجريبي» كتبناها للتجربة، وليست من امتحان سابق.
           </p>
           <Link to="/about" className="btn btn-ghost" style={{ justifySelf: 'start' }}>صفحة التعريف</Link>
         </section>

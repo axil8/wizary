@@ -46,12 +46,12 @@ apps/api/            Worker: src/app.ts (createApp), src/routes/*, src/lib/*, sr
 apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/styles/{tokens,wizary,app}.css
   public/concepts/   static product-concept prototypes (not the app): index.html, a/, b/, c/, assets/, shots/
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
-scripts/             check-digits.mjs (build fails on Arabic-Indic digits)
+scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0003_exams.sql`)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0009_similar_notebook.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -62,15 +62,23 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `paper` | a real past paper | `exam_subject_id NOT NULL`; `round ∈ 1/2/3/4` (3 = special/التكميلي, 4 = third round); `legacy_branch ∈ biology/applied` only for pre-2023-24 grade-12 papers; unique per (exam subject, year, round, legacy branch); `source_url NOT NULL` |
 | `question` | bank item | `status ∈ draft, draft-sample, approved, rejected`; `source_kind ∈ sample, past-paper`; CHECK: past-paper ⇒ `paper_id`; CHECK: sample ⇒ never `approved`; trigger: a past-paper question's topic and paper are the same exam subject |
 | `solution_step` | worked steps with marks | PK `(question_id, ord)` |
-| `review` | teacher decisions + student "report a mistake" | |
+| `review` | review decisions (Zaid) + student "report a mistake" | |
+| `pipeline_item` | one row per question loaded from the content pipeline (migration 0007): run, content hash, verdict, why it is queued (`unproven` / `spot-check` / `none`), `review_json` (both solvers' finals and steps, CAS answer, step-by-step proof state, reasons in English and Arabic), `released_at` | never served while `released_at IS NULL` (`visibleWhere`); trigger `pipeline_item_approve_gate`: a loaded question cannot become `approved` before it is released; `ON DELETE CASCADE` from `question` |
+| `hint_rung` | three-rung hint ladder per question (migration 0004) | PK `(question_id, rung)`; rung 1 = `nudge`, 2 = `goal`, 3 = `step` (CHECK ties kind to number) |
+| `step_mistake` | "why this step loses marks": common error + reason, per solution step (0004) | FK `(question_id, step_ord)` → `solution_step`, `ON DELETE CASCADE` (replacing a question's steps in review drops its notes) |
+| `help_state` | where a caller is on a question's ladder (0004) | PK `(owner, question_id)`; `rungs_seen` 0–3, only ever +1; `attempted_at` set by "I solved it on paper" |
 | `pack` | a teacher's PIN pack | `size ∈ 25/50/100`; `status pending → paid`; teacher sees it through a private token (hash stored) |
 | `pin` | access code | lookups use only `HMAC-SHA256(PIN_PEPPER, code)`; `code_enc` (migration 0002) is an AES-GCM copy, key = HKDF(PIN_PEPPER, "pin-copy"), decrypted only for the paying teacher's page; `status locked → active`; season expiry; marking counter + cap |
 | `pin_entitlement` | what a PIN paid for (migration 0003) | one row = one exam subject, or `exam_subject_id NULL` = every subject of that stage and branch (the branch pass, which also covers subjects that go live later); `source ∈ legacy/pack/pass/admin`; trigger: a single-subject grant must match its stage and branch; PINs that existed before 0003 got all of grade 9 (`legacy`) |
+| `pass` | a student pass (migration 0008): one exam subject (`kind = subject`) or a whole stage and branch (`kind = branch`) | `status pending → paid`; `pin_id` = the caller's PIN when they had one (`new_pin = 0`), else a new locked PIN (`new_pin = 1`, `pack_id NULL`); private pass link stored as SHA-256; `wayl_reference` unique; CHECK subject ⇔ `exam_subject_id`; trigger: the subject matches the stage and branch |
 | `device` | a device holding a PIN | cookie value stored as SHA-256; ≤ 2 active per PIN |
 | `free_use` | free-tier counters | per anonymous device hash and per IP hash per UTC day |
 | `rate_limit` | fixed-window counters | atomic upsert `… RETURNING count` |
 | `attempt` | every self-check, photo marking, mock answer | owner = `p:<pin id>` or `d:<anon hash>` |
-| `review_card` | mistakes notebook / spaced review | Leitner boxes 1–5 |
+| `review_card` | mistakes notebook / spaced review | boxes 1–3: back after 3, 7, 14 days (Z7; the CHECK still allows 1–5) |
+| `lost_step` | which solution steps a caller lost at their latest marked attempt (0009) | PK `(owner, question_id, step_ord)`; only real steps are stored; cleared on full marks |
+| `question_variant` | a CAS-proven variant made by `variants.py` from a parent question (0009) | PK `question_id`, `parent_id` FK; always a sample; variants are offered as similar questions and kept out of the bank list, chapter totals, today's 5, the mock paper and the map |
+| `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
 | `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
@@ -90,32 +98,46 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | GET | `/api/exams` | anyone | every exam subject (stage, branch, subject, Arabic name, marking kind, live) with its visible question count |
 | GET | `/api/topics?stage&branch&subject&exam` | anyone | topics with visible question counts |
 | GET | `/api/questions?stage&branch&subject&exam&topic&chapter&year&round&difficulty` | anyone | visible questions; each carries `examSubjectId`, `stage`, `branch`, `subject` |
-| GET | `/api/questions/:id` | anyone | question + hint + stepwise solution |
+| GET | `/api/questions/:id` | anyone | question + this caller's `help` (`rungTotal`, opened `rungs`, `solutionUnlocked`, `unlockedBy`); `steps` (each with `mistakes`) and `hintMd` only once unlocked, else `steps: []` and `stepCount` |
+| POST | `/api/questions/:id/hints` | anyone | `{rung}` opens the next rung; 409 `hint_out_of_order` for any other rung; 404 for a non-bank question or `no_hints` |
+| POST | `/api/questions/:id/attempted` | anyone | "I solved it on paper": counts as an attempt and unlocks the solution |
+| GET | `/api/check/:id` | anyone | the self-check form: `mode` (steps/short/choice), per step `input` (type/tick), `expect` (value/equation/set/tuple/interval), `tickMd` for ticked steps; never the typed answers |
+| POST | `/api/check` | anyone, no limit | `{questionId, answers:[{order, value?, ticked?}], choice?}` → `CheckResult`; marked by code, recorded as a `self` attempt; 422 `answer_unreadable` (message `step N`) records nothing |
 | POST | `/api/pin/redeem` | anyone | `{pin, turnstileToken?}` → binds this device (HttpOnly `wz_dev` cookie) |
 | GET | `/api/session` | anyone | `pin` or `free`, markings left today/season, devices used, the PIN's entitlements |
 | POST | `/api/device/release` | PIN device | frees this device's slot, clears the cookie |
-| POST | `/api/data/delete` | anyone | deletes this caller's attempts and review cards |
+| POST | `/api/data/delete` | anyone | deletes this caller's attempts, review cards and hint progress |
 | POST | `/api/uploads` | anyone with markings left | `{contentType, bytes}` → signed upload URL (5 min) |
 | PUT | `/api/uploads/:token` | same caller | photo bytes → private R2 `img/<sha256>`; magic bytes checked, ≤ 1.5 MB |
 | POST | `/api/mark` | owner of the photo | `{questionId, imageKey}` → `MarkingResult`; 422 `marking_kind_unsupported` unless the subject is `steps`; 403 `subject_not_entitled` for a PIN without that subject (checked before the cache, budgets or any AI call); cache, budgets, attempt, photo deleted |
 | GET | `/api/img/:token` | Claude (signed, 2 min) | serves a photo by URL when `PUBLIC_ORIGIN` is set |
-| POST | `/api/tutor` | PIN device entitled to the question's subject | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
+| POST | `/api/tutor` | **off by default** (404 unless `TUTOR_LIVE=1`; nothing in the app calls it). When on: PIN device entitled to the question's subject | `{questionId, message, history≤6}` → short reply about this question only; 30/day |
 | POST | `/api/report` | anyone | "report a mistake" → `review` row (`decision='report'`); 20/day per IP |
 | GET | `/api/map?exam` | anyone | per topic: marks by year from approved past papers, years appeared, share of marks, bank count, caller's own score |
 | GET | `/api/map/backtest` | anyone | top-10 coverage of each next year, ranked on earlier years only |
-| POST | `/api/attempts` | anyone | self-check `{questionId, score, source}` (score ≤ marks) |
-| GET | `/api/progress?exam` | anyone | chapter progress, today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
-| GET | `/api/mistakes` | anyone | notebook: cards with box, due date, last score |
+| POST | `/api/attempts` | anyone | self-check `{questionId, score, source, lostSteps?}` (score ≤ marks; `lostSteps` = step numbers, feeds the notebook) |
+| GET | `/api/similar/:id?limit` | anyone | 1–10 similar questions: untried first; variants of the same question (or its parent and siblings) before others of the same topic; then closest difficulty. Each with `reason` (`variant`/`topic`) and `tried` |
+| GET | `/api/progress?exam` | anyone | chapter progress with `readiness` (% of marks at the latest marked attempt of each question, null until something is marked), today's 5 (due reviews first, then unattempted questions from weakest topics), last question |
+| GET | `/api/mistakes` | anyone | notebook: cards with box of `boxes` (3), due date, last score, `lostSteps` (step number + first stored why note) |
 | GET | `/api/mock?exam` | anyone | one exam subject (the given one, else the first with questions), one question per chapter, rotating daily; minutes = 3 × marks (min 20) |
 | POST | `/api/mock/submit` | anyone | self-marked scores, clamped, recorded as `mock` attempts |
 | POST | `/api/packs` | teacher (anyone; 5/hour per IP) | `{size, teacherRef}` → pending pack + locked PINs + private teacher link + wayl pay URL (when configured) |
 | GET | `/api/teacher/:token` | holder of the private link | pack status, activated count, PINs (codes only once paid), devices per PIN |
-| POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, marks the pack paid and activates its PINs |
+| GET | `/api/passes` | anyone | `{open, prices}` (per stage, `null` = not sold): `open` only when `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` are both set |
+| POST | `/api/passes` | anyone (5/hour per IP) | `{kind:'subject', examSubjectId}` or `{kind:'branch', stage, branch}` → wayl link at our price + private `/pass/<token>` link; 503 `passes_not_open` while closed; 404 `subject_not_found` (not live); 409 `already_entitled` for a PIN that holds it |
+| GET | `/api/pass/:token` | holder of the private link | status, what it covers, price; the new PIN's code only once paid (never the code of an existing PIN the pass was added to) |
+| POST | `/api/webhooks/wayl` | wayl (signed) | verifies `x-wayl-signature-256`, stores the event idempotently, then pays a pack (PINs active) or a student pass (below) |
 | POST | `/api/admin/papers` | admin | `{examSubjectId, year, round 1–4, legacyBranch?, sourceUrl (https), sourceNote?, examDate?}` → paper row `<exam>-<year>-r<round>[-<legacy>]` |
 | POST | `/api/admin/questions` | admin | ingest one past-paper question as `draft` (marks = sum of steps) |
-| GET | `/api/admin/review/queue` | admin | drafts + questions with unhandled student reports |
-| GET/POST | `/api/admin/review/:id` | admin | read / decide `approve` (past-paper only), `edit`, `reject`; can replace text and steps; clears that question's marking cache |
+| GET | `/api/admin/review/queue` | admin | pipeline items the checks could not prove, then the 10% spot checks, then other drafts, then unhandled student reports. Proved, unsampled pipeline items are not listed (they wait for approve-rest) |
+| GET | `/api/admin/review/runs` | admin | every loaded pipeline run with counts: total, queued, queue_open, rest_open, released, rejected |
+| POST | `/api/admin/review/runs/:runId/approve-rest` | admin | `{reviewer}`: releases (and, for past papers, approves) every proved item of the run that was not queued; 409 `queue_not_done` while the run's queue has open items |
+| GET/POST | `/api/admin/review/:id` | admin | read (with `pipeline`: verdict, why queued, both solvers, proof per step) / decide `approve` (past-paper → approved; a pipeline sample is released and stays `draft-sample`; any other sample → 409), `edit`, `reject`; same step count edits steps in place (keeps their check keys and why notes); clears that question's marking cache |
 | POST | `/api/admin/packs` | `Bearer ADMIN_TOKEN` | creates a pack, optionally with `entitlements` (default: all of grade 9); the only time plain PINs are returned |
+| GET | `/papers` | anyone (HTML) | public hub: every exam subject with approved past-paper questions (Z6) |
+| GET | `/papers/:exam` | anyone (HTML) | that subject's papers, newest first, each with its questions; 404 when none is public |
+| GET | `/solution/:id` | anyone (HTML) | one approved past-paper question: text, hint ladder, worked solution with marks and why notes, link to the free self-check (`/q/:id`), source link, disclaimer; 404 otherwise |
+| GET | `/sitemap.xml`, `/robots.txt` | crawlers | the public pages only; robots keeps `/api/`, `/review`, `/teacher/` out |
 
 ### Exams and entitlements (Z1, migration 0003)
 
@@ -127,11 +149,29 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - **Migration on live data**: D1 keeps foreign keys on, so `topic` and `paper` are rebuilt by copy → drop → create under the same name → copy back. Renaming a `_new` table fails at commit (tested: `exams.test.ts` runs 0001–0003 over grade-9 rows, and the file was applied with `wrangler d1 migrations apply --local` over the old seed).
 - **Not yet**: the AI prompts still say grade-9 maths (`apps/api/src/ai/prompts.ts`); they must name the question's stage and subject before grade-12 marking goes live.
 
+### Learning loop (Z3, migration 0004)
+
+- **Teach, not only mark.** Each bank question has a three-rung hint ladder: 1 a nudge (where to start), 2 the next step's goal, 3 the next step written out. Rungs open one at a time and in order: the server refuses a skipped or repeated rung with one conditional upsert, so two taps at once cannot skip either (`lib/help.ts`, tested in `help.test.ts`).
+- **The worked solution is locked** for each caller until an attempt or the last rung. An attempt is any `attempt` row for that owner and question (self-check, typed check, mock, photo) or the "I solved it on paper" button. `GET /api/questions/:id` returns `steps: []` and `hintMd: null` while locked; server code that needs the full solution (marking) uses `loadQuestion` directly.
+- **"Why this step loses marks"**: `step_mistake` rows, one per common error on a step, served with the unlocked solution and shown under each step (`WhyLoses` in `Question.tsx`; the "ليش؟" sheet in `Tutor.tsx` lists them all).
+- **All stored text, no model call** on this path (tested with an AI client that fails on any call, and `ai_usage` stays empty). The live AI tutor is off (`TUTOR_LIVE` unset or `"0"`), and the web app no longer has a chat.
+- **Content format** for the pipeline and loader (Z2, Z4): per question, `hint_rung` rows `(question_id, rung 1–3, kind nudge/goal/step, text_md)` and `step_mistake` rows `(question_id, step_ord, sort from 1, mistake_md, why_md)`. Same `$…$` maths and English digits as the rest of the bank. Rung 3 must not be the final step. In the seed: `help` in `seed/content.mjs` (`[step, mistake, why]` triples; the build fails without exactly 3 rungs).
+- **Grade-9 samples**: all 22 have a ladder and 1–3 mistake notes (43 notes), labelled samples like their questions.
+
+### Free self-check (Z5, migration 0005)
+
+- **Marking with no AI, for every subject and every caller, no daily limit.** The student solves on paper, then on `/q/:id/mark` types each key step's result on the maths keypad (`components/MathKeypad.tsx`, `inputMode="none"` so the phone keyboard stays shut) or ticks a prose step against the stored step. `routes/check.ts` marks it; no AI client is built on this path (tested with a client that fails on any call; `ai_usage` stays empty after 60 checks in a row).
+- **Modes**: `choice_json` set → multiple choice, checked instantly. Else the exam subject's `marking_kind`: `steps` → steps in order, marks stop at the first wrong, empty or unticked step (the rest are `not-reached`), like the ministerial scheme; anything else (`short`) → an independent checklist, one tick per key point (`accept_md`, else the step text).
+- **Stored step result (`StepKey`, `packages/shared/src/stepkey.ts`)** is the pipeline's format `wizary.pipeline.rubric/1` (`scripts/pipeline/wz_pipeline/rubric.py`), stored verbatim: `{kind:"expr"|"equation", vars, points, values:[[re,im]…]}` (the result evaluated at fixed sample points: each free variable, sorted by name, index j, takes `[0.5, 1.3, 2.1][(k+j) % 3]` at sample k; one sample without variables), `{kind:"interval", parts:[{lo, hi, lo_open, hi_open}]}` (`"inf"`/`"-inf"` ends), `{kind:"set"|"tuple", items:[StepKey…]}` (unordered / ordered), `{kind:"none"}` (prose: ticked). A malformed key is treated as `none`. Z4 loads `rubric.json` into these columns.
+- **Equivalence (`packages/shared/src/equiv.ts`, no library)**: the typed line is parsed (keypad symbols, implicit multiplication, Arabic or English digits, س ص ع ن → x y z n, جا جتا ظا ظتا قا قتا → sin cos tan cot sec csc, لو → log10, لط → ln, °, %, ±, ∪/أو) and evaluated in complex numbers at the key's points; equal within 1e-6 (relative) at every point = same result. Equations match up to a non-zero constant factor; `x = 5` and `5` both match `x = 5`; a label (`x =`, `y =`, `f(x) =`) and a trailing unit (سم, وحدة, cm) are ignored; linear inequalities are solved to intervals (`-2x < 8` ≡ `x > -4` ≡ `(-4, ∞)`). Any method that reaches the same checkpoints gets the marks. A line that cannot be parsed comes back as 422 and costs nothing. 271 tests, over 230 of them equivalent/different pairs (`packages/shared/test/equiv.test.ts`).
+- **Seed**: `checks` in `seed/content.mjs` gives each sample step a reference as a student would type it plus its kind; `seed/build.mjs` runs `equiv.ts` directly (Node type stripping) to store the same numbers the pipeline would. 69 of the 75 sample steps are typed, 6 prose steps are ticked.
+- **Photo marking is off** (`PHOTO_MARKING` unset): `/api/uploads`, `/api/mark` and `/api/img` answer 404 and nothing in the app links to them. It comes back later as a cheap paid extra (Zaid, 2026-12-05).
+
 ### Bank content (M1)
 
 - `apps/api/seed/content.mjs` is the source; `npm run seed:build -w apps/api` writes `seed/seed.sql`.
 - 22 SAMPLE questions over 7 chapters / 13 topics, each with a hint and 2–5 steps whose marks add up to the question's marks (tested). All `draft-sample`, `source_kind = sample`, no paper, no year.
-- Web: `/bank` (chapter chips, topic groups, four list states) and `/q/:id` (statement, hint and solution disclosures, marks per step, sticky "صحّح حلّي"). Maths via `MathText` → KaTeX inside `<span dir="ltr">`.
+- Web: `/bank` (chapter chips, topic groups, four list states) and `/q/:id` (statement, hint ladder, locked or open solution with marks and "why" notes per step, sticky "صحّح حلّي"). Maths via `MathText` → KaTeX inside `<span dir="ltr">`.
 
 ### Access (M2)
 
@@ -154,7 +194,10 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 ### Practice (M6)
 
 - Every attempt (self, photo, mock) goes through `recordAttempt` (`apps/api/src/lib/practice.ts`), which clamps the score and updates the notebook in the same D1 batch.
-- Spaced review is a Leitner system: lost marks → box 1, due in 1 day (lapses + 1); full marks → next box, due in 3 / 7 / 14 / 30 days; full marks in box 5 → leaves the notebook. Tested step by step.
+- Spaced review (Z7): lost marks → box 1, back after 3 days (lapses + 1); full marks → box 2, back after 7 days → box 3, after 14 days; full marks in box 3 → leaves the notebook. Any new slip → box 1. Tested with a fake clock (`practice.test.ts`).
+- Lost steps (Z7): `recordAttempt` replaces the caller's `lost_step` rows for that question on every marked attempt, from `lostSteps` (self-check ticks) and from per-step verdicts with `awarded < max` (photo or typed marking). The notebook shows each lost step with its first stored "why" note.
+- Similar questions (Z7, `findSimilar` in `lib/practice.ts`): after a lost step the question screen and the notebook offer a similar question. No model call: stored questions only.
+- Readiness per chapter comes only from marked work (`attempt` rows). Opening a question, hints, "I solved it on paper" and similar-question lookups never move it (tested). Marked variants count toward readiness but not toward the bank's done/total.
 - Notebooks belong to the owner key (`p:` PIN or `d:` anonymous device); two devices on one PIN share one notebook.
 
 ### Teacher packs and payments (M7)
@@ -165,12 +208,41 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - No polling safety net yet (stack study: a Cron Trigger that asks wayl about links still open after 15 minutes).
 - Web: landing `/` (promise, example result built from a sample question and labelled «مثال», how it works, prices, FAQ, disclaimer), `/teachers` (buy), `/teacher/:token` (status, `activated / size`, copy one or all PINs). The old welcome moved to `/start`.
 
-### Review tooling (M5)
+### Public question pages (Z6)
 
-- `/review` (internal web page, token in `sessionStorage` only) lists the queue, opens an editor with live KaTeX preview next to the source of the statement and each step, marks per step with the running total, notes, and approve / save / reject; after a decision the next item opens.
+- **What:** one server-rendered page per approved past-paper question (`/solution/:id`), an index per exam subject (`/papers/:exam`), a hub (`/papers`), `sitemap.xml` and `robots.txt`, for search traffic («حل س3 الرياضيات السادس العلمي وزاري 2025 الدور الأول»). Code: `apps/api/src/routes/public.ts`, `apps/api/src/lib/render.ts`. The Worker runs first for these paths (`run_worker_first` in `wrangler.jsonc`); everything else is still the SPA.
+- **Only approved past-paper questions, always.** `PUBLIC_WHERE`: `status = 'approved'`, `source_kind = 'past-paper'`, a paper row, and no unreleased `pipeline_item`. It ignores `SHOW_SAMPLES`, so a sample, draft, rejected or held-back item is a 404 (`noindex`) and never in the sitemap or a list (`test/public.test.ts`). With today's bank (samples only) the hub says nothing is published yet.
+- **No JavaScript.** Full HTML; maths is KaTeX rendered on the server to MathML (`output: 'mathml'`), which browsers draw natively, so no KaTeX CSS or fonts. Hints and the worked solution are `<details>` (one tap each, closed by default: try first). CSP `default-src 'none'`; style, font and connect from `self` only.
+- **Assets:** `apps/web/public/pages.css` (wizary theme values, light and dark, logical properties) and two IBM Plex Sans Arabic weights copied to stable names by `scripts/page-fonts.mjs` before the web build (`apps/web/public/fonts/`, git-ignored). A page is about 129 KiB in total. KaTeX brings the Worker to 359 KiB gzipped (`wrangler deploy --dry-run`), far under the free plan's 3 MiB.
+- **Cache:** pages `public, max-age=300`, so an approval or a rejection shows within 5 minutes; sitemap 1 hour.
+- **Copy:** English digits in `.num`; Arabic counted nouns (`marksAr`, `stepsAr`); the disclaimer on every page; the mark split labelled as ours; no banned framing (tested).
+- **Lighthouse 12** on one question page (mobile, simulated throttling, `wrangler dev`, 2026-12-05): performance 99, accessibility 100, best practices 100, SEO 100; FCP 1.5 s, LCP 1.8 s, TBT 0 ms, CLS 0.001.
+- **Not yet:** nothing links to `/papers` from the app or landing page (Z12 owns the landing page); no structured data (JSON-LD); questions with figures (`figure_svg`) render without the figure.
+
+### Student passes (Z9, migration 0008)
+
+- **Prices** (`PASS_PRICES_IQD`, `packages/shared/src/limits.ts`, PLAN-2027 price row): grade 12 one subject 25,000 IQD or the whole branch 50,000; grade 9 one pass for the whole grade 20,000; grade 6 15,000 (a single-subject pass there answers 400 `pass_kind_not_sold`). A branch pass also covers subjects that go live later in the season (PLAN-2027 §D.1). Only live subjects are sold. The price always comes from this constant and the `pass` row, never from the client or the webhook payload.
+- **Closed until wayl is set up**: `GET /api/passes` says `open: false` and `POST` answers 503 unless both `WAYL_API_KEY` and `WAYL_WEBHOOK_SECRET` exist. The web page `/passes` then shows a disabled «الدفع غير مفتوح بعد» button. Even with the key, link creation still goes through `WaylClient`, whose default throws `PaymentsNotConfigured` (→ 503, nothing written) until the real call is ported.
+- **Buy**: make the wayl link first (reference `wzs_<uuid>`, redirect to `/pass/<token>`), then write the rows in one batch, so a refused link leaves nothing. A caller already on a PIN gets the pass added to that PIN; anyone else gets a new `locked` PIN with no pack.
+- **Paid** (webhook, after signature, dedupe and amount check against the pass row): one batch, every statement idempotent: pass `paid`, PIN `locked → active`, `expires_at` raised to the pass's season end, `pin_entitlement` row with `source = 'pass'` (`lib/passes.ts`, `payPassStatements`).
+- **Web**: `/passes` (year, subject or whole set, price, buy; pass links bought on this device kept in `localStorage` as bare tokens), `/pass/:token` (status; the new code with «فعّله على هذا الجهاز», which redeems it). Linked from Settings and the landing prices.
+- Tested in `apps/api/test/passes.test.ts` (closed states, prices, upgrade, replay, wrong amount, rate limit, DB checks).
+
+### Review tooling (M5, Z4)
+
+- `/review` (internal web page for Zaid, token in `sessionStorage` only, built for a 390-wide phone): each loaded run as a card ("review these N first, then approve the rest in one go"), then the queue. An item shows why it is there (reasons in plain Arabic), the two solvers' final answers side by side, the maths checker's own answer, each step of solver A with proved / wrong / not checked in words, solver B on demand, an optional note and two sticky buttons: «موافق، يظهر للطلاب» and «رفض». After a decision the next item opens. Editing steps stays in the API (`edit`), not on the phone page.
 - The ingest endpoint is where the PRD's Claude-vision step will post its JSON (not built tonight: it needs a key and real papers). Every decision is a `review` row; editing a mark scheme clears cached markings for that question.
 
+### Landing, welcome flow and product name (Z12)
+
+- **Product name** is one constant, `PRODUCT_NAME` in `packages/shared/src/brand.ts` (now وزاري; خطوة is the open proposal). The web strings (`S.appName`), `index.html` (`%PRODUCT_NAME%`, replaced by a small Vite plugin), the public pages' titles and header all read it. The word «الوزاري» for the exam itself stays in copy.
+- **`GET /api/catalog`** (`routes/catalog.ts`): every exam subject with `approved` (approved and released), `published` (has a public `/papers` page, same rule as `PUBLIC_WHERE`) and `samples` (0 when `SHOW_SAMPLES` is off). Counts only; cached 5 minutes.
+- **Landing `/`**: all three stages; per stage the subjects with approved questions (linking to `/papers/<exam>` when published), samples labelled «نموذج تجريبي», and the rest as «قيد التحضير». Promises the free self-check only, never photo marking. Links to `/papers` with a plain `<a>` (server-rendered, not the SPA router). Teacher packs are no longer advertised there.
+- **Welcome `/start`**: one question per screen: stage, branch (grade 12 only), subjects (preselected: those with content). The choice (`StudyChoice`) stays in `localStorage` (`wz.study`), never sent to the server; `cleanChoice` drops anything the catalogue no longer has. The bank opens on the first chosen subject that has questions; Settings shows the choice with a link back to `/start`.
+
 ## 7. AI design
+
+> Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.
 
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
 - Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
@@ -194,6 +266,16 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - Plain static HTML in `apps/web/public/concepts/`. Vite copies `public/` into `dist/`, and the Worker serves it as static assets **before** the SPA fallback (`assets.run_worker_first` covers only `/api/*`; `not_found_handling: single-page-application` applies only when no file matches). No Worker or SPA change was needed, and the live app's routes are unchanged.
 - Self-contained: fonts are copied from `@fontsource/ibm-plex-sans-arabic` into `assets/fonts/`, icons in `assets/icons.svg`, one stylesheet `assets/proto.css` (tokens from DESIGN.md) and one script `assets/proto.js` (screen router; `#screen-id` deep links). No network calls, nothing stored, `noindex`.
 - Covered by `scripts/check-digits.mjs` (it scans `apps/web/dist`), so English digits only.
+
+## 8c. Content pipeline (`scripts/pipeline/`, offline, Python)
+
+- Not part of the Worker. Python 3.12 + SymPy 1.14.0 (`scripts/pipeline/requirements.txt`); CI job `.github/workflows/pipeline.yml` runs its tests and rebuilds every paper's report on PRs that touch it.
+- Flow: past-paper photo (public, dated URL) → `questions.json` → solver A (`solutions/A.json`: steps, mark split, per-step `key` + `accept`, three hints, common errors) → solver B (independent, other model) → `run.py` checks every step and the final answer with SymPy (units and balanced equations for physics/chemistry) → `report.json`/`report.md` (verdicts, G1, Zaid's review list) and `rubric.json` (what the app stores).
+- `rubric.json` stores each step's key as numbers at fixed sample points, so the free self-check marks a student's line with plain arithmetic in the Worker, no AI call. 
+- **Loader (Z4)**: `node scripts/pipeline/load.mjs <folder>…` (a run folder, or a parent searched for runs) writes into the local dev D1 through wrangler; `--sql out.sql` only writes the SQL; `--remote` is the live database (Zaid's yes first, like the seed workflow). Per question: `question` (past paper → `draft` under a `paper` row `<exam>-<year>-r<round>`; sample → `draft-sample`), `solution_step` with `check_json` = the rubric `key` (NULL for `kind: none`) and `accept_md`, `hint_rung` 1–3 from `hints`, `step_mistake` from `common_errors`, `pipeline_item`. Question id = `bank_id` from questions.json if given (samples-g9 maps onto the seed rows `s-001`…), else `<paper id>-<question id>`. Optional `topics.json` in the folder creates missing topics. Every write is guarded by the item's content hash, so a second load changes nothing; a changed item goes back to unreleased (and `draft`). Refuses a past paper without year, round 1–4 and an https `source_url`, Arabic-Indic digits and banned words.
+- Do not re-run the `seed-samples` workflow after loading samples-g9: its `INSERT OR REPLACE` deletes and re-creates the rows, which drops their `pipeline_item` and their check keys.
+- **Generated practice (Z7, `variants.py`)**: code templates (`wz_pipeline/variant_templates.py`) draw numbers from a seeded generator and write the steps, mark split, keys, three hints and common errors; no AI. Output is a normal pipeline folder (questions carry `bank_id` and `difficulty`; `topics.json` for new topics) plus `variants.json` (parent, template, seed). Both sets load through the Z4 loader into Zaid's review queue, hidden until he approves them; the loader also writes `question_variant` (parent → variant) from `variants.json`, only where the parent question exists. Sets: `content/pipeline/variants-g9/` (24 variants of the grade-9 samples) and `content/pipeline/practice-g12-math/` (20 grade-12 scientific maths questions, chapters 1–5, with their topics; chapter 6 space geometry is proofs and is not generated). A generated set needs no solver B; instead every marked step must carry a passing machine check and the CAS's own answer must match where it can compute one (`report.py`). CI: `variants.py --check` (stale files) and `tests/test_variants.py` (every item verified). Everything is `sample`: no year, labelled «نموذج تجريبي».
+- Solutions are drafted in Claude Code at $0; `run.py solve --yes-spend` (API) needs Zaid's yes. Content lives in `content/pipeline/<subject>/<paper>/`; never the PDFs or photos. Details: `scripts/pipeline/README.md`, gate: `docs/product/discovery/gate-g1.md`.
 
 ## 9. Run, test, deploy
 
@@ -219,5 +301,14 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | 2026-12-04 | Encrypted copy of each PIN for the teacher page | Teachers must re-open their codes after an async payment; lookups still use the hash only |
 | 2026-12-04 | wayl link creation left as an interface | No key and no access to newstep's client tonight; guessing a payment API is worse than a clear gap |
 | 2026-12-05 | Exam subject as a table, rounds as 1–4, entitlements as rows with a nullable subject (= branch pass) | PLAN-2027 §D.1; a branch pass must keep covering subjects added later at the same price |
+| 2026-12-05 | Public pages server-rendered in the Worker with MathML, not prerendered or hydrated | No build step per approval, no JavaScript on slow phones, pages change the moment Zaid approves or rejects |
 | 2026-12-05 | Topic and paper rebuilt in place instead of adding columns | SQLite cannot change a CHECK, and D1 refuses adding an FK column with a default while foreign keys are on |
+| 2026-12-05 | Hints and the solution lock enforced on the server, per caller, in D1 (`help_state`) | A client-only lock is one devtools click away; the rule "a rung cannot be skipped" has to hold for any client |
+| 2026-12-05 | Live AI tutor off by default, replaced by stored hint ladders and mistake notes | Zaid: no paid model calls at runtime; stored text costs $0 and can be checked before students see it |
 | 2026-12-03 | Whole v1 schema in one initial migration | Nothing is deployed yet; later changes get new migration files |
+| 2026-12-05 | Notebook schedule 3 / 7 / 14 days, then out (was 1 / 3 / 7 / 14 / 30) | Sprint plan Z7: lost steps return after 3, 7 and 14 days |
+| 2026-12-05 | Practice questions and variants from code templates, not a model | $0, deterministic, and every step is proven by the CAS; a second solver adds nothing when the steps are computed |
+| 2026-12-05 | Free self-check by code; Claude photo marking off by default | Zaid rejected ~$0.55 per student per subject for AI marking; checking typed step results by numeric equivalence costs $0 and works for every subject |
+| 2026-12-05 | Student passes add to the caller's PIN, or make a new locked PIN that opens on payment; closed until `WAYL_API_KEY` exists | No accounts: the PIN stays the only identity; selling before wayl can take money would strand students |
+| 2026-12-05 | Step keys are numbers at sample points (pipeline format), not algebra | The Worker needs no CAS: SymPy runs offline in the pipeline, the app compares values |
+| 2026-12-05 | Study choice (stage, branch, subjects) kept on the device only | Nothing personal and nothing the server needs; keeps the no-accounts rule |

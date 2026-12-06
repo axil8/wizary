@@ -1,5 +1,11 @@
 # Status
 
+**Landing and welcome (Z12, 2026-12-05):** the front page now covers all three years (السادس الإعدادي، الثالث المتوسط، السادس الابتدائي), shows which subjects have reviewed questions (none yet, so each year says so and lists what is being prepared), promises the free self-check and links to the solved past papers. A new student is asked their year, branch and subjects, one question per screen; the answer stays on their phone. The product name is one setting (still وزاري). Details: `docs/TECH.md` "Landing, welcome flow and product name".
+
+**Public question pages (Z6, 2026-12-05):** every approved past-paper question gets its own public page at `/solution/<id>` with the question, three hints, the worked solution with marks, and a button to the free self-check; `/papers` lists them by subject and paper, and `sitemap.xml` tells search engines. Samples and anything not approved never appear. Nothing shows yet, because no real paper is approved yet. Details: `docs/TECH.md` "Public question pages".
+
+**Free self-check (Z5, 2026-12-05):** every question can now be marked for free with no AI: the student types each step's result on a maths keypad (or ticks prose steps), code checks it and stops at the first wrong step; short answers are a key-point checklist and multiple choice is instant. Photo marking with Claude is switched off and unlinked. All 22 grade-9 samples have step results. Details: `docs/TECH.md` "Free self-check".
+
 ## For Zaid (2026-12-05, the 2027 plan: three stages, solo, AI only)
 
 **Read first:** `docs/product/PLAN-2027.md`. It replaces the grade-9-only scope and the teacher channel; `STRATEGY.md` and `concepts.md` are updated to match. Evidence: `docs/product/discovery/exams-2026.md` (the three exams) and `discovery/census-grade12-grade6.md` (the grade-12 and grade-6 market).
@@ -37,6 +43,30 @@
 11. A self-serve affiliate code paid in free markings, not cash; and no bookshop PIN cards under the solo rule.
 
 **Not done:** 2027 exam dates are assumed from the 2026 pattern. No app code was changed.
+
+## Z7 — similar questions and the mistakes notebook (2026-12-05)
+
+- When a student loses marks, they can say which step went wrong, and the app offers a similar question straight away: first the same question with other numbers, then another from the same topic.
+- «أخطائي» now shows each lost step with its stored "why it loses marks" note, and brings the question back after 3 days, then 7, then 14. Solved in full the last time, it leaves the notebook.
+- Chapter readiness on the home screen counts only marked work, never opening a question or reading hints.
+- New practice questions, all written by code (no AI) and every step proven by the maths check: 24 grade-9 "same method, other numbers" questions and 20 grade-12 scientific maths questions for chapters 1 to 5 (complex numbers, conics, uses of derivatives, integration, differential equations). Both go into your review queue like any other content; students see them only after you approve. All labelled «نموذج تجريبي», never with a year. Chapter 6 (space geometry) is proofs, which the check can't prove, so none were made.
+- To confirm: the grade-12 chapter names follow the current ministry book as best known.
+- $0 per use. Details: `docs/TECH.md` "Practice" and §8c.
+
+## Z4 — question loader and Zaid's review page (2026-12-05)
+
+- One command loads a finished pipeline folder into the question bank, with steps, marks, the self-check result per step, the three hints and the "why" notes. Loading it twice changes nothing.
+- Nothing loaded reaches students until Zaid approves it. The questions the checks could not prove and a random 10% come to him one by one on `/review` (phone-sized): why it is there, the two AI solutions side by side, what the maths checker proved. Once those are done, one button approves the rest of the paper.
+- Past papers need a year, a round and a public source link, or the loader refuses them. Samples stay labelled «نموذج تجريبي».
+- Tried on the 22 grade-9 samples: 5 spot checks in the queue, 17 wait for "approve the rest". Not loaded into the live site yet: that needs Zaid's yes.
+
+## Z3 — hints, worked solutions and "why" notes (2026-12-05)
+
+- Every question now teaches: three hints opened one at a time (where to start, the next step's goal, the next step written out), then the worked solution, which stays locked until the student has tried or used all three hints.
+- Under each solution step, "ليش تضيع الدرجة هنا؟" shows the common mistakes on that step and why they lose the mark.
+- All of it is stored text: no AI call, $0 per use. The live AI tutor chat is off and gone from the app.
+- The 22 grade-9 samples have their hints and 43 mistake notes. They are still samples (labelled «نموذج تجريبي») until real papers replace them.
+- Details: `docs/TECH.md` "Learning loop".
 
 ## Earlier: product direction and concepts (2026-12-04)
 

@@ -35,3 +35,15 @@ export const SEASON_ENDS_AT: Record<6 | 9 | 12, number> = {
 
 /** Wholesale pack prices in IQD (PRD §8: ~7–10k per PIN). PLACEHOLDERS until Zaid sets them. */
 export const PACK_PRICES_IQD: Record<25 | 50 | 100, number> = { 25: 250_000, 50: 450_000, 100: 800_000 };
+
+/**
+ * Student passes (Z9, PLAN-2027 price row), bought once through a wayl link, valid for the season.
+ * Grade 12: one subject, or every subject of the branch (including subjects that go live later).
+ * Grades 9 and 6: one pass for the whole grade. Integer IQD. null = not sold.
+ */
+export type PassKind = 'subject' | 'branch';
+export const PASS_PRICES_IQD: Record<6 | 9 | 12, Record<PassKind, number | null>> = {
+  12: { subject: 25_000, branch: 50_000 },
+  9: { subject: null, branch: 20_000 },
+  6: { subject: null, branch: 15_000 },
+};

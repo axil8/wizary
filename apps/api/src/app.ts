@@ -8,12 +8,16 @@ import { verifyTurnstile } from './lib/turnstile';
 import type { AiClient } from './ai/client';
 import { pickAiClient } from './ai/pick';
 import { bank } from './routes/bank';
+import { check } from './routes/check';
 import { access } from './routes/access';
 import { admin } from './routes/admin';
 import { marking } from './routes/marking';
 import { map } from './routes/map';
 import { practice } from './routes/practice';
 import { teacher } from './routes/teacher';
+import { publicPages } from './routes/public';
+import { passes } from './routes/passes';
+import { catalog } from './routes/catalog';
 import { noWayl, type WaylClient } from './lib/wayl';
 
 export interface AppDeps {
@@ -62,15 +66,27 @@ export function createApp(deps: AppDeps = {}) {
     await next();
   });
 
+  // The live AI tutor is off unless TUTOR_LIVE is "1": students get the stored hint ladder and
+  // "why this step loses marks" notes instead, with no model call. Nothing in the web app links to it.
+  app.all('/api/tutor', async (c, next) => {
+    if (c.env.TUTOR_LIVE !== '1') return c.json({ error: 'not found', code: 'not_found' }, 404);
+    await next();
+  });
+
   app.get('/api/health', (c) => c.json({ ok: true, service: 'wizary', time: c.get('now') }));
 
   app.route('/api', bank);
   app.route('/api', access);
+  app.route('/api', check);
   app.route('/api', marking);
   app.route('/api', map);
   app.route('/api', practice);
   app.route('/api', teacher);
+  app.route('/api', passes);
+  app.route('/api', catalog);
   app.route('/api/admin', admin);
+  // Public question pages, sitemap and robots.txt (server-rendered HTML, approved past-paper questions only).
+  app.route('/', publicPages);
 
   app.notFound((c) => c.json({ error: 'not found', code: 'not_found' }, 404));
   app.onError((err, c) => {

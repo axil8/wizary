@@ -1,0 +1,164 @@
+"""rubric.json: what the app stores per question, so marking can run with plain code.
+
+The free self-check (and later the cheap photo reader) never runs SymPy. For every marked step
+the pipeline stores the step's `key` twice: as SymPy text, and as numbers the app can compare
+with plain arithmetic:
+
+  {"kind": "expr", "vars": ["x"], "points": [{"x": 0.5}, ...], "values": [[re, im], ...]}
+      a student's expression is right if it gives the same values at the same points (|Δ| < 1e-6).
+  {"kind": "equation", ...same...}
+      values of (lhs - rhs); a student's equation is right if its values are a constant non-zero
+      multiple of these (so 9x²+25y²=225 matches x²/25+y²/9=1).
+  {"kind": "set", "items": [<expr fingerprint>, ...]}   unordered (solutions, roots)
+  {"kind": "tuple", "items": [...]}                       ordered (a point, (mean, median))
+  {"kind": "none"}                                         prose only: marked from `accept`
+
+Free variables are sampled at fixed points, so the app and the pipeline agree byte for byte.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import sympy as sp
+
+from .cas import P, ParseError, local_names, parse_equation
+
+POINTS = (0.5, 1.3, 2.1)  # each free variable takes these values in turn (shifted per variable)
+
+
+def _num(v: sp.Basic) -> list[float] | None:
+    try:
+        c = complex(sp.N(v, 20))
+    except Exception:  # booleans, sets, anything without a number
+        return None
+    import math
+    if not (math.isfinite(c.real) and math.isfinite(c.imag)):
+        return None  # NaN or infinity never reaches the app
+    return [round(c.real, 10), round(c.imag, 10)]
+
+
+def fingerprint_expr(expr: sp.Basic, kind: str = "expr") -> dict[str, Any]:
+    syms = sorted((s for s in expr.free_symbols if s.name not in ("C", "C1")), key=lambda s: s.name)
+    consts = [s for s in expr.free_symbols if s.name in ("C", "C1")]
+    if consts:  # an antiderivative or ODE family: fix the constant at 0
+        expr = expr.subs({c: 0 for c in consts})
+    points, values = [], []
+    for k in range(len(POINTS) if syms else 1):
+        pt = {s.name: POINTS[(k + j) % len(POINTS)] for j, s in enumerate(syms)}
+        val = _num(expr.subs({s: sp.Float(pt[s.name]) for s in syms}))
+        if val is None:
+            continue
+        points.append(pt)
+        values.append(val)
+    return {"kind": kind, "vars": [s.name for s in syms], "points": points, "values": values}
+
+
+def fingerprint(src: Any) -> dict[str, Any]:
+    """Turn a key (SymPy text, or a list for a set) into numbers."""
+    names = local_names()
+    if src is None:
+        return {"kind": "none"}
+    if isinstance(src, list):
+        return {"kind": "set", "items": [fingerprint(v) for v in src]}
+    s = str(src).strip()
+    try:
+        if "=" in s and not any(op in s for op in ("<=", ">=", "==")):
+            return {"sympy": s, **fingerprint_expr(parse_equation(s, names), "equation")}
+        e = P(s, names)
+    except ParseError as exc:
+        return {"kind": "none", "sympy": s, "error": str(exc)}
+    if isinstance(e, (sp.Tuple, tuple)) or isinstance(e, sp.Point):
+        return {"sympy": s, "kind": "tuple", "items": [fingerprint_expr(sp.sympify(v)) for v in e]}
+    if isinstance(e, (sp.Rel, sp.And, sp.Or)) and len(e.free_symbols) == 1:
+        from .checks import _ineq_set
+        e = _ineq_set(e, next(iter(e.free_symbols)))
+    if isinstance(e, sp.Set):
+        return {"sympy": s, **interval_fingerprint(e)}
+    if isinstance(e, sp.logic.boolalg.BooleanAtom):
+        return {"kind": "none", "sympy": s, "error": "the key is a true/false statement, not a value"}
+    return {"sympy": s, **fingerprint_expr(e)}
+
+
+def _end(v: sp.Basic) -> float | str:
+    if v in (sp.oo, -sp.oo):
+        return "inf" if v == sp.oo else "-inf"
+    return round(float(v), 10)
+
+
+def interval_fingerprint(st: sp.Set) -> dict[str, Any]:
+    """A union of intervals as plain numbers: [{lo, hi, lo_open, hi_open}], or points for a finite set."""
+    parts = list(st.args) if isinstance(st, sp.Union) else [st]
+    out = []
+    for p in parts:
+        if isinstance(p, sp.Interval):
+            out.append({"lo": _end(p.start), "hi": _end(p.end), "lo_open": bool(p.left_open), "hi_open": bool(p.right_open)})
+        elif isinstance(p, sp.FiniteSet):
+            out.extend({"lo": _end(x), "hi": _end(x), "lo_open": False, "hi_open": False} for x in p)
+        else:
+            return {"kind": "none", "error": f"unsupported set {p}"}
+    return {"kind": "interval", "parts": out}
+
+
+def final_fingerprint(final: dict[str, Any] | None) -> dict[str, Any]:
+    if not final:
+        return {"kind": "none"}
+    k = final.get("kind")
+    if k == "set":
+        return {"kind": "set", "items": [
+            {"kind": "tuple", "items": [fingerprint(x) for x in v]} if isinstance(v, list) else fingerprint(v)
+            for v in final.get("values", [])]}
+    if k == "tuple":
+        return {"kind": "tuple", "items": [fingerprint(v) for v in final.get("values", [])]}
+    if k in ("value", "antiderivative"):
+        return fingerprint(final.get("value"))
+    if k == "equation":
+        return fingerprint(final.get("value"))
+    if k == "interval":
+        try:
+            return {"sympy": final.get("value"), **interval_fingerprint(P(final.get("value"), local_names()))}
+        except ParseError as exc:
+            return {"kind": "none", "error": str(exc)}
+    if k == "ode_solution":
+        rhs = str(final.get("value", "")).split("=", 1)[-1]
+        return fingerprint(rhs)
+    return {"kind": "none"}
+
+
+def build(questions: dict[str, Any], sol_a: dict[str, Any] | None, rep: dict[str, Any]) -> dict[str, Any]:
+    """One entry per question: steps with keys and fingerprints, hints, common errors, verdict."""
+    sa = (sol_a or {}).get("solutions") or {}
+    verdicts = {i["id"]: i for i in rep["items"]}
+    out = []
+    for q in questions["questions"]:
+        s = sa.get(q["id"])
+        v = verdicts.get(q["id"], {})
+        if not s:
+            continue
+        steps = []
+        for n, st in enumerate(s.get("steps") or [], 1):
+            steps.append({
+                "ord": n,
+                "marks": st.get("marks", 0),
+                "text_md": st["text_md"],
+                "accept": st.get("accept"),
+                "key": fingerprint(st.get("key")) if st.get("key") is not None else {"kind": "none"},
+            })
+        out.append({
+            "question_id": q["id"],
+            "number": q["number"],
+            "marks": q["marks"],
+            "verdict": v.get("verdict"),
+            "sampled_for_review": v.get("sampled_for_review"),
+            "reasons": v.get("reasons", []),
+            "final": {"answer": s.get("final"), "check": final_fingerprint(s.get("final"))},
+            "steps": steps,
+            "hints": s.get("hints") or [],
+            "common_errors": s.get("common_errors") or [],
+            "mark_split_note": "توزيع درجات تقريبي على نمط الوزاري",
+        })
+    return {
+        "schema": "wizary.pipeline.rubric/1",
+        "paper": questions["paper"],
+        "points_rule": "each free variable takes POINTS[(k + j) % 3] at sample k, where j is its index in vars (sorted by name); POINTS = [0.5, 1.3, 2.1]",
+        "items": out,
+    }

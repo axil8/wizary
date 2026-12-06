@@ -13,7 +13,10 @@ const NOW = Date.UTC(2027, 2, 1, 10);
 let ipSeq = 0;
 const ip = () => `192.0.2.${++ipSeq}`;
 
-beforeAll(async () => ({ env, dispose } = await bootEnv({ seed: true })));
+beforeAll(async () => {
+  ({ env, dispose } = await bootEnv({ seed: true }));
+  env = { ...env, PHOTO_MARKING: '1' }; // the paid photo path is off by default (check.test.ts)
+});
 afterAll(() => dispose());
 beforeEach(async () => {
   await env.DB.batch(['rate_limit', 'free_use', 'marking_cache', 'attempt', 'review_card', 'ai_usage'].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
@@ -136,14 +139,18 @@ describe('photo marking', () => {
     }
     expect(lost).toBe(true);
     const card = await env.DB.prepare("SELECT box, due_at FROM review_card WHERE question_id = 's-010'").first<{ box: number; due_at: number }>();
-    expect(card).toMatchObject({ box: 1, due_at: NOW + 86_400_000 });
+    expect(card).toMatchObject({ box: 1, due_at: NOW + 3 * 86_400_000 });
+    // The steps the photo marking took marks off are kept for the notebook (Z7).
+    const lostSteps = await env.DB.prepare("SELECT COUNT(*) AS n FROM lost_step WHERE question_id = 's-010'").first<{ n: number }>();
+    expect(lostSteps!.n).toBeGreaterThan(0);
   });
 
   it('tutor is for PIN holders only, refuses off-topic, and is capped per day', async () => {
-    const free = makeClient(env, { now: () => NOW }, ip());
+    const live = { ...env, TUTOR_LIVE: '1' }; // the live tutor is off by default (help.test.ts); this test turns it on
+    const free = makeClient(live, { now: () => NOW }, ip());
     expect((await free.call('POST', '/api/tutor', { questionId: 's-009', message: 'ليش؟' })).json.code).toBe('pin_required');
-    const { pins } = await createPack(env, { teacherRef: 't', size: 25, priceIqd: 1, paid: true, now: NOW });
-    const c = makeClient(env, { now: () => NOW }, ip());
+    const { pins } = await createPack(live, { teacherRef: 't', size: 25, priceIqd: 1, paid: true, now: NOW });
+    const c = makeClient(live, { now: () => NOW }, ip());
     await c.call('POST', '/api/pin/redeem', { pin: pins[0] });
     const ok = await c.call('POST', '/api/tutor', { questionId: 's-009', message: 'ليش نساوي كل قوس بالصفر؟' });
     expect(ok.status).toBe(200);

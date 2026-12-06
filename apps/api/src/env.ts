@@ -4,6 +4,10 @@ export interface Env {
   ASSETS?: Fetcher;
   SHOW_SAMPLES?: string;
   AI_MODE?: string;
+  /** '1' turns on the paid photo-marking path (/api/uploads, /api/mark, /api/img). Off by default: the free self-check is the marking. */
+  PHOTO_MARKING?: string;
+  /** "1" turns the live AI tutor (POST /api/tutor) on. Off by default: the stored hint ladder replaces it. */
+  TUTOR_LIVE?: string;
   /** Public origin Claude can fetch images from (production only). Without it images go inline. */
   PUBLIC_ORIGIN?: string;
   /** Local dev only (.dev.vars): extra origins allowed to write, e.g. the Vite dev server. Never set in production. */
@@ -16,6 +20,8 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   TURNSTILE_SECRET?: string;
   WAYL_WEBHOOK_SECRET?: string;
+  /** wayl API key for creating payment links. Unset: student passes show "not open yet" and no link is made. */
+  WAYL_API_KEY?: string;
 }
 
 /** Dev fallback so `npm run dev` and tests work without secrets. Only used when ALLOW_DEV_SECRETS=1 (.dev.vars, tests). */

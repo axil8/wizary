@@ -13,6 +13,7 @@ import { MockExam } from './screens/Mock';
 import { Landing } from './screens/Landing';
 import { TeacherPack, Teachers } from './screens/Teachers';
 import { Review } from './screens/Review';
+import { PassPage, Passes } from './screens/Passes';
 
 export function App() {
   const { path, search } = useLocation();
@@ -23,6 +24,8 @@ export function App() {
   else if (path.startsWith('/bank')) screen = <Bank search={search} />;
   else if ((m = match('/teacher/:token', path))) screen = <TeacherPack token={m.token!} />;
   else if (path === '/teachers') screen = <Teachers />;
+  else if (path === '/passes') screen = <Passes />;
+  else if ((m = match('/pass/:token', path))) screen = <PassPage token={m.token!} />;
   else if (path === '/review') screen = <Review />;
   else if (path === '/' || path === '/about') screen = <Landing />;
   else if (path === '/start') screen = <Welcome />;
@@ -34,7 +37,7 @@ export function App() {
   else if (path === '/pin') screen = <Pin />;
   else if (path === '/settings') screen = <Settings />;
   else screen = <Welcome />;
-  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review'].includes(path) && !path.startsWith('/teacher/');
+  const showTabs = !['/', '/about', '/start', '/pin', '/teachers', '/review', '/passes'].includes(path) && !path.startsWith('/teacher/') && !path.startsWith('/pass/');
   return (
     <main className="screen">
       {screen}
