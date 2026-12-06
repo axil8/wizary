@@ -47,7 +47,7 @@ export function Landing() {
     <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-8)', paddingBlockStart: 'var(--space-8)' }}>
       <header style={{ display: 'grid', gap: 'var(--space-3)' }}>
         <span className="type-label" style={{ color: 'var(--accent)', fontWeight: 600 }}>{S.appName} · السادس الإعدادي · الثالث المتوسط · السادس الابتدائي</span>
-        <h1 className="type-display" style={{ margin: 0, fontSize: 'var(--text-32)' }}>اعرف وين تخسر الدرجات قبل الامتحان الوزاري.</h1>
+        <h1 className="type-display" style={{ margin: 0, fontSize: 'var(--text-32)' }}>اعرف وين تخسر <span className="ink-grad">الدرجات</span> قبل الامتحان الوزاري.</h1>
         <p className="type-body" style={{ margin: 0, color: 'var(--text-secondary)' }}>
           حل السؤال على ورقتك، اكتب ناتج كل خطوة، وشوف فوراً أي خطوة أخذت درجتها وأي خطوة ضاعت، حسب سلّم الدرجات. التصحيح الذاتي مجاني وبلا حد، مع تلميحات قبل الحل وحل مفصّل بعده.
         </p>
@@ -83,7 +83,7 @@ export function Landing() {
           ['bulb', 'اعرف وين ضاعت الدرجة', 'كل خطوة: أخذت درجتها أو لا، والخطوة الصحيحة، وليش تضيع الدرجة عندها.'],
         ].map(([icon, title, body], i) => (
           <div key={title} className="card" style={{ display: 'flex', gap: 'var(--space-3)' }}>
-            <span className="num" style={{ flex: 'none', inlineSize: 32, blockSize: 32, borderRadius: 'var(--radius-full)', background: 'var(--accent-tint)', color: 'var(--accent)', display: 'grid', placeItems: 'center', fontWeight: 600 }}>{i + 1}</span>
+            <span className="num num-dot" style={{ inlineSize: 32, blockSize: 32 }}>{i + 1}</span>
             <div style={{ display: 'grid', gap: 2 }}>
               <span className="type-section" style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}><Icon name={icon!} size={18} /> {title}</span>
               <span className="type-label">{body}</span>

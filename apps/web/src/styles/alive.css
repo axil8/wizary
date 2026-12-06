@@ -1,0 +1,156 @@
+/* «Living paper» layer (2026-12-06). Imported last. It keeps the paper + ink-indigo idea and gives it light,
+   depth and a pulse: a soft colour wash behind every screen, white sheets that float on layered shadows,
+   frosted bars, an indigo-to-violet accent with a glow, and a short rise-in when a screen opens.
+   Cheap-phone budget: blur only on the two bars (app bar, tab bar), never on cards or rows. Mood board and
+   reasons: docs/design/moodboards/alive.md. */
+
+:root {
+  --violet: #7C5CF2;
+  --peach: #FFB48A;
+  --mint: #6FD3B4;
+  --grad-accent: linear-gradient(135deg, #4B5BDB 0%, #6650E6 50%, #8B5CF6 100%);
+  --grad-accent-hover: linear-gradient(135deg, #4A56D2 0%, #5D48DC 55%, #6E4FE6 100%);
+  --glow-accent: 0 1px 0 rgb(255 255 255 / .25) inset, 0 6px 18px -4px rgb(86 99 224 / .55), 0 2px 4px rgb(70 82 200 / .25);
+  --lift-1: 0 1px 1px rgb(46 38 28 / .03), 0 2px 6px -1px rgb(46 38 28 / .05), 0 12px 28px -10px rgb(70 82 200 / .14);
+  --lift-2: 0 1px 2px rgb(46 38 28 / .05), 0 8px 18px -6px rgb(46 38 28 / .08), 0 24px 48px -16px rgb(70 82 200 / .22);
+  --sheet-fill: rgb(255 255 255 / .80);
+  --sheet-edge: rgb(255 255 255 / .9);
+  --glass-fill: rgb(255 255 255 / .62);
+  --glass-edge: rgb(255 255 255 / .75);
+  --wash-1: rgb(98 110 235 / .30);
+  --wash-2: rgb(255 168 120 / .32);
+  --wash-3: rgb(111 211 180 / .24);
+  --radius-card: 20px;
+}
+:root[data-theme='dark'] {
+  --sheet-fill: rgb(32 28 24 / .82); --sheet-edge: rgb(255 255 255 / .06);
+  --glass-fill: rgb(24 21 18 / .62); --glass-edge: rgb(255 255 255 / .08);
+  --wash-1: rgb(98 110 235 / .28); --wash-2: rgb(255 150 100 / .12); --wash-3: rgb(111 211 180 / .10);
+  --lift-1: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -10px rgb(0 0 0 / .5);
+  --lift-2: 0 2px 4px rgb(0 0 0 / .45), 0 24px 48px -16px rgb(0 0 0 / .6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --sheet-fill: rgb(32 28 24 / .82); --sheet-edge: rgb(255 255 255 / .06);
+    --glass-fill: rgb(24 21 18 / .62); --glass-edge: rgb(255 255 255 / .08);
+    --wash-1: rgb(98 110 235 / .28); --wash-2: rgb(255 150 100 / .12); --wash-3: rgb(111 211 180 / .10);
+    --lift-1: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -10px rgb(0 0 0 / .5);
+    --lift-2: 0 2px 4px rgb(0 0 0 / .45), 0 24px 48px -16px rgb(0 0 0 / .6);
+  }
+}
+
+/* ---------- the wash: three soft lights behind every screen ---------- */
+body { background: var(--bg-page); }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 85% -5%, var(--wash-1), transparent 70%),
+    radial-gradient(55% 35% at 5% 18%, var(--wash-2), transparent 70%),
+    radial-gradient(70% 45% at 60% 105%, var(--wash-3), transparent 70%);
+}
+
+/* ---------- surfaces: white sheets on layered shadows ---------- */
+.card {
+  background: var(--sheet-fill);
+  border: 1px solid var(--sheet-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lift-1);
+}
+.card .list-row, .card.divided > .list-row { background: transparent; }
+.list-row { transition: background-color var(--dur-fast) var(--ease); }
+.list-row:hover { background: rgb(70 82 200 / .04); }
+.divided > * + * { border-block-start-color: rgb(46 38 28 / .06); }
+.tint { background: linear-gradient(135deg, rgb(86 99 224 / .09), rgb(124 92 242 / .07)); border: 1px solid rgb(86 99 224 / .10); }
+
+/* ---------- bars: frosted glass ---------- */
+.appbar {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-block-end: 1px solid var(--glass-edge);
+}
+.tabbar {
+  inset-inline: 12px; inset-block-end: calc(10px + env(safe-area-inset-bottom)); padding: 6px;
+  border-radius: 24px; border: 1px solid var(--glass-edge);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
+  box-shadow: var(--lift-2);
+}
+.tabbar a { min-block-size: 52px; padding-block: 6px; border-radius: 18px; transition: color var(--dur-fast) var(--ease), background-color var(--dur-base) var(--ease); }
+.tabbar a[aria-current='page'] { background: rgb(86 99 224 / .12); color: var(--accent); }
+.screen { padding-block-end: calc(96px + env(safe-area-inset-bottom)); }
+.sticky-cta { inset-block-end: calc(76px + env(safe-area-inset-bottom)); background: linear-gradient(to top, color-mix(in srgb, var(--bg-page) 92%, transparent) 55%, transparent); }
+
+/* ---------- controls ---------- */
+.btn { border-radius: 14px; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.btn:active:not([disabled]) { transform: scale(.97); }
+.btn-primary { background: var(--grad-accent); box-shadow: var(--glow-accent); }
+.btn-primary:hover:not([disabled]) { background: var(--grad-accent-hover); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 10px 24px -6px rgb(86 99 224 / .6), 0 2px 4px rgb(70 82 200 / .25); }
+.btn-secondary { background: var(--sheet-fill); border-color: rgb(46 38 28 / .08); box-shadow: var(--lift-1); }
+.btn[disabled] { box-shadow: none; background: var(--bg-disabled); }
+.chip { background: var(--sheet-fill); border-color: rgb(46 38 28 / .08); box-shadow: 0 1px 2px rgb(46 38 28 / .04); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.chip[aria-pressed='true'] { background: var(--grad-accent); border-color: transparent; color: #fff; box-shadow: var(--glow-accent); }
+.input { border-radius: 14px; border-color: rgb(46 38 28 / .14); background: var(--sheet-fill); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(86 99 224 / .16); }
+input[type='checkbox'] { accent-color: var(--accent); }
+.switch[aria-checked='true']::before { background: var(--grad-accent); border-color: transparent; }
+
+.progress { background: rgb(70 82 200 / .10); }
+.progress > i { background: linear-gradient(90deg, var(--violet), #5663E0); box-shadow: 0 0 10px rgb(86 99 224 / .45); }
+[dir='rtl'] .progress > i { background: linear-gradient(270deg, var(--violet), #5663E0); }
+
+.badge-ok { background: linear-gradient(135deg, rgb(27 158 90 / .14), rgb(111 211 180 / .18)); }
+.badge-sample { background: linear-gradient(135deg, rgb(255 190 110 / .22), rgb(255 170 120 / .18)); }
+
+/* the mark tally gets a soft halo: the one moment that shines */
+.tally { background: linear-gradient(135deg, #3F4BC4, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 16px rgb(86 99 224 / .28)); }
+.tally small { -webkit-text-fill-color: var(--text-secondary); }
+
+.sheet { background: var(--sheet-fill); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border: 1px solid var(--glass-edge); border-block-end: 0; }
+.sheet-scrim { background: rgb(20 18 40 / .38); }
+
+/* numbered rows (today's 5) and similar small circles get the accent gradient */
+.num-dot { display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--grad-accent); color: #fff; font-size: var(--text-13); font-weight: var(--weight-semibold); box-shadow: var(--glow-accent); flex: none; }
+
+/* headline accent: a word set in the accent gradient */
+.ink-grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- motion: screens rise in, once ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.screen-inner > * { animation: rise 420ms var(--ease) both; }
+.screen-inner > *:nth-child(2) { animation-delay: 40ms; }
+.screen-inner > *:nth-child(3) { animation-delay: 80ms; }
+.screen-inner > *:nth-child(4) { animation-delay: 120ms; }
+.screen-inner > *:nth-child(n+5) { animation-delay: 160ms; }
+@media (prefers-reduced-motion: reduce) { .screen-inner > * { animation: none; } }
+
+@media (min-width: 1024px) {
+  .tabbar { inset-inline: 0; inset-block-start: 12px; inset-block-end: auto; margin-inline: auto; inline-size: max-content; padding: 6px; border-radius: 22px; }
+  .tabbar a { min-block-size: 44px; }
+  .sticky-cta { inset-block-end: 0; }
+  .appbar { inset-block-start: 76px; border-radius: 0; }
+}
+
+/* ---------- hero: a pastel card that opens Home (Atoms / Brilliant pattern) ---------- */
+.hero {
+  position: relative; overflow: hidden; border-radius: 24px; padding: var(--space-5);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(139 92 246 / .30), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgb(255 168 120 / .35), transparent 60%),
+    linear-gradient(160deg, #F4F1FF, #FFF4EC);
+  border: 1px solid rgb(255 255 255 / .9);
+  box-shadow: var(--lift-2);
+  display: grid; gap: var(--space-2);
+}
+.hero::after { content: ''; position: absolute; inset-block-start: -40px; inset-inline-end: -30px; inline-size: 140px; block-size: 140px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 60%); pointer-events: none; }
+.hero h2 { margin: 0; font-size: var(--text-24); font-weight: var(--weight-bold); letter-spacing: var(--tracking-display); }
+.hero .btn { justify-self: start; }
+:root[data-theme='dark'] .hero { background: radial-gradient(120% 90% at 100% 0%, rgb(139 92 246 / .35), transparent 60%), radial-gradient(90% 80% at 0% 100%, rgb(255 140 90 / .2), transparent 60%), linear-gradient(160deg, #221D36, #2A1F1A); border-color: rgb(255 255 255 / .08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .hero { background: radial-gradient(120% 90% at 100% 0%, rgb(139 92 246 / .35), transparent 60%), radial-gradient(90% 80% at 0% 100%, rgb(255 140 90 / .2), transparent 60%), linear-gradient(160deg, #221D36, #2A1F1A); border-color: rgb(255 255 255 / .08); } }
+
+/* choice cards on Welcome: a coloured tile leads each option, a different light per row */
+.opt-tile { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 14px; color: #fff; background: var(--grad-accent); box-shadow: var(--glow-accent); }
+.options > :nth-child(3n+2) .opt-tile { background: linear-gradient(135deg, #F59E6B, #EC6A8C); box-shadow: 0 6px 16px -4px rgb(236 106 140 / .5); }
+.options > :nth-child(3n+3) .opt-tile { background: linear-gradient(135deg, #34C3A0, #2A9CD8); box-shadow: 0 6px 16px -4px rgb(42 156 216 / .45); }
+.options > .card { transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.options > .card:active { transform: scale(.985); }
+.options > .card[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--accent), var(--lift-2); }
