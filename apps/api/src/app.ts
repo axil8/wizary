@@ -15,6 +15,7 @@ import { marking } from './routes/marking';
 import { map } from './routes/map';
 import { practice } from './routes/practice';
 import { levels } from './routes/levels';
+import { learn } from './routes/learn';
 import { companion } from './routes/companion';
 import { teacher } from './routes/teacher';
 import { publicPages } from './routes/public';
@@ -91,6 +92,7 @@ export function createApp(deps: AppDeps = {}) {
   app.route('/api', map);
   app.route('/api', practice);
   app.route('/api', levels);
+  app.route('/api', learn);
   app.route('/api', companion);
   app.route('/api', teacher);
   app.route('/api', passes);

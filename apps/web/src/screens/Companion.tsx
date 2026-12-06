@@ -14,6 +14,7 @@ import { useCalendar } from '../lib/calendar';
 import { MathText } from '../components/Math';
 import { ShareLinks } from '../modules/share';
 import { Icon } from '../components/Icon';
+import { LearnCard } from '../modules/learn';
 import { AppBar, Count, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
 
 export interface CompanionSubject {
@@ -92,6 +93,7 @@ export function Companion() {
           {stageAr(choice.stage, choice.branch)} · <Link to="/start" style={{ color: 'var(--accent)' }}>غيّر</Link>
           {s && s.session.kind === 'free' && (<> · <Link to="/pin" style={{ color: 'var(--accent)' }}>أدخل الرمز</Link></>)}
         </p>
+        <LearnCard />
 
         {days !== null && <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
           {days > 0 ? (

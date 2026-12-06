@@ -40,6 +40,8 @@ const PROBES: Record<ModuleId, [string, string, unknown?][]> = {
   exam_history: [['GET', '/api/history'], ['GET', '/api/history/g9-math']],
   share_cards: [['GET', '/api/share/week']],
   exam_season: [['GET', '/api/season/subjects?stage=9&branch=general&exams=g9-math']],
+  learn: [['GET', '/api/learn'], ['GET', '/api/learn/subject/g9-math'], ['GET', '/api/learn/topic/c1-roots']],
+  daily_cards: [['GET', '/api/cards']],
   referral: [['GET', '/api/referral'], ['POST', '/api/referral/code'], ['POST', '/api/referral/redeem', { code: 'ABCDEF' }]],
 };
 

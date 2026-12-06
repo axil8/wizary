@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import humanities, quran
+from . import humanities, methods, quran
 
 PROMPTS = Path(__file__).parent / "prompts"
 API_URL = "https://api.anthropic.com/v1/messages"
@@ -41,7 +41,7 @@ def prompt_id(solver: str, subject: str | None = None) -> str:
 def questions_for_solver(questions: dict[str, Any]) -> list[dict[str, Any]]:
     """What a solver may see: the question (verses put in verbatim) and the options, never the CAS task,
     the writer's key or another solver's work."""
-    keep = ("id", "number", "text_md", "marks", "answer_kind")
+    keep = ("id", "number", "topic", "text_md", "marks", "answer_kind")
     out = []
     for q in questions["questions"]:
         x = {k: q[k] for k in keep if k in q}
@@ -58,6 +58,9 @@ def user_prompt(questions: dict[str, Any]) -> str:
     head = f"Paper: grade {p.get('stage')} {p.get('branch', '')} {p.get('subject')}"
     if p.get("year"):
         head += f", {p['year']} round {p.get('round')}"
+    book = methods.block(questions)
+    if book:
+        head += "\n\n" + book
     return head + "\n\nQuestions:\n" + json.dumps(questions_for_solver(questions), ensure_ascii=False, indent=1)
 
 
