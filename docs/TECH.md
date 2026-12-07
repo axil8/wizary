@@ -16,9 +16,9 @@
  │   teacher · webhooks/wayl · admin                                            │
  └──────┬──────────────────┬──────────────────────┬─────────────────────────────┘
         │                  │                      │
-   D1 wizary-db       R2 wizary-uploads      Claude API (only if ANTHROPIC_API_KEY;
-   (bank, PINs,       (marking photos,       otherwise a deterministic mock)
-    attempts, limits)  deleted after marking)
+   D1 wizary-db       R2 wizary-uploads      Workers AI (Gemma, photo reading + tutor;
+   (bank, PINs,       (marking photos,       both off). Claude only if *_ENGINE=claude
+    attempts, limits)  deleted after marking)  and a key; otherwise a deterministic mock
 ```
 
 ## 2. Stack and why
@@ -34,7 +34,7 @@
 | Maths | KaTeX 0.19.1 | Fast, server-free; LTR isolate inside RTL |
 | Font | IBM Plex Sans Arabic (self-hosted, `@fontsource`) | No third-party font request (CSP `self`) |
 | Tests | Vitest 4.1.12; API tests on real local D1/R2 via `wrangler` 4.163.0 `getPlatformProxy` | Same SQL engine as production |
-| CI | GitHub Actions | typecheck, test, build; deploy job skips until Cloudflare secrets exist |
+| CI | GitHub Actions | typecheck, test, build; every push to `main` applies D1 migrations and deploys the Worker (live since 2026-12-05) |
 
 ## 3. Repo layout
 
@@ -49,11 +49,14 @@ packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
 apps/web/src/modules/ one folder per switchable module (paper/: weekly paper + offline mode)
 apps/web/sw.template.js  service worker source; vite.config.ts fills in the file list at build
 scripts/             check-digits.mjs (build fails on Arabic-Indic digits), check-content.mjs (content integrity, below), page-fonts.mjs (fonts for the public pages)
+  pipeline/          offline content pipeline and factory (Python + SymPy, §8c), load.mjs (loader into D1)
+  e2e/               Playwright browser walks per module (390 px)
+content/             pipeline/ (question banks per subject), learn/ (lessons), factory/ (queue + run reports), quran/ (Tanzil text), wordlists/
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
 
-## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0014_exam_calendar.sql`; 0006 is unused)
+## 4. Data model (D1, `apps/api/migrations/0001_init.sql` … `0015_step_probe.sql`; 0006 is unused)
 
 Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
@@ -85,6 +88,12 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 | `solution_step.check_json`, `.accept_md`; `question.choice_json` | free self-check keys (migration 0005, ADD COLUMN only) | `check_json`: the step's result as a `StepKey` (below), NULL = prose step, ticked; `accept_md`: what earns the step (key-point text for short answers); `choice_json`: `{options, correct}` for multiple choice. Both JSON columns have a `json_valid` CHECK |
 | `feature_switch` | module switches Zaid changed (migration 0010): `module:<id>` | only overrides are stored; a missing row = the module's default in code (`packages/shared/src/modules.ts`). Grade switches moved to `grade.live` in 0012 |
 | `switch_log` | every switch change (module, stage, `subject:<id>`), who and when (0010) | append-only (triggers) |
+| `family_link` | a student's parent link (0011, Z21) | only the token's SHA-256; one live link per owner (partial unique index) |
+| `referral_code` | one 6-character invite code per owner (0013, Z26) | plain (a public coupon); `owner` UNIQUE |
+| `referral_use` | one row per device that entered a code (0013) | PK `invitee` (once per device, ever); `rewarded_at` set after the friend's first attempt |
+| `bonus_use` | extra photo markings spent per owner (0013) | earned is counted from `referral_use`, so the balance can't exceed the rules |
+| `exam_window` | one round of a grade's national exam: first and last day, results day, internet-cut hours (0014, Z27) | PK `(stage, round, year)`; `confirmed = 1` needs a `source_url`; edited on `/dates` |
+| `exam_sitting` | which subject is sat on which day of a round (0014) | FK → `exam_window` `ON DELETE CASCADE`; trigger: the day falls inside the round |
 | `marking_cache` | result per (question, image SHA-256) | identical photo → no second AI call |
 | `ai_usage` | tokens and micro-USD per call | spend tracking |
 | `webhook_event` | wayl events, idempotent | `UNIQUE(provider, reference_id, event)` |
@@ -160,7 +169,7 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 
 ### Module switches (ZF, migration 0010)
 
-- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (21 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `tutor`, `weekly_paper`, `family`, `companion`, `admission`, `exam_history`, `share_cards`, `referral`, `exam_season`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
+- **Every feature is a module** with a global switch (students have no accounts, so nothing is per user). Registry: `packages/shared/src/modules.ts` (25 modules: `bank`, `self_check`, `similar`, `progress`, `notebook`, `mock`, `map`, `report`, `public_pages`, `teacher_packs`, `passes`, `photo_marking`, `weekly_paper`, `family`, `tutor`, `guided`, `levels`, `companion`, `admission`, `exam_history`, `share_cards`, `referral`, `exam_season`, `learn`, `daily_cards`), each with its web screens. API paths per module: `MODULE_ROUTES` in `apps/api/src/lib/modules.ts`.
 - **Server:** `moduleGate` runs before every route; a path of a switched-off module answers 404 `module_off` (public pages: plain 404). One single-row read per gated request. Core paths (health, modules, exams, catalog, PIN/session, data delete, wayl webhook, admin) belong to no module.
 - **Paid AI modules** need both their switch and their server setting (`PHOTO_MARKING`, `TUTOR_LIVE`), which replaced the old env-only guards in `app.ts` and `routes/marking.ts`.
 - **Grades and subjects:** `examOpenWhere(alias)` = `live = 1` and the grade's `grade.live = 1` (Z23; was the `stage:<n>` feature switch); it is part of `visibleWhere`, `loadTopics`, `loadExamSubjects` (`live` in `/api/exams` is the effective state), `PUBLIC_WHERE` and the passes on sale. A switched-off subject or stage disappears everywhere students look.
@@ -336,6 +345,7 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - **Share card** (`/share`): `GET /api/share/week` returns the caller's own week (Baghdad days): questions marked, days active, the subject worked most, and marks won back (a full-marks attempt this week whose previous attempt lost marks: its marks minus that earlier score). `shareCardText` (shared/share.ts) turns it into good news only (marks won back first, else questions solved); a week with nothing has no card. The picture (1080×1350 PNG, `apps/web/src/modules/share/card.ts`) is drawn on the phone and sent with the share sheet or saved; nothing about it reaches the server. No name, PIN, school, grade out of 100 or rank.
 - **Referral** (`/invite`, friend's link `/r/<code>`): one 6-character code per owner (`referral_code`, plain: it is a public coupon, not a credential). A friend enters it once per device, ever (`referral_use` PK on invitee) and gets `REFERRAL.inviteeBonus` (3) extra photo markings at once. The holder gets `holderBonus` (3) per friend only after that friend has an attempt, at most `holderRewardsMax` (5) friends; settled lazily (`lib/referral.ts settleRewards`) with the cap re-checked inside each UPDATE. A code takes at most 30 friends; entries (right or wrong) are capped at 5 per IP hash per day. PIN holders can share a code but cannot enter one.
 - **Extras** are photo markings: earned is counted from `referral_use`, spent is `bonus_use.used`. `reserveMarking` spends one only once a free device is past its daily free markings; the per-IP daily line and the global AI cap still apply, and a refund gives it back. Because extras are worth nothing while photo marking is off, the referral routes answer `open: false` / 409 `referral_closed` until `photo_marking` is effectively on (switch + `PHOTO_MARKING=1`).
+- Routes (`routes/share.ts`): `GET /api/referral` (own code, friends, extras, `open`), `POST /api/referral/code` (make the code), `POST /api/referral/redeem` (enter a friend's code).
 - Delete my data removes the device's code (its friends' entries go with it), the code it entered and its extras.
 - Tests: `apps/api/test/share.test.ts` (no personal data in the payload or the tables, caps under repeat and parallel calls, IP brake, spending, delete).
 
@@ -364,6 +374,9 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - **App**: `/q/:id/photo` (`apps/web/src/modules/photo/`), linked from the free self-check of `steps` questions; the link disappears while the module is off. Browser walk: `scripts/e2e/photo.cjs`.
 - **Local dev**: `npm run dev` runs `wrangler dev --local` (the AI binding is remote-only, so it stays unbound locally and the mock answers); tests boot with `remoteBindings: false`.
 
+### 7e. Claude fallback (dormant, the first design of 2026-12-04)
+
+- Used only when `PHOTO_ENGINE` / `TUTOR_ENGINE` = `claude` (or no Workers AI binding) and `ANTHROPIC_API_KEY` is set; the live Worker has no key. The notes below describe that path.
 - `AiClient` (`apps/api/src/ai/client.ts`) with two implementations: `MockAiClient` (deterministic; used in dev and tests) and `AnthropicAiClient` (used only when `ANTHROPIC_API_KEY` is set and `AI_MODE` ≠ `mock`).
 - Routing: photo marking → `claude-sonnet-5-5` (vision, careful multi-step judgement, effort `medium`); tutor → `claude-haiku-5-5` (effort `low`). IDs and prices checked against the Claude API reference on 2026-12-03.
 - Output is JSON constrained by `output_config.format` (json_schema) and validated again with Valibot; the server clamps every step to its maximum and recomputes the total. The model never decides the total.
@@ -436,8 +449,8 @@ The Socratic rule in the free self-check, with no AI per use: when marking stops
 - Dev: `npm run build -w apps/web` once (the Worker serves `apps/web/dist`), then `npm run dev` (wrangler on :8787, Vite on :5173 with `/api` proxied).
 - Test: `npm test` (each API test file boots its own in-memory D1/R2).
 - Secrets fail closed: without `PIN_PEPPER` and `URL_SIGNING_KEY` (≥ 16 chars) every route that needs them answers 503 `not_configured`. The public dev fallback is used only when `ALLOW_DEV_SECRETS=1` (`.dev.vars`, tests).
-- CI deploy runs only when `CLOUDFLARE_API_TOKEN` is set **and** `wrangler.jsonc` has a real D1 id. (The token is already set on the repo; the first deploy attempts stopped at the placeholder id and created nothing.)
-- Deploy (Zaid, once): create the Cloudflare account for Wizary, `wrangler d1 create wizary-db --location eeur`, paste the id into `apps/api/wrangler.jsonc`, `wrangler r2 bucket create wizary-uploads`, set secrets, add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` to the repo. CI then deploys `main`.
+- Deploy: every push to `main` applies D1 migrations and deploys (`.github/workflows/ci.yml`; it still skips if `CLOUDFLARE_API_TOKEN` or the real D1 id is missing). Live since 2026-12-05 at wizary.zaid-hasan.workers.dev. Never deploy by hand.
+- Live Worker secrets (names checked 2026-12-07): `PIN_PEPPER`, `URL_SIGNING_KEY`. Not set: `ADMIN_TOKEN` (so `/switches`, `/review` and `/dates` are closed), `WAYL_API_KEY`, `WAYL_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. Plain settings in `wrangler.jsonc` (`SHOW_SAMPLES=1`, `AI_MODE=auto`; `PHOTO_MARKING`, `TUTOR_LIVE` unset).
 
 ## 10. Decisions log
 
