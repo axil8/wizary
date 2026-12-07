@@ -85,8 +85,8 @@ def build_set(set_id: str, spec: dict) -> dict[str, dict]:
         "variants.json": {"schema": "wizary.variants/1", "set": set_id, "items": meta},
         # New topics for the loader (load.mjs creates the ones that are missing).
         **({"topics.json": [
-            {"id": tid, "chapter_no": ch, "chapter_name": chn, "name": name, "sort": i + 1}
-            for i, (tid, (ch, chn, name)) in enumerate(spec["topics"].items())
+            {"id": tid, "chapter_no": v[0], "chapter_name": v[1], "name": v[2], "sort": v[3] if len(v) > 3 else i + 1}
+            for i, (tid, v) in enumerate(spec["topics"].items())
         ]} if spec.get("topics") else {}),
     }
 

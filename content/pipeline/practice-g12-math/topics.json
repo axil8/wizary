@@ -33,5 +33,110 @@
     "chapter_name": "المعادلات التفاضلية الاعتيادية",
     "name": "فصل المتغيرات",
     "sort": 5
+  },
+  {
+    "id": "g12m-c1-polar",
+    "chapter_no": 1,
+    "chapter_name": "الأعداد المركبة",
+    "name": "الصيغة القطبية ومبرهنة ديموافر",
+    "sort": 11
+  },
+  {
+    "id": "g12m-c1-sqrt",
+    "chapter_no": 1,
+    "chapter_name": "الأعداد المركبة",
+    "name": "الجذور التربيعية للعدد المركب والمعادلة التربيعية",
+    "sort": 12
+  },
+  {
+    "id": "g12m-c2-hyperbola",
+    "chapter_no": 2,
+    "chapter_name": "القطوع المخروطية",
+    "name": "القطع الزائد",
+    "sort": 21
+  },
+  {
+    "id": "g12m-c3-related",
+    "chapter_no": 3,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "المعدلات المرتبطة",
+    "sort": 31
+  },
+  {
+    "id": "g12m-c3-rolle",
+    "chapter_no": 3,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "مبرهنة رول ومبرهنة القيمة المتوسطة",
+    "sort": 32
+  },
+  {
+    "id": "g12m-c3-concavity",
+    "chapter_no": 3,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "التقعر ونقط الانقلاب",
+    "sort": 33
+  },
+  {
+    "id": "g12m-c3-optimisation",
+    "chapter_no": 3,
+    "chapter_name": "تطبيقات التفاضل",
+    "name": "تطبيقات عملية على النهايات العظمى والصغرى",
+    "sort": 34
+  },
+  {
+    "id": "g12m-c4-indefinite",
+    "chapter_no": 4,
+    "chapter_name": "التكامل",
+    "name": "التكامل غير المحدد وقواعده",
+    "sort": 41
+  },
+  {
+    "id": "g12m-c4-trig",
+    "chapter_no": 4,
+    "chapter_name": "التكامل",
+    "name": "تكامل الدوال المثلثية",
+    "sort": 42
+  },
+  {
+    "id": "g12m-c4-exp-ln",
+    "chapter_no": 4,
+    "chapter_name": "التكامل",
+    "name": "تكامل الدوال الأسية واللوغاريتمية",
+    "sort": 43
+  },
+  {
+    "id": "g12m-c4-volumes",
+    "chapter_no": 4,
+    "chapter_name": "التكامل",
+    "name": "الحجوم الدورانية",
+    "sort": 44
+  },
+  {
+    "id": "g12m-c5-basics",
+    "chapter_no": 5,
+    "chapter_name": "المعادلات التفاضلية الاعتيادية",
+    "name": "رتبة ودرجة المعادلة التفاضلية والتحقق من الحل",
+    "sort": 51
+  },
+  {
+    "id": "g12m-c5-homogeneous",
+    "chapter_no": 5,
+    "chapter_name": "المعادلات التفاضلية الاعتيادية",
+    "name": "المعادلات التفاضلية المتجانسة",
+    "sort": 52
+  },
+  {
+    "id": "g12m-c6-perp",
+    "chapter_no": 6,
+    "chapter_name": "الهندسة الفضائية",
+    "name": "المستقيم العمودي على مستوٍ ومبرهنة الأعمدة الثلاثة",
+    "sort": 61
+  },
+  {
+    "id": "g12m-c6-dihedral",
+    "chapter_no": 6,
+    "chapter_name": "الهندسة الفضائية",
+    "name": "الزاوية الزوجية والمستويات المتعامدة",
+    "sort": 62
   }
 ]

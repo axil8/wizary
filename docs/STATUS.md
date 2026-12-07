@@ -60,10 +60,10 @@ Updated 2026-12-07. This is the only "For Zaid" list. Each line says what to do 
 | **Total** | 25 subjects | **866** | **608** |
 
    Still empty: grade-12 literary Arabic, English and Islamic education, and every subject of grades 1–5, 7, 8, 10 and 11 (73 subjects; the content factory fills them in its fixed order, which you can change). Suggested start: grade-12 scientific maths (1 item, then "approve the rest"), the launch slice. Look first at: 6 geography «علّل» items with several valid reasons; 2 writer answers that leave out a part (`g9isl-c1-quran-2`, `g6ar-c10-imla-4`); 9 grade-12 Arabic «إعراب» answers where the solvers differ. Phone pages: grades 9 and 6 https://claude.ai/artifact/9hDgnnc8r5njFqGnKHEYbB, grade-12 humanities https://claude.ai/artifact/1KjaGXmmYyCE3gAmt6Ca22. *(Assumed: nothing approved.)*
-18. **Lessons «تعلّم أولاً», all drafts:** grade-9 maths 13, grade-12 scientific maths 5, physics 8, chemistry 7 (33 in all). Phone page: https://claude.ai/artifact/Ns8mJSqvTDt75nwuxxNgUe. Approving = say which, and I change them in a PR. *(Assumed: drafts, shown only as samples.)*
+18. **Lessons «تعلّم أولاً», all drafts:** grade-9 maths 13, grade-12 scientific maths 20, physics 21, chemistry 21 (75 in all). Phone page: https://claude.ai/artifact/Ns8mJSqvTDt75nwuxxNgUe. Approving = say which, and I change them in a PR. *(Assumed: drafts, shown only as samples.)*
 19. **Guiding questions «سؤال يقرّبك»:** 18 samples on 8 grade-9 questions. *(Assumed: drafts.)*
 20. **قبول numbers:** 85 programmes from the ministry's 2024-25 and 2020-21 files, 2025-26 from a site quoting the ministry («لم يُدقَّق بعد»). *(Assumed: unchecked, switched off.)*
-21. **Lists that are our reading, not checked against the printed 2025-26 books:** chapter lists of every subject, the textbook method notes in the lessons, the subject lists of the new grades, the simple-word list for young pupils (geography assumes the "Arab homeland" book; economics may lack national income and development). *(Assumed: our reading. Book PDFs (item 25) would let me check them page by page.)*
+21. **Lists that are our reading, not checked against the printed 2025-26 books:** chapter lists of every subject, the new grade-12 topic list per chapter (lessons), the textbook method notes in the lessons, the subject lists of the new grades, the simple-word list for young pupils (geography assumes the "Arab homeland" book; economics may lack national income and development). *(Assumed: our reading. Book PDFs (item 25) would let me check them page by page.)*
 22. **The new look «living paper»:** open the site on your phone and say what is too much or too little. *(Assumed: you like it.)*
 
 ### D. Switch on (on `/switches`, after item 1)
@@ -79,6 +79,8 @@ Updated 2026-12-07. This is the only "For Zaid" list. Each line says what to do 
 ---
 
 ## What was built (newest first)
+
+**More grade-12 lessons (2026-12-07, drafts, «تعلّم أولاً» still off):** 42 new lessons, so each chapter now has 2-5 lessons instead of one: maths 20 (new chapter 6, solid geometry), physics 21, chemistry 21. Each was checked by two AI solvers working blind; both agreed with every answer and worked example. The right answer in the 3 easy tries is no longer always the first option. **Open points (now in the list at the top):** the new topic list per chapter is our reading of the books (item 21); the new topics have lessons but no practice questions yet, and reach the live site with the grade-12 banks (item 18).
 
 **Content check (2026-12-07):** every lesson, method note and question was checked against the content rules. All clean: no banned words, no Arabic-Indic digits, every question a labelled sample with no year, no textbook pages copied. The disclaimer now shows under every screen (about 20 screens had none), and every build now fails on a rule breach (`scripts/check-content.mjs`). The welcome line and the search description now say «أسئلة تدريب بأسلوب الامتحان الوزاري» instead of «أسئلة الامتحانات الوزارية», because everything live is a sample; it can go back once real past papers are loaded. **Open points (now in the list at the top):** copied textbook text was checked only by warning signs, since the printed books are out of our reach; book PDFs would allow a side-by-side check.
 
