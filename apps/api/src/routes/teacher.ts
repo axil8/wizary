@@ -75,6 +75,16 @@ teacher.get('/teacher/:token', async (c) => {
   });
 });
 
+/** True when the event reports no amount, or every amount it reports is exactly our price (number or numeric string). */
+export function reportedAmountMatches(body: { total?: unknown; amount?: unknown }, ours: number): boolean {
+  for (const v of [body.total, body.amount]) {
+    if (v === undefined || v === null) continue;
+    const n = typeof v === 'number' ? v : typeof v === 'string' && /^\s*\d+(\.0+)?\s*$/.test(v) ? Number(v) : NaN;
+    if (n !== ours) return false;
+  }
+  return true;
+}
+
 /**
  * wayl webhook. Order matters: verify the signature on the raw body first, then store the event
  * idempotently, then act. The amount is checked against OUR pack price, never taken from the payload.
@@ -110,10 +120,10 @@ teacher.post('/webhooks/wayl', async (c) => {
         .first<PassRow>();
   if (!pack && !pass) return c.json({ ok: true, ignored: 'unknown_reference' });
   if (!/^(complete|completed|paid|success)$/i.test(status)) return c.json({ ok: true, ignored: 'status' });
-  // If wayl reports an amount, it must match ours; a mismatch is recorded and not acted on.
-  const reported = Number(body.total ?? body.amount ?? NaN);
+  // Our price is the only amount ever used. If wayl reports one, every reported field must be a plain number
+  // equal to ours; anything else (lower, garbled, contradictory) is recorded and not acted on.
   const ours = pack ? pack.price_iqd : pass!.price_iqd;
-  if (Number.isFinite(reported) && reported !== ours) return c.json({ ok: true, ignored: 'amount_mismatch' });
+  if (!reportedAmountMatches(body, ours)) return c.json({ ok: true, ignored: 'amount_mismatch' });
   if (pass) {
     await c.env.DB.batch(payPassStatements(c.env, pass, now));
     return c.json({ ok: true });
