@@ -35,7 +35,7 @@ export function WaitingView({ phase, choice }: { phase: Of<'waiting'>; choice: S
       <section className="card" style={{ display: 'grid', gap: 'var(--space-2)' }}>
         <h1 className="type-title" style={{ margin: 0 }}>انتهى {ROUND_AR[w.round]}. وصلت إلى النهاية.</h1>
         {w.resultsOn ? (
-          <span className="type-body">النتائج {w.confirmed ? '' : 'متوقعة '}نحو {dayLabel(w.resultsOn)} · {whenLabel(w.resultsOn, Date.now())}</span>
+          <span className="type-body">النتائج نحو {dayLabel(w.resultsOn)} · {whenLabel(w.resultsOn, Date.now())}{w.confirmed ? '' : ' (موعد غير مؤكد)'}</span>
         ) : (
           <span className="type-body">لم يُعلن موعد النتائج بعد.</span>
         )}

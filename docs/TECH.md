@@ -48,7 +48,7 @@ apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/s
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
 apps/web/src/modules/ one folder per switchable module (paper/: weekly paper + offline mode)
 apps/web/sw.template.js  service worker source; vite.config.ts fills in the file list at build
-scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
+scripts/             check-digits.mjs (build fails on Arabic-Indic digits), check-content.mjs (content integrity, below), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
@@ -96,6 +96,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - Writes from browsers must come from our own Origin (CSRF); cookies are HttpOnly, SameSite=Lax, Secure on https.
 - English digits only: `scripts/check-digits.mjs` scans the build, migrations, seed and sources.
 - **Security audit (2026-12-07, `apps/api/test/security.test.ts`)** proves four promises from outside, through the real routes: (1) no route serves a draft, rejected, unreleased-pipeline, switched-off-subject or switched-off-grade item (each planted with a marker and scanned for in every response, for a PIN holder and a free visitor, with every module on); (2) the wayl webhook never decides an amount or a grant: our price and our pass row only, and any reported `total`/`amount` that is not exactly our price (lower, garbled, contradictory) is ignored; (3) after a busy session no table holds a PIN, device or anonymous cookie, family or teacher link token, or IP in the clear (PINs keep one AES-GCM copy for the buyer's page, by design); (4) with either the module switch or its server setting off, no AI path answers, under any spelling, and no model is called (recording Workers AI binding and a fetch trap, production picker).
+- Content integrity: `scripts/check-content.mjs` (runs in `npm run build`) scans `content/` (pipeline, learn, factory; not the Tanzil Quran text), the seed and the migrations for Arabic-Indic digits and banned framing words; fails a `sample` paper with a year, round or source, a sample item that names an exam year or round, a `past-paper` without year, round and public `source_url`, and a learn method note that cites book pages before its edition is confirmed.
+- Disclaimer: rendered once in `App.tsx` under every screen (not screen by screen), and in the footer of every public HTML page.
 
 ## 6. API
 

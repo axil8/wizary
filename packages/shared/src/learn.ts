@@ -108,7 +108,7 @@ export const LEARN_LIMITS = {
 } as const;
 
 const BAD_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/;
-const BANNED = /(مرشحات|مرشحة|توقعات|تسريبات|تسريب)/;
+const BANNED = /(مرشحات|مرشحة|توقعات|تسريبات|تسريب|\bpredicted\b|\bleak(s|ed)?\b)/i;
 
 function cardText(c: LessonCard): string[] {
   switch (c.kind) {

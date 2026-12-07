@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { PRODUCT_NAME, REFERRAL, normalizeReferralCode, type ReferralStatus } from '@wizary/shared';
 import { useApi } from '../../lib/api';
 import { Link } from '../../lib/router';
-import { AppBar, ErrorState, Footer, Markings } from '../../components/ui';
+import { AppBar, ErrorState, Markings } from '../../components/ui';
 import { CodeEntry } from './CodeEntry';
 import './share.css';
 
@@ -28,7 +28,6 @@ export function RedeemScreen({ code }: { code: string }) {
           {q.state === 'ready' && q.data.usedCode && !taken && <p className="type-meta" style={{ margin: 0 }}>أدخلت رمز دعوة على هذا الجهاز من قبل. الرمز يُستعمل مرة واحدة لكل جهاز.</p>}
         </section>
         <Link className={`btn btn-block ${offer && !taken ? 'btn-secondary' : 'btn-primary'}`} to="/start">{offer && !taken ? 'ابدأ بدون الهدية' : 'ابدأ'}</Link>
-        <Footer />
       </div>
     </>
   );

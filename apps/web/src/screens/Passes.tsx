@@ -7,7 +7,7 @@ import { Link, navigate } from '../lib/router';
 import { errorText } from '../lib/errors';
 import { refreshSession } from '../lib/session';
 import { Icon } from '../components/Icon';
-import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SkeletonRows } from '../components/ui';
 
 type Kind = 'subject' | 'branch';
 interface PassesInfo { open: boolean; prices: Record<ExamStage, Record<Kind, number | null>> }
@@ -148,7 +148,6 @@ export function Passes() {
           </section>
         )}
         <Link to="/pin" className="btn btn-ghost" style={{ justifySelf: 'start' }}>عندي رمز من مدرّسي</Link>
-        <Footer />
       </div>
     </>
   );
@@ -221,7 +220,6 @@ export function PassPage({ token }: { token: string }) {
             </>
           );
         })()}
-        <Footer />
       </div>
     </>
   );

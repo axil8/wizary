@@ -5,7 +5,7 @@ import { TARGET_MAX, TARGET_MIN, average, marksToTarget, mostRoom } from '@wizar
 import { readChoice } from '../lib/study';
 import { usePrefs } from '../lib/companion';
 import { Link } from '../lib/router';
-import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SkeletonRows } from '../components/ui';
 import { mySubjects, useCompanion } from './Companion';
 
 const DEFAULT_EXPECTED = 75;
@@ -75,7 +75,6 @@ export function Goal() {
             <p className="type-meta" style={{ margin: 0 }}>هذه تقديراتك أنت، تبقى على جهازك ولا تُرسل لأحد. ليست توقعاً لدرجتك الوزارية.</p>
           </>
         )}
-        <Footer />
       </div>
     </>
   );
