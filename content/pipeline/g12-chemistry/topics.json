@@ -7,11 +7,46 @@
     "sort": 1
   },
   {
+    "id": "g12chem-c1-calorimetry",
+    "chapter_no": 1,
+    "chapter_name": "الثرموداينمك",
+    "name": "الحرارة النوعية والمسعر",
+    "sort": 11
+  },
+  {
+    "id": "g12chem-c1-formation",
+    "chapter_no": 1,
+    "chapter_name": "الثرموداينمك",
+    "name": "حرارة التكوين القياسية وحرارة التفاعل",
+    "sort": 12
+  },
+  {
+    "id": "g12chem-c1-entropy",
+    "chapter_no": 1,
+    "chapter_name": "الثرموداينمك",
+    "name": "الإنتروبي والتلقائية",
+    "sort": 13
+  },
+  {
     "id": "g12chem-c2-equilibrium",
     "chapter_no": 2,
     "chapter_name": "الاتزان الكيميائي",
     "name": "ثابت الاتزان والتراكيز عند الاتزان",
     "sort": 2
+  },
+  {
+    "id": "g12chem-c2-lechatelier",
+    "chapter_no": 2,
+    "chapter_name": "الاتزان الكيميائي",
+    "name": "مبدأ لو شاتليه",
+    "sort": 21
+  },
+  {
+    "id": "g12chem-c2-kp",
+    "chapter_no": 2,
+    "chapter_name": "الاتزان الكيميائي",
+    "name": "العلاقة بين ثابتي الاتزان Kp و Kc",
+    "sort": 22
   },
   {
     "id": "g12chem-c3-ionic",
@@ -21,11 +56,39 @@
     "sort": 3
   },
   {
+    "id": "g12chem-c3-weak",
+    "chapter_no": 3,
+    "chapter_name": "الاتزان الأيوني",
+    "name": "تأين الحوامض والقواعد الضعيفة",
+    "sort": 31
+  },
+  {
+    "id": "g12chem-c3-hydrolysis",
+    "chapter_no": 3,
+    "chapter_name": "الاتزان الأيوني",
+    "name": "التحلل المائي للأملاح",
+    "sort": 32
+  },
+  {
+    "id": "g12chem-c3-ksp",
+    "chapter_no": 3,
+    "chapter_name": "الاتزان الأيوني",
+    "name": "حاصل الإذابة والترسيب",
+    "sort": 33
+  },
+  {
     "id": "g12chem-c4-electro",
     "chapter_no": 4,
     "chapter_name": "الكيمياء الكهربائية",
     "name": "جهد الخلية والتحليل الكهربائي وقوانين فاراداي",
     "sort": 4
+  },
+  {
+    "id": "g12chem-c4-galvanic",
+    "chapter_no": 4,
+    "chapter_name": "الكيمياء الكهربائية",
+    "name": "الخلية الكلفانية ورمز الخلية",
+    "sort": 41
   },
   {
     "id": "g12chem-c5-coordination",
@@ -35,11 +98,46 @@
     "sort": 5
   },
   {
+    "id": "g12chem-c5-naming",
+    "chapter_no": 5,
+    "chapter_name": "الكيمياء التناسقية",
+    "name": "تسمية المركبات التناسقية",
+    "sort": 51
+  },
+  {
+    "id": "g12chem-c5-vbt",
+    "chapter_no": 5,
+    "chapter_name": "الكيمياء التناسقية",
+    "name": "نظرية آصرة التكافؤ وشكل المعقد",
+    "sort": 52
+  },
+  {
     "id": "g12chem-c6-organic",
     "chapter_no": 6,
     "chapter_name": "الكيمياء العضوية",
     "name": "موازنة الاحتراق والأسترة والصيغة الجزيئية",
     "sort": 6
+  },
+  {
+    "id": "g12chem-c6-alcohols",
+    "chapter_no": 6,
+    "chapter_name": "الكيمياء العضوية",
+    "name": "الكحولات: تصنيفها وتأكسدها",
+    "sort": 61
+  },
+  {
+    "id": "g12chem-c6-carbonyl",
+    "chapter_no": 6,
+    "chapter_name": "الكيمياء العضوية",
+    "name": "الألديهايدات والكيتونات والتمييز بينها",
+    "sort": 62
+  },
+  {
+    "id": "g12chem-c6-acids",
+    "chapter_no": 6,
+    "chapter_name": "الكيمياء العضوية",
+    "name": "الحوامض الكربوكسيلية وتسمية الإسترات",
+    "sort": 63
   },
   {
     "id": "g12chem-c7-analytical",
