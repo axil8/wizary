@@ -26,3 +26,16 @@ export function saveChoice(c: StudyChoice) {
     /* private mode: the flow still works, it just asks again next time */
   }
 }
+
+/**
+ * Narrows a subject list to the student's own: the subjects they picked, else their grade's, else everything
+ * (no choice yet). Used where a grade-6 pupil must not be offered grade-12 physics (weekly paper, offline saves).
+ */
+export function mySubjects<T extends Pick<ExamSubject, 'id' | 'stage'>>(list: T[]): T[] {
+  const c = readChoice();
+  if (!c) return list;
+  const picked = list.filter((e) => c.subjects?.includes(e.id));
+  if (picked.length) return picked;
+  const grade = list.filter((e) => e.stage === c.stage);
+  return grade.length ? grade : list;
+}

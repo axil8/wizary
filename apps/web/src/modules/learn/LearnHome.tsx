@@ -14,8 +14,12 @@ interface Subject { id: string; stage: number; branch: string; nameAr: string; l
 export function LearnHome() {
   const d = useApi<{ subjects: Subject[] }>('/api/learn');
   const cardsOn = useModuleOn('daily_cards');
-  const chosen = new Set(readChoice()?.subjects ?? []);
-  const subjects = d.state === 'ready' ? [...d.data.subjects].sort((a, b) => Number(chosen.has(b.id)) - Number(chosen.has(a.id))) : [];
+  const choice = readChoice();
+  const chosen = new Set(choice?.subjects ?? []);
+  // Only the student's own grade: a grade-6 pupil is never offered grade-12 lessons.
+  const subjects = d.state === 'ready'
+    ? d.data.subjects.filter((s) => !choice || s.stage === choice.stage).sort((a, b) => Number(chosen.has(b.id)) - Number(chosen.has(a.id)))
+    : [];
   const days = streak();
   return (
     <>

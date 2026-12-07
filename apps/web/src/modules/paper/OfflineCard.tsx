@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { ExamSubject } from '@wizary/shared';
 import { useApi } from '../../lib/api';
 import { useModuleOn } from '../../lib/modules';
+import { mySubjects } from '../../lib/study';
 import { Icon } from '../../components/Icon';
 import { Num, Questions } from '../../components/ui';
 import { flushOutbox, listPacks, onPacksChange, outbox, removePack, savePack } from './store';
@@ -22,7 +23,7 @@ function OfflineCardBody() {
   useEffect(() => onPacksChange(() => bump((n) => n + 1)), []);
   const saved = listPacks();
   const pending = outbox().length;
-  const offered = (exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0);
+  const offered = mySubjects((exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0));
   const rows = [...offered, ...saved.filter((p) => !offered.some((e) => e.id === p.exam)).map((p) => ({ id: p.exam, nameAr: p.nameAr, questionCount: p.count }))];
 
   const save = async (id: string) => {
