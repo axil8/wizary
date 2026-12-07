@@ -1,6 +1,7 @@
 // Student passes: one subject or the whole year's set, paid through wayl.
 // Until payments open (GET /api/passes → open=false) the buy button says so and does nothing.
 import { useMemo, useState } from 'react';
+import { readChoice } from '../lib/study';
 import { formatNumber, isExamStage, isoDate, stageAr, type Branch, type ExamStage, type ExamSubject, type Stage } from '@wizary/shared';
 import { api, ApiErr, useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
@@ -39,7 +40,9 @@ export function Passes() {
     });
   }, [exams.data]);
   const [yearKey, setYearKey] = useState<string | null>(null);
-  const year = years.find((y) => `${y.stage}:${y.branch}` === yearKey) ?? years[0];
+  // Opens on the student's own grade and branch (welcome flow choice), not on the first grade in the list.
+  const mine = readChoice();
+  const year = years.find((y) => `${y.stage}:${y.branch}` === yearKey) ?? years.find((y) => mine && y.stage === mine.stage && y.branch === mine.branch) ?? years.find((y) => mine && y.stage === mine.stage) ?? years[0];
   const [kindPick, setKind] = useState<Kind>('branch');
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const subject = year?.subjects.find((s) => s.id === subjectId) ?? year?.subjects[0];

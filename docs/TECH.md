@@ -344,6 +344,7 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - The method notes are the knowledge base for solving "the book's way": `scripts/pipeline/wz_pipeline/methods.py` adds the notes for the paper's topics to every solver prompt (`run.py prompt`), and the questions now carry their topic id; the Socratic tutor's context gets the topic's steps and terms (`TutorPolicy.bookMethod`). Notes marked 'our-reading' say so in the prompt.
 - Files: g9-math (13), g12-sci-math (5), g12-sci-physics (8), g12-sci-chemistry (7). `/api/learn` lists a subject only when its topics are in the database (grade-12 topics arrive with the pipeline banks).
 - Browser walk: `scripts/e2e/learn.cjs` (390 px; needs `learn` and `daily_cards` switched on locally).
+- **Everything on at once:** `scripts/e2e/all-modules.cjs` walks a grade-12 science student and a grade-6 pupil with `learn`, `daily_cards`, `levels`, `guided`, `companion`, `passes`, `weekly_paper` and `notebook` all on (locally only): welcome, a lesson, the self-check, the notebook, the weekly paper, levels, cards, goal and passes. It holds these rules: the welcome flow ends on lessons only when the student's first subject has some (else on its questions); `/learn`, levels, the weekly paper, the bank's subject tabs and the offline saves show the student's own grade (`mySubjects` in `apps/web/src/lib/study.ts`); the passes page opens on the student's grade; the home learn card hides while the grade has no lessons.
 
 ## 7. AI design
 

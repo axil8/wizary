@@ -2,7 +2,8 @@
 import { useApi } from '../../lib/api';
 import { Link } from '../../lib/router';
 import { Icon } from '../../components/Icon';
-import { AppBar, ErrorState, Num, SampleBadge, SkeletonRows } from '../../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SampleBadge, SkeletonRows } from '../../components/ui';
+import { ApiErr } from '../../lib/api';
 import { doneLessons } from './store';
 import './learn.css';
 
@@ -21,7 +22,9 @@ export function LearnSubject({ exam }: { exam: string }) {
       <AppBar title={d.state === 'ready' ? d.data.exam.nameAr : 'تعلّم'} back="/learn" />
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-5)' }}>
         {d.state === 'loading' && <SkeletonRows rows={6} />}
-        {d.state === 'error' && <ErrorState error={d.error} onRetry={d.reload} />}
+        {d.state === 'error' && (d.error instanceof ApiErr && d.error.status === 404
+          ? <EmptyState icon="book" title="دروس هذه المادة قيد التحضير" body="لحد ما تجهز، تدرّب على أسئلتها وصحّح حلّك بنفسك مجاناً." action={<Link to={`/bank?exam=${encodeURIComponent(exam)}`} className="btn btn-secondary">أسئلة المادة</Link>} />
+          : <ErrorState error={d.error} onRetry={d.reload} />)}
         {d.state === 'ready' && (
           <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
             <span className="type-label">خلّصت <Num>{finished}</Num> من <Num>{withLesson}</Num> دروس</span>

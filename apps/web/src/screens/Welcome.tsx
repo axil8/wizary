@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FALLBACK_GRADES, defaultBand, gradeLabel, gradeNote, hasContent, sortGrades, stageAr, subjectsFor, type Branch, type CatalogResponse, type GradeInfo, type Stage } from '@wizary/shared';
 import { setBand } from '../lib/band';
-import { useApi } from '../lib/api';
+import { api, useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { useModuleOn } from '../lib/modules';
 import { S } from '../lib/strings';
@@ -143,13 +143,19 @@ function Subjects({ stage, branch, band, catalog, initial }: {
   };
   const allOn = list.length > 0 && list.every((e) => chosen.has(e.id));
   const learnOn = useModuleOn('learn');
-  const start = () => {
+  const start = async () => {
     const subjects = list.filter((e) => chosen.has(e.id));
     saveChoice({ stage, branch, subjects: subjects.map((e) => e.id) });
     setBand(band);
     const first = subjects.find((e) => e.live && hasContent(e));
-    // Z29: with `learn` on, the first stop is the subject's lessons, not a list of questions.
-    navigate(learnOn ? (first ? `/learn/s/${first.id}` : '/learn') : first ? `/bank?exam=${first.id}` : '/home');
+    // Z29: with `learn` on, the first stop is the first chosen subject that has lessons. A grade with no lessons
+    // yet (grade 6 today) goes to its questions as before, never to an empty lessons screen.
+    if (learnOn) {
+      const withLessons = await api<{ subjects: { id: string }[] }>('/api/learn').then((r) => new Set(r.subjects.map((s) => s.id)), () => new Set<string>());
+      const lessonFirst = subjects.find((e) => e.live && withLessons.has(e.id));
+      if (lessonFirst) return navigate(`/learn/s/${lessonFirst.id}`);
+    }
+    navigate(first ? `/bank?exam=${first.id}` : '/home');
   };
 
   return (

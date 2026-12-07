@@ -245,7 +245,7 @@ function HintLadder({ q, onChange }: { q: QuestionDetail; onChange: (q: Question
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
         <span style={{ color: 'var(--accent)' }}><Icon name="bulb" /></span>
         <h2 id="hints-title" className="type-section" style={{ margin: 0, flex: 1 }}>{S.hints}</h2>
-        <span className="type-meta"><Num>{seen}</Num> / <Num>{help.rungTotal}</Num></span>
+        <span className="type-meta"><Num>{`${seen} / ${help.rungTotal}`}</Num></span>
       </div>
       {seen === 0 && <p className="type-meta" style={{ margin: 0 }}>{S.hintsIntro}</p>}
       {help.rungs.length > 0 && (
