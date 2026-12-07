@@ -8,7 +8,7 @@ import {
 } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { useQabool } from '../lib/qabool';
-import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SkeletonRows } from '../components/ui';
 
 type View = 'calc' | 'where' | 'steps';
 const VIEWS: [View, string][] = [['calc', 'معدّلي'], ['where', 'أين قُبل غيري'], ['steps', 'خطوات التقديم']];
@@ -188,7 +188,6 @@ export function Qabool() {
         )}
 
         <p className="type-meta" style={{ margin: 0 }}>الحد الأدنى يتغيّر كل سنة حسب عدد المتقدمين والمقاعد، والقبول يتأثر أيضاً بالجنس ومحل السكن وقناة القبول. ما تراه هنا أرقام منشورة لسنوات سابقة مع مصدرها، وليس وعداً بالقبول.</p>
-        <Footer />
       </div>
 
       {open && data && (

@@ -15,7 +15,7 @@ import { MathText } from '../components/Math';
 import { ShareLinks } from '../modules/share';
 import { Icon } from '../components/Icon';
 import { LearnCard } from '../modules/learn';
-import { AppBar, Count, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
+import { AppBar, Count, EmptyState, ErrorState, Num, SkeletonRows } from '../components/ui';
 
 export interface CompanionSubject {
   id: string; nameAr: string; open: boolean; total: number; done: number; score: number; max: number;
@@ -67,7 +67,6 @@ export function Companion() {
         <AppBar title={S.appName} />
         <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
           <EmptyState icon="book" title="بأي صف أنت؟" body="نحتاج صفّك وموادك لنعدّ لك الأيام ونرتّب خطة اليوم. يبقى الاختيار على جهازك." action={<Link to="/start" className="btn btn-primary btn-block">اختر صفّك</Link>} />
-          <Footer />
         </div>
       </>
     );
@@ -181,7 +180,6 @@ export function Companion() {
         {mockOn && (
           <Link to="/mock" className="btn btn-secondary btn-block"><Icon name="clock" size={20} /> امتحان تجريبي بوقت</Link>
         )}
-        <Footer />
       </div>
     </>
   );

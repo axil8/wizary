@@ -6,7 +6,7 @@ import { Link, navigate } from '../../lib/router';
 import { useModuleOn } from '../../lib/modules';
 import { errorText } from '../../lib/errors';
 import { MathText } from '../../components/Math';
-import { AppBar, EmptyState, ErrorState, Footer, Num, Questions, SampleBadge } from '../../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, Questions, SampleBadge } from '../../components/ui';
 import { forgetLink, saveLink, savedLinks } from './links';
 import './family.css';
 
@@ -62,7 +62,6 @@ export function FamilyScreen({ token }: { token: string }) {
         {q.state === 'ready' && tab === 'week' && <Week card={q.data} />}
         {q.state === 'ready' && tab === 'review' && <ReviewTogether token={token} />}
         {q.state === 'ready' && tab === 'plans' && <Plans />}
-        <Footer />
       </div>
     </>
   );

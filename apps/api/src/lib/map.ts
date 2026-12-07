@@ -1,7 +1,16 @@
 // The exam map: how often each topic appeared in verified past papers, by year.
 // History only. Computed from approved past-paper questions in the bank, so it is reproducible.
 import type { Env } from '../env';
-import { applyExamFilter, loadTopics, type ExamFilter } from './bank';
+import { applyExamFilter, examOpenWhere, loadTopics, type ExamFilter } from './bank';
+
+/**
+ * A past-paper question that counts for the map: approved, released from the content pipeline, and in an open
+ * subject and grade. Alias q = question, e = exam_subject. The same rule as the public pages (routes/public.ts),
+ * so the map never names a paper, year or source of something a student cannot open.
+ */
+export const COUNTED_PAST_PAPER = `q.status = 'approved' AND q.source_kind = 'past-paper'
+  AND NOT EXISTS (SELECT 1 FROM pipeline_item pi WHERE pi.question_id = q.id AND pi.released_at IS NULL)
+  AND ${examOpenWhere('e')}`;
 
 export interface TopicHistory {
   topicId: string;
@@ -34,7 +43,7 @@ export async function topicYearMarks(db: D1Database, filter: ExamFilter = {}): P
     .prepare(
       `SELECT q.topic_id AS topic, p.year AS year, SUM(q.marks) AS marks
          FROM question q JOIN paper p ON p.id = q.paper_id JOIN exam_subject e ON e.id = p.exam_subject_id
-        WHERE q.status = 'approved' AND q.source_kind = 'past-paper'${ew.sql}
+        WHERE ${COUNTED_PAST_PAPER}${ew.sql}
         GROUP BY q.topic_id, p.year`,
     )
     .bind(...ew.args)
@@ -50,7 +59,7 @@ export async function buildMap(env: Env, owner: string, visibleWhere: string, fi
     topicYearMarks(env.DB, filter),
     env.DB.prepare(
       `SELECT DISTINCT p.year, p.round, p.source_url, p.exam_date FROM paper p JOIN exam_subject e ON e.id = p.exam_subject_id
-        WHERE EXISTS (SELECT 1 FROM question q WHERE q.paper_id = p.id AND q.status = 'approved')${ew.sql}
+        WHERE EXISTS (SELECT 1 FROM question q WHERE q.paper_id = p.id AND ${COUNTED_PAST_PAPER})${ew.sql}
         ORDER BY p.year, p.round`,
     ).bind(...ew.args).all<{ year: number; round: number; source_url: string; exam_date: string | null }>(),
     env.DB.prepare(

@@ -8,7 +8,7 @@ import { Link, navigate } from '../lib/router';
 import { useModuleOn } from '../lib/modules';
 import { S } from '../lib/strings';
 import { readChoice, saveChoice } from '../lib/study';
-import { ErrorState, Footer, Num, Questions, SkeletonRows } from '../components/ui';
+import { ErrorState, Num, Questions, SkeletonRows } from '../components/ui';
 import { Icon } from '../components/Icon';
 
 type Step = 'stage' | 'branch' | 'subjects';
@@ -82,7 +82,6 @@ export function Welcome() {
 
       <div style={{ display: 'grid', gap: 'var(--space-2)' }}>
         <Link to="/pin" className="btn btn-ghost btn-block"><Icon name="key" /> {S.enterPin}</Link>
-        <Footer />
       </div>
     </div>
   );
