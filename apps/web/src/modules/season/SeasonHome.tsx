@@ -10,7 +10,7 @@ import { readPrefs } from '../../lib/companion';
 import { Link } from '../../lib/router';
 import { Icon } from '../../components/Icon';
 import { MathText } from '../../components/Math';
-import { AppBar, Footer, Num } from '../../components/ui';
+import { AppBar, Num } from '../../components/ui';
 import { S } from '../../lib/strings';
 import { useSeasonStore, type SeasonStore, type SeasonTask } from './store';
 import { QuietView } from './QuietView';
@@ -102,7 +102,6 @@ export function SeasonHome({ fallback }: { fallback: ReactNode }) {
         {phase.kind === 'results' && <ResultsView phase={phase} />}
         {phase.kind === 'passed' && <PassedView phase={phase} choice={choice} />}
         {phase.kind === 'retake' && <RetakeView phase={phase} choice={choice} store={store} setStore={setStore} />}
-        <Footer />
       </div>
     </>
   );

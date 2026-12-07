@@ -9,7 +9,7 @@ import {
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { readChoice } from '../lib/study';
-import { AppBar, Count, EmptyState, ErrorState, Footer, Marks, Num, Papers, Questions, SkeletonRows } from '../components/ui';
+import { AppBar, Count, EmptyState, ErrorState, Marks, Num, Papers, Questions, SkeletonRows } from '../components/ui';
 import { Icon } from '../components/Icon';
 
 const PAST_ONLY = 'هذا سجل لما مضى فقط، من الأوراق الوزارية المعتمدة. الامتحان قد يأتي من أي موضوع في المنهج.';
@@ -67,7 +67,6 @@ export function HistoryIndex() {
             </div>
           </section>
         ))}
-        <Footer />
       </div>
     </>
   );
@@ -165,7 +164,6 @@ export function HistoryExam({ exam }: { exam: string }) {
             ))}
           </>
         )}
-        <Footer />
       </div>
     </>
   );

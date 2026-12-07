@@ -48,7 +48,7 @@ apps/web/            Vite SPA: src/screens/*, src/components/*, src/lib/*, src/s
 packages/shared/     Valibot schemas, wire types, limits, PIN + digit helpers
 apps/web/src/modules/ one folder per switchable module (paper/: weekly paper + offline mode)
 apps/web/sw.template.js  service worker source; vite.config.ts fills in the file list at build
-scripts/             check-digits.mjs (build fails on Arabic-Indic digits), page-fonts.mjs (fonts for the public pages)
+scripts/             check-digits.mjs (build fails on Arabic-Indic digits), check-content.mjs (content integrity, below), page-fonts.mjs (fonts for the public pages)
 docs/                PRD, research, stack study, TECH (this), STATUS, design/moodboards
 DESIGN.md            design contract (studio system, wizary theme, RTL)
 ```
@@ -95,6 +95,8 @@ Times are integer ms UTC. Money is integer IQD. No student PII anywhere.
 - The database refuses an approved sample and a past-paper question without a paper.
 - Writes from browsers must come from our own Origin (CSRF); cookies are HttpOnly, SameSite=Lax, Secure on https.
 - English digits only: `scripts/check-digits.mjs` scans the build, migrations, seed and sources.
+- Content integrity: `scripts/check-content.mjs` (runs in `npm run build`) scans `content/` (pipeline, learn, factory; not the Tanzil Quran text), the seed and the migrations for Arabic-Indic digits and banned framing words; fails a `sample` paper with a year, round or source, a sample item that names an exam year or round, a `past-paper` without year, round and public `source_url`, and a learn method note that cites book pages before its edition is confirmed.
+- Disclaimer: rendered once in `App.tsx` under every screen (not screen by screen), and in the footer of every public HTML page.
 
 ## 6. API
 

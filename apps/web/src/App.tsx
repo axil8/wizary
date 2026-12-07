@@ -1,5 +1,5 @@
 import { useLocation, match } from './lib/router';
-import { TabBar } from './components/ui';
+import { Footer, TabBar } from './components/ui';
 import { Bank } from './screens/Bank';
 import { QuestionScreen } from './screens/Question';
 import { Welcome } from './screens/Welcome';
@@ -82,6 +82,8 @@ export function App() {
   return (
     <main className="screen">
       {screen}
+      {/* AGENTS.md: the disclaimer shows on every screen, so it lives here once, not screen by screen. */}
+      <div className="screen-inner" style={{ paddingBlock: 0 }}><Footer /></div>
       {showTabs && <TabBar path={path} />}
     </main>
   );
