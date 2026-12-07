@@ -1,5 +1,7 @@
 // Z29: the home screens' way into learn first: the next lesson to read, and today's cards.
+import { useApi } from '../../lib/api';
 import { useModuleOn } from '../../lib/modules';
+import { readChoice } from '../../lib/study';
 import { Link } from '../../lib/router';
 import { Icon } from '../../components/Icon';
 import { Num } from '../../components/ui';
@@ -8,7 +10,11 @@ import { streak } from './store';
 export function LearnCard() {
   const on = useModuleOn('learn');
   const cards = useModuleOn('daily_cards');
+  const d = useApi<{ subjects: { stage: number }[] }>(on ? '/api/learn' : null);
+  const stage = readChoice()?.stage;
   if (!on) return null;
+  // Hidden while the student's grade has no lessons yet (grade 6 today): the card would lead to an empty screen.
+  if (d.state === 'ready' && stage && !d.data.subjects.some((s) => s.stage === stage)) return null;
   const days = streak();
   return (
     <section className="card" style={{ display: 'grid', gap: 'var(--space-3)' }}>

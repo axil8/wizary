@@ -3,7 +3,7 @@ import { ROUND_AR, stageAr, type ExamSubject, type QuestionSummary, type Topic }
 import { useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
 import { S } from '../lib/strings';
-import { readChoice } from '../lib/study';
+import { mySubjects, readChoice } from '../lib/study';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
 import { AppBar, EmptyState, ErrorState, Marks, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
@@ -25,7 +25,9 @@ export function Bank({ search }: { search: string }) {
   const offered = useMemo(() => (exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0), [exams.data]);
   // Opens on the subject the student picked in the welcome flow, when it has questions.
   const preferred = useMemo(() => readChoice()?.subjects.find((id) => offered.some((e) => e.id === id)) ?? null, [offered]);
-  const exam = offered.find((e) => e.id === params.get('exam'))?.id ?? preferred ?? offered[0]?.id ?? null;
+  const exam = offered.find((e) => e.id === params.get('exam'))?.id ?? preferred ?? mySubjects(offered)[0]?.id ?? null;
+  // Tabs: the student's own subjects (plus one opened by a link), never every grade's.
+  const tabs = useMemo(() => { const mine = mySubjects(offered); return mine.some((e) => e.id === exam) ? mine : [...mine, ...offered.filter((e) => e.id === exam)]; }, [offered, exam]);
   const ready = exams.state !== 'loading';
   const q = new URLSearchParams();
   if (exam) q.set('exam', exam);
@@ -50,7 +52,7 @@ export function Bank({ search }: { search: string }) {
   const go = (next: { exam?: string | null; chapter?: number | null }) => {
     const p = new URLSearchParams();
     const e = next.exam !== undefined ? next.exam : exam;
-    if (e && e !== (preferred ?? offered[0]?.id)) p.set('exam', e);
+    if (e && e !== (preferred ?? mySubjects(offered)[0]?.id)) p.set('exam', e);
     if (next.chapter) p.set('chapter', String(next.chapter));
     navigate(p.size ? `/bank?${p}` : '/bank', { replace: true });
   };
@@ -60,9 +62,9 @@ export function Bank({ search }: { search: string }) {
     <>
       <AppBar title={S.bankTitle} />
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
-        {offered.length > 1 && (
+        {tabs.length > 1 && (
           <div className="chips" role="toolbar" aria-label="المادة">
-            {offered.map((e) => (
+            {tabs.map((e) => (
               <button key={e.id} className="chip" aria-pressed={exam === e.id} onClick={() => go({ exam: e.id, chapter: null })}>
                 {stageAr(e.stage, e.branch)} · {e.nameAr}
               </button>

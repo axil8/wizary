@@ -38,7 +38,10 @@ export function CardsScreen() {
       <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
         {d.state === 'loading' && <SkeletonRows rows={2} />}
         {d.state === 'error' && <ErrorState error={d.error} onRetry={d.reload} />}
-        {d.state === 'ready' && deck.length === 0 && (
+        {d.state === 'ready' && d.data.cards.length === 0 && (
+          <EmptyState icon="book" title="البطاقات تجي من الدروس" body="دروس موادك قيد التحضير، ولما تجهز تجيك بطاقاتها هنا. لحد ذاك، تدرّب على الأسئلة." action={<Link to="/bank" className="btn btn-secondary">افتح البنك</Link>} />
+        )}
+        {d.state === 'ready' && d.data.cards.length > 0 && deck.length === 0 && (
           <EmptyState icon="check" title="ما عندك بطاقات اليوم" body="البطاقات التي عرفتها ترجع بعد أيام. افتح درساً جديداً لتجيك بطاقاته." action={<Link to="/learn" className="btn btn-secondary">الدروس</Link>} />
         )}
         {card && (

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { markSelfCheck, markableOf, paperFromPack, paperWeek, weekSpan, type CheckResult, type ExamSubject, type OfflinePack, type PaperSubmitResult } from '@wizary/shared';
 import { api, ApiErr, useApi } from '../../lib/api';
-import { readChoice } from '../../lib/study';
+import { mySubjects, readChoice } from '../../lib/study';
 import { Link } from '../../lib/router';
 import { Icon } from '../../components/Icon';
 import { MathKeypad } from '../../components/MathKeypad';
@@ -36,7 +36,7 @@ function load(key: string): Saved {
 
 export function WeeklyPaper({ search }: { search: string }) {
   const exams = useApi<{ exams: (ExamSubject & { questionCount: number })[] }>('/api/exams');
-  const offered = (exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0);
+  const offered = mySubjects((exams.data?.exams ?? []).filter((e) => e.live && e.questionCount > 0));
   const want = new URLSearchParams(search).get('exam');
   const exam = offered.find((e) => e.id === want)?.id ?? readChoice()?.subjects.find((id) => offered.some((e) => e.id === id)) ?? offered[0]?.id ?? null;
   const [pack, setPack] = useState<{ exam: string; pack: OfflinePack } | { exam: string; error: true } | null>(null);
