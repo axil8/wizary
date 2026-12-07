@@ -32,14 +32,14 @@ typography:
   value:   {size: 16px, weight: 600, lineHeight: 1.4}
 spacing: {base: 4, scale: [4, 6, 8, 12, 16, 24, 32, 48, 64]}
 rounded: {sm: 8px, md: 12px, lg: 16px, xl: 24px, full: 9999px}
-elevation: {tiers: 1, shadow: "var(--shadow-1)"}
+elevation: {tiers: 2, shadow: "var(--lift-1) cards · var(--lift-2) floating bars and hero"}   # alive.css
 motion: {ease: "cubic-bezier(.22,1,.36,1)", fast: 150ms, base: 200ms, slow: 300ms}
 ---
 
 # Wizary (وزاري) — design contract
 
 ## Overview
-A study tool for 14–15-year-olds on cheap Android phones over patchy data. They practise past-style ministerial questions, read a worked solution with marks per step, and photograph their own paper answer to see exactly which step lost marks. The feeling is a calm desk with a marked exam paper on it: warm paper neutrals, ink-indigo for the one thing to do next, green and red only for marks earned and lost. Not childish, not gamified: no mascots, no confetti, no streak flames. The one personality device is **the mark tally** (`3 / 5`), set large in tabular figures, the way a teacher circles the score at the top of a paper.
+A study tool for 14–15-year-olds on cheap Android phones over patchy data. They practise past-style ministerial questions, read a worked solution with marks per step, and photograph their own paper answer to see exactly which step lost marks. The feeling is a calm desk with a marked exam paper on it, in morning light: warm paper neutrals under a soft three-colour wash (indigo, peach, mint), white sheets that float on layered shadows, frosted bars, and an indigo-to-violet accent with a glow for the one thing to do next; green and red only for marks earned and lost. Alive, not loud (Zaid 2026-12-06: "it has to feel alive"). Not childish, not gamified: no mascots, no confetti, no streak flames. The one personality device is **the mark tally** (`3 / 5`), set large in tabular figures, the way a teacher circles the score at the top of a paper.
 
 ## System & inheritance
 Runs on **studio**, theme `wizary`. Inherits components, states, spacing logic, RTL rules and process from `spine`. Tokens: `apps/web/src/styles/tokens.css` (verbatim copy of studio `default.css`) then `apps/web/src/styles/wizary.css` (the overrides below). Anything not listed = studio default.
@@ -51,6 +51,7 @@ Runs on **studio**, theme `wizary`. Inherits components, states, spacing logic, 
 - Family: IBM Plex Sans Arabic for both scripts (self-hosted; no Google Fonts request).
 
 ## Observable decisions
+- «Living paper» layer (`apps/web/src/styles/alive.css`, imported after `app.css`; mood board `docs/design/moodboards/alive.md`): fixed colour wash behind every screen; cards are 80% white, radius 20, `--lift-1`, no hairline; app bar and tab bar are frosted glass (blur only there and on sheets, for cheap phones); the tab bar floats 12px off the edges as a pill with the active tab in an accent pill; primary buttons, pressed chips and numbered dots use the accent gradient with a glow; the mark tally is set in the gradient with a soft halo; Home opens with a pastel hero card for today's questions; empty states show their icon in a soft gradient tile; screen content rises in once (8px, 420ms, staggered 40ms), off under reduced motion.
 - `<html lang="ar" dir="rtl">`. Layout uses logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`); no `left`/`right` in CSS.
 - Every number (marks, years, counts, PINs, dates) sits in `.num`: an LTR isolate with tabular figures. Digits are 0–9 only; the build fails if Arabic-Indic digits appear (`scripts/check-digits.mjs`).
 - Maths renders with KaTeX inside `<span dir="ltr" class="math">`, so formulas read left-to-right inside right-to-left sentences.

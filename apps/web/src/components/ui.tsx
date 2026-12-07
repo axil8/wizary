@@ -100,8 +100,8 @@ export function SkeletonRows({ rows = 4 }: { rows?: number }) {
 export function EmptyState({ icon = 'book', title, body, action }: { icon?: string; title: string; body?: string; action?: ReactNode }) {
   return (
     <div className="card" style={{ textAlign: 'center', paddingBlock: 'var(--space-8)' }}>
-      <div style={{ color: 'var(--icon-secondary)', display: 'grid', placeItems: 'center', marginBlockEnd: 'var(--space-3)' }}>
-        <Icon name={icon} size={28} />
+      <div className="empty-icon" aria-hidden="true">
+        <Icon name={icon} size={26} />
       </div>
       <p className="type-section" style={{ margin: 0 }}>{title}</p>
       {body && <p className="type-label" style={{ marginBlock: 'var(--space-2) 0' }}>{body}</p>}
