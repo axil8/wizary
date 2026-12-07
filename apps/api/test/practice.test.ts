@@ -194,7 +194,7 @@ describe('our own grade-12 practice questions', () => {
     for (let i = 0; i < sql.length; i += 50) await env.DB.batch(sql.slice(i, i + 50).map((x: string) => env.DB.prepare(x)));
     expect(summary).toMatchObject({ kind: 'sample', exam: 'g12-sci-math', questions: 20, paperId: null });
     const topics = await env.DB.prepare("SELECT COUNT(DISTINCT chapter_no) AS n FROM topic WHERE exam_subject_id = 'g12-sci-math'").first<{ n: number }>();
-    expect(topics!.n).toBe(5);
+    expect(topics!.n).toBe(6) // 5 chapters with questions + solid geometry (lessons only so far);
     const rows = await env.DB.prepare("SELECT status, source_kind, paper_id FROM question WHERE id LIKE 'g12p-%'").all<{ status: string; source_kind: string; paper_id: string | null }>();
     expect(rows.results).toHaveLength(20);
     expect(rows.results.every((r) => r.status === 'draft-sample' && r.source_kind === 'sample' && r.paper_id === null)).toBe(true);
