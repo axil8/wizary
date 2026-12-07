@@ -342,6 +342,7 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - The welcome flow ends on `/learn/s/<first subject>` when `learn` is on (else the bank as before); `TabBar` puts «تعلّم» first; Home and Companion show `LearnCard`.
 - On the phone only (`modules/learn/store.ts`): finished lessons `wz.learn.done`, Leitner boxes `wz.learn.cards` (`nextCardState`, boxes 0/1/2/4/8/16 days, `pickDailyCards` due first then new from opened lessons, 10 a day), study days `wz.learn.days` (`streakAfter`: one missed day forgiven, two reset).
 - The method notes are the knowledge base for solving "the book's way": `scripts/pipeline/wz_pipeline/methods.py` adds the notes for the paper's topics to every solver prompt (`run.py prompt`), and the questions now carry their topic id; the Socratic tutor's context gets the topic's steps and terms (`TutorPolicy.bookMethod`). Notes marked 'our-reading' say so in the prompt.
+- Files: g9-math (13), g12-sci-math (5), g12-sci-physics (8), g12-sci-chemistry (7). `/api/learn` lists a subject only when its topics are in the database (grade-12 topics arrive with the pipeline banks).
 - Browser walk: `scripts/e2e/learn.cjs` (390 px; needs `learn` and `daily_cards` switched on locally).
 
 ## 7. AI design
