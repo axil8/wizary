@@ -6,7 +6,7 @@ import { useApi } from '../../lib/api';
 import { useCalendar } from '../../lib/calendar';
 import { navigate, Link } from '../../lib/router';
 import { readChoice } from '../../lib/study';
-import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SkeletonRows } from '../../components/ui';
 import { useSeasonStore, writeSeason } from './store';
 
 /** The round whose results are out most recently for this grade (and that the student sat). */
@@ -96,7 +96,6 @@ export function SeasonResults() {
             <p className="type-meta" style={{ margin: 0 }}>درجاتك تبقى على جهازك ولا تُرسل لأحد. تحذفها من الإعدادات متى شئت.</p>
           </>
         )}
-        <Footer />
       </div>
     </>
   );

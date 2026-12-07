@@ -4,7 +4,7 @@ import { api, ApiErr, useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { errorText } from '../lib/errors';
 import { Icon } from '../components/Icon';
-import { AppBar, EmptyState, ErrorState, Footer, Num, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Num, SkeletonRows } from '../components/ui';
 
 const SIZES = [25, 50, 100] as const;
 
@@ -73,7 +73,6 @@ export function Teachers() {
             <Link to={out.teacherLink} className="btn btn-secondary btn-block">افتح صفحة الحزمة</Link>
           </section>
         )}
-        <Footer />
       </div>
     </>
   );
@@ -133,7 +132,6 @@ export function TeacherPack({ token }: { token: string }) {
             <p className="type-meta" style={{ margin: 0 }}>لا نعرض أسماء الطلاب لأننا لا نحفظها. «مفعّل · 2» يعني أن الرمز مستخدم على جهازين.</p>
           </>
         )}
-        <Footer />
       </div>
     </>
   );

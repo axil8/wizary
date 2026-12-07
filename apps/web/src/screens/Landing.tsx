@@ -8,7 +8,7 @@ import { S } from '../lib/strings';
 import { readChoice } from '../lib/study';
 import { Icon } from '../components/Icon';
 import { MathText } from '../components/Math';
-import { ErrorState, Footer, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
+import { ErrorState, Num, Questions, SampleBadge, SkeletonRows } from '../components/ui';
 
 /** The sample question's worked solution (s-003). Fixed here because the bank keeps a solution locked until an attempt. */
 const DEMO_STEPS = [
@@ -112,7 +112,6 @@ export function Landing() {
           ))}
         </div>
       </section>
-      <Footer />
     </div>
   );
 }

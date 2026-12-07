@@ -4,7 +4,7 @@ import { clearPrefs } from '../lib/companion';
 import { clearQabool } from '../lib/qabool';
 import { Link, navigate } from '../lib/router';
 import { refreshSession, useSession } from '../lib/session';
-import { AppBar, Footer, Num } from '../components/ui';
+import { AppBar, Num } from '../components/ui';
 import { S } from '../lib/strings';
 import { StudyChoiceRow } from './Welcome';
 import { OfflineCard, clearLocalPractice } from '../modules/paper';
@@ -99,7 +99,6 @@ export function Settings() {
           </p>
           <Link to="/about" className="btn btn-ghost" style={{ justifySelf: 'start' }}>صفحة التعريف</Link>
         </section>
-        <Footer />
       </div>
 
       {confirm && (

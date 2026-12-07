@@ -7,7 +7,7 @@ import { useSession } from '../lib/session';
 import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
 import { Icon } from '../components/Icon';
-import { AppBar, EmptyState, ErrorState, Footer, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
+import { AppBar, EmptyState, ErrorState, Marks, Num, SampleBadge, SkeletonRows } from '../components/ui';
 import { useModuleOn } from '../lib/modules';
 
 interface Progress {
@@ -140,7 +140,6 @@ export function Home() {
           </div>
           <Link to="/mock" className="btn btn-secondary btn-block">ابدأ</Link>
         </section>}
-        <Footer />
       </div>
     </>
   );
