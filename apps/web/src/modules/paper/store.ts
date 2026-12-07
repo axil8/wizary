@@ -2,6 +2,7 @@
 // keys, hints), the hint and unlock state of each question, and an outbox of answers made offline that are
 // sent when the connection is back. Nothing personal: no name, no PIN, only question ids and answers.
 import type { OfflinePack, PackQuestion } from '@wizary/shared';
+import { saveLessons } from '../learn/offline';
 
 const CACHE = 'wz-packs-v1';
 const INDEX = 'wz.packs';
@@ -103,6 +104,7 @@ export async function savePack(exam: string): Promise<OfflinePack> {
     if (local) {
       write(INDEX, listPacks().map((p) => (p.exam === exam ? { ...p, savedAt: Date.now() } : p)));
       changed();
+      void saveLessons(exam);
       return local;
     }
     return savePackFresh(exam);
@@ -112,6 +114,7 @@ export async function savePack(exam: string): Promise<OfflinePack> {
   if (!res.ok) throw new Error(`pack ${res.status}`);
   const pack = (await res.json()) as OfflinePack;
   await putPack(pack);
+  void saveLessons(exam);
   return pack;
 }
 

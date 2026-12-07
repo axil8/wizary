@@ -80,7 +80,7 @@ function Reader({ form }: { form: CheckForm }) {
   return (
     <div className="screen-inner" style={{ display: 'grid', gap: 'var(--space-4)' }}>
       <details className="card">
-        <summary className="type-label" style={{ cursor: 'pointer', display: 'flex', gap: 'var(--space-2)', alignItems: 'center', minBlockSize: 32 }}>
+        <summary className="type-label" style={{ cursor: 'pointer', display: 'flex', gap: 'var(--space-2)', alignItems: 'center', minBlockSize: 44 }}>
           السؤال · <Marks n={form.marks} /> {form.sourceKind === 'sample' && <SampleBadge />}
         </summary>
         <div style={{ marginBlockStart: 'var(--space-3)' }}><MathText src={form.textMd} className="type-body" /></div>

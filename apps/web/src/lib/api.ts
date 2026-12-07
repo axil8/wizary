@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ApiError } from '@wizary/shared';
 import { OfflineHttpError, offlineAnswer, remember } from '../modules/paper/answer';
+import { keepLearn, learnOffline } from '../modules/learn/offline';
 
 export class ApiErr extends Error {
   constructor(public status: number, public code: string, public retryAfterSec?: number, public detail?: string) {
@@ -27,11 +28,15 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
       if (e instanceof OfflineHttpError) throw new ApiErr(e.status, e.code, undefined, e.detail);
     }
     if (local !== undefined) return local as T;
+    // Lessons and cards opened before (or saved with the subject) also open in airplane mode.
+    const learnt = (init.method ?? 'GET') === 'GET' && !body ? await learnOffline(path) : undefined;
+    if (learnt !== undefined) return learnt as T;
     throw new ApiErr(0, 'network');
   }
   const json = (await res.json().catch(() => null)) as (T & Partial<ApiError>) | null;
   if (!res.ok) throw new ApiErr(res.status, json?.code ?? 'http_' + res.status, json?.retryAfterSec, json?.error);
   remember(path, json, init.body);
+  if (!body) void keepLearn(path, json);
   return json as T;
 }
 
