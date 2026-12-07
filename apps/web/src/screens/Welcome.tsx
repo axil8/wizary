@@ -5,6 +5,7 @@ import { FALLBACK_GRADES, defaultBand, gradeLabel, gradeNote, hasContent, sortGr
 import { setBand } from '../lib/band';
 import { useApi } from '../lib/api';
 import { Link, navigate } from '../lib/router';
+import { useModuleOn } from '../lib/modules';
 import { S } from '../lib/strings';
 import { readChoice, saveChoice } from '../lib/study';
 import { ErrorState, Footer, Num, Questions, SkeletonRows } from '../components/ui';
@@ -141,12 +142,14 @@ function Subjects({ stage, branch, band, catalog, initial }: {
     setPicked(next);
   };
   const allOn = list.length > 0 && list.every((e) => chosen.has(e.id));
+  const learnOn = useModuleOn('learn');
   const start = () => {
     const subjects = list.filter((e) => chosen.has(e.id));
     saveChoice({ stage, branch, subjects: subjects.map((e) => e.id) });
     setBand(band);
     const first = subjects.find((e) => e.live && hasContent(e));
-    navigate(first ? `/bank?exam=${first.id}` : '/home');
+    // Z29: with `learn` on, the first stop is the subject's lessons, not a list of questions.
+    navigate(learnOn ? (first ? `/learn/s/${first.id}` : '/learn') : first ? `/bank?exam=${first.id}` : '/home');
   };
 
   return (

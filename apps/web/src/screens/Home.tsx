@@ -2,6 +2,7 @@ import type { QuestionSummary } from '@wizary/shared';
 import { useApi } from '../lib/api';
 import { Link } from '../lib/router';
 import { ShareLinks } from '../modules/share';
+import { LearnCard } from '../modules/learn';
 import { useSession } from '../lib/session';
 import { S } from '../lib/strings';
 import { MathText } from '../components/Math';
@@ -102,6 +103,8 @@ export function Home() {
             </div>
           )}
         </section>
+
+        <LearnCard />
 
         <ShareLinks />
 

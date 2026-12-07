@@ -18,3 +18,4 @@ export * from './history';
 export * from './share';
 export * from './exam-season';
 export * from './levels';
+export * from './learn';

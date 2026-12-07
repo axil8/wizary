@@ -1,0 +1,22 @@
+/* Z29 learn first: the lesson pager and the flip card. Tokens only. */
+.lesson-dots { display: flex; gap: 4px; }
+.lesson-dots i { flex: 1; block-size: 4px; border-radius: var(--radius-full); background: var(--border-secondary); transition: background-color var(--dur-fast) var(--ease); }
+.lesson-dots i[data-on] { background: var(--accent); }
+.lesson-card { display: grid; gap: var(--space-3); min-block-size: 46dvh; align-content: start; animation: lesson-in var(--dur-base, 220ms) var(--ease) both; }
+.lesson-kind { color: var(--accent); font-size: var(--text-13); font-weight: var(--weight-semibold); }
+.lesson-rule { background: var(--accent-tint); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; }
+.lesson-step { display: grid; gap: 2px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--bg-secondary); animation: lesson-in var(--dur-base, 220ms) var(--ease) both; }
+.lesson-wrong { padding: var(--space-3); border-radius: var(--radius-md); background: var(--error-tint); }
+.lesson-fix { padding: var(--space-3); border-radius: var(--radius-md); background: var(--success-tint); }
+.lesson-option[data-state='right'] { border-color: var(--success); background: var(--success-tint); }
+.lesson-option[data-state='wrong'] { border-color: var(--error); background: var(--error-tint); }
+.flip { perspective: 1200px; }
+.flip-inner { position: relative; min-block-size: 220px; transition: transform 420ms cubic-bezier(.2, .8, .2, 1.05); transform-style: preserve-3d; }
+.flip[data-flipped] .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--space-5); backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+@keyframes lesson-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-card, .lesson-step { animation: none; }
+  .flip-inner { transition: none; }
+}

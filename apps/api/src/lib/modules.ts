@@ -33,6 +33,8 @@ export const MODULE_ROUTES: Record<ModuleId, RegExp[]> = {
   share_cards: [/^\/api\/share(\/.*)?$/],
   referral: [/^\/api\/referral(\/.*)?$/],
   exam_season: [/^\/api\/season(\/.*)?$/],
+  learn: [/^\/api\/learn(\/.*)?$/],
+  daily_cards: [/^\/api\/cards$/],
 };
 
 export function moduleForPath(path: string): ModuleId | null {

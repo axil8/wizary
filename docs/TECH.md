@@ -336,6 +336,15 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - Delete my data removes the device's code (its friends' entries go with it), the code it entered and its extras.
 - Tests: `apps/api/test/share.test.ts` (no personal data in the payload or the tables, caps under repeat and parallel calls, IP brake, spending, delete).
 
+### Learn first and the textbook method notes (Z29, no migration)
+- Modules `learn` (`/learn`, `/learn/s/:exam`, `/learn/t/:topic`; API `/api/learn`, `/api/learn/subject/:exam`, `/api/learn/topic/:topic`) and `daily_cards` (`/cards`; API `/api/cards?exams=`), both default off. No AI, no tables: content is stored JSON bundled into the Worker.
+- Content: `content/learn/<exam subject>.json` (`wizary.learn/1`, types and `validateLearnFile` in `packages/shared/src/learn.ts`). One file per exam subject: `books` (the official textbook, edition, `confirmed`) and `lessons`, one per topic: `cards` (hook, idea, rule, example with steps, mistake, summary; 4-8, each one phone screen, length-capped so it never turns into a copy of the book), exactly 3 `tries` (one-tap, checked on the phone, nothing recorded), 3-8 `flashcards`, and `method` (the knowledge base row: the book's steps in order, terms, answer conventions, pitfalls, `pages`, `source` 'book' | 'our-reading'). A new file must be added to `apps/api/src/learn/content.ts` (a test keeps them in step and runs the validator against the topics in the seed). Draft lessons show only with `SHOW_SAMPLES=1`, labelled; approval = status 'approved' by PR.
+- The welcome flow ends on `/learn/s/<first subject>` when `learn` is on (else the bank as before); `TabBar` puts «تعلّم» first; Home and Companion show `LearnCard`.
+- On the phone only (`modules/learn/store.ts`): finished lessons `wz.learn.done`, Leitner boxes `wz.learn.cards` (`nextCardState`, boxes 0/1/2/4/8/16 days, `pickDailyCards` due first then new from opened lessons, 10 a day), study days `wz.learn.days` (`streakAfter`: one missed day forgiven, two reset).
+- The method notes are the knowledge base for solving "the book's way": `scripts/pipeline/wz_pipeline/methods.py` adds the notes for the paper's topics to every solver prompt (`run.py prompt`), and the questions now carry their topic id; the Socratic tutor's context gets the topic's steps and terms (`TutorPolicy.bookMethod`). Notes marked 'our-reading' say so in the prompt.
+- Files: g9-math (13), g12-sci-math (5), g12-sci-physics (8), g12-sci-chemistry (7). `/api/learn` lists a subject only when its topics are in the database (grade-12 topics arrive with the pipeline banks).
+- Browser walk: `scripts/e2e/learn.cjs` (390 px; needs `learn` and `daily_cards` switched on locally).
+
 ## 7. AI design
 
 > Off by default since 2026-12-05: photo marking needs `PHOTO_MARKING=1` and the tutor `TUTOR_LIVE=1`. The free self-check (§6) is the marking; the notes below describe the dormant photo path.

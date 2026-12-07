@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BAD = /[\u0660-\u0669\u06F0-\u06F9\u066B\u066C]/;
-const roots = ['apps/web/dist', 'apps/api/migrations', 'apps/api/seed', 'apps/web/src', 'packages/shared/src'];
+const roots = ['apps/web/dist', 'apps/api/migrations', 'apps/api/seed', 'apps/web/src', 'packages/shared/src', 'content/learn'];
 const hits = [];
 
 function walk(dir) {

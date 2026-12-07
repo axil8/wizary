@@ -26,6 +26,7 @@ import { WeeklyPaper } from './modules/paper';
 import { FamilyScreen } from './modules/family';
 import { InviteScreen, RedeemScreen, ShareScreen } from './modules/share';
 import { LevelsScreen } from './modules/levels';
+import { CardsScreen, LearnHome, LearnSubject, LessonScreen } from './modules/learn';
 import { PhotoScreen } from './modules/photo';
 import { SeasonHome, SeasonResults } from './modules/season';
 import { Dates } from './screens/Dates';
@@ -50,6 +51,10 @@ export function App() {
   else if ((m = match('/family/:token', path))) screen = <FamilyScreen token={m.token!} />;
   else if (path === '/share') screen = <ShareScreen />;
   else if (path === '/levels') screen = <LevelsScreen />;
+  else if (path === '/learn') screen = <LearnHome />;
+  else if ((m = match('/learn/s/:exam', path))) screen = <LearnSubject exam={m.exam!} />;
+  else if ((m = match('/learn/t/:topic', path))) screen = <LessonScreen key={m.topic} topic={m.topic!} />;
+  else if (path === '/cards') screen = <CardsScreen />;
   else if (path === '/invite') screen = <InviteScreen />;
   else if ((m = match('/r/:code', path))) screen = <RedeemScreen code={m.code!} />;
   else if (path === '/review') screen = <Review />;

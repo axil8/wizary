@@ -4,6 +4,7 @@ import { Icon } from './Icon';
 import { goBack, Link } from '../lib/router';
 import type { ApiErr } from '../lib/api';
 import { errorText } from '../lib/errors';
+import { useModuleOn } from '../lib/modules';
 
 export function Num({ children }: { children: ReactNode }) {
   return <span className="num">{children}</span>;
@@ -62,7 +63,10 @@ export function AppBar({ title, back, end }: { title: string; back?: string; end
 }
 
 export function TabBar({ path }: { path: string }) {
+  // Z29: with `learn` on, «تعلّم» is the first tab: the student learns before the bank.
+  const learnOn = useModuleOn('learn');
   const tabs = [
+    ...(learnOn ? [{ to: '/learn', icon: 'bulb', label: 'تعلّم' }] : []),
     { to: '/home', icon: 'home', label: S.tabs.home },
     { to: '/bank', icon: 'book', label: S.tabs.bank },
     { to: '/map', icon: 'map', label: S.tabs.map },

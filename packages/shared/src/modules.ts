@@ -30,6 +30,8 @@ export const MODULE_IDS = [
   'share_cards',
   'referral',
   'exam_season',
+  'learn',
+  'daily_cards',
 ] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
@@ -90,6 +92,12 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
   // announces). With it on, /home becomes the quiet exam-week screen, the results flow or the next round's track
   // when the calendar says so, and the usual home the rest of the year.
   exam_season: { id: 'exam_season', nameAr: 'موسم الامتحانات', descAr: 'في أسبوع الامتحانات تصير الرئيسية هادئة: مادة الغد فقط ومراجعة أخطائها، والمواد محفوظة على الجهاز لوقت قطع النت. بعد النتائج: إدخال الدرجات على الجهاز، ومسار الدور الثاني يفتح وحده لمن عنده مواد.', defaultOn: false, screens: ['/season/results'] },
+  // Z29. Off until Zaid has read the lessons. Stored lessons, no AI: costs nothing per use. With it on, the
+  // welcome flow ends on the subject's lessons instead of its question list, and random questions become
+  // «اختبر نفسك».
+  learn: { id: 'learn', nameAr: 'تعلّم أولاً', descAr: 'الطالب يختار المادة ثم الفصل ثم الموضوع: بطاقات قصيرة تشرح الفكرة بطريقة الكتاب، مثال محلول خطوة خطوة، «وين الغلط؟»، ثم 3 محاولات سهلة قبل أسئلة الوزاري. مجاني وبلا ذكاء اصطناعي.', defaultOn: false, screens: ['/learn', '/learn/*'] },
+  // Z29. Off with `learn`: its cards come from the lessons. Scheduled on the phone; nothing sent to the server.
+  daily_cards: { id: 'daily_cards', nameAr: 'بطاقات اليوم', descAr: 'عشر بطاقات قلّابة كل يوم من الدروس (قانون، مصطلح، خطوة)، والتي تخطئ فيها ترجع بكرة. سلسلة أيام متسامحة: يوم راحة لا يكسرها.', defaultOn: false, screens: ['/cards'] },
 };
 
 export const isModuleId = (s: string): s is ModuleId => (MODULE_IDS as readonly string[]).includes(s);

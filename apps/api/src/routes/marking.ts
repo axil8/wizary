@@ -1,4 +1,5 @@
 // Photo marking: upload → R2 → cache check → budget → AiClient → clamp → store → delete photo.
+import { lessonFor } from '../learn/content';
 import { Hono } from 'hono';
 import { vValidator } from '@hono/valibot-validator';
 import { LIMITS, MarkRequestSchema, ReportSchema, TutorSchema, UploadRequestSchema, type MarkingResult, type StepVerdict } from '@wizary/shared';
@@ -208,7 +209,8 @@ marking.post('/tutor', vValidator('json', TutorSchema, bad), async (c) => {
   if (!(await isEntitled(c.env.DB, caller.pinId, q.examSubjectId))) fail(403, 'subject_not_entitled');
   // How much help is allowed comes from the server's record (hints opened, attempt made), never from the chat.
   const help = await loadHelp(c.env, caller.owner, questionId);
-  const policy = { solutionUnlocked: help.solutionUnlocked, openedHints: help.rungs.map((r) => r.textMd), hintTotal: help.rungTotal };
+  // Z29: the textbook's method for the topic, when written, so the tutor leads the way the book teaches.
+  const policy = { solutionUnlocked: help.solutionUnlocked, openedHints: help.rungs.map((r) => r.textMd), hintTotal: help.rungTotal, bookMethod: lessonFor(q.topicId)?.lesson.method ?? null };
   const n = await bump(c.env.DB, `tutor:p:${caller.pinId}`, dayStart(now));
   if (n > LIMITS.pinTutorTurnsPerDay) fail(429, 'tutor_limit');
   if (!(await reserveGlobalAi(c.env, now))) fail(503, 'service_busy');

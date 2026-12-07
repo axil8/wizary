@@ -22,6 +22,8 @@ export interface TutorPolicy {
   /** Stored hint rungs this student has opened, in order. */
   openedHints: string[];
   hintTotal: number;
+  /** Z29: how the textbook teaches this question's topic, so the tutor uses the classroom's steps and words. */
+  bookMethod?: { steps: string[]; terms: { term: string; meaning: string }[] } | null;
 }
 
 export const SOCRATIC_SYSTEM = `You are a Socratic tutor for an Iraqi student preparing for the ministerial exam. You teach by asking questions that make the student reason, predict and explain. You do not lecture and you do not hand over answers.
@@ -49,7 +51,10 @@ export function renderTutorContext(questionMd: string, steps: SolutionStep[], po
   const hints = policy.openedHints.length
     ? `HINTS THE STUDENT HAS OPENED (${policy.openedHints.length} of ${policy.hintTotal}); you may use what they say:\n${policy.openedHints.map((h, i) => `${i + 1}. ${h}`).join('\n')}`
     : `HINTS THE STUDENT HAS OPENED: none (of ${policy.hintTotal}).`;
-  return `${renderReference(questionMd, steps.reduce((a, s) => a + s.marks, 0), steps)}\n\n${lock}\n\n${hints}`;
+  const book = policy.bookMethod
+    ? `\n\nHOW THE STUDENT'S TEXTBOOK TEACHES THIS (lead them along these steps, in this order, with these words):\n${policy.bookMethod.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\nWords: ${policy.bookMethod.terms.map((t) => t.term).join('، ')}`
+    : '';
+  return `${renderReference(questionMd, steps.reduce((a, s) => a + s.marks, 0), steps)}\n\n${lock}\n\n${hints}${book}`;
 }
 
 /** Shown in place of a reply that gave away a locked step. Our words, not the model's. */

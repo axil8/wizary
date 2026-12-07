@@ -56,6 +56,15 @@ describe('the Socratic rules and the lock', () => {
     expect(renderTutorContext(question, steps, { ...locked, solutionUnlocked: true })).toContain('already seen the worked solution');
   });
 
+  it('Z29: carries the textbook method when the topic has one, nothing when not', () => {
+    const book = { steps: ['أخرج العامل المشترك أولاً.', 'حلّل ما بقي.'], terms: [{ term: 'العامل المشترك', meaning: 'x' }] };
+    const ctx = renderTutorContext(question, steps, { ...locked, bookMethod: book });
+    expect(ctx).toContain("HOW THE STUDENT'S TEXTBOOK TEACHES THIS");
+    expect(ctx).toContain('1. أخرج العامل المشترك أولاً.');
+    expect(ctx).toContain('العامل المشترك');
+    expect(renderTutorContext(question, steps, locked)).not.toContain('TEXTBOOK');
+  });
+
   it('counts replies that end in a question', () => {
     expect(endsWithQuestion('صح. وليش؟')).toBe(true);
     expect(endsWithQuestion('Why? ')).toBe(true);
