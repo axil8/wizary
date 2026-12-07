@@ -13,14 +13,14 @@ colors:                             # semantic; runtime truth is apps/web/src/st
   bg-secondary: "#FCFBF9"
   text-primary: "#1B1815"
   text-secondary: "#5A5146"
-  text-tertiary: "#776D5F"
+  text-tertiary: "#625A4D"         # darkened 2026-12-07: 4.5:1 on the wash (look check)
   border-primary: "#E3DDD3"
   accent: "#4652C8"                 # ink indigo
   accent-hover: "#3A44AE"
   accent-tint: "#EEF0FB"
   on-accent: "#FFFFFF"
   success: "#1B9E5A"                # marks earned (status only)
-  error: "#D93F3F"                  # marks lost (status only)
+  error: "#C53434"                  # marks lost (status only); darkened 2026-12-07 for 4.5:1 text
   warning: "#C9821A"                # sample-content label
 typography:
   family: "IBM Plex Sans Arabic, system-ui, sans-serif"   # self-hosted via @fontsource, Latin glyphs included
@@ -52,6 +52,7 @@ Runs on **studio**, theme `wizary`. Inherits components, states, spacing logic, 
 
 ## Observable decisions
 - «Living paper» layer (`apps/web/src/styles/alive.css`, imported after `app.css`; mood board `docs/design/moodboards/alive.md`): fixed colour wash behind every screen; cards are 80% white, radius 20, `--lift-1`, no hairline; app bar and tab bar are frosted glass (blur only there and on sheets, for cheap phones); the tab bar floats 12px off the edges as a pill with the active tab in an accent pill; primary buttons, pressed chips and numbered dots use the accent gradient with a glow; the mark tally is set in the gradient with a soft halo; Home opens with a pastel hero card for today's questions; empty states show their icon in a soft gradient tile; screen content rises in once (8px, 420ms, staggered 40ms), off under reduced motion.
+- Look check (`scripts/e2e/look.cjs`, 2026-12-07): every student screen at 390 px in light and dark is measured on real pixels for 4.5:1 text (3:1 large), maths reading left to right, 44 px targets and the disclaimer clearing the sticky button; lessons and cards on a slow phone and in airplane mode. Fixes it drove: darker grey text and red, darker amber/green label text in light, white text on the gradient button in dark, chips with a 44 px invisible touch area, extra room under screens with a sticky button. Rerun it after any alive.css change.
 - `<html lang="ar" dir="rtl">`. Layout uses logical properties only (`margin-inline-start`, `inset-inline-end`, `text-align: start`); no `left`/`right` in CSS.
 - Every number (marks, years, counts, PINs, dates) sits in `.num`: an LTR isolate with tabular figures. Digits are 0–9 only; the build fails if Arabic-Indic digits appear (`scripts/check-digits.mjs`).
 - Maths renders with KaTeX inside `<span dir="ltr" class="math">`, so formulas read left-to-right inside right-to-left sentences.

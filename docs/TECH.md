@@ -347,6 +347,8 @@ Two modules, both **off** by default (`share_cards`, `referral` in `packages/sha
 - The method notes are the knowledge base for solving "the book's way": `scripts/pipeline/wz_pipeline/methods.py` adds the notes for the paper's topics to every solver prompt (`run.py prompt`), and the questions now carry their topic id; the Socratic tutor's context gets the topic's steps and terms (`TutorPolicy.bookMethod`). Notes marked 'our-reading' say so in the prompt.
 - Files: g9-math (13), g12-sci-math (5), g12-sci-physics (8), g12-sci-chemistry (7). `/api/learn` lists a subject only when its topics are in the database (grade-12 topics arrive with the pipeline banks).
 - Browser walk: `scripts/e2e/learn.cjs` (390 px; needs `learn` and `daily_cards` switched on locally).
+- **Offline lessons and cards** (`apps/web/src/modules/learn/offline.ts`): every `/api/learn…` and `/api/cards` answer the phone gets online is kept in the Cache API (`wz-learn-v1`) and answered from there in airplane mode (`lib/api.ts`, after the pack answers). Saving a subject for offline use (or the pack refresh at start-up) also saves its lesson list and every lesson in it. Lesson text only, nothing personal.
+- Look check: `scripts/e2e/look.cjs` (contrast on real pixels, maths direction, targets, disclaimer, slow phone, airplane mode; light and dark; every learning switch on locally).
 
 ## 7. AI design
 

@@ -159,3 +159,25 @@ input[type='checkbox'] { accent-color: var(--accent); }
 
 /* empty states: the icon sits in a soft gradient tile, so an empty list still looks cared for */
 .empty-icon { display: grid; place-items: center; inline-size: 56px; block-size: 56px; margin: 0 auto var(--space-3); border-radius: 18px; color: var(--accent); background: linear-gradient(135deg, rgb(86 99 224 / .14), rgb(255 168 120 / .18)); border: 1px solid rgb(255 255 255 / .8); box-shadow: var(--lift-1); }
+
+/* ---------- look check fixes (2026-12-07, scripts/e2e/look.cjs) ----------
+   Measured on real pixels at 390 px, light and dark: small grey text, the amber «نموذج تجريبي» label and the
+   green «ابدأ هنا» label fell under 4.5:1 on the wash; in dark mode the main buttons put near-black text on the
+   indigo gradient (3.5:1). The disclaimer sat under the sticky button. Chips were 36 px tall to the finger. */
+:root { --text-tertiary: #625A4D; --error: #C53434; }
+.badge-sample { color: #85520A; }
+.badge-ok { color: #11703F; }
+:root[data-theme='dark'] .badge-sample { color: var(--warning); }
+:root[data-theme='dark'] .badge-ok { color: var(--success); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .badge-sample { color: var(--warning); }
+  :root:not([data-theme='light']) .badge-ok { color: var(--success); }
+}
+.btn-primary, .btn-primary:hover { color: #fff; }
+.tabbar a { color: var(--text-secondary); }
+.tabbar a[aria-current='page'] { color: var(--accent); }
+/* a screen with a sticky button keeps room under its last line (the disclaimer) for the button and the tab bar */
+.screen:has(.sticky-cta) { padding-block-end: calc(172px + env(safe-area-inset-bottom)); }
+/* chips stay 36 px to the eye; the finger gets 44 */
+.chip { position: relative; }
+.chip::after { content: ''; position: absolute; inset-block: -4px; inset-inline: 0; }
