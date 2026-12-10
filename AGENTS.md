@@ -75,5 +75,5 @@ More than one agent may work here at the same time. The risks are duplicate work
 - **Third-party skills** (Emil's set, taste-skill, `libraries-dev`, `better-*`, `impeccable`, `stageshow`, Layers and the rest listed in `.design-ops.json`) are advice under that stack: the contract, the system's tokens and `taste` override their defaults (fonts, palettes, effects). Use them only where `spine` routes to them.
 - **Mobbin:** keep queries basic (one to three words, mode `standard`, several short searches rather than one long one). Rule: `spine/core/mobbin-search.md`.
 - Baly tokens, components and fonts (Graphik Arabic is licensed to Baly) never appear here.
-- Skills are vendored in `.claude/skills/` and `.cursor/skills/` from design-ops 5108154 2026-11-07. Don't edit them here; they are overwritten on the next sync.
+- Skills are vendored in `.claude/skills/` and `.cursor/skills/` from design-ops 12de309 2026-12-10. Don't edit them here; they are overwritten on the next sync.
 <!-- design-ops:end -->

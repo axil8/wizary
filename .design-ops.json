@@ -1,6 +1,6 @@
 {
   "source": "axil8/design-ops",
-  "source_commit": "5108154 2026-11-07",
+  "source_commit": "12de309 2026-12-10",
   "vendor_commits": {
     "emil": "https://github.com/emilkowalski/skills@2d22863",
     "taste-skill": "https://github.com/Leonxlnx/taste-skill@f624f37",
@@ -92,6 +92,7 @@
     "transitions-dev",
     "transitions-polish",
     "web-design-guidelines",
+    "write-like-a-human",
     "write-swift"
   ]
 }
